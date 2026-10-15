@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="SpriteFrames" path="res://assets/nico/nico_idle_frames.tres" id="1_o5qli"]
+[ext_resource type="Script" path="res://scripts/nico.gd" id="2_0wfyh"]
+
+[node name="root" type="Node2D" unique_id=1844140418]
+
+[node name="BG" type="ColorRect" parent="." unique_id=436411636]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.16, 0.16, 0.22, 1)
+
+[node name="Nico" type="AnimatedSprite2D" parent="." unique_id=1744450240]
+position = Vector2(320, 230)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("1_o5qli")
+animation = &"idle"
+autoplay = "idle"
+script = ExtResource("2_0wfyh")
