@@ -1,0 +1,22 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "pixelorama": {
+        "type": "local",
+        "command": [
+          "node",
+          "--max-old-space-size=4096",
+          "/home/felipep/Software/tools/Pixelorama-MCP/mcp-server/dist/index.js"
+        ]
+      },
+      "godot": {
+        "type": "local",
+        "command": ["npx", "-y", "godot-mcp-runtime"],
+        "environment": {
+          "GODOT_PATH": "/usr/bin/godot"
+        }
+      }
+    }
+  }
+}
