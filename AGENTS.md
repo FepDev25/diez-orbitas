@@ -1,0 +1,183 @@
+# AGENTS.md — Diez Órbitas
+
+> Instrucciones para Codex, OpenCode y otros agentes que trabajen en el videojuego. **Leer primero `History.md`.** Este archivo registra las decisiones técnicas y las puertas de decisión para un prototipo jugable; no sustituye la historia ni autoriza producir los diez niveles de una vez.
+
+## 1. Concepto y fuentes de verdad
+
+**Diez Órbitas** es un juego de acción y aventura **2D lateral, pixel art retro panorámico**, inspirado por la *sensación* compacta y variada de los juegos Java clásicos de Gameloft, pero con controles y calidad de vida modernos. Un humano endeudado trabaja para una pequeña agencia interplanetaria de cazarrecompensas. Cada contrato lleva a un mundo muy diferente, con interludios cortos de nave, combate terrestre, exploración ligera y humor. Detrás de ciertos contratos se revela una conspiración de suplantación de identidades.
+
+- `History.md`: **fuente principal para premisa, personajes, hub, mundo de Ferruna, secuencia de diez contratos, diálogo y arco narrativo**. Sus nombres nuevos siguen siendo editables por el propietario; no renombrar ni reescribir sin consultar.
+- `juego-01.docx`: fuente original de decisiones narrativas, cuando esté disponible. Si difiere del borrador de `History.md`, **señalar** la discrepancia; no cambiar el canon en silencio.
+- `AGENTS.md`: decisiones técnicas, prueba de viabilidad artística, alcance y reglas de desarrollo.
+- No copiar personajes, sprites, escenarios ni símbolos reconocibles de franquicias existentes. Los mundos pueden evocar géneros y atmósferas, pero deben tener identidad propia.
+
+## 2. Decisiones técnicas cerradas
+
+1. **Motor:** Godot 4, rama estable compatible con el entorno, **GDScript**.
+2. **Plataforma inicial:** PC (prioridad Linux; comprobar exportación/compatibilidad con Windows cuando haya demo). Control por teclado; mando opcional después.
+3. **Imagen:** pixel art 2D retro, panorámico **16:9**, resolución interna **propuesta de 320×180** que debe verificarse en pantalla. Escalado entero/nítido donde sea posible, filtro de textura nearest y tamaños de píxel visualmente coherentes. Subir resolución si legibilidad o UI lo exigen, sin perder identidad retro.
+4. **Juego terrestre:** acción lateral 2D, plataformas ligeras y combate. Conjunto inicial: caminar/correr, saltar, ataque principal, esquiva, salud, enemigos básicos, interacción, diálogos y jefe con patrones sencillos. Evitar sistemas RPG amplios.
+5. **Nave:** secuencia arcade breve como segundo modo jugable; puede alternar viajes tranquilos y eventos. No exigir combate espacial en cada contrato.
+6. **Hub:** pequeño espacio explorable de la agencia con mostrador de contratos, compañeros recurrentes y acceso al hangar; no es un mundo abierto.
+7. **Campaña narrativa:** diez contratos escritos en `History.md`, pero **primera entrega = hub mínimo + viaje de nave breve + nivel 1 Ferruna jugable completo**. Los otros nueve niveles quedan fuera de este primer vertical.
+8. **Godot MCP disponible en el entorno del propietario:** configuración de referencia observada: `godot-mcp-runtime` lanzado con `npx` y `GODOT_PATH=/usr/bin/godot`. El agente debe comprobar que su cliente MCP lo detecta y funciona; no asumirlo sin prueba ni modificar globalmente la configuración a ciegas.
+9. **Pipeline artístico:** **Pixelorama + Pixelorama-MCP**. **Validado y adoptado como herramienta de producción en Fase 0 (§3.5)** — no solo genera prompts: dibuja, anima y exporta recursos reproducibles en Godot.
+
+## 3. PRIORIDAD ABSOLUTA: fase 0, experimento de arte con LLM
+
+**Puerta de decisión obligatoria:** no empezar el nivel, sistemas definitivos ni un amplio scaffold de Godot hasta evaluar si un agente puede producir arte útil para el juego con Pixelorama-MCP. Esta fase está antes del prototipo jugable, no es una tarea secundaria.
+
+### 3.1 Preparación controlada
+
+- Verificar instalaciones y versiones de Pixelorama, Godot, Node/npm y el cliente MCP que se utilizará (Codex/OpenCode). Revisar README y requisitos del repositorio comunitario **https://github.com/abidoo22/Pixelorama-MCP** en su versión actual antes de instalar; la compatibilidad y el conjunto de herramientas pueden cambiar.
+- Pixelorama-MCP es un proyecto **comunitario**, no una integración oficial garantizada. Inspeccionar el código, permisos y las instrucciones antes de ejecutar servicios o scripts descargados. Evitar comandos remotos opacos o modificaciones innecesarias del sistema; mantener la conexión local y no exponer el servidor a la red pública.
+- Confirmar conectividad real agente → MCP → Pixelorama: abrir un documento, dibujar elementos, guardar proyecto editable y exportar PNG. No considerar el setup completo solo porque el MCP figure en una lista.
+- Verificar formato, licencia y posibilidades reales de exportación a Godot. Conservar el fuente editable de Pixelorama (`.pxo` u otro formato nativo que realmente produzca la versión utilizada) y el PNG/spritesheet exportado.
+
+### 3.2 Prueba artística pequeña, no un juego ni un editor nuevo
+
+Realizar **tres experimentos incrementales** de bajo costo, empezando por el más sencillo:
+
+1. **Prop de Ferruna:** cristal luminoso, lámpara minera o elemento industrial en pixel art (por ejemplo, lienzo de 16×16 o 32×32). Evaluar silueta, sombras, paleta, transparencia y exportación.
+2. **Personaje original:** sprite lateral de un cazarecompensas humano con silueta legible (por ejemplo, 32×48 o tamaño coherente). No hace falta apariencia final perfecta; importa que sea reconocible y editable.
+3. **Animación breve:** idle y/o ciclo corto de caminar de ese mismo personaje. Comprobar tamaño de lienzo constante, pies/anclaje estables, proporciones, coherencia entre frames y reproducción real en Godot. Si el MCP falla en animaciones, documentar exactamente la limitación.
+
+En cada prueba: **pedir → dibujar con herramientas → capturar/inspeccionar preview → corregir una o dos veces → guardar fuente → exportar → abrir/probar en Godot cuando corresponda**. No aceptar un spritesheet aparentemente bonito si tiene cuadros desalineados, fondos opacos inesperados o dimensiones inconsistentes.
+
+### 3.3 Criterios de aceptación y decisión
+
+La fase artística **PASA** solo cuando:
+
+- El MCP controla Pixelorama de verdad, no solo genera prompts o describe imágenes.
+- Al menos un prop y un personaje tienen apariencia legible a escala de juego, con estilo pixel art coherente.
+- El personaje conserva su silueta y proporciones en una animación breve, reproducible en Godot sin retoque manual extenso.
+- El proceso puede repetirse con instrucciones razonables y genera **fuentes editables más recursos exportados**.
+- El propietario **aprueba explícitamente** que la calidad y el esfuerzo de producción bastan para continuar. Un test técnico correcto no equivale por sí solo a calidad artística aceptable.
+
+Informar qué pudo dibujar el agente, qué falló, cuánto trabajo manual hizo falta, muestras de recursos y recomendación fundada: **CONTINUAR, PROBAR FALLBACK o PAUSAR**. No maquillar resultados ni declarar éxito a partir de un único icono.
+
+### 3.4 Fallbacks y condición de pausa
+
+Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin convertir el experimento en un proyecto nuevo:
+
+1. Corregir problemas simples de versión, configuración, plugin o exportación; poner un límite razonable al tiempo de diagnóstico.
+2. **Probar otra integración MCP existente para edición de sprites**, por ejemplo servidores comunitarios para **Aseprite** (en vivo o batch), **solo después de verificar compatibilidad, licencias y herramientas disponibles**. No asumir que Aseprite o sus extensiones están instalados o son gratuitos en ese entorno.
+3. Considerar **automatización por CLI/scripts** de Pixelorama/Aseprite, o sprites originales generados por código, únicamente si permite producir personajes/animaciones coherentes y editables sin dibujo manual sustancial. Los assets de terceros con licencias compatibles pueden servir como prototipos, pero no esconden el problema de arte original si ese es el objetivo.
+4. Si ninguna alternativa permite obtener personajes/animaciones suficientes sin que el propietario deba dibujar a mano de manera significativa, **PAUSAR el desarrollo de Diez Órbitas**. Explicar pruebas, límites y posibles pasos futuros. No proceder por inercia a crear un juego de placeholders ni construir PixelQuest Editor como proyecto previo.
+
+**No insistir indefinidamente** con nuevas herramientas. La pausa es una decisión de alcance deliberada para proteger el tiempo de los otros proyectos.
+
+### 3.5 Resultado de Fase 0 — COMPLETADA (2026-10-15)
+
+**Veredicto: PASA → CONTINUAR.** El pipeline **Pixelorama + Pixelorama-MCP** quedó validado: el agente controla Pixelorama de verdad (dibujo por píxel, capas, paletas, sombreado, animación, exportación), y los recursos se **reproducen en Godot 4.7.2** sin retoque manual. El propietario aprobó la calidad para continuar.
+
+**Evidencias** (cada una con fuente editable `.pxo` + PNG exportado):
+
+| Pieza | Tamaño | Resultado |
+|---|---|---|
+| Escena "árbol en el llano" | 160×90 | cielo, llano, árbol, sombras |
+| Escena "panda descansando" | 160×90 | nubes, sol, panda, bambú, sombras |
+| Prop de Ferruna (cristal) | 16×16 RGBA | transparencia limpia |
+| Personaje **Nico Varela** (estático) | 32×48 | aprobado como **V3.1** |
+| Nico — **idle** de combate | 32×48, 4 frames @6 FPS | respiración sutil, pies fijos |
+| Nico — **caminar** | 32×48, 8 frames @10 FPS | flexión de rodilla, bob, brazo |
+
+- Reproducción verificada en Godot con `AnimatedSprite2D` + `SpriteFrames` (`.tres`): `idle` y `walk` en bucle, frames avanzando.
+- Recursos canónicos de Nico en **`art/nico/`** (estático, idle, walk, `frames/`, `godot/`).
+- Detalle de aprendizaje y errores resueltos en **`docs/`** (`aprendizajes-pixelorama-mcp.md`, `aprendizajes-godot.md`, `aprendizajes-entorno-arch.md`, `fase0-validacion.md`).
+
+**Decisiones desbloqueadas:** tamaño del personaje **32×48**; paleta de Nico fijada; herramienta de producción **Pixelorama-MCP**; estilo pixel art lateral con **outline 1px** y sombreado por grupos con **luz desde arriba-izquierda**.
+
+**Limitaciones conocidas:** dibujar por script es preciso en silueta pero costoso para microdetalles; la pose de brazos/armas a 32×48 es el punto más difícil; conviene **revisión visual por iteración** (humana o subagente multimodal). Ver `docs/`.
+
+**Siguiente paso:** primer vertical (sección 5), empezando por movimiento/combate en una sala corta de Ferruna con los sprites ya validados.
+
+## 4. Dirección artística si fase 0 pasa
+
+- Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
+- Mantener guía de escala/paleta ligera, no una biblia visual extensa. Para **Ferruna**: ambiente subterráneo de fantasía industrial en hierro/bronce y cristales de luz; su identidad exacta proviene de `History.md`.
+- **Personajes y animaciones:** preferir producción editable mediante Pixelorama-MCP si demuestra calidad; usar alternativas aprobadas por el propietario si falla.
+- **Mapas y entornos:** combinar TileMap/TileSet de Godot, assets con licencia compatible, generación de tiles o fondos con IA y composición por capas. Godot es la fuente del nivel y las colisiones; una ilustración de fondo no reemplaza un mapa jugable.
+- **Efectos:** partículas, luces, sacudida de cámara y sonidos livianos dentro del motor, sin sobrecargar la estética.
+- Mantener un registro mínimo de origen/licencias para recursos externos. No usar sprites de juegos comerciales ni assets sin permiso.
+- **No construir PixelQuest Editor ahora**; solo reconsiderarlo como proyecto separado si tras trabajar se descubre una necesidad real.
+
+## 5. Primer vertical jugable, únicamente después de la aprobación artística
+
+**Objetivo observable:** desde el pequeño hub, aceptar el primer contrato, salir en una nave durante una secuencia corta, entrar a **Ferruna**, recorrer una sección de plataformas con enemigos, enfrentarse al jefe, resolver el contrato, regresar y ver el pago/deuda reflejados en una conversación o UI sencilla.
+
+- Un solo nivel completo antes de duplicar sistemas para otros mundos.
+- Reutilizar escenas Godot, recursos (`Resource`) o datos simples para configuración de contratos y diálogos cuando ahorren trabajo real. No escribir una arquitectura de campañas universal.
+- Combate con controles responsivos: caminar/correr, salto, ataque, esquiva, puntos de vida y un tipo de enemigo primero. Añadir variedad solo cuando el bucle básico sea divertido.
+- Nave con movimiento arcade y un incidente breve (por ejemplo, asteroides), sin exigir un sistema espacial complejo.
+- Jefe de Ferruna con uno o dos patrones claros; reglas y telegráficos legibles. Evitar efectos gráficos intensos que oculten hitboxes.
+- Hub compacto con pocas interacciones y diálogos, fiel a `History.md`.
+- Interfaces: legibles a resolución interna; subtítulos/cajas de diálogo simples y controles documentados.
+- Cuando un recurso artístico aún no esté terminado, usar temporales **solo dentro de una fase cuya viabilidad artística ya fue aprobada**, con tareas claras para sustituirlos.
+
+## 6. Estructura y sistemas mínimos de Godot
+
+- Godot 4 + GDScript, nodos/escenas habituales: `CharacterBody2D`, `TileMapLayer`/TileSet compatibles con versión, `AnimationPlayer`/`AnimatedSprite2D`, cámara y UI `Control`, según haga falta.
+- Separar escenas solo por responsabilidades reales: hub, viaje, nivel, personaje, enemigo, jefe e interfaz. Evitar decenas de managers, singletons y plugins antes del primer vertical.
+- Recursos compartidos mínimos para salud, daños, diálogos y progreso, sin crafting, árbol de habilidades, inventario profundo, MMO ni backend externo.
+- Persistencia de progreso puede esperar; si es imprescindible, guardar la última misión completada y ajustes sencillos. No construir un sistema de cuentas.
+- Revisar que el juego se ejecute realmente en el Godot instalado; pruebas automatizadas donde sean útiles, pero **también probar jugabilidad visual y entradas reales** mediante herramientas disponibles.
+- No asumir que el MCP de Godot puede comprobar por sí mismo la sensación del control o la calidad artística. Revisar visualmente/correr el juego.
+
+## 7. Plan acotado, sin ceremonias
+
+**Hito 0 (obligatorio): COMPLETADO — ver §3.5.** Integración Pixelorama-MCP, pruebas de prop/personaje/animación, preview y exportación; decisión **CONTINUAR**.
+
+**Si se aprueba continuar:**
+
+1. Movimiento y combate terrestre en sala corta de Ferruna; importar sprites validados.
+2. Enemigo/jefe, escenario y resultado del contrato.
+3. Hub mínimo, diálogos y transiciones de misión.
+4. Nave arcade breve y ciclo de ida/regreso.
+5. Pulido de ritmo, sonido, UI, visuales y demostración ejecutable.
+
+La meta de los **tres días** es un primer vertical jugable, no diez niveles ni arte completo. Este calendario es una prioridad de alcance, **no garantía** de plazo.
+
+## 8. Reglas para agentes
+
+- **No implementar el videojuego antes de superar la puerta artística.** El primer trabajo autorizado es evaluar Pixelorama-MCP con evidencias visuales y recursos editables.
+- Investigar e instalar herramientas externas solo en el alcance mínimo necesario; preguntar antes de pasos que requieran compras/licencias o cambios sustanciales al entorno.
+- Inspeccionar archivos y repositorio antes de escribir; nunca borrar trabajo existente.
+- Para cada tarea: breve objetivo → implementación o experimento → prueba real → comunicar resultado. Evitar cadenas extensas de brainstorming, UX architecture, visual design y SDD para tareas pequeñas.
+- Tras fase 0, trabajar por verticales jugables, no por paquetes de sistemas vacíos.
+- No confundir recursos generados automáticamente con arte de calidad aprobada. Pedir decisión cuando la viabilidad o dirección artística cambia.
+- Informar qué funciona, cómo reproducir, qué archivos se generaron, problemas conocidos y siguiente paso mínimo.
+- No afirmar que está listo un nivel sin probar movimiento, colisiones, combate, transición y finalización dentro de Godot.
+
+## 9. Decisiones aplazadas
+
+- ~~Aspecto visual final del protagonista, paleta exacta, tamaño de sprites, herramienta definitiva de producción~~ **RESUELTO en Fase 0 (2026-10-15):** personaje **32×48**, paleta de Nico fijada, herramienta de producción **Pixelorama-MCP**, estilo con **outline 1px y luz desde arriba-izquierda**. El **número de frames** sigue abierto por animación concreta (idle 4, walk 8 de partida).
+- Mapeo definitivo de controles, resolución interna final, assets de música/sonido y exportador Windows.
+- Implementación detallada de los niveles 2–10, eventos alternativos de viaje, progresión y final jugable.
+- Nombre definitivo de los personajes propuestos en `History.md`, sujeto a revisión del propietario.
+
+---
+
+**Principio rector:** **primero comprobar que los agentes pueden crear arte original, editable y animable con herramientas reales; solo entonces construir Ferruna**. Si la calidad requiere dibujo manual intensivo y los fallbacks no lo resuelven, pausar sin culpa. El objetivo es hacer un juego compacto, divertido y visualmente coherente, no fabricar herramientas previas ni sacrificar tres días persiguiendo una posibilidad artística no validada.
+
+## Política de desarrollo pragmático
+
+- Por defecto, implementar directamente las tareas pequeñas y bien definidas.
+- Utilizar especificación ligera cuando existan reglas o criterios ambiguos; aplicar TDD cuando sea importante verificar invariantes, estados y casos límite.
+- Reservar SDD estructurado para decisiones arquitectónicas, integraciones complejas y cambios difíciles de revertir.
+- No exigir aprobación intermedia entre especificar e implementar salvo que exista una decisión material pendiente.
+- Priorizar ciclos cortos con código funcionando, pruebas pertinentes y resultados observables.
+
+### Configuración estándar de desarrollo
+
+- Opencode construye la mayoría de las funcionalidades.
+- Codex interviene en problemas que requieren mayor razonamiento.
+- TDD protege las reglas críticas.
+- Mini-SDD aclara las funcionalidades de complejidad media.
+- SDD estructurado se utiliza excepcionalmente.
+- Los spikes resuelven incertidumbres técnicas antes de comprometer arquitectura.
+
+## Commit
+
+- Commits pequeños, descriptivos y autocontenidos; no mezclar cambios de distintas tareas.
+- Estilo: "ft: add feature X", "fix: correct validation Y", "refactor: improve Z", "test: add unit tests for A", "docs: update README with B", "ci: configure GitHub Actions for C".
