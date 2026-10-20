@@ -1,0 +1,306 @@
+# Nivel 1 — Ferruna: La mina que se tragó el sol
+
+Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
+
+**Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
+
+**Objetivo del contrato:** recuperar los núcleos energéticos robados y capturar a Brakk Barrena. Recorrido previsto: mina → ascensor/plataformas → depósito ferroviario → enfrentamiento con la perforadora.
+
+## Cómo usar esta lista
+
+- `[x]` significa realizado y verificado, no solo diseñado o planeado.
+- Para arte nuevo: producir en Pixelorama, revisar, obtener aprobación del propietario, guardar `.pxo` + PNG y probar en Godot cuando corresponda. Las pruebas visuales de animación se añaden al proyecto único `animaciones/`.
+- Mantener este documento y el roadmap de personajes coherentes al cerrar tareas.
+- Los elementos **opcionales o condicionales** no bloquean el inicio de Ferruna. Decidir si se incluyen antes de producirlos.
+- **No es necesario completar toda esta lista antes de empezar una sala de prueba.** Los sistemas jugables y la construcción del recorrido forman parte del trabajo del nivel, no de un proyecto previo de sistemas vacíos.
+- El hub y el viaje se necesitan para completar el vertical, pero pueden trabajarse después de probar Ferruna.
+
+## 1. Base ya disponible
+
+### Pipeline y protagonista
+
+- [x] Pipeline Pixelorama-MCP aprobado, con fuentes editables y exports reproducibles.
+- [x] Nico V2 estático aprobado, 32×48, con ambos zapatos orientados a la derecha.
+- [x] Idle de Nico: 4 frames a 6 FPS, aprobado e integrado en Godot.
+- [x] Caminar: 8 frames a 10 FPS, aprobado e integrado.
+- [x] Correr: 8 frames a 14 FPS, aprobado e integrado.
+- [x] Salto: 4 poses a 8 FPS, aprobado e integrado.
+- [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
+- [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
+- [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
+- [x] Banco `animaciones/` con siete escenas individuales, galería y pruebas de reproducción y controles.
+
+Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
+
+### Diseños estáticos aprobados
+
+- [x] Guardia contratado de Ferruna, 32×40.
+- [x] Autómata de carga modificado, 24×32.
+- [x] Brakk Barrena a pie, 28×32.
+- [x] Perforadora blindada de Brakk, 96×64.
+- [x] Dorna, 28×32.
+- [x] Cristal luminoso de Ferruna, 16×16, validado en Fase 0.
+- [x] La Cuota 37, representación arcade de 48×32.
+- [x] Mara Quill, 32×48.
+- [x] Bixo, 32×40.
+- [x] Ena Sol, 32×48.
+- [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
+
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Salvo Nico, sus animaciones e integración siguen pendientes.
+
+## 2. Paquete mínimo para empezar una sala corta
+
+Esta es la preparación prioritaria; no exige terminar de antemano el jefe, todo el hub ni todos los paisajes.
+
+- [ ] Completar el paquete inicial de animaciones del guardia de la sección 3.
+- [ ] Crear un pequeño conjunto de suelo, bordes y plataformas de Ferruna.
+- [ ] Crear un fondo de mina sencillo que permita evaluar contraste y profundidad.
+- [ ] Crear un objeto de interacción básico: panel, interruptor o compuerta.
+- [ ] Componer una muestra con Nico, guardia, suelo, fondo e interacción a escala de juego.
+- [ ] Validar esa composición a 320×180: legibilidad, tamaño de enemigos, plataformas y espacio visible para jugar.
+
+Con este paquete puede empezar la implementación de movimiento y combate en una sala. Si se usan temporales aprobados como tales, dejar identificado qué recurso los sustituirá.
+
+## 3. Animaciones pendientes
+
+### Nico
+
+- [ ] Resolver la derrota con una pose o animación sencilla y una transición de reintento.
+- [ ] Resolver visualmente la recuperación/reaparición, sin exigir un ciclo extenso si una transición basta.
+
+No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir automáticamente copias hacia la izquierda; comprobar primero el reflejo del sprite.
+
+### Guardia contratado — primer enemigo
+
+- [ ] Idle.
+- [ ] Caminar/patrullar.
+- [ ] Preparación legible del ataque con lanza.
+- [ ] Ataque.
+- [ ] Recuperación del ataque.
+- [ ] Reacción al daño.
+- [ ] Derrota o desarme, según se concrete su resolución.
+- [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
+
+### Autómata de carga — segundo enemigo
+
+- [ ] Reposo/funcionamiento.
+- [ ] Desplazamiento.
+- [ ] Preparación del ataque de pinza.
+- [ ] Ataque y recuperación.
+- [ ] Reacción al daño.
+- [ ] Desactivación.
+- [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
+
+### Brakk y perforadora
+
+- [ ] Idle de Brakk a pie.
+- [ ] Gesto de conversación de Brakk.
+- [ ] Pose de captura o rendición para cerrar el contrato.
+- [ ] Funcionamiento de motores, orugas y taladro de la perforadora.
+- [ ] Anticipación clara de la embestida.
+- [ ] Embestida.
+- [ ] Recuperación tras la embestida.
+- [ ] Estado visual del núcleo/componente expuesto.
+- [ ] Desactivación final de la máquina, conservando la captura de Brakk como resultado narrativo.
+- [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
+
+### Dorna y elenco del hub
+
+- [ ] Dorna: idle y gesto de conversación/interacción.
+- [ ] Mara: idle y gesto breve de tramitar o revisar formularios.
+- [ ] Bixo: idle y gesto breve de trabajo con su herramienta.
+- [ ] Ena: idle y gesto breve de escucha/análisis.
+- [ ] Rusk/Veyr: idle y gesto de ofrecimiento/conversación, reutilizando el cuerpo compartido.
+- [ ] Revisar, aprobar y probar en Godot las animaciones que se produzcan.
+
+No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El Rusk auténtico y la forma verdadera de Veyr no requieren contenido jugable para este primer contrato.
+
+### La Cuota 37 — para la fase de viaje
+
+- [ ] Motores encendidos.
+- [ ] Variación de propulsión o maniobra.
+- [ ] Condicional: impacto, si se decide que puede recibir daño durante el viaje.
+- [ ] Revisar, aprobar y probar la nave animada en Godot.
+
+## 4. Escenario y paisajes de Ferruna
+
+### Escala y terreno construible
+
+- [ ] Elegir y probar una rejilla de tiles, por ejemplo 16×16 o 32×32; todavía no es una decisión cerrada.
+- [ ] Suelo rocoso: superficie y relleno.
+- [ ] Bordes, esquinas y terminaciones del terreno.
+- [ ] Plataformas industriales.
+- [ ] Paredes y límites visuales de la mina.
+- [ ] Vigas, soportes y pasarelas.
+- [ ] Piezas ferroviarias y raíles para el depósito.
+- [ ] Piezas visuales del ascensor/plataforma móvil.
+- [ ] Probar un pequeño conjunto de tiles contiguos sin costuras ni diferencias de tamaño de píxel.
+- [ ] Importar el conjunto en Godot y comprobar su correspondencia con las colisiones.
+
+### Fondos por capas
+
+- [ ] Cavernas lejanas y siluetas de profundidad.
+- [ ] Estructuras industriales intermedias.
+- [ ] Iluminación ambiental de cristales, compatible con el contraste de personajes y enemigos.
+- [ ] Opcional: elementos de primer plano que no oculten plataformas, ataques ni interacciones.
+- [ ] Opcional: parallax sencillo si mejora la profundidad sin perjudicar la lectura.
+- [ ] Aprobar una composición de hierro, bronce, roca y cristales, sin copiar símbolos o escenarios reconocibles de otros juegos.
+
+### Zonas del recorrido — construcción durante el nivel
+
+- [ ] Bosquejar una ruta principal corta con puntos de entrada, salida y encuentros.
+- [ ] Entrada y recorrido de mina.
+- [ ] Tramo de ascensor y plataformas.
+- [ ] Depósito ferroviario.
+- [ ] Espacio legible para el enfrentamiento con la perforadora y sus dos patrones.
+- [ ] Revisar continuidad visual, orientación y lectura de peligros entre zonas.
+
+Una ilustración de fondo no sustituye el terreno jugable, las plataformas ni sus colisiones. No dibujar el recorrido entero antes de comprobar la primera sala.
+
+## 5. Objetos e interacciones
+
+- [ ] Núcleos energéticos robados y representación de su cargamento; no asumir que el cristal de prueba sustituye automáticamente este objeto narrativo.
+- [ ] Puertas o compuertas.
+- [ ] Paneles, palancas o interruptores, con estados legibles de activo/inactivo.
+- [ ] Ascensor/plataforma móvil y puntos de acceso.
+- [ ] Cajas y elementos de carga del depósito.
+- [ ] Tuberías y piezas industriales reutilizables.
+- [ ] Lámparas o soportes de cristales.
+- [ ] Señalización minera y señales de acceso/peligro.
+- [ ] Indicación visual consistente de qué se puede activar o recoger.
+- [ ] Verificar escala, transparencia y legibilidad de los objetos junto a Nico.
+
+No se presupone un inventario profundo ni un sistema de equipamiento. Recuperar el cargamento puede resolverse con una interacción y estado de misión simples.
+
+## 6. Efectos visuales
+
+- [x] Destello de disparo de Nico, incluido en la animación aprobada.
+- [ ] Definir y producir proyectil o trazo de disparo según se resuelva el ataque principal.
+- [ ] Impacto sobre enemigos.
+- [ ] Impacto sobre superficies.
+- [ ] Chispas de metal.
+- [ ] Polvo de aterrizaje.
+- [ ] Polvo o restos de la embestida de la perforadora.
+- [ ] Señal visual complementaria de recibir daño, diferenciada de la animación corporal ya existente.
+- [ ] Señal clara de vulnerabilidad del componente expuesto.
+- [ ] Efecto breve de desactivación del autómata.
+- [ ] Efecto breve de desactivación de la perforadora.
+- [ ] Comprobar que los efectos no oculten hitboxes, peligros ni ventanas de ataque.
+
+Los efectos de pulido no bloquean la primera prueba de combate; pueden comenzar con representaciones sencillas.
+
+## 7. Interfaz, diálogos y sonido
+
+### Interfaz mínima del juego
+
+- [ ] Salud de Nico.
+- [ ] Indicador de interacción.
+- [ ] Caja de diálogo con nombre del interlocutor y fuente legible.
+- [ ] Objetivo actual del contrato.
+- [ ] Indicación de salud o vulnerabilidad del jefe.
+- [ ] Pausa y opción de reintentar dentro de la escena jugable, no solo en el visor.
+- [ ] Mensajes breves de controles/tutorial.
+- [ ] Comprobar textos y HUD a la resolución interna propuesta antes de fijarla definitivamente.
+
+### Diálogos y retratos
+
+- [ ] Preparar los intercambios breves de entrada y ayuda de Dorna, fieles a `History.md`.
+- [ ] Preparar la presentación de Brakk y el cierre de su captura.
+- [ ] Decidir si se usan retratos en esta entrega; las cajas con nombre y texto bastan para comenzar.
+- [ ] Condicional: retrato de Nico.
+- [ ] Condicional: retrato de Dorna.
+- [ ] Condicional: retrato de Brakk.
+- [ ] Condicional, para el hub/viaje: retratos de Mara, Bixo, Ena y Rusk/Veyr.
+- [ ] Si se producen retratos, conservar rasgos y paletas de los sprites aprobados y validarlos con el propietario.
+
+### Audio y música
+
+- [ ] Disparo e impactos.
+- [ ] Pasos, salto y aterrizaje.
+- [ ] Recibir daño y derrota.
+- [ ] Ataque de lanza y ataque del autómata.
+- [ ] Motor, taladro, anticipación y embestida de la perforadora.
+- [ ] Puertas, interruptores y ascensor.
+- [ ] Ambiente de mina.
+- [ ] Música sencilla para el nivel; música de jefe diferenciada solo si aporta valor.
+- [ ] Sonidos básicos de interfaz.
+- [ ] Para el viaje: motor de nave y avisos del incidente que se implemente.
+- [ ] Si se usan recursos externos, registrar origen, licencia y atribución necesaria.
+- [ ] Ajustar volúmenes para que diálogo, avisos y ataques sigan siendo legibles.
+
+No se exige doblaje ni una banda sonora completa para probar Ferruna.
+
+## 8. Implementación jugable — parte del trabajo del nivel
+
+Estas tareas todavía no están hechas. **Los sprites y el visor de animaciones no implementan estos sistemas.**
+
+- [ ] Control de Nico: caminar, correr, salto y orientación.
+- [ ] Conectar los estados de movimiento con las animaciones aprobadas, incluidas las fases de salto.
+- [ ] Reflejo hacia la izquierda, comprobando arma y anclajes.
+- [ ] Disparo y detección de impactos.
+- [ ] Salud, aplicación de daño y reacción visual.
+- [ ] Esquiva: concretar duración, desplazamiento, colisión y posible protección; no deducir esas reglas del GIF de revisión.
+- [ ] Colisiones de personaje y terreno.
+- [ ] Zonas de ataque/daño coherentes con los sprites y telegráficos.
+- [ ] Guardia funcional: patrulla, preparación, ataque y recuperación.
+- [ ] Autómata funcional, después de validar el primer enemigo.
+- [ ] Cámara, límites del escenario y lectura del espacio a escala de juego.
+- [ ] Interacción básica y diálogos.
+- [ ] Derrota y reintento; definir un punto de reinicio sencillo sin construir persistencia compleja.
+- [ ] Ascensor/plataformas móviles con colisiones comprobadas.
+- [ ] Jefe con embestida y ventana de componente expuesto, sin añadir patrones innecesarios.
+- [ ] Captura de Brakk y recuperación del cargamento.
+- [ ] Estado de contrato completado y salida del nivel.
+
+Priorizar una sala con Nico y un guardia antes de expandir sistemas, añadir el autómata o construir todo el recorrido. No hacen falta managers universales, cuentas, economía compleja ni arquitectura para los diez mundos.
+
+## 9. Hub y viaje — necesarios para cerrar el vertical, no para empezar Ferruna
+
+### Oficina y hangar
+
+- [ ] Escenario compacto con mostrador, rincón de compañeros y acceso al hangar.
+- [ ] Objetos mínimos del hub: mostrador/panel de contratos, elementos de comunicaciones y taller.
+- [ ] Colocar y probar los NPC aprobados con las animaciones que se terminen.
+- [ ] Conversación inicial y aceptación del contrato de Ferruna.
+- [ ] Conversaciones breves de regreso.
+- [ ] Mostrar el pago y el nuevo cargo de deuda de forma sencilla, sin construir un sistema financiero amplio.
+- [ ] Resolver la vista de La Cuota 37 en el hangar: el sprite arcade 48×32 no representa su escala física frente a Nico 32×48.
+
+### Viaje y transiciones
+
+- [ ] Fondo espacial y representación de la entrada orbital de Ferruna.
+- [ ] Restos minerales/escombros legibles para el incidente breve.
+- [ ] Movimiento y esquiva de nave sencillos.
+- [ ] Conversación de Bixo por radio, fiel al contrato 1.
+- [ ] Definir el tutorial opcional de maniobra sin exigir combate espacial.
+- [ ] Salida de la Oficina y acceso a la nave.
+- [ ] Transición de viaje y aterrizaje en Ferruna.
+- [ ] Transición de finalización y regreso a la Oficina.
+
+## 10. Validación y cierre del primer vertical
+
+- [ ] Probar en Godot movimiento, salto, colisiones, disparo y esquiva con entradas reales.
+- [ ] Probar ataques, recuperación, daño y derrota de los enemigos.
+- [ ] Probar plataformas móviles y ausencia de bloqueos en el recorrido.
+- [ ] Probar que los dos patrones del jefe se entiendan y permitan completar el enfrentamiento.
+- [ ] Comprobar captura de Brakk, recuperación de núcleos y estado de contrato.
+- [ ] Completar el ciclo Oficina → contrato → viaje → Ferruna → regreso → pago/deuda.
+- [ ] Añadir pruebas automatizadas pertinentes para salud, daño, estados y finalización del contrato.
+- [ ] Revisar legibilidad, ritmo, sonido y efectos durante una partida real, no solo en capturas.
+- [ ] Revisar logs y corregir errores de ejecución.
+- [ ] Preparar y probar una demostración ejecutable en Linux.
+- [ ] Al preparar la demo, comprobar exportación/compatibilidad con Windows según el alcance acordado.
+
+No declarar el nivel listo sin probar movimiento, colisiones, combate, transiciones y finalización dentro de Godot.
+
+## 11. Orden recomendado
+
+1. Animaciones del guardia.
+2. Terreno básico, fondo de mina y una interacción.
+3. Composición a escala de juego y validación de legibilidad.
+4. Sala corta de movimiento y combate.
+5. Autómata, jefe y ampliación del recorrido de Ferruna.
+6. Hub, viaje, diálogos y ciclo de contrato.
+7. Pulido y demostración ejecutable.
+
+**Fuera de alcance previo a este nivel:** arte o implementación de los niveles 2–10, forma verdadera de Veyr, transformaciones del jefe final, sistemas RPG amplios y un editor propio de sprites o mapas.
