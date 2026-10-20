@@ -16,7 +16,7 @@
 | **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO APROBADO | `art/ferruna/`: guardia 32×40 (uniforme pizarra, hombrera, casco hierro + banda bronce, lanza vertical). Primer arquetipo de enemigo; variantes por paleta. Pendiente: animaciones (idle/walk/ataque) |
 | **Autómata de carga modificado** (enemigo N1) | ✅ ESTÁTICO APROBADO (V1) | `art/ferruna/automata_carga.pxo` + PNG y preview 12×: 24×32, bronce, núcleo teal encastrado, orugas y pinza reforzada abierta; vista derecha. Aprobado por el propietario. Sin animaciones todavía |
 | **Dorna** (capataz enana, N1) | ✅ ESTÁTICO APROBADO (V1) | `art/ferruna/dorna_static.pxo` + PNG y preview 12×: 28×32, casco de hierro con franja clara, trenza gris, chaqueta óxido y tablilla de inspección; vista derecha. Aprobado por el propietario. Sin animaciones todavía |
-| **La Cuota 37** (nave del jugador) | 👁️ ESTÁTICO V1 — PENDIENTE DE APROBACIÓN | `art/cuota37/cuota37_static.pxo` + PNG y preview 12×: 48×32, lateral derecha, casco crema/gris con piezas terracota y ocre, cabina teal, motores traseros desiguales y numeral 37. Tamaño de viaje arcade; escala de hangar pendiente. Sin animaciones ni integración en Godot |
+| **La Cuota 37** (nave del jugador) | ✅ ESTÁTICO APROBADO (V1) | `art/cuota37/cuota37_static.pxo` + PNG y preview 12×: 48×32, lateral derecha, casco crema/gris con piezas terracota y ocre, cabina teal, motores traseros desiguales y numeral 37. Aprobado por el propietario. Tamaño de viaje arcade; escala de hangar pendiente. Sin animaciones ni integración en Godot |
 
 Todo lo demás de esta lista **no tiene arte todavía**. Falta además: animación de **correr**, salto, ataque y esquiva de Nico.
 
@@ -49,7 +49,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A3 | **Guardia contratado** | Enemigo básico N1 | Ferruna | ✅ Estático listo | Humanoide mercenario 32×40; uniforme pizarra + hombrera, casco de hierro con banda bronce, lanza vertical. Primer arquetipo (variantes de paleta después) |
 | A4 | **Autómata de carga modificado** | Enemigo básico N1 | Ferruna | ✅ Estático listo | Estático V1 aprobado: 24×32, bronce + núcleo teal, orugas y pinza reforzada. Pendiente: animaciones |
 | A5 | **Dorna** | Secundaria N1 (capataz enana) | Ferruna | ✅ Estático listo | Estático V1 aprobado: 28×32, casco marcado, trenza gris, chaqueta óxido y tablilla de inspección. Pendiente: animaciones |
-| A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | 👁️ Revisión V1 | Estático arcade 48×32 producido: carguero remendado con motores desiguales, cabina teal y numeral 37. Pendiente: aprobación visual, animaciones y escala de hangar |
+| A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | ✅ Estático listo | Estático arcade V1 aprobado: 48×32, carguero remendado con motores desiguales, cabina teal y numeral 37. Pendiente: animaciones y escala de hangar |
 | A7 | **Mara Quill** | Hub — operadora de contratos | Hub | 🟡 Media | Humana organizada, 32×48; retrato 32×32 |
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | 🟡 Media | No humano: piel anfibia, 32×40; retrato con rasgos claros |
 | A9 | **Ena Sol** | Hub — analista | Hub | 🟠 Baja (vertical 1) | Humana tranquila 32×48; protagonista del arco de misterio más tarde |

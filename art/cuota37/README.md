@@ -1,6 +1,6 @@
 # La Cuota 37 — propuesta estática V1
 
-**Estado: pendiente de aprobación visual del propietario.** Diseño original producido con Pixelorama-MCP; no está animado ni integrado en Godot.
+**Estado: estático V1 aprobado visualmente por el propietario (2026-10-20).** Diseño original producido con Pixelorama-MCP; no está animado ni integrado en Godot.
 
 ## Identidad
 
@@ -27,4 +27,4 @@ El tamaño 48×32 corresponde a la **representación del viaje arcade**. No repr
 
 Se revisaron las vistas nativa y ampliada y se hizo una corrección de rejilla de motor y reparación de chapa. Verificados: dimensiones, alfa binario, margen transparente sin recortes, fuente `.pxo` y correspondencia exacta entre PNG nativo y preview 12×.
 
-Siguiente paso: aprobación o ajustes del propietario; después, animación de motores y prueba en el proyecto único `animaciones/` cuando se autorice.
+Pendiente: animación de motores y prueba en el proyecto único `animaciones/` cuando se autorice; escala de hangar por resolver.
