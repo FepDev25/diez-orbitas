@@ -1,0 +1,23 @@
+# Nico V2 — animaciones de gameplay en revisión
+
+**Pendientes de aprobación visual del propietario. Solo Pixelorama: no exportar al proyecto `animaciones/` hasta validar.** El estático, idle y caminar aprobados se mantienen intactos.
+
+| Archivo editable | Animación | Frames / FPS | Uso futuro |
+|---|---|---|---|
+| `nico_run_v2.pxo` | Correr | 8 / 14 | Bucle |
+
+- Todos los cels conservan **32×48**, paleta de Nico V2, alfa binario, nearest y pies orientados a la derecha.
+- Correr usa zancada mayor, rodillas flexionadas, mano libre oscilante, inclinación leve y dos fases sin apoyo: no es simplemente caminar más rápido.
+- La posición del lienzo es fija, pero los pies se levantan cuando corresponde; la suela de contacto permanece en `y=46` y el outline en `y=47`.
+- FPS provisionales de revisión, no reglas de movimiento o combate. No hay todavía control de personaje ni hitboxes.
+
+## Archivos y revisión
+
+Fuentes `.pxo` junto a este README; frames y spritesheets en `frames/`; GIF y hojas de contacto en `previews/`. Los fondos grises de preview no forman parte del sprite. Los GIF aproximan los FPS por las limitaciones temporales del formato; Pixelorama conserva el FPS indicado.
+
+Abrir el `.pxo` correspondiente y pulsar reproducir. El tag identifica la animación. Avance completo y bucle comprobados con el temporizador nativo de Pixelorama; las hojas de contacto permiten inspeccionar todos los frames.
+
+## Repetibilidad
+
+- `generar_gameplay.gd`: receta ejecutada **dentro de Pixelorama** con `eval_gdscript`, params `{mode, index}`. Parte del estático aprobado y reutiliza los helpers de piernas/outline de `../generar_animaciones.gd`. `ROOT` apunta a este entorno y debe ajustarse si se mueve el repositorio.
+- `verificar_previews.py`: verifica tamaño, transparencia, paleta, contenido frame/spritesheet, número de poses y fases de apoyo; solo genera previews a partir de los PNG ya exportados. Ejecutar desde la raíz: `python art/nico/v2/gameplay/verificar_previews.py`.

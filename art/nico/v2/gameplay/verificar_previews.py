@@ -1,0 +1,52 @@
+"""Valida exports reales de Pixelorama y crea vistas de revisión, no sprites."""
+from pathlib import Path
+import sys
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent
+BASE = Image.open(ROOT.parent / "nico_static_v2.png").convert("RGBA")
+PALETTE = set(BASE.get_flattened_data())
+MODES = {"run": (8, 14)}
+
+
+def verify(mode):
+    count, fps = MODES[mode]
+    stem = f"nico_{mode}_v2"
+    paths = sorted((ROOT / "frames").glob(f"{stem}_[0-9][0-9][0-9][0-9].png"))
+    assert len(paths) == count, (mode, len(paths))
+    assert (ROOT / f"{stem}.pxo").stat().st_size > 0
+    sheet = Image.open(ROOT / "frames" / f"{stem}_spritesheet.png").convert("RGBA")
+    assert sheet.size == (32 * count, 48)
+    frames = []
+    for i, path in enumerate(paths):
+        frame = Image.open(path)
+        assert frame.mode == "RGBA" and frame.size == (32, 48)
+        assert set(frame.getchannel("A").get_flattened_data()) == {0, 255}
+        assert set(frame.get_flattened_data()) <= PALETTE
+        assert frame.tobytes() == sheet.crop((32 * i, 0, 32 * (i + 1), 48)).tobytes()
+        frames.append(frame)
+    assert len({f.tobytes() for f in frames}) >= count - 1
+    if mode == "run":
+        assert frames[3].getbbox()[3] < 48 and frames[7].getbbox()[3] < 48
+        assert all(frames[i].getbbox()[3] == 48 for i in [0, 1, 2, 4, 5, 6])
+
+    previews = []
+    contact = Image.new("RGB", (512, ((count + 3) // 4) * 212), "#485156")
+    draw = ImageDraw.Draw(contact)
+    for i, frame in enumerate(frames):
+        bg = Image.new("RGBA", (32, 48), "#485156")
+        bg.alpha_composite(frame)
+        previews.append(bg.convert("RGB").resize((192, 288), Image.Resampling.NEAREST))
+        scaled = frame.resize((128, 192), Image.Resampling.NEAREST)
+        x, y = (i % 4) * 128, (i // 4) * 212
+        contact.paste(scaled, (x, y), scaled)
+        draw.text((x + 4, y + 194), f"{mode} {i + 1}", fill="#f1dfb1")
+    contact.save(ROOT / "previews" / f"{stem}_contacto.png")
+    duration = round(100 / fps) * 10  # GIF tiene resolución de centésimas.
+    previews[0].save(ROOT / "previews" / f"{stem}.gif", save_all=True,
+                     append_images=previews[1:], duration=duration, loop=0, disposal=2)
+    print(f"{mode}: {count} frames RGBA 32x48, paleta original, spritesheet y fuente PXO verificados.")
+
+
+for name in sys.argv[1:] or MODES:
+    verify(name)
