@@ -19,7 +19,7 @@
 | **La Cuota 37** (nave del jugador) | ✅ ESTÁTICO APROBADO (V1) | `art/cuota37/cuota37_static.pxo` + PNG y preview 12×: 48×32, lateral derecha, casco crema/gris con piezas terracota y ocre, cabina teal, motores traseros desiguales y numeral 37. Aprobado por el propietario. Tamaño de viaje arcade; escala de hangar pendiente. Sin animaciones ni integración en Godot |
 | **Mara Quill** (operadora de contratos, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/mara/mara_static.pxo` + PNG y preview 12×: 32×48, moño cobrizo, chaqueta verde petróleo, blusa crema, acreditación y tableta de formularios; vista derecha con ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
 | **Bixo** (mecánico anfibio, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/bixo/bixo_static.pxo` + PNG y preview 12×: 32×40, cabeza anfibia, ojo ámbar elevado, piel salvia/teal, mono ocre remendado y llave de boca abierta; lateral derecha, ambas botas hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
-| **Ena Sol** (analista de comunicaciones, hub) | 👁️ ESTÁTICO V1 — PENDIENTE DE APROBACIÓN | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Sin animaciones, retrato ni integración en Godot |
+| **Ena Sol** (analista de comunicaciones, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
 
 Todo lo demás de esta lista **no tiene arte todavía**. Falta además: animación de **correr**, salto, ataque y esquiva de Nico.
 
@@ -55,7 +55,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | ✅ Estático listo | Estático arcade V1 aprobado: 48×32, carguero remendado con motores desiguales, cabina teal y numeral 37. Pendiente: animaciones y escala de hangar |
 | A7 | **Mara Quill** | Hub — operadora de contratos | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, moño cobrizo, chaqueta verde petróleo, acreditación y formularios. Pendiente: retrato 32×32 y animaciones |
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Estático listo | Estático V1 aprobado: 32×40, cabeza anfibia, piel salvia, ojo ámbar, mono ocre remendado y llave de taller. Pendiente: retrato y animaciones |
-| A9 | **Ena Sol** | Hub — analista | Hub | 👁️ Revisión V1 | Estático 32×48 producido: pelo corto oscuro, chaqueta ciruela, auricular y receptor de señales. Pendiente: aprobación visual, retrato y animaciones |
+| A9 | **Ena Sol** | Hub — analista | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor de señales. Pendiente: retrato y animaciones |
 | A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | 🟠 Baja (vertical 1) | Solo aparición inicial cordial; 32×48 + retrato. **Diseño dual**: mismo cuerpo, el "detalle incorrecto" (ojos, gesto) marca a Veyr |
 | A11 | **Nico — animaciones de gameplay** | Protagonista | — | 🔴 Alta | Correr (8f), salto (3–4f), ataque (4–6f), esquiva/roll (6f), daño (2f) |
 

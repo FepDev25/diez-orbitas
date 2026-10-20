@@ -1,6 +1,6 @@
 # Ena Sol — propuesta estática V1
 
-**Estado: pendiente de aprobación visual del propietario.** Diseño original creado con Pixelorama-MCP; sin animaciones, retrato ni integración en Godot todavía.
+**Estado: estático V1 aprobado visualmente por el propietario (2026-10-20).** Diseño original creado con Pixelorama-MCP; sin animaciones, retrato ni integración en Godot todavía.
 
 ## Personaje y dirección visual
 
@@ -14,7 +14,7 @@ Según `History.md`, Ena es la analista de comunicaciones de la Oficina: tranqui
 - Zapatos separados y con **ambas puntas hacia la derecha**.
 - Outline de **1px**, luz superior izquierda, sombreado por grupos y **24 colores opacos**.
 
-Pelo, vestuario, accesorios y pose la diferencian de Mara: escuchar y leer señales, frente a tramitar contratos. Son propuestas artísticas sujetas a aprobación.
+Pelo, vestuario, accesorios y pose la diferencian de Mara: escuchar y leer señales, frente a tramitar contratos. Aprobados para esta versión estática.
 
 ## Archivos
 
@@ -28,4 +28,4 @@ Pelo, vestuario, accesorios y pose la diferencian de Mara: escuchar y leer seña
 
 Revisadas las vistas ampliada y nativa. Se amplió la pantalla y se ajustó su forma de onda para distinguirla de un icono de cruz. Comprobados tamaño, alfa binario sin fondo opaco, fuente editable, preview exacto a 12×, margen derecho y separación/orientación de ambos zapatos.
 
-Siguiente paso: aprobación o ajustes del propietario. Retrato y animaciones pendientes; su futura prueba en Godot se incorporará al proyecto único `animaciones/`.
+Pendientes: retrato y animaciones; su futura prueba en Godot se incorporará al proyecto único `animaciones/`.
