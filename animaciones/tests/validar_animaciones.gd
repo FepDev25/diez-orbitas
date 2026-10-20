@@ -1,6 +1,12 @@
 extends SceneTree
 
 var failures: Array[String] = []
+const EXPECTED = {
+	"idle": [4, 6.0, true], "walk": [8, 10.0, true], "run": [8, 14.0, true],
+	"jump": [4, 8.0, false], "attack": [5, 12.0, false],
+	"dodge": [6, 12.0, false], "hurt": [2, 10.0, false],
+}
+const PAGES = [["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"]]
 
 
 func _initialize() -> void:
@@ -13,51 +19,104 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 
-func _run() -> void:
-	for path in ["galeria", "nico_idle", "nico_walk"]:
-		var scene := load("res://scenes/%s.tscn" % path) as PackedScene
-		check(scene != null, "No carga la escena: " + path)
-		if scene == null:
-			continue
-		var instance := scene.instantiate()
-		root.add_child(instance)
-		current_scene = instance
-		await process_frame
-		var sprites := instance.find_children("*", "AnimatedSprite2D")
-		check(sprites.size() == (2 if path == "galeria" else 1), "Número de sprites: " + path)
-		var samples: Array[Dictionary] = []
-		for node in sprites:
-			var sprite := node as AnimatedSprite2D
-			var name := sprite.animation
-			var count := 4 if name == &"idle" else 8
-			var fps := 6.0 if name == &"idle" else 10.0
-			check(sprite.is_playing(), "No reproduce: " + path)
-			check(sprite.sprite_frames.get_frame_count(name) == count, "Frames: " + path)
-			check(sprite.sprite_frames.get_animation_speed(name) == fps, "FPS: " + path)
-			for index in range(count):
-				var texture := sprite.sprite_frames.get_frame_texture(name, index)
-				check(texture.get_size() == Vector2(32, 48), "Tamaño de frame: " + path)
-			var sample := {"seen": {}, "loops": 0}
+func key(code: int) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	event = InputEventKey.new()
+	event.keycode = code
+	event.pressed = false
+	Input.parse_input_event(event)
+	await process_frame
+
+
+func load_scene(path: String) -> void:
+	var error := change_scene_to_file("res://scenes/%s.tscn" % path)
+	check(error == OK, "No carga escena: " + path)
+	if error == OK:
+		await scene_changed
+
+
+func inspect(label: String, names: Array) -> void:
+	var sprites := current_scene.find_children("*", "AnimatedSprite2D", true, false)
+	check(sprites.size() == names.size(), "Número de sprites: " + label)
+	var samples: Array[Dictionary] = []
+	for i in range(sprites.size()):
+		var sprite := sprites[i] as AnimatedSprite2D
+		var name := String(sprite.animation)
+		check(name == names[i], "Animación equivocada: " + label)
+		var spec: Array = EXPECTED[name]
+		var count: int = spec[0]
+		var fps: float = spec[1]
+		var loop: bool = spec[2]
+		check(sprite.is_playing(), "No reproduce: " + label)
+		check(sprite.offset == Vector2(-16, -48), "Anclaje: " + label)
+		check(sprite.sprite_frames.get_frame_count(name) == count, "Frames: " + label)
+		check(sprite.sprite_frames.get_animation_speed(name) == fps, "FPS: " + label)
+		var expected_loop := SpriteFrames.LOOP_LINEAR if loop else SpriteFrames.LOOP_NONE
+		check(sprite.sprite_frames.get_animation_loop_mode(name) == expected_loop, "Modo de bucle: " + label)
+		for frame in range(count):
+			var texture := sprite.sprite_frames.get_frame_texture(name, frame) as AtlasTexture
+			check(texture != null and texture.get_size() == Vector2(32, 48), "Tamaño de frame: " + label)
+			check(texture.region == Rect2(frame * 32, 0, 32, 48), "Región atlas: " + label)
+		var sample := {"seen": {}, "loops": 0, "finishes": 0, "changes": 0}
+		sample.seen[sprite.frame] = true
+		sprite.frame_changed.connect(func():
 			sample.seen[sprite.frame] = true
-			sprite.frame_changed.connect(func(): sample.seen[sprite.frame] = true)
-			sprite.animation_looped.connect(func(): sample.loops += 1)
-			samples.append(sample)
-		await create_timer(1.1).timeout
-		for index in range(sprites.size()):
-			var sprite := sprites[index] as AnimatedSprite2D
-			var expected := sprite.sprite_frames.get_frame_count(sprite.animation)
-			check(samples[index].seen.size() == expected, "No recorre todos los frames: " + path)
-			check(samples[index].loops > 0, "No completa el bucle: " + path)
-			sprite.pause()
-		var paused: Array[int] = []
-		for sprite in sprites:
-			paused.append(sprite.frame)
-		await create_timer(0.25).timeout
-		for index in range(sprites.size()):
-			check(sprites[index].frame == paused[index], "La pausa no conserva frame: " + path)
-		instance.queue_free()
-		await process_frame
-		print("Validado: ", path)
+			sample.changes += 1
+		)
+		sprite.animation_looped.connect(func(): sample.loops += 1)
+		sprite.animation_finished.connect(func(): sample.finishes += 1)
+		samples.append(sample)
+	await create_timer(1.1).timeout
+	for i in range(sprites.size()):
+		var sprite := sprites[i] as AnimatedSprite2D
+		var spec: Array = EXPECTED[String(sprite.animation)]
+		check(samples[i].seen.size() == spec[0], "No recorre todos los frames: " + label)
+		check(samples[i].loops > 0 if spec[2] else samples[i].finishes > 0, "No completa ciclo/acción: " + label)
+	await key(KEY_Z)
+	for sprite in sprites:
+		check(sprite.scale == Vector2.ONE, "Escala 1x: " + label)
+	await key(KEY_Z)
+	await key(KEY_SPACE)
+	var paused: Array = []
+	for i in range(sprites.size()):
+		paused.append([sprites[i].frame, sprites[i].frame_progress, samples[i].changes])
+	await create_timer(0.45).timeout
+	for i in range(sprites.size()):
+		check(sprites[i].scale == Vector2(2, 2), "Escala 2x: " + label)
+		check(sprites[i].frame == paused[i][0], "Frame en pausa: " + label)
+		check(is_equal_approx(sprites[i].frame_progress, paused[i][1]), "Progreso en pausa: " + label)
+		check(samples[i].changes == paused[i][2], "Repetición avanzó en pausa: " + label)
+	await key(KEY_R)
+	for sprite in sprites:
+		check(sprite.frame == 0 and not sprite.is_playing(), "Repetir estando en pausa: " + label)
+	var changes: Array[int] = []
+	for sample in samples:
+		changes.append(sample.changes)
+	await key(KEY_SPACE)
+	await create_timer(0.65).timeout
+	for i in range(sprites.size()):
+		check(samples[i].changes > changes[i], "No reanuda: " + label)
+	print("Validado: ", label)
+
+
+func _run() -> void:
+	await load_scene("galeria")
+	for page in range(PAGES.size()):
+		if page > 0:
+			await key(KEY_RIGHT)
+		check(current_scene.page == page, "Página de galería equivocada")
+		await inspect("galeria/%d" % page, PAGES[page])
+	await key(KEY_RIGHT)
+	check(current_scene.page == 0, "La galería no vuelve al principio")
+	await key(KEY_LEFT)
+	check(current_scene.page == 3, "La galería no retrocede al final")
+	for name in EXPECTED:
+		await load_scene("nico_" + name)
+		await inspect("nico_" + name, [name])
 	if failures.is_empty():
-		print("PASS: escenas, frames, FPS, reproducción, bucle y pausa de Nico V2.")
+		print("PASS: 7 animaciones, 4 páginas, escenas individuales, atlas, FPS, ciclos, acciones y controles.")
 	quit(0 if failures.is_empty() else 1)

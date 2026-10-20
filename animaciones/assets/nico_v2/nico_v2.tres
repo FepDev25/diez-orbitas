@@ -1,7 +1,12 @@
-[gd_resource type="SpriteFrames" load_steps=15 format=3]
+[gd_resource type="SpriteFrames" load_steps=45 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/nico_v2/nico_idle_v2_spritesheet.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/nico_v2/nico_walk_v2_spritesheet.png" id="2_walk"]
+[ext_resource type="Texture2D" path="res://assets/nico_v2/nico_run_v2_spritesheet.png" id="3_run"]
+[ext_resource type="Texture2D" path="res://assets/nico_v2/nico_jump_v2_spritesheet.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://assets/nico_v2/nico_attack_v2_spritesheet.png" id="5_attack"]
+[ext_resource type="Texture2D" path="res://assets/nico_v2/nico_dodge_v2_spritesheet.png" id="6_dodge"]
+[ext_resource type="Texture2D" path="res://assets/nico_v2/nico_hurt_v2_spritesheet.png" id="7_hurt"]
 
 [sub_resource type="AtlasTexture" id="Idle0"]
 atlas = ExtResource("1_idle")
@@ -51,6 +56,106 @@ region = Rect2(192, 0, 32, 48)
 atlas = ExtResource("2_walk")
 region = Rect2(224, 0, 32, 48)
 
+[sub_resource type="AtlasTexture" id="Run0"]
+atlas = ExtResource("3_run")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run1"]
+atlas = ExtResource("3_run")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run2"]
+atlas = ExtResource("3_run")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run3"]
+atlas = ExtResource("3_run")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run4"]
+atlas = ExtResource("3_run")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run5"]
+atlas = ExtResource("3_run")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run6"]
+atlas = ExtResource("3_run")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Run7"]
+atlas = ExtResource("3_run")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Jump0"]
+atlas = ExtResource("4_jump")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Jump1"]
+atlas = ExtResource("4_jump")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Jump2"]
+atlas = ExtResource("4_jump")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Jump3"]
+atlas = ExtResource("4_jump")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Attack0"]
+atlas = ExtResource("5_attack")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Attack1"]
+atlas = ExtResource("5_attack")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Attack2"]
+atlas = ExtResource("5_attack")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Attack3"]
+atlas = ExtResource("5_attack")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Attack4"]
+atlas = ExtResource("5_attack")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Dodge0"]
+atlas = ExtResource("6_dodge")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Dodge1"]
+atlas = ExtResource("6_dodge")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Dodge2"]
+atlas = ExtResource("6_dodge")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Dodge3"]
+atlas = ExtResource("6_dodge")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Dodge4"]
+atlas = ExtResource("6_dodge")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Dodge5"]
+atlas = ExtResource("6_dodge")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Hurt0"]
+atlas = ExtResource("7_hurt")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="Hurt1"]
+atlas = ExtResource("7_hurt")
+region = Rect2(32, 0, 32, 48)
+
 [resource]
 animations = [{
 "frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}],
@@ -61,5 +166,30 @@ animations = [{
 "frames": [{"duration": 1.0, "texture": SubResource("Walk0")}, {"duration": 1.0, "texture": SubResource("Walk1")}, {"duration": 1.0, "texture": SubResource("Walk2")}, {"duration": 1.0, "texture": SubResource("Walk3")}, {"duration": 1.0, "texture": SubResource("Walk4")}, {"duration": 1.0, "texture": SubResource("Walk5")}, {"duration": 1.0, "texture": SubResource("Walk6")}, {"duration": 1.0, "texture": SubResource("Walk7")}],
 "loop": 1,
 "name": &"walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Run0")}, {"duration": 1.0, "texture": SubResource("Run1")}, {"duration": 1.0, "texture": SubResource("Run2")}, {"duration": 1.0, "texture": SubResource("Run3")}, {"duration": 1.0, "texture": SubResource("Run4")}, {"duration": 1.0, "texture": SubResource("Run5")}, {"duration": 1.0, "texture": SubResource("Run6")}, {"duration": 1.0, "texture": SubResource("Run7")}],
+"loop": 1,
+"name": &"run",
+"speed": 14.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Jump0")}, {"duration": 1.0, "texture": SubResource("Jump1")}, {"duration": 1.0, "texture": SubResource("Jump2")}, {"duration": 1.0, "texture": SubResource("Jump3")}],
+"loop": 0,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Attack0")}, {"duration": 1.0, "texture": SubResource("Attack1")}, {"duration": 1.0, "texture": SubResource("Attack2")}, {"duration": 1.0, "texture": SubResource("Attack3")}, {"duration": 1.0, "texture": SubResource("Attack4")}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Dodge0")}, {"duration": 1.0, "texture": SubResource("Dodge1")}, {"duration": 1.0, "texture": SubResource("Dodge2")}, {"duration": 1.0, "texture": SubResource("Dodge3")}, {"duration": 1.0, "texture": SubResource("Dodge4")}, {"duration": 1.0, "texture": SubResource("Dodge5")}],
+"loop": 0,
+"name": &"dodge",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Hurt0")}, {"duration": 1.0, "texture": SubResource("Hurt1")}],
+"loop": 0,
+"name": &"hurt",
 "speed": 10.0
 }]

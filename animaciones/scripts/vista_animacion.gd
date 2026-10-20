@@ -2,11 +2,44 @@ extends "res://scripts/visor.gd"
 
 @export var titulo: String = "Nico V2"
 @onready var sprite: AnimatedSprite2D = $Nico
+var preview_paused: bool = false
+var repeat_delay: float = -1.0
 
 
 func _ready() -> void:
 	super._ready()
+	add_to_group("animation_previews")
 	sprite.frame_changed.connect(queue_redraw)
+	sprite.animation_finished.connect(_on_finished)
+
+
+func _on_finished() -> void:
+	# Repetición del visor, no del recurso de gameplay.
+	repeat_delay = 0.35
+
+
+func _process(delta: float) -> void:
+	if repeat_delay < 0.0 or preview_paused:
+		return
+	repeat_delay -= delta
+	if repeat_delay <= 0.0:
+		restart_preview()
+
+
+func set_preview_paused(value: bool) -> void:
+	preview_paused = value
+	if value:
+		sprite.pause()
+	elif repeat_delay < 0.0:
+		sprite.play()
+
+
+func restart_preview() -> void:
+	repeat_delay = -1.0
+	sprite.stop()
+	sprite.play()
+	if preview_paused:
+		sprite.pause()
 
 
 func _draw() -> void:

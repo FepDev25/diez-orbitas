@@ -104,9 +104,12 @@ Notas:
 
 ## 8. Banco único `animaciones/` — Nico V2
 
-- `scenes/galeria.tscn` instancia `nico_idle.tscn` y `nico_walk.tscn`; cada escena también funciona por separado.
-- `assets/nico_v2/nico_v2.tres` contiene ambas animaciones y recorta `AtlasTexture` 32×48 de los spritesheets canónicos de `art/nico/v2/frames/`.
-- Viewport 320×180, ventana 960×540, escalado entero, nearest; **Espacio** pausa/reanuda y **Z** alterna escala de sprite 1×/2×.
+- `scenes/galeria.tscn` contiene cuatro páginas con siete animaciones aprobadas: idle/caminar, correr/salto, disparo/esquiva y daño. Cada una también tiene escena independiente.
+- `assets/nico_v2/nico_v2.tres` contiene 7 animaciones y 37 frames `AtlasTexture` 32×48, de los spritesheets canónicos de `art/nico/v2/frames/` y `art/nico/v2/gameplay/frames/`.
+- Viewport 320×180, ventana 960×540, entero y nearest; **Espacio** pausa/reanuda, **Z** alterna 1×/2×, **R** reinicia y **flechas** cambian de página.
+- Ciclos: idle, caminar y correr. Las cuatro acciones usan `LOOP_NONE`; el visor las repite tras 0,35s para revisar, con espera congelada durante la pausa. No convertir esa repetición en una regla del futuro juego.
+- `python animaciones/tools/sync_nico_v2.py --check` verifica copias exactas y recurso generado. Sin `--check` sincroniza exports aprobados; reimportar después.
 - Godot MCP comprobado: galería visible, frame counters avanzando, pausa estable y reanudación/escala mediante `simulate_input`; logs finales sin errores.
-- Prueba repetible: `godot --headless --path animaciones --script res://tests/validar_animaciones.gd`. Verifica escenas, tamaño/cantidad de frames, FPS, avance completo, bucles y pausa.
+- Prueba repetible: `godot --headless --path animaciones --script res://tests/validar_animaciones.gd`. Verifica cuatro páginas, siete escenas individuales, regiones de atlas, anclaje, frames, FPS, ciclos/finalización, pausa de frame y progreso, repetición, escala y navegación mediante eventos de teclado.
+- Al buscar sprites instanciados dinámicamente, usar `find_children("*", "AnimatedSprite2D", true, false)`: con `owned=true` por defecto, la búsqueda puede omitir los nodos creados en runtime.
 - Los nuevos recursos conservan fuente editable en `art/`; futuras pruebas añaden escenas a este proyecto, no otros proyectos independientes.

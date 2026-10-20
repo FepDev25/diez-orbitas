@@ -1,6 +1,6 @@
-# Nico V2 — animaciones de gameplay en revisión
+# Nico V2 — animaciones de gameplay aprobadas e integradas
 
-**Correr, salto, disparo y daño aprobados visualmente por el propietario. Esquiva baja rediseñada, pendiente de nueva validación.** Solo Pixelorama por ahora: no exportar este lote al proyecto `animaciones/` durante el ajuste. El estático, idle y caminar aprobados se mantienen intactos.
+**Las cinco animaciones aprobadas visualmente por el propietario, incluida la última corrección de rodillas de la esquiva.** Integradas y probadas en el proyecto único [`../../../../animaciones/`](../../../../animaciones/README.md). El estático, idle y caminar aprobados se mantienen intactos.
 
 | Archivo editable | Animación | Frames / FPS | Uso futuro |
 |---|---|---|---|
@@ -25,11 +25,15 @@ Fuentes `.pxo` junto a este README; frames y spritesheets en `frames/`; GIF y ho
 
 Abrir el `.pxo` correspondiente y pulsar reproducir. El tag identifica la animación. Avance completo y bucle comprobados con el temporizador nativo de Pixelorama; las hojas de contacto permiten inspeccionar todos los frames.
 
-**Las cinco animaciones quedan abiertas en pestañas separadas de Pixelorama.** Correr es un ciclo; salto son estados y las otras tres son acciones de una ejecución. Los bucles de revisión no fijan el comportamiento futuro en Godot. Correr, salto, disparo y daño ya están aprobados; falta validar el nuevo agachado de la esquiva.
+**Las cinco animaciones tienen proyectos separados de Pixelorama.** Correr es un ciclo; salto son estados y las otras tres son acciones de una ejecución. Todas aprobadas por el propietario. En Godot, correr conserva el bucle y las cuatro acciones usan `LOOP_NONE`; el visor las repite después de una pausa de 0,35s, sin imponer ese comportamiento al futuro gameplay.
 
-En la corrección de esquiva se sustituyó el raster de piernas descendente por tramos bidireccionales para dibujar la flexión. La pierna cercana pasa por delante del bajo de la chaqueta, manteniendo la unión del muslo bajo el cinturón; una pasada de contorno mantiene el estilo de 1px. Los cambios quedan en la zona inferior desde `y=33`, con el último frame intacto. Las otras cuatro animaciones aprobadas y todo `animaciones/` permanecen sin modificaciones.
+En la corrección de esquiva se sustituyó el raster de piernas descendente por tramos bidireccionales para dibujar la flexión. La pierna cercana pasa por delante del bajo de la chaqueta, manteniendo la unión del muslo bajo el cinturón; una pasada de contorno mantiene el estilo de 1px. Los cambios quedan en la zona inferior desde `y=33`, con el último frame intacto. Las otras cuatro animaciones aprobadas no se alteraron; la integración en Godot se hizo después de cerrar esta revisión.
 
-**Ajuste localizado posterior, frames 3 y 4 de Pixelorama** (índices 2 y 3): rodillas bajadas de `y=36` a `y=38`; trazos de muslo y pantorrilla reducidos a 3px en esas dos poses. Se conserva la lógica del agachado, pero los pantalones ya no ascienden sobre la cintura ni forman una masa sobre el torso. El color de pantalón empieza en `y=37`; cabeza, arma, apoyos y los otros cuatro frames permanecen idénticos. Ajuste pendiente de confirmación del propietario.
+**Ajuste localizado posterior, frames 3 y 4 de Pixelorama** (índices 2 y 3): rodillas bajadas de `y=36` a `y=38`; trazos de muslo y pantorrilla reducidos a 3px en esas dos poses. Se conserva la lógica del agachado, pero los pantalones ya no ascienden sobre la cintura ni forman una masa sobre el torso. El color de pantalón empieza en `y=37`; cabeza, arma, apoyos y los otros cuatro frames permanecen idénticos. **Ajuste final aprobado por el propietario.**
+
+## Validación en Godot
+
+Las cinco escenas `nico_run`, `nico_jump`, `nico_attack`, `nico_dodge` y `nico_hurt` se ejecutan por separado y desde la galería paginada de `animaciones/`. Comprobados visualmente los siete ciclos/acciones de Nico y, con pruebas headless, todos los frames, FPS, regiones, anclajes, finalización/bucle y controles. Los spritesheets copiados son idénticos en bytes a los canónicos. Las fuentes `.pxo` no se modificaron durante la integración.
 
 ## Repetibilidad
 

@@ -10,7 +10,7 @@
 
 | Personaje | Estado | Arte existente |
 |---|---|---|
-| **Nico Varela** (protagonista) | ✅ V2 DEFINITIVA E INTEGRADA | `art/nico/v2/`: estático 32×48, ambos zapatos hacia la derecha; idle 4f @6FPS y caminar 8f @10FPS aprobados en Pixelorama y reproducidos en Godot 4.7.2 dentro de `animaciones/`, con galería y escenas individuales. El anterior V3.1 queda como histórico |
+| **Nico Varela** (protagonista) | ✅ V2 DEFINITIVA E INTEGRADA | `art/nico/v2/`: estático 32×48 y siete animaciones aprobadas en Pixelorama y reproducidas en Godot 4.7.2 dentro de `animaciones/`: idle, caminar, correr, salto, disparo, esquiva y daño. Galería de cuatro páginas y siete escenas individuales. El anterior V3.1 queda como histórico |
 | **Brakk Barrena** (enano, N1 Ferruna) | ✅ ESTÁTICO APROBADO | `art/brakk/`: estático 28×32 (casco bronce + lámpara teal, barba, chaleco, núcleo robado en mano alzada). Pendiente: animaciones (idle/hablando) |
 | **Perforadora blindada** (boss-vehículo N1) | ✅ ESTÁTICO APROBADO | `art/brakk/`: perforadora 96×64 (taladro helicoidal bronce, casco remachado, cúpula con lamp glow de Brakk, orugas, punto débil = núcleo teal trasero expuesto). Pendiente: frames de embestida/componente expuesto |
 | **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO APROBADO | `art/ferruna/`: guardia 32×40 (uniforme pizarra, hombrera, casco hierro + banda bronce, lanza vertical). Primer arquetipo de enemigo; variantes por paleta. Pendiente: animaciones (idle/walk/ataque) |
@@ -22,7 +22,7 @@
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ ESTÁTICOS DUALES APROBADOS (V1) | `art/rusk/`: `rusk_static.pxo` y `veyr_rusk_static.pxo` + PNG, previews y comparativa. Ambos 32×48, traje azul, pelo canoso y gesto de ofrecimiento. Misma silueta/cuerpo; Veyr tiene sonrisa contenida y ceja ligeramente fruncida (5 píxeles faciales distintos). Ambas variantes aprobadas por el propietario; diseño estático cerrado. Forma verdadera no diseñada. Sin animaciones, retratos ni integración en Godot |
 
-Todo lo demás de esta lista **no tiene arte todavía**. Nico: **correr, salto, disparo y daño aprobados en Pixelorama**; esquiva baja rediseñada con rodillas dobladas y pies fijos, pendiente de nueva validación. Las cinco siguen sin integración en Godot. La derrota sigue sin definir; no forma parte de este lote.
+Todo lo demás de esta lista **no tiene arte todavía**. Nico: **las siete animaciones aprobadas e integradas en Godot**, incluida la esquiva con rodillas corregidas y pies fijos. La derrota sigue sin definir; no forma parte de este lote. Esta integración es un banco visual, no gameplay implementado.
 
 ---
 
@@ -58,7 +58,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Estático listo | Estático V1 aprobado: 32×40, cabeza anfibia, piel salvia, ojo ámbar, mono ocre remendado y llave de taller. Pendiente: retrato y animaciones |
 | A9 | **Ena Sol** | Hub — analista | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor de señales. Pendiente: retrato y animaciones |
 | A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | ✅ Estáticos listos | Estáticos V1 aprobados: mismo traje y cuerpo; Veyr con sonrisa contenida y ceja levemente fruncida, en capa separada (5 píxeles distintos). Diseño cerrado. Pendiente: retratos y animaciones |
-| A11 | **Nico — animaciones de gameplay** | Protagonista | — | 👁️ Agachado revisado | Aprobados en Pixelorama (`art/nico/v2/gameplay/`): correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS y daño 2f @10FPS. Esquiva baja 6f @12FPS rediseñada con rodillas dobladas y apoyos fijos; pendiente de validación. Todas sin integración en Godot |
+| A11 | **Nico — animaciones de gameplay** | Protagonista | — | ✅ Aprobadas e integradas | `art/nico/v2/gameplay/`: correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS, esquiva baja corregida 6f @12FPS y daño 2f @10FPS. Aprobadas en Pixelorama e integradas/probadas en `animaciones/`, sin sistemas de gameplay todavía |
 
 ## 4. FASE B — Niveles 2–4
 

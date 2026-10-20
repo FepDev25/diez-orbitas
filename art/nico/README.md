@@ -10,9 +10,9 @@ Personaje protagonista de *Diez Órbitas*. **El propietario aprobó Nico V2 como
 | Idle, 4 frames @6 FPS | `nico_idle_v2.pxo` + `frames/` | **Aprobado por el propietario** en Pixelorama |
 | Caminar, 8 frames @10 FPS | `nico_walk_v2.pxo` + `frames/` | **Aprobado por el propietario** en Pixelorama |
 
-Los GIF y hojas de contacto de `v2/previews/` permiten revisar las animaciones. **V2 integrado y probado en [`../../animaciones/`](../../animaciones/README.md)**: galería y escenas individuales de idle/caminar.
+Los GIF y hojas de contacto de `v2/previews/` y `v2/gameplay/previews/` permiten revisar las animaciones. **Las siete animaciones de V2 están aprobadas e integradas en [`../../animaciones/`](../../animaciones/README.md)**: idle, caminar, correr, salto, disparo, esquiva y daño, con galería paginada y escenas individuales.
 
-**Nuevas animaciones en [`v2/gameplay/`](v2/gameplay/README.md):** correr, salto, disparo y recibir daño aprobados en Pixelorama. Esquiva baja rediseñada con flexión de rodillas y pies fijos, pendiente de nueva validación. Ninguna de estas cinco está exportada todavía al proyecto Godot.
+**Animaciones de [`v2/gameplay/`](v2/gameplay/README.md) aprobadas**, incluida la esquiva con rodillas corregidas y pies fijos. Fuentes editables preservadas; spritesheets exportados al proyecto Godot y reproducción comprobada sin errores.
 
 ## Histórico conservado — no usar para nueva producción
 
