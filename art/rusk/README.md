@@ -1,6 +1,6 @@
 # Director Damián Rusk / Veyr — propuesta dual estática V1
 
-**Estado: ambas variantes pendientes de aprobación visual del propietario.** Diseño original producido con Pixelorama-MCP; sin animaciones, retratos ni integración en Godot todavía.
+**Estado: ambas variantes estáticas V1 aprobadas visualmente por el propietario (2026-10-20), incluido el ajuste de ceja de Veyr.** Diseño original producido con Pixelorama-MCP; sin animaciones, retratos ni integración en Godot todavía.
 
 ## Papel narrativo y límites
 
@@ -41,4 +41,4 @@ Esta diferencia es una **prueba artística de expresión**, no un rasgo biológi
 
 Capturas ampliadas y comparativa revisadas. Se ajustó el tono de la sonrisa base para evitar que pareciera un bigote gris y, después, se inclinó levemente la ceja de Veyr a petición del propietario. Verificados: tamaños, alfa binario, fuentes editables, previews nearest exactos a 12×, separación y orientación de los zapatos; el diff confirma únicamente los cinco píxeles previstos de expresión. El PNG del Rusk auténtico permanece idéntico al del commit anterior.
 
-Siguiente paso: aprobación o ajustes del propietario. Retratos y animaciones pendientes; su futura validación en Godot se añadirá al proyecto único `animaciones/`.
+Diseño estático cerrado con la ceja levemente fruncida de Veyr. Retratos y animaciones pendientes; su futura validación en Godot se añadirá al proyecto único `animaciones/`.
