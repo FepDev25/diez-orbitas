@@ -86,12 +86,16 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Autómata de carga — segundo enemigo
 
-- [ ] Reposo/funcionamiento.
-- [ ] Desplazamiento.
-- [ ] Preparación del ataque de pinza.
-- [ ] Ataque y recuperación.
-- [ ] Reacción al daño.
-- [ ] Desactivación.
+**Paquete V1 producido en Pixelorama:** [fuentes y previews](../../art/ferruna/automata/README.md). Siete proyectos, 26 frames y tres capas editables: orugas, chasis y pinza. Celda 48×40 con el sprite original de 24×32 sin ampliar; anclaje `(24,39)` por la fila transparente inferior. Las casillas de animación permanecen abiertas hasta la validación visual del propietario; no se incorporó nada a Godot.
+
+- [x] Guardar y verificar técnicamente las siete fuentes `.pxo`, PNG y spritesheets, con paleta original, apoyo estable y transiciones consistentes.
+- [ ] Reposo/funcionamiento — producido, 4 frames a 6 FPS; pendiente de aprobación.
+- [ ] Desplazamiento — producido, 4 frames a 10 FPS; pendiente de aprobación.
+- [ ] Preparación del ataque de pinza — producida, 3 frames a 8 FPS; pendiente de aprobación.
+- [ ] Ataque — extensión y cierre de pinza producidos, 5 frames a 12 FPS; pendiente de aprobación.
+- [ ] Recuperación — producida, 3 frames a 10 FPS; pendiente de aprobación.
+- [ ] Reacción al daño — producida, 2 frames a 10 FPS; pendiente de aprobación.
+- [ ] Desactivación — pérdida de energía y brazo caído producidos, 5 frames a 8 FPS; pendiente de aprobación.
 - [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
 
 ### Brakk y perforadora
