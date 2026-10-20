@@ -1,6 +1,6 @@
 # Mara Quill — propuesta estática V1
 
-**Estado: pendiente de aprobación visual del propietario.** Diseño original creado con Pixelorama-MCP. Sin animaciones, retrato ni integración en Godot todavía.
+**Estado: estático V1 aprobado visualmente por el propietario (2026-10-20).** Diseño original creado con Pixelorama-MCP. Sin animaciones, retrato ni integración en Godot todavía.
 
 ## Personaje y dirección visual
 
@@ -13,7 +13,7 @@ Según `History.md`, Mara es la operadora de contratos de la Oficina: organizada
 - Zapatos bajos, separados y con **ambas puntas hacia la derecha**.
 - Outline de **1px**, luz superior izquierda, sombreado por grupos y **23 colores opacos**.
 
-Paleta y silueta diferenciadas de Nico y de Dorna, manteniendo el lenguaje pixel art del conjunto. Vestuario y accesorios son propuestas artísticas sujetas a revisión.
+Paleta y silueta diferenciadas de Nico y de Dorna, manteniendo el lenguaje pixel art del conjunto. Vestuario y accesorios aprobados para esta versión estática.
 
 ## Archivos
 
@@ -27,4 +27,4 @@ Paleta y silueta diferenciadas de Nico y de Dorna, manteniendo el lenguaje pixel
 
 Revisadas las vistas ampliada y nativa. Correcciones: acreditación más legible, detalle del recogido y separación/apoyo de ambos zapatos. Comprobados tamaño constante, alfa binario sin fondo opaco, fuente editable, preview exacto a 12× y orientación de las dos puntas hacia la derecha.
 
-Siguiente paso: aprobación o ajustes del propietario. El retrato 32×32 y las animaciones quedan pendientes; si se producen, su prueba en Godot deberá incorporarse al proyecto único `animaciones/`.
+Pendientes: retrato 32×32 y animaciones. Si se producen, su prueba en Godot deberá incorporarse al proyecto único `animaciones/`.
