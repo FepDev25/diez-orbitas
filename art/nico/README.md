@@ -12,6 +12,8 @@ Personaje protagonista de *Diez Órbitas*. **El propietario aprobó Nico V2 como
 
 Los GIF y hojas de contacto de `v2/previews/` permiten revisar las animaciones. **V2 integrado y probado en [`../../animaciones/`](../../animaciones/README.md)**: galería y escenas individuales de idle/caminar.
 
+**Nuevas propuestas pendientes de aprobación:** correr, salto, disparo, esquiva baja y recibir daño, en [`v2/gameplay/`](v2/gameplay/README.md). Solo Pixelorama por ahora; no están exportadas al proyecto Godot.
+
 ## Histórico conservado — no usar para nueva producción
 
 Los archivos antiguos se conservan sin sobrescribirlos para no perder fuentes ni evidencia de la Fase 0.

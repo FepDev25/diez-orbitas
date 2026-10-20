@@ -178,6 +178,25 @@ func restore_dodge_head(index: int) -> void:
 			put(x + lean, y + down, base.get_pixel(x, y))
 
 
+func hurting(index: int) -> void:
+	dst = base.duplicate()
+	if index == 1:
+		return
+	box(0, 0, 32, 30, "00000000")
+	for y in range(30):
+		for x in range(32):
+			var color = base.get_pixel(x, y)
+			if color.a == 0:
+				continue
+			var dx = -2 if y <= 15 else roundi(float(29 - y) * -2 / 14.0)
+			put(x + dx, y + 1, color)
+	# Ojo cerrado en el impacto; sin sangre ni parpadeo opaco.
+	box(16, 10, 2, 1, "514032")
+	for y in range(30, 48):
+		for x in range(32):
+			dst.set_pixel(x, y, base.get_pixel(x, y))
+
+
 func run(api, image: Image, project, params: Dictionary):
 	base = Image.load_from_file(params.get("source_path", ROOT + "nico_static_v2.png"))
 	var script = GDScript.new()
@@ -201,9 +220,13 @@ func run(api, image: Image, project, params: Dictionary):
 			shooting(index)
 		"dodge":
 			dodging(index)
+		"hurt":
+			hurting(index)
 		_:
 			return {"error": "Modo no definido"}
 	if params.get("mode", "run") == "dodge" and index == 5:
+		return dst
+	if params.get("mode", "run") == "hurt" and index == 1:
 		return dst
 	helper.outline(dst)
 	if params.get("mode", "run") == "dodge":

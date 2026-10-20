@@ -1,4 +1,4 @@
-# Nico V2 — diseño y animaciones aprobados
+# Nico V2 — diseño aprobado y estado de animaciones
 
 El propietario aprobó el estático como **reemplazo definitivo** del Nico anterior. El nombre final es **V2**; la carpeta `../v4/` solo conserva el nombre de la propuesta durante su elaboración. No cambia el canon: humano normal y competente, cazarecompensas por necesidad económica.
 
@@ -13,6 +13,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 | Salto | `gameplay/nico_jump_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 | Disparo | `gameplay/nico_attack_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 | Esquiva baja | `gameplay/nico_dodge_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
+| Recibir daño | `gameplay/nico_hurt_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 
 - Todos los frames son **32×48 RGBA**, sin fondo opaco ni suavizado.
 - Idle: **4 frames @6 FPS**, ciclo de respiración `[reposo, inhalación, elevación, inhalación]`; pies y cintura fijos, cabeza estable. Tres poses distintas, con una pose de transición repetida para cerrar el ciclo.
@@ -28,6 +29,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 - Comprobaciones de tamaño, alfa binario, paleta original, correspondencia exacta frame/spritesheet, pies inmóviles en idle y suelo estable en caminar.
 - **Aprobación artística del propietario recibida** para el estático y ambas animaciones; autorizada la integración en Godot.
 - **Integración en Godot completada:** `../../../animaciones/`, con galería y escenas individuales de idle/caminar. Reproducción, bucles, pausa y escala comprobados en Godot 4.7.2 mediante pruebas headless, captura visual y entradas simuladas, sin errores de ejecución.
+- **Correr, salto, disparo, esquiva baja y daño no están aprobados ni integrados en Godot.** Son propuestas nuevas en [`gameplay/`](gameplay/README.md), pendientes de revisión del propietario en Pixelorama.
 
 ## Revisión
 

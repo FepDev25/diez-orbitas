@@ -100,6 +100,7 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **Único proyecto Godot vigente: `animaciones/`**, banco de revisión con galería y escenas independientes. Idle y caminar V2 integrados y probados visualmente y mediante pruebas automatizadas en Godot 4.7.2, incluidos bucles, pausa y escala. `godot_test/` fue eliminado por petición del propietario.
 - Añadir futuras escenas de revisión dentro de `animaciones/`; **no crear proyectos de prueba separados** por personaje o animación. Ver `animaciones/README.md`. Los `.tres` históricos de `art/nico/godot/` pertenecen al Nico anterior y no se cargan en el proyecto vigente.
 - Los archivos anteriores de `art/nico/`, `art/fase0/` y la propuesta `art/nico/v4/` se conservan como histórico; no usarlos como base para nuevas animaciones. Detalles en `art/nico/v2/README.md`.
+- **Nuevas animaciones en revisión, todavía NO aprobadas:** correr (8f), salto (4f), disparo (5f), esquiva baja (6f) y recibir daño (2f), en `art/nico/v2/gameplay/`. Solo se han producido y probado en Pixelorama; **no incorporarlas a `animaciones/` hasta que el propietario las valide**. Idle y caminar aprobados permanecen intactos.
 
 ## 4. Dirección artística si fase 0 pasa
 
