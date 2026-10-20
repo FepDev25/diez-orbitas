@@ -129,7 +129,7 @@ func muzzle(index: int) -> void:
 	box(30, 21, 1, 1, "36bfb0")
 
 
-func crouch_leg(hip: Vector2i, knee: Vector2i, ankle: Vector2i, near: bool) -> void:
+func crouch_leg(hip: Vector2i, knee: Vector2i, ankle: Vector2i, near: bool, compact: bool = false) -> void:
 	# En un agachado profundo la rodilla puede estar más ALTA que la cadera.
 	# No usar helper.leg: su raster descendente omite ese tramo del muslo.
 	var target = dst
@@ -137,9 +137,11 @@ func crouch_leg(hip: Vector2i, knee: Vector2i, ankle: Vector2i, near: bool) -> v
 	dst.fill(Color.TRANSPARENT)
 	var main = "606b40" if near else "3e4630"
 	var light = "8d9758" if near else "606b40"
-	stroke(knee, ankle, 4, main)
+	# La vista de muslo plegado es más fina: no inflar la rótula con el radio
+	# del trazo normal cuando el cuerpo llega al punto más bajo.
+	stroke(knee, ankle, 3 if compact else 4, main)
 	stroke(knee + Vector2i(-1, 0), ankle + Vector2i(-1, 0), 1, light)
-	stroke(hip, knee, 5, main)
+	stroke(hip, knee, 3 if compact else 5, main)
 	stroke(hip + Vector2i(-1, -1), knee + Vector2i(-1, -1), 1, light)
 	box(knee.x + 1, knee.y, 1, 2, light)
 	box(knee.x - 2, knee.y + 1, 2, 1, "3e4630" if near else "241e1c")
@@ -170,9 +172,10 @@ func dodging(index: int) -> void:
 	var lean: int = [1, 2, 4, 4, 2][index]
 	var compress: float = [1.0, 0.75, 0.55, 0.55, 0.85][index]
 	var hip_y = roundi(16 + down + 16 * compress)
-	var far_knees = [Vector2i(23, 38), Vector2i(24, 37), Vector2i(25, 36), Vector2i(26, 36), Vector2i(24, 38)]
-	var near_knees = [Vector2i(16, 38), Vector2i(18, 37), Vector2i(19, 36), Vector2i(20, 36), Vector2i(17, 38)]
-	crouch_leg(Vector2i(18, hip_y), far_knees[index], Vector2i(22, 42), false)
+	var far_knees = [Vector2i(23, 38), Vector2i(24, 37), Vector2i(25, 38), Vector2i(26, 38), Vector2i(24, 38)]
+	var near_knees = [Vector2i(16, 38), Vector2i(18, 37), Vector2i(19, 38), Vector2i(20, 38), Vector2i(17, 38)]
+	var compact = index == 2 or index == 3
+	crouch_leg(Vector2i(18, hip_y), far_knees[index], Vector2i(22, 42), false, compact)
 	hips(hip_y - 1)
 	for y in range(33):
 		for x in range(32):
@@ -186,7 +189,7 @@ func dodging(index: int) -> void:
 			var dx = lean if y <= 15 else roundi(float(31 - y) * lean / 16.0)
 			var yy = y + down if y <= 15 else roundi(16 + down + (y - 16) * compress)
 			put(x + dx, yy, color)
-	crouch_leg(Vector2i(13, hip_y), near_knees[index], Vector2i(11, 42), true)
+	crouch_leg(Vector2i(13, hip_y), near_knees[index], Vector2i(11, 42), true, compact)
 	var recoil = -1 if index == 0 or index == 3 else -2
 	var lift = roundi(16 + down + 4 * compress) - 20
 	var shoulder = Vector2i(20 + roundi(10.0 * lean / 16.0), roundi(16 + down + 5 * compress))

@@ -41,8 +41,12 @@ def verify(mode):
         assert frames[2].getbbox()[1] >= 12 and frames[3].getbbox()[1] >= 12
         assert all(f.crop((0, 42, 32, 48)).tobytes() == BASE.crop((0, 42, 32, 48)).tobytes() for f in frames)
         # Rótula iluminada y pliegue interior, no una barra recta de pantalón.
-        assert frames[2].getpixel((20, 36)) == (141, 151, 88, 255)
-        assert frames[2].getpixel((17, 37)) == (62, 70, 48, 255)
+        assert frames[2].getpixel((20, 38)) == (141, 151, 88, 255)
+        assert frames[2].getpixel((17, 39)) == (62, 70, 48, 255)
+        # En los frames 3/4 las rodillas no deben invadir el torso.
+        pants = {(96, 107, 64, 255), (141, 151, 88, 255), (62, 70, 48, 255)}
+        for index in [2, 3]:
+            assert not any(frames[index].getpixel((x, y)) in pants for y in range(37) for x in range(32))
     elif mode == "hurt":
         assert frames[1].tobytes() == BASE.tobytes()
         assert frames[0].tobytes() != BASE.tobytes()
