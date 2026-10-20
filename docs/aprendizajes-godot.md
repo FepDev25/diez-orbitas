@@ -2,6 +2,8 @@
 
 Cómo se montó el proyecto de prueba y los dos errores que costaron tiempo.
 
+> **Estado actual (2026-10-19):** `godot_test/` fue sustituido y eliminado. El único proyecto vigente es [`../animaciones/`](../animaciones/README.md), con galería y escenas individuales para Nico V2. Los ejemplos de `godot_test/` que siguen documentan la Fase 0 histórica, no una carpeta vigente.
+
 ---
 
 ## 1. Entorno
@@ -99,3 +101,12 @@ Notas:
 
 ## 7. Resultado
 `AnimatedSprite2D` + `SpriteFrames` reproduciendo **`idle`** (4 frames @6 FPS) y **`walk`** (8 frames @10 FPS) sobre fondo oscuro, a 4× de escala, sin errores de runtime.
+
+## 8. Banco único `animaciones/` — Nico V2
+
+- `scenes/galeria.tscn` instancia `nico_idle.tscn` y `nico_walk.tscn`; cada escena también funciona por separado.
+- `assets/nico_v2/nico_v2.tres` contiene ambas animaciones y recorta `AtlasTexture` 32×48 de los spritesheets canónicos de `art/nico/v2/frames/`.
+- Viewport 320×180, ventana 960×540, escalado entero, nearest; **Espacio** pausa/reanuda y **Z** alterna escala de sprite 1×/2×.
+- Godot MCP comprobado: galería visible, frame counters avanzando, pausa estable y reanudación/escala mediante `simulate_input`; logs finales sin errores.
+- Prueba repetible: `godot --headless --path animaciones --script res://tests/validar_animaciones.gd`. Verifica escenas, tamaño/cantidad de frames, FPS, avance completo, bucles y pausa.
+- Los nuevos recursos conservan fuente editable en `art/`; futuras pruebas añaden escenas a este proyecto, no otros proyectos independientes.

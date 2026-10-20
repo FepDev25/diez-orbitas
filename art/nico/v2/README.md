@@ -23,6 +23,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 - Reproducción activada en la línea de tiempo real de Pixelorama a 6/10 FPS. Avance y bucle comprobados mediante su temporizador: idle `0,1,2,3,0`, caminar `0,1,2,3`.
 - Comprobaciones de tamaño, alfa binario, paleta original, correspondencia exacta frame/spritesheet, pies inmóviles en idle y suelo estable en caminar.
 - **Aprobación artística del propietario recibida** para el estático y ambas animaciones; autorizada la integración en Godot.
+- **Integración en Godot completada:** `../../../animaciones/`, con galería y escenas individuales de idle/caminar. Reproducción, bucles, pausa y escala comprobados en Godot 4.7.2 mediante pruebas headless, captura visual y entradas simuladas, sin errores de ejecución.
 
 ## Revisión
 
@@ -35,4 +36,4 @@ Abrir `nico_idle_v2.pxo` o `nico_walk_v2.pxo` en Pixelorama y pulsar reproducir.
 - `generar_animaciones.gd`: receta para `pixelorama.eval_gdscript`, `run(api, image, project, {mode, index})`; devuelve la imagen de un cel. Su ruta `SOURCE` apunta al estático V2 de este entorno y debe ajustarse si se mueve el repositorio. No es un script de gameplay ni requiere iniciar Godot.
 - `verificar_previews.py`: comprueba los PNG exportados y genera únicamente vistas de revisión con Pillow. Desde la raíz: `python art/nico/v2/verificar_previews.py`.
 
-Siguiente paso autorizado: integrar las animaciones aprobadas en el banco único de animaciones de Godot.
+Para revisar en Godot: abrir `../../../animaciones/project.godot` y ejecutar la galería. Ver `../../../animaciones/README.md`.

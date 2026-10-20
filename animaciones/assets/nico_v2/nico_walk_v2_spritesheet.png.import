@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmlxejf0phsbd"
-path="res://.godot/imported/nico_walk_walk_0000.png-c592db334439821c5af1621e8630bfeb.ctex"
+uid="uid://8dm7gfb1k78i"
+path="res://.godot/imported/nico_walk_v2_spritesheet.png-556ca63bc1050805fb6bd8c76c891d58.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/nico_walk/nico_walk_walk_0000.png"
-dest_files=["res://.godot/imported/nico_walk_walk_0000.png-c592db334439821c5af1621e8630bfeb.ctex"]
+source_file="res://assets/nico_v2/nico_walk_v2_spritesheet.png"
+dest_files=["res://.godot/imported/nico_walk_v2_spritesheet.png-556ca63bc1050805fb6bd8c76c891d58.ctex"]
 
 [params]
 

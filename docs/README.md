@@ -8,6 +8,7 @@ Documentación técnica acumulada del proyecto. Recoge **qué se probó, qué fu
 | [`aprendizajes-pixelorama-mcp.md`](aprendizajes-pixelorama-mcp.md) | Pipeline Pixelorama + Pixelorama-MCP: setup, herramientas, flujo de trabajo, límites y errores resueltos. |
 | [`aprendizajes-godot.md`](aprendizajes-godot.md) | Godot 4: creación de proyecto, importación de assets, `AnimatedSprite2D`/`SpriteFrames`, MCP y errores resueltos. |
 | [`aprendizajes-entorno-arch.md`](aprendizajes-entorno-arch.md) | Instalación en Arch Linux: AUR, `yay`, `sudo`, Node/npm, y configuración de MCP en OpenCode v2. |
+| [`../animaciones/README.md`](../animaciones/README.md) | Banco Godot único vigente: escenas de Nico V2, controles de revisión, importación y pruebas. |
 
 ## Resumen de una línea
 Fase 0 validó que un agente puede **producir pixel art original, editable y animable** con Pixelorama-MCP y **reproducirlo en Godot** — aprobado para continuar al primer vertical.

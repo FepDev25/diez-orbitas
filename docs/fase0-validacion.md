@@ -24,7 +24,7 @@ Todas las piezas tienen **fuente editable de Pixelorama (`.pxo`) + PNG exportado
 | Nico — **caminar** | 32×48, 8 frames @10 FPS | flexión de rodilla, bob del cuerpo, brazo firme |
 
 - **Reproducción en Godot 4.7.2** verificada con `AnimatedSprite2D` + `SpriteFrames` (`.tres`): las animaciones `idle` y `walk` corren en bucle y **los frames avanzan** (comprobado en runtime leyendo `AnimatedSprite2D.frame`).
-- Recursos canónicos en `art/nico/`; experimentos en `art/fase0/`; proyecto de prueba en `godot_test/`.
+- Recursos originales de Fase 0 en `art/nico/`; experimentos en `art/fase0/`; proyecto de prueba original en `godot_test/`. **Actualización posterior:** ese proyecto fue sustituido y eliminado; los recursos canónicos actuales son Nico V2 en `art/nico/v2/` y el único banco de pruebas Godot es `animaciones/` (ver AGENTS.md §3.6).
 
 ## 3. Criterios de aceptación (§3.3 de AGENTS.md) — resultado
 

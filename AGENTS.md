@@ -97,7 +97,8 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - El propietario aprobó **Nico V2 como reemplazo definitivo** del diseño de Fase 0 (V3.1). La propuesta se llamó V4 durante su elaboración, pero su nombre definitivo es **V2**.
 - **Fuente de verdad actual: `art/nico/v2/`**, con estático `.pxo` + PNG 32×48 y preview. Ambos zapatos apuntan a la derecha. Conserva identidad, outline de 1px y luz superior izquierda; la paleta vigente es la del estático V2.
 - Idle de **4 frames @6 FPS** y caminar de **8 frames @10 FPS** recreados mediante Pixelorama-MCP, guardados y probados en Pixelorama y **aprobados visualmente por el propietario**. Integración en Godot autorizada.
-- Los `.tres` y `godot_test/` existentes siguen siendo del personaje anterior; no asumir que prueban la nueva versión.
+- **Único proyecto Godot vigente: `animaciones/`**, banco de revisión con galería y escenas independientes. Idle y caminar V2 integrados y probados visualmente y mediante pruebas automatizadas en Godot 4.7.2, incluidos bucles, pausa y escala. `godot_test/` fue eliminado por petición del propietario.
+- Añadir futuras escenas de revisión dentro de `animaciones/`; **no crear proyectos de prueba separados** por personaje o animación. Ver `animaciones/README.md`. Los `.tres` históricos de `art/nico/godot/` pertenecen al Nico anterior y no se cargan en el proyecto vigente.
 - Los archivos anteriores de `art/nico/`, `art/fase0/` y la propuesta `art/nico/v4/` se conservan como histórico; no usarlos como base para nuevas animaciones. Detalles en `art/nico/v2/README.md`.
 
 ## 4. Dirección artística si fase 0 pasa

@@ -10,7 +10,7 @@
 
 | Personaje | Estado | Arte existente |
 |---|---|---|
-| **Nico Varela** (protagonista) | ✅ V2 DEFINITIVA Y ANIMACIONES APROBADAS | `art/nico/v2/`: estático 32×48, ambos zapatos hacia la derecha; idle 4f @6FPS y caminar 8f @10FPS aprobados en Pixelorama. Integración en Godot autorizada. El anterior V3.1 queda como histórico |
+| **Nico Varela** (protagonista) | ✅ V2 DEFINITIVA E INTEGRADA | `art/nico/v2/`: estático 32×48, ambos zapatos hacia la derecha; idle 4f @6FPS y caminar 8f @10FPS aprobados en Pixelorama y reproducidos en Godot 4.7.2 dentro de `animaciones/`, con galería y escenas individuales. El anterior V3.1 queda como histórico |
 | **Brakk Barrena** (enano, N1 Ferruna) | ✅ ESTÁTICO APROBADO | `art/brakk/`: estático 28×32 (casco bronce + lámpara teal, barba, chaleco, núcleo robado en mano alzada). Pendiente: animaciones (idle/hablando) |
 | **Perforadora blindada** (boss-vehículo N1) | ✅ ESTÁTICO APROBADO | `art/brakk/`: perforadora 96×64 (taladro helicoidal bronce, casco remachado, cúpula con lamp glow de Brakk, orugas, punto débil = núcleo teal trasero expuesto). Pendiente: frames de embestida/componente expuesto |
 | **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO APROBADO | `art/ferruna/`: guardia 32×40 (uniforme pizarra, hombrera, casco hierro + banda bronce, lanza vertical). Primer arquetipo de enemigo; variantes por paleta. Pendiente: animaciones (idle/walk/ataque) |

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ck4dgbtlirse7"
-path="res://.godot/imported/nico_idle_0003.png-98f5d2073ecb942754f46e4a0b3e62d9.ctex"
+uid="uid://d38tgitxf2ma1"
+path="res://.godot/imported/nico_idle_v2_spritesheet.png-4721721125c85a4288dacb627c7c1830.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/nico/nico_idle_0003.png"
-dest_files=["res://.godot/imported/nico_idle_0003.png-98f5d2073ecb942754f46e4a0b3e62d9.ctex"]
+source_file="res://assets/nico_v2/nico_idle_v2_spritesheet.png"
+dest_files=["res://.godot/imported/nico_idle_v2_spritesheet.png-4721721125c85a4288dacb627c7c1830.ctex"]
 
 [params]
 

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/vista_animacion.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/nico_v2/nico_v2.tres" id="2_frames"]
+
+[node name="NicoIdle" type="Node2D"]
+script = ExtResource("1_script")
+titulo = "Nico V2 - Idle"
+
+[node name="Nico" type="AnimatedSprite2D" parent="."]
+position = Vector2(160, 144)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-16, -48)

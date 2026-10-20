@@ -10,7 +10,7 @@ Personaje protagonista de *Diez Órbitas*. **El propietario aprobó Nico V2 como
 | Idle, 4 frames @6 FPS | `nico_idle_v2.pxo` + `frames/` | **Aprobado por el propietario** en Pixelorama |
 | Caminar, 8 frames @10 FPS | `nico_walk_v2.pxo` + `frames/` | **Aprobado por el propietario** en Pixelorama |
 
-Los GIF y hojas de contacto de `v2/previews/` permiten revisar las animaciones. **No se ha integrado V2 en Godot.**
+Los GIF y hojas de contacto de `v2/previews/` permiten revisar las animaciones. **V2 integrado y probado en [`../../animaciones/`](../../animaciones/README.md)**: galería y escenas individuales de idle/caminar.
 
 ## Histórico conservado — no usar para nueva producción
 
@@ -27,7 +27,7 @@ Los archivos antiguos se conservan sin sobrescribirlos para no perder fuentes ni
 - `idle/nico_idle_frames.tres` — SpriteFrames de Godot 4 (animación `idle`).
 - `walk/nico_walk_walk_frames.tres` — SpriteFrames de Godot 4 (animación `walk`).
 - Los `.tres` usan **rutas relativas**, así que deben viajar junto a sus PNG en la misma carpeta.
-- Estos recursos y `../../godot_test/` siguen mostrando el Nico anterior. Las animaciones V2 ya están aprobadas y su integración ha sido autorizada.
+- Estos recursos corresponden al Nico anterior y se conservan como histórico, no como proyecto ejecutable. `godot_test/` fue eliminado; el único proyecto vigente es `../../animaciones/` con Nico V2.
 
 ## Diseño
 - Identidad: pelo oscuro, chaqueta marrón con cuello de pelo claro, pantalón verde oliva, botas marrones, pistola futurista gris con célula turquesa.
