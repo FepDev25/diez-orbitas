@@ -65,6 +65,8 @@ Resumen de cómo se trabajó el arte y qué errores aparecieron.
 | Degradado de cielo con **franja rara** en el borde | `apply_gradient` con coordenadas degeneradas (`x1==x2`) | Pintar el cielo con **bandas** (`draw_rect`) + `apply_dithering` en las transiciones (más predecible) |
 | El PNG exportado tenía **fondo opaco** inesperado | Se creó el lienzo sin `fill_color:"transparent"` | `create_canvas{..., fill_color:"transparent"}` → PNG **RGBA** |
 | El `.tres` de Godot no cargaba | Usa **rutas relativas** a los PNG | Mantener `.tres` + sus PNG **juntos en la misma carpeta** |
+| **Banda/bloque negro opaco hacia el borde derecho del canvas** al dibujar un sprite con outline propio | **Bug del script del agente, NO de Pixelorama**: la pasada de outline mutaba la rejilla *in situ*; un píxel recién marcado como outline cuenta como "sólido" para el vecino derecho → **cascada** que rellena hasta el borde. Aparece siempre a la derecha (orden de escaneo) | **Colectar** los píxeles de outline sobre la rejilla original y aplicarlos **después** (collect-then-apply). Verificar siempre con un diff exacto PNG-vs-rejilla (p. ej. PIL) en vez de confiar solo en `get_canvas_snapshot` |
+| `close_canvas` cerró el canvas equivocado | Con `name` del objetivo cerró el **activo** | Antes de cerrar: `switch_canvas` al que se quiere cerrar, luego `close_canvas` sin `name`; verificar con `list_canvases` |
 
 ## 6. Límites observados
 

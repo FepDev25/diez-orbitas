@@ -1,0 +1,123 @@
+# Roadmap de personajes — Diez Órbitas
+
+> Inventario de diseño de personajes, criaturas, jefes y vehículos a partir de `History.md`.
+> Fuente narrativa: `History.md` (nombres provisionales, editables por el propietario).
+> Reglas visuales fijadas en Fase 0 (§3.5 de `AGENTS.md`): pixel art lateral, **outline 1px**, sombreado con **luz desde arriba-izquierda**, humano de referencia **32×48**, fuente `.pxo` + PNG exportado, revisión visual por iteración.
+
+---
+
+## 1. Estado actual
+
+| Personaje | Estado | Arte existente |
+|---|---|---|
+| **Nico Varela** (protagonista) | ✅ V2 DEFINITIVA Y ANIMACIONES APROBADAS | `art/nico/v2/`: estático 32×48, ambos zapatos hacia la derecha; idle 4f @6FPS y caminar 8f @10FPS aprobados en Pixelorama. Integración en Godot autorizada. El anterior V3.1 queda como histórico |
+| **Brakk Barrena** (enano, N1 Ferruna) | ✅ ESTÁTICO APROBADO | `art/brakk/`: estático 28×32 (casco bronce + lámpara teal, barba, chaleco, núcleo robado en mano alzada). Pendiente: animaciones (idle/hablando) |
+| **Perforadora blindada** (boss-vehículo N1) | ✅ ESTÁTICO APROBADO | `art/brakk/`: perforadora 96×64 (taladro helicoidal bronce, casco remachado, cúpula con lamp glow de Brakk, orugas, punto débil = núcleo teal trasero expuesto). Pendiente: frames de embestida/componente expuesto |
+| **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO APROBADO | `art/ferruna/`: guardia 32×40 (uniforme pizarra, hombrera, casco hierro + banda bronce, lanza vertical). Primer arquetipo de enemigo; variantes por paleta. Pendiente: animaciones (idle/walk/ataque) |
+| **Autómata de carga modificado** (enemigo N1) | ✅ ESTÁTICO APROBADO (V1) | `art/ferruna/automata_carga.pxo` + PNG y preview 12×: 24×32, bronce, núcleo teal encastrado, orugas y pinza reforzada abierta; vista derecha. Aprobado por el propietario. Sin animaciones todavía |
+| **Dorna** (capataz enana, N1) | ✅ ESTÁTICO APROBADO (V1) | `art/ferruna/dorna_static.pxo` + PNG y preview 12×: 28×32, casco de hierro con franja clara, trenza gris, chaqueta óxido y tablilla de inspección; vista derecha. Aprobado por el propietario. Sin animaciones todavía |
+
+Todo lo demás de esta lista **no tiene arte todavía**. Falta además: animación de **correr**, salto, ataque y esquiva de Nico.
+
+---
+
+## 2. Reglas de escala propuestas
+
+| Tipo de sprite | Tamaño propuesto | Nota |
+|---|---|---|
+| Humanoide estándar (Nico, hub, criminales) | 32×48 | ya validado |
+| Humanoide pequeño/corrido (enanos de Ferruna, niño brevíano) | 28×32 – 32×36 | silueta rechoncha, cabeza grande |
+| Enemigo básico / autómata | 24×32 – 32×40 | legible a 1×, paleta reducida |
+| Jefe humanoide | 40×56 – 48×64 | imponente sin romper escala |
+| Jefe vehículo/máquina (perforadora, exoesqueleto, coloso) | 64×64 – 96×64 | hitbox legible, componentes expuestos |
+| Nave (La Cuota 37) | ~48×32 | vista lateral para arcade + hangar |
+| Retrato de diálogo | 24×24 – 32×32 | busto con rasgos clave de la paleta del personaje |
+
+Los tamaños se ajustan al validar cada pieza en pantalla a 320×180.
+
+---
+
+## 3. FASE A — Primer vertical (Ferruna + hub + nave) — PRIORIDAD
+
+Necesario para el objetivo observable de AGENTS.md §5.
+
+| # | Personaje | Rol | Mundo | Prioridad | Notas de diseño |
+|---|---|---|---|---|---|
+| A1 | **Brakk Barrena** | Criminal N1 / jefe final | Ferruna | 🔴 Alta | Enano charlatán; silueta rechoncha 28×32. Versión a pie + dentro de la **perforadora blindada** (jefe 64×64+). 2 patrones: embestida + componente expuesto |
+| A2 | **Perforadora blindada de Brakk** | Boss-vehículo N1 | Ferruna | ✅ Estático listo | Hierro/bronce de Ferruna, taladro frontal, parte trasera expuesta (núcleo teal). Pendiente: frames de embestida |
+| A3 | **Guardia contratado** | Enemigo básico N1 | Ferruna | ✅ Estático listo | Humanoide mercenario 32×40; uniforme pizarra + hombrera, casco de hierro con banda bronce, lanza vertical. Primer arquetipo (variantes de paleta después) |
+| A4 | **Autómata de carga modificado** | Enemigo básico N1 | Ferruna | ✅ Estático listo | Estático V1 aprobado: 24×32, bronce + núcleo teal, orugas y pinza reforzada. Pendiente: animaciones |
+| A5 | **Dorna** | Secundaria N1 (capataz enana) | Ferruna | ✅ Estático listo | Estático V1 aprobado: 28×32, casco marcado, trenza gris, chaqueta óxido y tablilla de inspección. Pendiente: animaciones |
+| A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | 🔴 Alta | Carguero remendado ~48×32; piezas de colores distintos = rasgo de identidad |
+| A7 | **Mara Quill** | Hub — operadora de contratos | Hub | 🟡 Media | Humana organizada, 32×48; retrato 32×32 |
+| A8 | **Bixo** | Hub — mecánico anfibio | Hub | 🟡 Media | No humano: piel anfibia, 32×40; retrato con rasgos claros |
+| A9 | **Ena Sol** | Hub — analista | Hub | 🟠 Baja (vertical 1) | Humana tranquila 32×48; protagonista del arco de misterio más tarde |
+| A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | 🟠 Baja (vertical 1) | Solo aparición inicial cordial; 32×48 + retrato. **Diseño dual**: mismo cuerpo, el "detalle incorrecto" (ojos, gesto) marca a Veyr |
+| A11 | **Nico — animaciones de gameplay** | Protagonista | — | 🔴 Alta | Correr (8f), salto (3–4f), ataque (4–6f), esquiva/roll (6f), daño (2f) |
+
+## 4. FASE B — Niveles 2–4
+
+| # | Personaje | Rol | Mundo | Prioridad | Notas de diseño |
+|---|---|---|---|---|---|
+| B1 | **Talos el Falso Oráculo** | Criminal N2 / jefe | Helíade | 🟠 Baja | Humano vistoso en plataforma + **coloso mecánico** (jefe 64×80, articulaciones expuestas) |
+| B2 | **Hoplita autómata** | Enemigo N2 | Helíade | 🟠 Baja | Guardián de mármol/cobre 32×40; lanza mecánica |
+| B3 | **Nerea** | Secundaria N2 | Helíade | 🟠 Baja | Sacerdotisa, togas, 32×48 |
+| B4 | **Lady Véspera** | Criminal N3 / jefe | Nocturna | 🟠 Baja | Aristócrata nocturniana ágil 32×48; capa, desplazamiento rápido |
+| B5 | **Enemigo ágil nocturniano** | Enemigo N3 | Nocturna | 🟠 Baja | Variante rápida del arquetipo básico |
+| B6 | **Dr. Rhel** | Secundario N3 | Nocturna | 🟠 Baja | Médico nocturniano civil, no hostil |
+| B7 | **Ser Caldor** | Objetivo N4 (manipulado) / boss interrumpido | Cineria | 🟠 Baja | Veterano cansado, espada pesada, armadura de ceniza 40×56 |
+| B8 | **Mercenario acorazado** | Enemigo N4 | Cineria | 🟠 Baja | Enemigo lento de gran alcance |
+| B9 | **Mensajera de Caldor** | Secundaria N4 | Cineria | 🟠 Baja | Aparición breve |
+
+## 5. FASE C — Niveles 5–7
+
+| # | Personaje | Rol | Mundo | Notas de diseño |
+|---|---|---|---|---|
+| C1 | **Dra. Keira Vox** | Criminal N5 / jefe | Neotera | Exoesqueleto ligero con patrón de salto; 32×48 a pie + traje |
+| C2 | **Omi-4** | Secundario N5 | Neotera | Robot de mantenimiento servicial 24×32 |
+| C3 | **Dron de patrulla** | Enemigo N5 | Neotera | Vuelo, telegráfico |
+| C4 | **Miro el Contador** | Criminal N6 / jefe | Brevía | Brevíano: humano de vida corta; 32×40, robes de archivero + autómata custodio |
+| C5 | **Sela** | Secundaria N6 | Brevía | Anciana de 9 años: adulta pequeña, 28×36 |
+| C6 | **Lía Orsen** | Objetivo N7 (manipulado) | Dominio Áureo | Archivista de la resistencia; 32×48 |
+| C7 | **Mariscal Hadrik** | Jefe N7 | Dominio Áureo | Comandante con escudo móvil y ráfagas; 40×56, estética totalitaria sin símbolos reales |
+| C8 | **Guardia totalitaria** | Enemigo N7 | Dominio Áureo | Variante de paleta/_uniforme del arquetipo básico |
+| C9 | **Cámara de vigilancia** | Obstáculo N7 | Dominio Áureo | Enemigo-objeto con cono de alerta |
+
+## 6. FASE D — Niveles 8–10 (final)
+
+| # | Personaje | Rol | Mundo | Notas de diseño |
+|---|---|---|---|---|
+| D1 | **Vorrek** | Criminal N8 / jefe | Tierra Silente | Alienígena comerciante de guerra + **vehículo de carga blindado** |
+| D2 | **Ada** | Secundaria N8 | Tierra Silente | Encargada de refugio humano |
+| D3 | **Krann** | Criminal N9 / jefe | Última Brasa | **Robot recolector pesado** (2 piezas expuestas), operador dentro |
+| D4 | **Tera** | Secundaria N9 | Última Brasa | Técnica superviviente |
+| D5 | **Iril («El Archivista»)** | Secundario N10 | Mímesis | Custodio cambiaformas; diseño sereno, no amenazante |
+| D6 | **Veyr — forma verdadera** | Antagonista final N10 | Mímesis | Boss de 2 fases que **reutiliza sprites/retratos de Mara, Bixo y Ena** con alteración sutil; el reto es de dirección, no de producción |
+| D7 | **Rusk auténtico** | Rescate final N10 | — | Mismo diseño que A10 sin el "detalle incorrecto" |
+| D8 | Mercenarios de la Oficina / guardianes corrompidos | Enemigos N10 | Mímesis | Reutilizar arquetipos con paleta de Mímesis |
+
+## 7. Reutilización deliberada (ahorro de producción)
+
+- **Arquetipos de enemigo** (3–4): básico melee, rápido/ágil, a distancia/torreta, pesado lento. Cada mundo es una **variante de paleta + 1–2 piezas distintas** (yelmo, arma), no un sprite nuevo desde cero.
+- **Bosses**: vehículo/máquina (perforadora, coloso, recolector, carga blindada) y humanoide con patrón (Véspera, Caldor, Hadrik, Vox, Veyr). Máximo 2–3 patrones cada uno.
+- **Cambiaformas**: Veyr imita usando los retratos ya existentes del hub — no produce arte extra significativo.
+- **Retratos de diálogo** 32×32 como piezas independientes y baratas para todo secundario con texto.
+
+## 8. Orden de trabajo propuesto (sesiones de diseño)
+
+1. **Nico gameplay:** correr → salto → ataque → esquiva (A11).
+2. **Nave La Cuota 37** (A6) — pieza suelta, alta identidad, valida vehículos.
+3. **Brakk a pie + perforadora** (A1, A2) — primer boss, valida la fórmula jefe.
+4. **Guardia y autómata** (A3, A4) — valida los 2 arquetipos de enemigo base.
+5. **Dorna + retratos hub** (A5, A7–A10) — valida secundarios y retratos de diálogo.
+6. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.
+
+## 9. Flujo por personaje (el mismo de Fase 0)
+
+1. Definir paleta + silueta (spans por script) → `draw_pixels_fast`.
+2. `apply_outline` 1px → `capture_canvas_image{scale:12}` → revisión (vision-reviewer).
+3. 1–2 correcciones → **guardar `.pxo` en `art/<personaje>/`** + exportar PNG.
+4. Si tiene animación: frames + `set_fps` → `export_godot_spriteframes`.
+5. Probar en Godot (importar + `AnimatedSprite2D`) cuando toque integración.
+
+**Criterio de confirmado:** sprite legible a 1× en 320×180, silueta reconocible, `.pxo` + PNG guardados, y aprobación visual del propietario.
