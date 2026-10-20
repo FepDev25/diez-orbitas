@@ -129,6 +129,55 @@ func muzzle(index: int) -> void:
 	box(30, 21, 1, 1, "36bfb0")
 
 
+func dodging(index: int) -> void:
+	if index == 5:
+		dst = base.duplicate()
+		return
+	var down: int = [2, 7, 13, 13, 6][index]
+	var lean: int = [1, 2, 4, 4, 2][index]
+	var compress: float = [1.0, 0.75, 0.55, 0.55, 0.85][index]
+	var hip_y = roundi(16 + down + 16 * compress)
+	var far = [
+		[20, 39, 21, 43, 46], [18, 40, 19, 43, 46],
+		[8, 42, 5, 43, 46], [10, 42, 7, 43, 46], [20, 40, 21, 43, 46],
+	]
+	var near = [
+		[12, 39, 10, 43, 46], [11, 40, 9, 43, 46],
+		[22, 40, 22, 43, 46], [23, 40, 24, 43, 46], [11, 40, 10, 43, 46],
+	]
+	helper.leg(dst, Vector2i(18, hip_y), far[index], false)
+	helper.leg(dst, Vector2i(13, hip_y), near[index], true)
+	hips(hip_y - 1)
+	for y in range(33):
+		for x in range(32):
+			if y == 32 and not (x <= 9 or (x >= 19 and x <= 21)):
+				continue
+			if x >= 21 and y >= 19 and y <= 29:
+				continue
+			var color = base.get_pixel(x, y)
+			if color.a == 0:
+				continue
+			var dx = lean if y <= 15 else roundi(float(31 - y) * lean / 16.0)
+			var yy = y + down if y <= 15 else roundi(16 + down + (y - 16) * compress)
+			put(x + dx, yy, color)
+	var recoil = -1 if index == 0 or index == 3 else -2
+	var lift = roundi(16 + down + 4 * compress) - 20
+	var shoulder = Vector2i(20 + roundi(10.0 * lean / 16.0), roundi(16 + down + 5 * compress))
+	var elbow = Vector2i(22, hip_y - 2)
+	stroke(shoulder, elbow, 3, "925635")
+	stroke(shoulder - Vector2i.ONE, elbow - Vector2i.ONE, 1, "bc7c46")
+	stroke(elbow, Vector2i(25 + recoil, 23 + lift), 3, "603d2d")
+	weapon(recoil, lift)
+
+
+func restore_dodge_head(index: int) -> void:
+	var down: int = [2, 7, 13, 13, 6][index]
+	var lean: int = [1, 2, 4, 4, 2][index]
+	for y in range(16):
+		for x in range(25):
+			put(x + lean, y + down, base.get_pixel(x, y))
+
+
 func run(api, image: Image, project, params: Dictionary):
 	base = Image.load_from_file(params.get("source_path", ROOT + "nico_static_v2.png"))
 	var script = GDScript.new()
@@ -150,9 +199,15 @@ func run(api, image: Image, project, params: Dictionary):
 			jumping(index)
 		"attack":
 			shooting(index)
+		"dodge":
+			dodging(index)
 		_:
 			return {"error": "Modo no definido"}
+	if params.get("mode", "run") == "dodge" and index == 5:
+		return dst
 	helper.outline(dst)
+	if params.get("mode", "run") == "dodge":
+		restore_dodge_head(index)
 	if params.get("mode", "run") == "attack":
 		# El redibujo del contorno del brazo no debe retocar la cara aprobada.
 		for y in range(19):

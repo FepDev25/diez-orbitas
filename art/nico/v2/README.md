@@ -12,6 +12,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 | Correr | `gameplay/nico_run_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 | Salto | `gameplay/nico_jump_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 | Disparo | `gameplay/nico_attack_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
+| Esquiva baja | `gameplay/nico_dodge_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 
 - Todos los frames son **32×48 RGBA**, sin fondo opaco ni suavizado.
 - Idle: **4 frames @6 FPS**, ciclo de respiración `[reposo, inhalación, elevación, inhalación]`; pies y cintura fijos, cabeza estable. Tres poses distintas, con una pose de transición repetida para cerrar el ciclo.
