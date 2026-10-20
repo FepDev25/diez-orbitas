@@ -1,6 +1,6 @@
 # Nico V2 — animaciones de gameplay en revisión
 
-**Correr, salto, disparo y daño aprobados visualmente por el propietario. Esquiva baja pendiente de rediseño y validación.** Solo Pixelorama por ahora: no exportar este lote al proyecto `animaciones/` durante el ajuste. El estático, idle y caminar aprobados se mantienen intactos.
+**Correr, salto, disparo y daño aprobados visualmente por el propietario. Esquiva baja rediseñada, pendiente de nueva validación.** Solo Pixelorama por ahora: no exportar este lote al proyecto `animaciones/` durante el ajuste. El estático, idle y caminar aprobados se mantienen intactos.
 
 | Archivo editable | Animación | Frames / FPS | Uso futuro |
 |---|---|---|---|
@@ -14,7 +14,7 @@
 - Correr usa zancada mayor, rodillas flexionadas, mano libre oscilante, inclinación leve y dos fases sin apoyo: no es simplemente caminar más rápido.
 - Salto separa anticipación, piernas recogidas en ascenso, extensión en caída y flexión al aterrizar. **No incluye el desplazamiento vertical del mundo:** la futura física moverá el personaje y seleccionará cada fase; el bucle de Pixelorama solo sirve para revisarlas.
 - Disparo mantiene pies, cuerpo y cabeza estables; mueve brazo/pistola y aplica retroceso. El primer y último frame coinciden con el estático aprobado. **Dos capas editables:** cuerpo y destello; el destello compacto solo aparece en el tercer frame. No hay proyectil, daño ni cadencia implementados. El bucle de preview no implica disparo automático.
-- Esquiva propuesta como **evasión baja hacia delante**, no voltereta: baja el centro de gravedad, recoge el torso, estira una pierna atrás y conserva el arma al frente. La cabeza mantiene sus proporciones; el torso se pliega. Termina exactamente en el estático aprobado. No incluye desplazamiento de mundo, invulnerabilidad ni cambio de colisión; esas reglas quedan para gameplay tras validar el arte.
+- Esquiva revisada como **agachado compacto con flexión natural de ambas rodillas**, no voltereta ni pierna recta estirada atrás: cadera baja, muslos hacia las rodillas adelantadas y pantorrillas recogidas hacia los tobillos. Rótulas, pliegues y superposición de los muslos separan visualmente los tramos de cada pierna. **Las botas permanecen idénticas al estático en los seis frames**, sin deslizarse. Cabeza, torso superior y arma no cambian respecto a la primera propuesta. Termina exactamente en el estático aprobado. No incluye desplazamiento de mundo, invulnerabilidad ni cambio de colisión; esas reglas quedan para gameplay tras validar el arte.
 - Daño inclina cabeza/torso hacia atrás y cierra el ojo brevemente; cintura y pies permanecen fijos. El segundo frame recupera exactamente el estático. No incluye sangre, parpadeo de invulnerabilidad, pérdida de salud ni retroceso físico.
 - La posición del lienzo es fija, pero los pies se levantan cuando corresponde; la suela de contacto permanece en `y=46` y el outline en `y=47`.
 - FPS provisionales de revisión, no reglas de movimiento o combate. No hay todavía control de personaje ni hitboxes.
@@ -25,7 +25,9 @@ Fuentes `.pxo` junto a este README; frames y spritesheets en `frames/`; GIF y ho
 
 Abrir el `.pxo` correspondiente y pulsar reproducir. El tag identifica la animación. Avance completo y bucle comprobados con el temporizador nativo de Pixelorama; las hojas de contacto permiten inspeccionar todos los frames.
 
-**Las cinco animaciones quedan abiertas en pestañas separadas de Pixelorama.** Correr es un ciclo; salto son estados y las otras tres son acciones de una ejecución. Los bucles de revisión no fijan el comportamiento futuro en Godot. Correr, salto, disparo y daño ya están aprobados; falta validar el rediseño de piernas de la esquiva.
+**Las cinco animaciones quedan abiertas en pestañas separadas de Pixelorama.** Correr es un ciclo; salto son estados y las otras tres son acciones de una ejecución. Los bucles de revisión no fijan el comportamiento futuro en Godot. Correr, salto, disparo y daño ya están aprobados; falta validar el nuevo agachado de la esquiva.
+
+En la corrección de esquiva se sustituyó el raster de piernas descendente por tramos bidireccionales: permite rodillas más altas que la cadera en la fase profunda. La pierna cercana pasa por delante del bajo de la chaqueta, manteniendo la unión del muslo bajo el cinturón; una pasada de contorno mantiene el estilo de 1px. Verificados los seis frames contra la versión anterior: los cambios quedan en la zona inferior desde `y=33`, con el último frame intacto. Las otras cuatro animaciones aprobadas y todo `animaciones/` permanecen sin modificaciones.
 
 ## Repetibilidad
 

@@ -39,6 +39,10 @@ def verify(mode):
         assert frames[5].tobytes() == BASE.tobytes()
         assert all(f.getbbox()[3] == 48 for f in frames)
         assert frames[2].getbbox()[1] >= 12 and frames[3].getbbox()[1] >= 12
+        assert all(f.crop((0, 42, 32, 48)).tobytes() == BASE.crop((0, 42, 32, 48)).tobytes() for f in frames)
+        # Rótula iluminada y pliegue interior, no una barra recta de pantalón.
+        assert frames[2].getpixel((20, 36)) == (141, 151, 88, 255)
+        assert frames[2].getpixel((17, 37)) == (62, 70, 48, 255)
     elif mode == "hurt":
         assert frames[1].tobytes() == BASE.tobytes()
         assert frames[0].tobytes() != BASE.tobytes()

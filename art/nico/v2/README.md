@@ -29,7 +29,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 - Comprobaciones de tamaño, alfa binario, paleta original, correspondencia exacta frame/spritesheet, pies inmóviles en idle y suelo estable en caminar.
 - **Aprobación artística del propietario recibida** para el estático y ambas animaciones; autorizada la integración en Godot.
 - **Integración en Godot completada:** `../../../animaciones/`, con galería y escenas individuales de idle/caminar. Reproducción, bucles, pausa y escala comprobados en Godot 4.7.2 mediante pruebas headless, captura visual y entradas simuladas, sin errores de ejecución.
-- **Correr, salto, disparo y daño aprobados visualmente en Pixelorama.** La esquiva baja necesita rediseñar las piernas y volver a validarse. Ninguna de estas cinco animaciones está integrada todavía en Godot; ver [`gameplay/`](gameplay/README.md).
+- **Correr, salto, disparo y daño aprobados visualmente en Pixelorama.** Esquiva baja rediseñada con rodillas adelantadas, pantorrillas recogidas y pies fijos; pendiente de nueva validación. Ninguna de estas cinco animaciones está integrada todavía en Godot; ver [`gameplay/`](gameplay/README.md).
 
 ## Revisión
 

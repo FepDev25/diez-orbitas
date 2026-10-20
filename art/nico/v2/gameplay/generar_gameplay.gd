@@ -129,6 +129,39 @@ func muzzle(index: int) -> void:
 	box(30, 21, 1, 1, "36bfb0")
 
 
+func crouch_leg(hip: Vector2i, knee: Vector2i, ankle: Vector2i, near: bool) -> void:
+	# En un agachado profundo la rodilla puede estar más ALTA que la cadera.
+	# No usar helper.leg: su raster descendente omite ese tramo del muslo.
+	var target = dst
+	dst = Image.create(32, 48, false, Image.FORMAT_RGBA8)
+	dst.fill(Color.TRANSPARENT)
+	var main = "606b40" if near else "3e4630"
+	var light = "8d9758" if near else "606b40"
+	stroke(knee, ankle, 4, main)
+	stroke(knee + Vector2i(-1, 0), ankle + Vector2i(-1, 0), 1, light)
+	stroke(hip, knee, 5, main)
+	stroke(hip + Vector2i(-1, -1), knee + Vector2i(-1, -1), 1, light)
+	box(knee.x + 1, knee.y, 1, 2, light)
+	box(knee.x - 2, knee.y + 1, 2, 1, "3e4630" if near else "241e1c")
+	box(knee.x - 3, knee.y + 2, 1, 1, "3e4630" if near else "241e1c")
+	var leg_image = dst
+	dst = target
+	for y in range(48):
+		for x in range(32):
+			var color = leg_image.get_pixel(x, y)
+			if color.a == 0:
+				continue
+			# La rodilla cercana pasa por delante del bajo de la chaqueta,
+			# pero la raíz del muslo permanece debajo del cinturón.
+			if y >= ankle.y - 1 and (x < ankle.x - 2 or x > ankle.x + 2):
+				continue
+			if near and y < mini(hip.y, knee.y - 2):
+				continue
+			if near and x < hip.x + 2 and y < hip.y + 1:
+				continue
+			put(x, y, color)
+
+
 func dodging(index: int) -> void:
 	if index == 5:
 		dst = base.duplicate()
@@ -137,16 +170,9 @@ func dodging(index: int) -> void:
 	var lean: int = [1, 2, 4, 4, 2][index]
 	var compress: float = [1.0, 0.75, 0.55, 0.55, 0.85][index]
 	var hip_y = roundi(16 + down + 16 * compress)
-	var far = [
-		[20, 39, 21, 43, 46], [18, 40, 19, 43, 46],
-		[8, 42, 5, 43, 46], [10, 42, 7, 43, 46], [20, 40, 21, 43, 46],
-	]
-	var near = [
-		[12, 39, 10, 43, 46], [11, 40, 9, 43, 46],
-		[22, 40, 22, 43, 46], [23, 40, 24, 43, 46], [11, 40, 10, 43, 46],
-	]
-	helper.leg(dst, Vector2i(18, hip_y), far[index], false)
-	helper.leg(dst, Vector2i(13, hip_y), near[index], true)
+	var far_knees = [Vector2i(23, 38), Vector2i(24, 37), Vector2i(25, 36), Vector2i(26, 36), Vector2i(24, 38)]
+	var near_knees = [Vector2i(16, 38), Vector2i(18, 37), Vector2i(19, 36), Vector2i(20, 36), Vector2i(17, 38)]
+	crouch_leg(Vector2i(18, hip_y), far_knees[index], Vector2i(22, 42), false)
 	hips(hip_y - 1)
 	for y in range(33):
 		for x in range(32):
@@ -160,6 +186,7 @@ func dodging(index: int) -> void:
 			var dx = lean if y <= 15 else roundi(float(31 - y) * lean / 16.0)
 			var yy = y + down if y <= 15 else roundi(16 + down + (y - 16) * compress)
 			put(x + dx, yy, color)
+	crouch_leg(Vector2i(13, hip_y), near_knees[index], Vector2i(11, 42), true)
 	var recoil = -1 if index == 0 or index == 3 else -2
 	var lift = roundi(16 + down + 4 * compress) - 20
 	var shoulder = Vector2i(20 + roundi(10.0 * lean / 16.0), roundi(16 + down + 5 * compress))
@@ -168,6 +195,11 @@ func dodging(index: int) -> void:
 	stroke(shoulder - Vector2i.ONE, elbow - Vector2i.ONE, 1, "bc7c46")
 	stroke(elbow, Vector2i(25 + recoil, 23 + lift), 3, "603d2d")
 	weapon(recoil, lift)
+	# Apoyos estables: el agachado se hace con las articulaciones, no estirando
+	# una pierna recta atrás ni deslizando los pies por el suelo.
+	for y in range(42, 48):
+		for x in range(32):
+			dst.set_pixel(x, y, base.get_pixel(x, y))
 
 
 func restore_dodge_head(index: int) -> void:
