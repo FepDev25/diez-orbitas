@@ -20,7 +20,8 @@ Esta pieza define la apariencia compartida del director. **No diseña la forma v
 ### Diferencia deliberadamente mínima
 
 - **Rusk auténtico:** ligera elevación de la comisura, gesto algo más cordial.
-- **Veyr imitando a Rusk:** sonrisa más contenida y horizontal. Solo cambian **dos píxeles**, `(21,12)` y `(21,13)`, en coordenadas de lienzo desde cero.
+- **Veyr imitando a Rusk:** sonrisa más contenida y horizontal, con **ceja ligeramente fruncida e inclinada hacia el ojo**, ajustada por petición del propietario sin exagerar el gesto malicioso.
+- Cambian **cinco píxeles** respecto al auténtico: ceja en `(17,7)`, `(18,7)` y `(18,8)`; sonrisa en `(21,12)` y `(21,13)`, en coordenadas de lienzo desde cero. El cambio inicial solo afectaba a la sonrisa; la ceja es la revisión actual.
 - Silueta, alfa, cuerpo, traje y pose **idénticos píxel a píxel**.
 - La expresión de Veyr está en una **capa separada** sobre una copia exacta de Rusk. Ocultarla devuelve el rostro base.
 
@@ -38,6 +39,6 @@ Esta diferencia es una **prueba artística de expresión**, no un rasgo biológi
 
 ## Revisión realizada
 
-Capturas ampliadas y vista nativa revisadas. Se ajustó el tono de la sonrisa base para evitar que pareciera un bigote gris. Verificados: tamaños, alfa binario, fuentes editables, previews nearest exactos a 12×, separación y orientación de los zapatos; el diff entre variantes confirma únicamente los dos píxeles previstos de expresión.
+Capturas ampliadas y comparativa revisadas. Se ajustó el tono de la sonrisa base para evitar que pareciera un bigote gris y, después, se inclinó levemente la ceja de Veyr a petición del propietario. Verificados: tamaños, alfa binario, fuentes editables, previews nearest exactos a 12×, separación y orientación de los zapatos; el diff confirma únicamente los cinco píxeles previstos de expresión. El PNG del Rusk auténtico permanece idéntico al del commit anterior.
 
 Siguiente paso: aprobación o ajustes del propietario. Retratos y animaciones pendientes; su futura validación en Godot se añadirá al proyecto único `animaciones/`.
