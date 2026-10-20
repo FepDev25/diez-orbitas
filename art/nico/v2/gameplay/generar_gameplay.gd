@@ -68,6 +68,21 @@ func running(index: int) -> void:
 	upper(bob, 1, [-1, -2, -1, 0, 1, 2, 1, 0][index])
 
 
+func jumping(index: int) -> void:
+	# Son poses de estado, no una trayectoria de salto pintada en el spritesheet.
+	var bob: int = [2, -1, 0, 3][index]
+	var far = [
+		[20, 39, 21, 43, 46], [20, 34, 16, 38, 41],
+		[15, 38, 12, 42, 45], [22, 40, 23, 43, 46],
+	]
+	var near = [
+		[12, 39, 10, 43, 46], [19, 35, 20, 39, 42],
+		[20, 38, 22, 41, 44], [10, 40, 9, 43, 46],
+	]
+	legs(bob, far[index], near[index])
+	upper(bob, 0, [0, -1, 1, 0][index])
+
+
 func run(api, image: Image, project, params: Dictionary):
 	base = Image.load_from_file(params.get("source_path", ROOT + "nico_static_v2.png"))
 	var script = GDScript.new()
@@ -82,6 +97,8 @@ func run(api, image: Image, project, params: Dictionary):
 	match params.get("mode", "run"):
 		"run":
 			running(index)
+		"jump":
+			jumping(index)
 		_:
 			return {"error": "Modo no definido"}
 	helper.outline(dst)

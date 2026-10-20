@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent
 BASE = Image.open(ROOT.parent / "nico_static_v2.png").convert("RGBA")
 PALETTE = set(BASE.get_flattened_data())
-MODES = {"run": (8, 14)}
+MODES = {"run": (8, 14), "jump": (4, 8)}
 
 
 def verify(mode):
@@ -29,6 +29,8 @@ def verify(mode):
     if mode == "run":
         assert frames[3].getbbox()[3] < 48 and frames[7].getbbox()[3] < 48
         assert all(frames[i].getbbox()[3] == 48 for i in [0, 1, 2, 4, 5, 6])
+    elif mode == "jump":
+        assert [f.getbbox()[3] for f in frames] == [48, 44, 47, 48]
 
     previews = []
     contact = Image.new("RGB", (512, ((count + 3) // 4) * 212), "#485156")
@@ -40,7 +42,10 @@ def verify(mode):
         scaled = frame.resize((128, 192), Image.Resampling.NEAREST)
         x, y = (i % 4) * 128, (i // 4) * 212
         contact.paste(scaled, (x, y), scaled)
-        draw.text((x + 4, y + 194), f"{mode} {i + 1}", fill="#f1dfb1")
+        label = f"{mode} {i + 1}"
+        if mode == "jump":
+            label = ["Impulso", "Ascenso", "Caida", "Aterrizaje"][i]
+        draw.text((x + 4, y + 194), label, fill="#f1dfb1")
     contact.save(ROOT / "previews" / f"{stem}_contacto.png")
     duration = round(100 / fps) * 10  # GIF tiene resolución de centésimas.
     previews[0].save(ROOT / "previews" / f"{stem}.gif", save_all=True,

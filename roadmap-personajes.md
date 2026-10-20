@@ -22,7 +22,7 @@
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ ESTÁTICOS DUALES APROBADOS (V1) | `art/rusk/`: `rusk_static.pxo` y `veyr_rusk_static.pxo` + PNG, previews y comparativa. Ambos 32×48, traje azul, pelo canoso y gesto de ofrecimiento. Misma silueta/cuerpo; Veyr tiene sonrisa contenida y ceja ligeramente fruncida (5 píxeles faciales distintos). Ambas variantes aprobadas por el propietario; diseño estático cerrado. Forma verdadera no diseñada. Sin animaciones, retratos ni integración en Godot |
 
-Todo lo demás de esta lista **no tiene arte todavía**. Nico: **correr en revisión en Pixelorama**; salto, ataque, esquiva y daño todavía pendientes. Las nuevas animaciones no se incorporan a Godot hasta su aprobación.
+Todo lo demás de esta lista **no tiene arte todavía**. Nico: **correr y salto en revisión en Pixelorama**; ataque, esquiva y daño todavía pendientes. Las nuevas animaciones no se incorporan a Godot hasta su aprobación.
 
 ---
 
@@ -58,7 +58,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Estático listo | Estático V1 aprobado: 32×40, cabeza anfibia, piel salvia, ojo ámbar, mono ocre remendado y llave de taller. Pendiente: retrato y animaciones |
 | A9 | **Ena Sol** | Hub — analista | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor de señales. Pendiente: retrato y animaciones |
 | A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | ✅ Estáticos listos | Estáticos V1 aprobados: mismo traje y cuerpo; Veyr con sonrisa contenida y ceja levemente fruncida, en capa separada (5 píxeles distintos). Diseño cerrado. Pendiente: retratos y animaciones |
-| A11 | **Nico — animaciones de gameplay** | Protagonista | — | 🔴 Alta | Correr 8f @14FPS en revisión en Pixelorama (`art/nico/v2/gameplay/`). Pendientes: salto (3–4f), ataque (4–6f), esquiva (6f), daño (2f). No integrar antes de aprobación |
+| A11 | **Nico — animaciones de gameplay** | Protagonista | — | 🔴 Alta | En revisión en Pixelorama (`art/nico/v2/gameplay/`): correr 8f @14FPS, salto 4f @8FPS. Pendientes: ataque (4–6f), esquiva (6f), daño (2f). No integrar antes de aprobación |
 
 ## 4. FASE B — Niveles 2–4
 

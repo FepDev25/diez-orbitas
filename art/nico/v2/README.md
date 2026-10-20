@@ -10,6 +10,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 | Idle | `nico_idle_v2.pxo` | `frames/nico_idle_v2_0000..0003.png`, spritesheet 128×48 | **Aprobado por el propietario** |
 | Caminar | `nico_walk_v2.pxo` | `frames/nico_walk_v2_0000..0007.png`, spritesheet 256×48 | **Aprobado por el propietario** |
 | Correr | `gameplay/nico_run_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
+| Salto | `gameplay/nico_jump_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **En revisión en Pixelorama, sin integración Godot** |
 
 - Todos los frames son **32×48 RGBA**, sin fondo opaco ni suavizado.
 - Idle: **4 frames @6 FPS**, ciclo de respiración `[reposo, inhalación, elevación, inhalación]`; pies y cintura fijos, cabeza estable. Tres poses distintas, con una pose de transición repetida para cerrar el ciclo.
