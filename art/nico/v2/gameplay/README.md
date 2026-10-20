@@ -1,6 +1,6 @@
 # Nico V2 — animaciones de gameplay en revisión
 
-**Pendientes de aprobación visual del propietario. Solo Pixelorama: no exportar al proyecto `animaciones/` hasta validar.** El estático, idle y caminar aprobados se mantienen intactos.
+**Correr, salto, disparo y daño aprobados visualmente por el propietario. Esquiva baja pendiente de rediseño y validación.** Solo Pixelorama por ahora: no exportar este lote al proyecto `animaciones/` durante el ajuste. El estático, idle y caminar aprobados se mantienen intactos.
 
 | Archivo editable | Animación | Frames / FPS | Uso futuro |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Fuentes `.pxo` junto a este README; frames y spritesheets en `frames/`; GIF y ho
 
 Abrir el `.pxo` correspondiente y pulsar reproducir. El tag identifica la animación. Avance completo y bucle comprobados con el temporizador nativo de Pixelorama; las hojas de contacto permiten inspeccionar todos los frames.
 
-**Las cinco propuestas quedan abiertas en pestañas separadas de Pixelorama.** Correr es un ciclo; salto son estados y las otras tres son acciones de una ejecución. Los bucles de revisión no fijan el comportamiento futuro en Godot. Primero debe aprobarlas el propietario.
+**Las cinco animaciones quedan abiertas en pestañas separadas de Pixelorama.** Correr es un ciclo; salto son estados y las otras tres son acciones de una ejecución. Los bucles de revisión no fijan el comportamiento futuro en Godot. Correr, salto, disparo y daño ya están aprobados; falta validar el rediseño de piernas de la esquiva.
 
 ## Repetibilidad
 

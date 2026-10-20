@@ -22,7 +22,7 @@
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ ESTÁTICOS DUALES APROBADOS (V1) | `art/rusk/`: `rusk_static.pxo` y `veyr_rusk_static.pxo` + PNG, previews y comparativa. Ambos 32×48, traje azul, pelo canoso y gesto de ofrecimiento. Misma silueta/cuerpo; Veyr tiene sonrisa contenida y ceja ligeramente fruncida (5 píxeles faciales distintos). Ambas variantes aprobadas por el propietario; diseño estático cerrado. Forma verdadera no diseñada. Sin animaciones, retratos ni integración en Godot |
 
-Todo lo demás de esta lista **no tiene arte todavía**. Nico: **correr, salto, disparo, esquiva baja y daño creados y en revisión en Pixelorama**. Las nuevas animaciones no se incorporan a Godot hasta su aprobación. La derrota sigue sin definir; no forma parte de este lote.
+Todo lo demás de esta lista **no tiene arte todavía**. Nico: **correr, salto, disparo y daño aprobados en Pixelorama**; esquiva baja pendiente de rediseño de piernas y nueva validación. Las cinco siguen sin integración en Godot. La derrota sigue sin definir; no forma parte de este lote.
 
 ---
 
@@ -58,7 +58,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Estático listo | Estático V1 aprobado: 32×40, cabeza anfibia, piel salvia, ojo ámbar, mono ocre remendado y llave de taller. Pendiente: retrato y animaciones |
 | A9 | **Ena Sol** | Hub — analista | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor de señales. Pendiente: retrato y animaciones |
 | A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | ✅ Estáticos listos | Estáticos V1 aprobados: mismo traje y cuerpo; Veyr con sonrisa contenida y ceja levemente fruncida, en capa separada (5 píxeles distintos). Diseño cerrado. Pendiente: retratos y animaciones |
-| A11 | **Nico — animaciones de gameplay** | Protagonista | — | 👁️ Revisión de cinco animaciones | En Pixelorama (`art/nico/v2/gameplay/`): correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS, esquiva baja 6f @12FPS, daño 2f @10FPS. Pendientes de aprobación visual. No integrar en Godot antes de validar |
+| A11 | **Nico — animaciones de gameplay** | Protagonista | — | 👁️ Rediseño de esquiva | Aprobados en Pixelorama (`art/nico/v2/gameplay/`): correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS y daño 2f @10FPS. Esquiva baja 6f @12FPS pendiente de rediseño de rodillas y validación. Todas sin integración en Godot |
 
 ## 4. FASE B — Niveles 2–4
 
