@@ -1,0 +1,163 @@
+[gd_resource type="SpriteFrames" load_steps=37 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_idle_spritesheet.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_walk_spritesheet.png" id="2_walk"]
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_anticipation_spritesheet.png" id="3_anticipation"]
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_attack_spritesheet.png" id="4_attack"]
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_recovery_spritesheet.png" id="5_recovery"]
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_hurt_spritesheet.png" id="6_hurt"]
+[ext_resource type="Texture2D" path="res://assets/guardia/guardia_defeat_spritesheet.png" id="7_defeat"]
+
+[sub_resource type="AtlasTexture" id="Idle0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Idle1"]
+atlas = ExtResource("1_idle")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Idle2"]
+atlas = ExtResource("1_idle")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Idle3"]
+atlas = ExtResource("1_idle")
+region = Rect2(240, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk0"]
+atlas = ExtResource("2_walk")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk1"]
+atlas = ExtResource("2_walk")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk2"]
+atlas = ExtResource("2_walk")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk3"]
+atlas = ExtResource("2_walk")
+region = Rect2(240, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk4"]
+atlas = ExtResource("2_walk")
+region = Rect2(320, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk5"]
+atlas = ExtResource("2_walk")
+region = Rect2(400, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk6"]
+atlas = ExtResource("2_walk")
+region = Rect2(480, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Walk7"]
+atlas = ExtResource("2_walk")
+region = Rect2(560, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Anticipation0"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Anticipation1"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Anticipation2"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Attack0"]
+atlas = ExtResource("4_attack")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Attack1"]
+atlas = ExtResource("4_attack")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Attack2"]
+atlas = ExtResource("4_attack")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Attack3"]
+atlas = ExtResource("4_attack")
+region = Rect2(240, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Recovery0"]
+atlas = ExtResource("5_recovery")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Recovery1"]
+atlas = ExtResource("5_recovery")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Recovery2"]
+atlas = ExtResource("5_recovery")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Hurt0"]
+atlas = ExtResource("6_hurt")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Hurt1"]
+atlas = ExtResource("6_hurt")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat0"]
+atlas = ExtResource("7_defeat")
+region = Rect2(0, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat1"]
+atlas = ExtResource("7_defeat")
+region = Rect2(80, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat2"]
+atlas = ExtResource("7_defeat")
+region = Rect2(160, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat3"]
+atlas = ExtResource("7_defeat")
+region = Rect2(240, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat4"]
+atlas = ExtResource("7_defeat")
+region = Rect2(320, 0, 80, 48)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Walk0")}, {"duration": 1.0, "texture": SubResource("Walk1")}, {"duration": 1.0, "texture": SubResource("Walk2")}, {"duration": 1.0, "texture": SubResource("Walk3")}, {"duration": 1.0, "texture": SubResource("Walk4")}, {"duration": 1.0, "texture": SubResource("Walk5")}, {"duration": 1.0, "texture": SubResource("Walk6")}, {"duration": 1.0, "texture": SubResource("Walk7")}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Anticipation0")}, {"duration": 1.0, "texture": SubResource("Anticipation1")}, {"duration": 1.0, "texture": SubResource("Anticipation2")}],
+"loop": 0,
+"name": &"anticipation",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Attack0")}, {"duration": 1.0, "texture": SubResource("Attack1")}, {"duration": 1.0, "texture": SubResource("Attack2")}, {"duration": 1.0, "texture": SubResource("Attack3")}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Recovery0")}, {"duration": 1.0, "texture": SubResource("Recovery1")}, {"duration": 1.0, "texture": SubResource("Recovery2")}],
+"loop": 0,
+"name": &"recovery",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Hurt0")}, {"duration": 1.0, "texture": SubResource("Hurt1")}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Defeat0")}, {"duration": 1.0, "texture": SubResource("Defeat1")}, {"duration": 1.0, "texture": SubResource("Defeat2")}, {"duration": 1.0, "texture": SubResource("Defeat3")}, {"duration": 1.0, "texture": SubResource("Defeat4")}],
+"loop": 0,
+"name": &"defeat",
+"speed": 8.0
+}]

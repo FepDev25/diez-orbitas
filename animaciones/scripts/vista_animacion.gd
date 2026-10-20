@@ -1,7 +1,8 @@
 extends "res://scripts/visor.gd"
 
 @export var titulo: String = "Nico V2"
-@onready var sprite: AnimatedSprite2D = $Nico
+@export var sprite_path: NodePath = ^"Nico"
+@onready var sprite: AnimatedSprite2D = get_node(sprite_path)
 var preview_paused: bool = false
 var repeat_delay: float = -1.0
 

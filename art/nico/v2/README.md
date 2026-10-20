@@ -28,7 +28,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 - Reproducción activada en la línea de tiempo real de Pixelorama a 6/10 FPS. Avance y bucle comprobados mediante su temporizador: idle `0,1,2,3,0`, caminar `0,1,2,3`.
 - Comprobaciones de tamaño, alfa binario, paleta original, correspondencia exacta frame/spritesheet, pies inmóviles en idle y suelo estable en caminar.
 - **Aprobación artística del propietario recibida** para el estático y ambas animaciones; autorizada la integración en Godot.
-- **Las siete animaciones aprobadas e integradas en Godot:** `../../../animaciones/`, con galería de cuatro páginas y escenas individuales. Reproducción, bucles/acciones, pausa, repetición, navegación y escala comprobados en Godot 4.7.2 mediante pruebas headless, capturas visuales y entradas simuladas, sin errores de ejecución.
+- **Las siete animaciones aprobadas e integradas en Godot:** `../../../animaciones/`, con cuatro páginas dedicadas a Nico en la galería compartida y escenas individuales. Reproducción, bucles/acciones, pausa, repetición, navegación y escala comprobados en Godot 4.7.2 mediante pruebas headless, capturas visuales y entradas simuladas, sin errores de ejecución.
 - **Esquiva final validada**, incluida la corrección de altura/volumen de las rodillas en frames 3 y 4. Los cinco spritesheets de [`gameplay/`](gameplay/README.md) se copiaron a Godot sin alterar los píxeles aprobados.
 
 ## Revisión

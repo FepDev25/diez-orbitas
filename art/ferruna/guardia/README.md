@@ -1,8 +1,8 @@
 # Guardia contratado de Ferruna — paquete de animaciones V1
 
-**Siete propuestas producidas y verificadas técnicamente en Pixelorama, pendientes de aprobación visual del propietario. No integradas en Godot.** El estático aprobado [`../guardia.pxo`](../guardia.pxo) y su PNG permanecen intactos.
+**Las siete animaciones V1 están aprobadas visualmente por el propietario e integradas/probadas en Godot 4.7.2.** El estático aprobado [`../guardia.pxo`](../guardia.pxo), los `.pxo` y los PNG artísticos permanecen intactos.
 
-## Proyectos de revisión
+## Proyectos aprobados
 
 | Fuente editable | Animación / tag | Frames | FPS | Uso futuro |
 |---|---|---:|---:|---|
@@ -12,7 +12,7 @@
 | `guardia_attack.pxo` | `attack` — estocada | 4 | 12 | Avance corto del cuerpo y extensión de la lanza |
 | `guardia_recovery.pxo` | `recovery` — recuperación | 3 | 10 | Retirar la lanza y volver a guardia |
 | `guardia_hurt.pxo` | `hurt` — recibir daño | 2 | 10 | Reacción breve y retorno al reposo |
-| `guardia_defeat.pxo` | `defeat` — propuesta de desarme | 5 | 8 | Descenso a postura arrodillada y lanza en el suelo |
+| `guardia_defeat.pxo` | `defeat` — desarme aprobado | 5 | 8 | Descenso a postura arrodillada y lanza en el suelo |
 
 **29 frames** en total. Los FPS son de revisión artística: no fijan aún velocidad, alcance, ventanas de daño o dificultad del enemigo. Preparación, ataque, recuperación, daño y desarme son acciones de una ejecución; sus bucles en Pixelorama sirven para inspeccionarlas, no son comportamiento de IA.
 
@@ -24,7 +24,7 @@
 - El reposo inicial coincide exactamente con el PNG aprobado, solo con el margen añadido. El diseño y la escala del guardia no cambian entre acciones.
 - **Dos capas por proyecto:** lanza detrás, cuerpo/manos delante. La lanza no se estira al atacar: cambia de orientación y posición.
 - Outline oscuro de 1px, luz superior izquierda, sin antialiasing ni colores nuevos.
-- Al integrar más adelante, conservar el anclaje y el margen: **no recortar por contenido ni usar el lienzo de 80×48 como hitbox corporal**. El cuerpo y el ataque necesitarán colisiones propias.
+- En Godot se conserva el margen mediante celdas `AtlasTexture` de 80×48 y offset `(-40,-48)`, con `centered=false`. **No recortar por contenido ni usar ese lienzo como hitbox corporal.** El cuerpo y el ataque necesitarán colisiones propias al implementar gameplay.
 
 ## Actuación y transiciones
 
@@ -33,7 +33,7 @@
 - El último frame de preparación es idéntico al primero del ataque.
 - El último frame del ataque es idéntico al primero de recuperación.
 - Recuperación y daño terminan exactamente en el reposo aprobado.
-- **Desarme no letal propuesto:** suelta la lanza y queda rendido en postura baja, sin sangre. Esta resolución visual está pendiente de aprobación; no añade una regla narrativa ni mecánica al contrato.
+- **Desarme no letal aprobado:** suelta la lanza y queda rendido en postura baja, sin sangre. Esta resolución visual no implementa por sí sola una regla narrativa ni mecánica del contrato.
 - Se corrigieron el apoyo de la lanza al caer y la lectura de la rodilla en las poses de desarme.
 
 No se implementaron desplazamiento en el mundo, IA, hitboxes, salud, señales de daño, sonidos ni lógica de derrota.
@@ -48,6 +48,10 @@ No se implementaron desplazamiento en el mundo, IA, hitboxes, salud, señales de
 
 Se revisaron capturas ampliadas y todas las hojas de contacto. También se comprobó el avance de cada tag en la línea de tiempo nativa de Pixelorama, con sus frames, FPS y dos capas. La verificación técnica **no sustituye la aprobación artística del propietario**.
 
+**Aprobación artística recibida para las siete animaciones.** En el proyecto único `animaciones/` hay escenas individuales `guardia_idle`, `guardia_walk`, `guardia_anticipation`, `guardia_attack`, `guardia_recovery`, `guardia_hurt` y `guardia_defeat`, además de las páginas 5–8 de la galería. Los PNG usados son copias idénticas a estos exports; cuerpo y lanza siguen editables por separado en los `.pxo`.
+
+Idle/patrulla son bucles de recurso. Las otras acciones usan `LOOP_NONE`; el visor las repite después de 0,35s solo para revisarlas. Verificados en Godot tamaño, anclaje, atlas, FPS, recorrido de frames, finalización, pausa, repetición, escala y navegación; revisadas las cuatro páginas y la estocada máxima sin recortes, sin errores de ejecución.
+
 ## Repetibilidad y comprobaciones
 
 - `generar_animaciones.gd`: receta ejecutada dentro de Pixelorama mediante `eval_gdscript`, params `{mode, index, part: "body" | "weapon"}`. Su ruta `SOURCE` apunta al PNG aprobado de este entorno y debe ajustarse si se mueve el repositorio. No es código del videojuego.
@@ -59,4 +63,4 @@ Desde la raíz del repositorio:
 python art/ferruna/guardia/verificar_previews.py
 ```
 
-Siguiente paso: **validación o correcciones del propietario en Pixelorama**. Después, y solo cuando se autorice, incorporar estas animaciones al proyecto único [`animaciones/`](../../../animaciones/README.md). La checklist de Ferruna sigue abierta para revisión/aprobación e integración.
+Revisión en Godot: abrir [`animaciones/project.godot`](../../../animaciones/project.godot), pulsar F5 y navegar a las páginas 5–8 con las flechas. Ver [controles y pruebas del visor](../../../animaciones/README.md). La producción, aprobación e integración de este paquete quedan cerradas en la checklist de Ferruna; la IA y el combate funcional siguen pendientes.

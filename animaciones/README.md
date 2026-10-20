@@ -4,7 +4,7 @@
 
 ## Abrir y reproducir
 
-Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene las **siete animaciones aprobadas de Nico V2**, repartidas en cuatro páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
+Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **14 animaciones aprobadas**: siete de Nico V2 y siete del guardia de Ferruna, repartidas en ocho páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
 
 - **Espacio:** pausar/reanudar sin reiniciar el frame.
 - **Z:** alternar sprites a 1×/2×, manteniendo su apoyo en el suelo.
@@ -23,7 +23,7 @@ godot --path animaciones
 
 | Escena | Contenido |
 |---|---|
-| `scenes/galeria.tscn` | Inicio; páginas: idle/caminar, correr/salto, disparo/esquiva y daño |
+| `scenes/galeria.tscn` | Inicio; páginas 1–4 de Nico y 5–8 del guardia |
 | `scenes/nico_idle.tscn` | Nico V2, idle de 4 frames a 6 FPS en bucle |
 | `scenes/nico_walk.tscn` | Nico V2, caminar de 8 frames a 10 FPS en bucle |
 | `scenes/nico_run.tscn` | Correr, 8 frames a 14 FPS en bucle |
@@ -31,17 +31,34 @@ godot --path animaciones
 | `scenes/nico_attack.tscn` | Disparo y destello, 5 frames a 12 FPS; acción sin bucle de recurso |
 | `scenes/nico_dodge.tscn` | Esquiva baja aprobada, con rodillas corregidas, 6 frames a 12 FPS; acción sin bucle de recurso |
 | `scenes/nico_hurt.tscn` | Recibir daño, 2 frames a 10 FPS; acción sin bucle de recurso |
+| `scenes/guardia_idle.tscn` | Guardia: idle, 4 frames a 6 FPS, bucle |
+| `scenes/guardia_walk.tscn` | Guardia: patrulla, 8 frames a 8 FPS, bucle |
+| `scenes/guardia_anticipation.tscn` | Guardia: preparación de lanza, 3 frames a 8 FPS, acción |
+| `scenes/guardia_attack.tscn` | Guardia: estocada, 4 frames a 12 FPS, acción |
+| `scenes/guardia_recovery.tscn` | Guardia: recuperación, 3 frames a 10 FPS, acción |
+| `scenes/guardia_hurt.tscn` | Guardia: daño, 2 frames a 10 FPS, acción |
+| `scenes/guardia_defeat.tscn` | Guardia: desarme aprobado, 5 frames a 8 FPS, acción |
 
-Los `AnimatedSprite2D` comparten `assets/nico_v2/nico_v2.tres`: **7 animaciones y 37 frames** de **32×48** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG. Todas usan el anclaje `(-16,-48)` con `centered=false`.
+Cada personaje comparte su `SpriteFrames` entre sus escenas. **14 animaciones y 66 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
-Idle, caminar y correr son ciclos. Salto, disparo, esquiva y daño conservan `LOOP_NONE`; **solo el visor** las repite tras una pausa de 0,35s para facilitar la revisión. Espacio también congela esa espera. No se implementan física de salto, desplazamiento, hitboxes, proyectiles ni salud: este proyecto sigue siendo un banco visual.
+| Personaje | Recurso | Frames | Celda | Offset, `centered=false` |
+|---|---|---:|---|---|
+| Nico V2 | `assets/nico_v2/nico_v2.tres` | 37 | 32×48 | `(-16,-48)` |
+| Guardia | `assets/guardia/guardia.tres` | 29 | 80×48 | `(-40,-48)` |
 
-**Fuente artística canónica:** `../art/nico/v2/`. Los PNG locales son copias de sus spritesheets exportados de Pixelorama. Los `.pxo` no se duplican en el proyecto Godot.
+El guardia conserva el sprite original de **32×40**, situado en `(24,8)` dentro de su celda; el margen acomoda la lanza. **No recortar ese margen ni interpretarlo como hitbox corporal.** Ambos personajes usan la misma escala visual del visor, sin agrandar al guardia para llenar el lienzo.
 
-`tools/sync_nico_v2.py` copia los siete spritesheets aprobados desde `art/` y genera el recurso `.tres`, conservando sus frames, FPS y modos de bucle. Desde la raíz:
+Páginas: 1 idle/caminar de Nico; 2 correr/salto; 3 disparo/esquiva; 4 daño; **5 idle/patrulla del guardia; 6 preparación/estocada; 7 recuperación/daño; 8 desarme**.
+
+Los ciclos de locomoción/reposo usan `LOOP_LINEAR`. Las acciones conservan `LOOP_NONE`; **solo el visor** las repite tras una pausa de 0,35s para facilitar la revisión. Espacio también congela esa espera. El desarme se repite únicamente para inspeccionarlo, no implica que el enemigo se reactive en gameplay. No hay física de salto, desplazamiento, IA, hitboxes, proyectiles ni salud implementados.
+
+**Fuentes artísticas canónicas:** `../art/nico/v2/` y `../art/ferruna/guardia/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
+
+Los scripts de sincronización copian los exports aprobados y generan cada `.tres`, conservando frames, FPS y bucles. Desde la raíz:
 
 ```bash
 python animaciones/tools/sync_nico_v2.py --check
+python animaciones/tools/sync_guardia.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
@@ -60,6 +77,6 @@ Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar ca
 godot --headless --path animaciones --script res://tests/validar_animaciones.gd
 ```
 
-Comprueba las cuatro páginas y las siete escenas individuales: contenido, tamaño y número de frames, regiones del atlas, FPS, anclaje, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
+Comprueba las ocho páginas y las catorce escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
 
-También se revisaron visualmente las cuatro páginas mediante Godot MCP y se probaron entradas reales simuladas, sin errores en los logs. Los recursos históricos de Nico anterior permanecen en `art/`, pero no se cargan aquí.
+También se revisaron visualmente las páginas de Nico y las cuatro del guardia mediante Godot MCP, incluida la extensión máxima de la lanza y el desarme. Controles probados con entradas reales simuladas, sin errores en los logs. Los recursos históricos de Nico anterior permanecen en `art/`, pero no se cargan aquí.

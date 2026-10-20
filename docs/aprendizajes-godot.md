@@ -102,14 +102,17 @@ Notas:
 ## 7. Resultado
 `AnimatedSprite2D` + `SpriteFrames` reproduciendo **`idle`** (4 frames @6 FPS) y **`walk`** (8 frames @10 FPS) sobre fondo oscuro, a 4× de escala, sin errores de runtime.
 
-## 8. Banco único `animaciones/` — Nico V2
+## 8. Banco único `animaciones/` — Nico V2 y guardia de Ferruna
 
-- `scenes/galeria.tscn` contiene cuatro páginas con siete animaciones aprobadas: idle/caminar, correr/salto, disparo/esquiva y daño. Cada una también tiene escena independiente.
+- `scenes/galeria.tscn` contiene ocho páginas con 14 animaciones aprobadas. Nico ocupa las cuatro primeras; el guardia, las cuatro siguientes. Cada animación también tiene escena independiente.
 - `assets/nico_v2/nico_v2.tres` contiene 7 animaciones y 37 frames `AtlasTexture` 32×48, de los spritesheets canónicos de `art/nico/v2/frames/` y `art/nico/v2/gameplay/frames/`.
+- `assets/guardia/guardia.tres` contiene 7 animaciones y 29 frames `AtlasTexture` 80×48, de `art/ferruna/guardia/frames/`. El guardia conserva sus 32×40 originales dentro del margen, con offset `(-40,-48)`; Nico sigue usando `(-16,-48)`. Ambos con `centered=false`.
 - Viewport 320×180, ventana 960×540, entero y nearest; **Espacio** pausa/reanuda, **Z** alterna 1×/2×, **R** reinicia y **flechas** cambian de página.
-- Ciclos: idle, caminar y correr. Las cuatro acciones usan `LOOP_NONE`; el visor las repite tras 0,35s para revisar, con espera congelada durante la pausa. No convertir esa repetición en una regla del futuro juego.
+- Ciclos de Nico: idle, caminar y correr; ciclos del guardia: idle y patrulla. Las demás acciones usan `LOOP_NONE`; el visor las repite tras 0,35s para revisar, con espera congelada durante la pausa. No convertir esa repetición en una regla del futuro juego.
 - `python animaciones/tools/sync_nico_v2.py --check` verifica copias exactas y recurso generado. Sin `--check` sincroniza exports aprobados; reimportar después.
+- `python animaciones/tools/sync_guardia.py --check` realiza la misma comprobación para el guardia, con sus celdas de 80×48 y FPS propios.
 - Godot MCP comprobado: galería visible, frame counters avanzando, pausa estable y reanudación/escala mediante `simulate_input`; logs finales sin errores.
-- Prueba repetible: `godot --headless --path animaciones --script res://tests/validar_animaciones.gd`. Verifica cuatro páginas, siete escenas individuales, regiones de atlas, anclaje, frames, FPS, ciclos/finalización, pausa de frame y progreso, repetición, escala y navegación mediante eventos de teclado.
+- Prueba repetible: `godot --headless --path animaciones --script res://tests/validar_animaciones.gd`. Verifica ocho páginas, catorce escenas individuales, recurso y tamaño de cada personaje, regiones de atlas, anclaje, frames, FPS, ciclos/finalización, pausa de frame y progreso, repetición, escala y navegación mediante eventos de teclado.
+- `vista_animacion.gd` exporta `sprite_path`: las escenas de Nico usan su hijo `Nico` y las del guardia, `Guardia`, sin duplicar el controlador del visor.
 - Al buscar sprites instanciados dinámicamente, usar `find_children("*", "AnimatedSprite2D", true, false)`: con `owned=true` por defecto, la búsqueda puede omitir los nodos creados en runtime.
 - Los nuevos recursos conservan fuente editable en `art/`; futuras pruebas añaden escenas a este proyecto, no otros proyectos independientes.

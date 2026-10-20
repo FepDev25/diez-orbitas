@@ -6,7 +6,15 @@ const EXPECTED = {
 	"jump": [4, 8.0, false], "attack": [5, 12.0, false],
 	"dodge": [6, 12.0, false], "hurt": [2, 10.0, false],
 }
-const PAGES = [["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"]]
+const GUARD_EXPECTED = {
+	"idle": [4, 6.0, true], "walk": [8, 8.0, true],
+	"anticipation": [3, 8.0, false], "attack": [4, 12.0, false],
+	"recovery": [3, 10.0, false], "hurt": [2, 10.0, false], "defeat": [5, 8.0, false],
+}
+const PAGES = [
+	["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"],
+	["idle", "walk"], ["anticipation", "attack"], ["recovery", "hurt"], ["defeat"],
+]
 
 
 func _initialize() -> void:
@@ -39,28 +47,33 @@ func load_scene(path: String) -> void:
 		await scene_changed
 
 
-func inspect(label: String, names: Array) -> void:
+func inspect(label: String, names: Array, guard: bool = false) -> void:
 	var sprites := current_scene.find_children("*", "AnimatedSprite2D", true, false)
 	check(sprites.size() == names.size(), "Número de sprites: " + label)
+	var expected: Dictionary = GUARD_EXPECTED if guard else EXPECTED
+	var size := Vector2(80, 48) if guard else Vector2(32, 48)
+	var anchor := Vector2(-40, -48) if guard else Vector2(-16, -48)
+	var resource := "res://assets/guardia/guardia.tres" if guard else "res://assets/nico_v2/nico_v2.tres"
 	var samples: Array[Dictionary] = []
 	for i in range(sprites.size()):
 		var sprite := sprites[i] as AnimatedSprite2D
 		var name := String(sprite.animation)
 		check(name == names[i], "Animación equivocada: " + label)
-		var spec: Array = EXPECTED[name]
+		var spec: Array = expected[name]
 		var count: int = spec[0]
 		var fps: float = spec[1]
 		var loop: bool = spec[2]
 		check(sprite.is_playing(), "No reproduce: " + label)
-		check(sprite.offset == Vector2(-16, -48), "Anclaje: " + label)
+		check(sprite.offset == anchor and not sprite.centered, "Anclaje: " + label)
+		check(sprite.sprite_frames.resource_path == resource, "Recurso/personaje: " + label)
 		check(sprite.sprite_frames.get_frame_count(name) == count, "Frames: " + label)
 		check(sprite.sprite_frames.get_animation_speed(name) == fps, "FPS: " + label)
 		var expected_loop := SpriteFrames.LOOP_LINEAR if loop else SpriteFrames.LOOP_NONE
 		check(sprite.sprite_frames.get_animation_loop_mode(name) == expected_loop, "Modo de bucle: " + label)
 		for frame in range(count):
 			var texture := sprite.sprite_frames.get_frame_texture(name, frame) as AtlasTexture
-			check(texture != null and texture.get_size() == Vector2(32, 48), "Tamaño de frame: " + label)
-			check(texture.region == Rect2(frame * 32, 0, 32, 48), "Región atlas: " + label)
+			check(texture != null and texture.get_size() == size, "Tamaño de frame: " + label)
+			check(texture.region == Rect2(frame * size.x, 0, size.x, size.y), "Región atlas: " + label)
 		var sample := {"seen": {}, "loops": 0, "finishes": 0, "changes": 0}
 		sample.seen[sprite.frame] = true
 		sprite.frame_changed.connect(func():
@@ -73,7 +86,7 @@ func inspect(label: String, names: Array) -> void:
 	await create_timer(1.1).timeout
 	for i in range(sprites.size()):
 		var sprite := sprites[i] as AnimatedSprite2D
-		var spec: Array = EXPECTED[String(sprite.animation)]
+		var spec: Array = expected[String(sprite.animation)]
 		check(samples[i].seen.size() == spec[0], "No recorre todos los frames: " + label)
 		check(samples[i].loops > 0 if spec[2] else samples[i].finishes > 0, "No completa ciclo/acción: " + label)
 	await key(KEY_Z)
@@ -109,14 +122,17 @@ func _run() -> void:
 		if page > 0:
 			await key(KEY_RIGHT)
 		check(current_scene.page == page, "Página de galería equivocada")
-		await inspect("galeria/%d" % page, PAGES[page])
+		await inspect("galeria/%d" % page, PAGES[page], page >= 4)
 	await key(KEY_RIGHT)
 	check(current_scene.page == 0, "La galería no vuelve al principio")
 	await key(KEY_LEFT)
-	check(current_scene.page == 3, "La galería no retrocede al final")
+	check(current_scene.page == PAGES.size() - 1, "La galería no retrocede al final")
 	for name in EXPECTED:
 		await load_scene("nico_" + name)
 		await inspect("nico_" + name, [name])
+	for name in GUARD_EXPECTED:
+		await load_scene("guardia_" + name)
+		await inspect("guardia_" + name, [name], true)
 	if failures.is_empty():
-		print("PASS: 7 animaciones, 4 páginas, escenas individuales, atlas, FPS, ciclos, acciones y controles.")
+		print("PASS: 14 animaciones, 8 páginas, 66 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
 	quit(0 if failures.is_empty() else 1)

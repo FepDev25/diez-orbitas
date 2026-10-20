@@ -46,13 +46,13 @@ Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revis
 - [x] Ena Sol, 32×48.
 - [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
 
-Estos diseños no equivalen a personajes funcionales dentro del nivel. Salvo Nico, sus animaciones e integración siguen pendientes.
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico y el guardia tienen sus paquetes de animación integrados en el banco visual; los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
 
 ## 2. Paquete mínimo para empezar una sala corta
 
 Esta es la preparación prioritaria; no exige terminar de antemano el jefe, todo el hub ni todos los paisajes.
 
-- [ ] Completar el paquete inicial de animaciones del guardia de la sección 3.
+- [x] Completar el paquete inicial de animaciones del guardia de la sección 3, con aprobación e integración en el banco Godot.
 - [ ] Crear un pequeño conjunto de suelo, bordes y plataformas de Ferruna.
 - [ ] Crear un fondo de mina sencillo que permita evaluar contraste y profundidad.
 - [ ] Crear un objeto de interacción básico: panel, interruptor o compuerta.
@@ -72,17 +72,17 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Guardia contratado — primer enemigo
 
-**Paquete V1 producido en Pixelorama:** [fuentes y previews](../../art/ferruna/guardia/README.md). Siete animaciones, 29 frames, cuerpo y lanza en capas separadas. El margen de lienzo es 80×48, pero el personaje conserva el tamaño del estático aprobado 32×40. Las casillas de animación permanecen abiertas hasta la validación visual del propietario; no se incorporó nada a Godot.
+**Paquete V1 aprobado e integrado en Godot:** [fuentes y previews](../../art/ferruna/guardia/README.md). Siete animaciones, 29 frames, cuerpo y lanza en capas separadas en Pixelorama. Celda 80×48 con anclaje `(40,48)`; el personaje conserva el tamaño del estático 32×40. Fuentes artísticas intactas, siete escenas individuales y páginas 5–8 de `animaciones/`, verificadas con pruebas automatizadas, capturas y controles reales simulados. Esto no implementa todavía la IA ni los ataques funcionales de la sección 8.
 
 - [x] Guardar y verificar técnicamente las siete fuentes `.pxo`, PNG y spritesheets, con paleta, anclaje y transiciones consistentes.
-- [ ] Idle — producido, 4 frames a 6 FPS; pendiente de aprobación.
-- [ ] Caminar/patrullar — producido, 8 frames a 8 FPS; pendiente de aprobación.
-- [ ] Preparación legible del ataque con lanza — producida, 3 frames a 8 FPS; pendiente de aprobación.
-- [ ] Ataque — estocada producida, 4 frames a 12 FPS; pendiente de aprobación.
-- [ ] Recuperación del ataque — producida, 3 frames a 10 FPS; pendiente de aprobación.
-- [ ] Reacción al daño — producida, 2 frames a 10 FPS; pendiente de aprobación.
-- [ ] Derrota o desarme, según se concrete su resolución — propuesta de desarme no letal producida, 5 frames a 8 FPS; pendiente de aprobación.
-- [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
+- [x] Idle — 4 frames a 6 FPS, aprobado e integrado.
+- [x] Caminar/patrullar — 8 frames a 8 FPS, aprobado e integrado.
+- [x] Preparación legible del ataque con lanza — 3 frames a 8 FPS, aprobada e integrada.
+- [x] Ataque — estocada de 4 frames a 12 FPS, aprobada e integrada.
+- [x] Recuperación del ataque — 3 frames a 10 FPS, aprobada e integrada.
+- [x] Reacción al daño — 2 frames a 10 FPS, aprobada e integrada.
+- [x] Derrota o desarme — desarme no letal de 5 frames a 8 FPS, aprobado e integrado como animación.
+- [x] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
 
 ### Autómata de carga — segundo enemigo
 

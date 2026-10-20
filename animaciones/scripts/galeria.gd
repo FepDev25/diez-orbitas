@@ -5,6 +5,10 @@ const PAGES = [
 	[preload("res://scenes/nico_run.tscn"), preload("res://scenes/nico_jump.tscn")],
 	[preload("res://scenes/nico_attack.tscn"), preload("res://scenes/nico_dodge.tscn")],
 	[preload("res://scenes/nico_hurt.tscn")],
+	[preload("res://scenes/guardia_idle.tscn"), preload("res://scenes/guardia_walk.tscn")],
+	[preload("res://scenes/guardia_anticipation.tscn"), preload("res://scenes/guardia_attack.tscn")],
+	[preload("res://scenes/guardia_recovery.tscn"), preload("res://scenes/guardia_hurt.tscn")],
+	[preload("res://scenes/guardia_defeat.tscn")],
 ]
 var page: int = 0
 
@@ -43,5 +47,8 @@ func help_text() -> String:
 
 func _draw() -> void:
 	super._draw()
-	draw_string(ThemeDB.fallback_font, Vector2(0, 8), "Nico V2 - %d / %d" % [page + 1, PAGES.size()],
+	var actor: String = "Animaciones"
+	if get_child_count() > 0:
+		actor = str(get_child(0).titulo).get_slice(" - ", 0)
+	draw_string(ThemeDB.fallback_font, Vector2(0, 8), "%s - %d / %d" % [actor, page + 1, PAGES.size()],
 		HORIZONTAL_ALIGNMENT_CENTER, 320, 8, Color("b8c7b6"))
