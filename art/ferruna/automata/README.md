@@ -56,4 +56,4 @@ Desde la raíz:
 python art/ferruna/automata/verificar_previews.py
 ```
 
-Siguiente paso: **validación o correcciones del propietario en Pixelorama**. Solo después de aprobación y autorización se incorporará el paquete al proyecto único [`animaciones/`](../../../animaciones/README.md).
+Siguiente paso: **validación o correcciones del propietario en Pixelorama**. Solo después de aprobación y autorización se incorporará el paquete al proyecto único [`animaciones/`](../../../animaciones/README.md), con su propio `tools/sync_automata.py`, siete escenas individuales y páginas nuevas de la galería.

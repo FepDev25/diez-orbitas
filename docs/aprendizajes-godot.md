@@ -116,3 +116,12 @@ Notas:
 - `vista_animacion.gd` exporta `sprite_path`: las escenas de Nico usan su hijo `Nico` y las del guardia, `Guardia`, sin duplicar el controlador del visor.
 - Al buscar sprites instanciados dinámicamente, usar `find_children("*", "AnimatedSprite2D", true, false)`: con `owned=true` por defecto, la búsqueda puede omitir los nodos creados en runtime.
 - Los nuevos recursos conservan fuente editable en `art/`; futuras pruebas añaden escenas a este proyecto, no otros proyectos independientes.
+- **Personajes con celdas de tamaño distinto**: el `.tres` de cada personaje se genera con su propio `sync_*.py`, y cada escena declara su `offset` (`(-16,-48)` para Nico, `(-40,-48)` para el guardia, `(-24,-39)` para el autómata). El anclaje sale del PNG aprobado, no del alto de la celda.
+- **Vista previa reutilizable**: `vista_animacion.gd` acepta un `sprite_path` exportado, de modo que las escenas de distintos personajes comparten un único controlador. Solo cambia el nombre del nodo hijo y el `SpriteFrames` que se le asigna.
+- El autómata de carga tiene siete animaciones producidas y verificadas en Pixelorama, **pendientes de aprobación**: todavía no existe `tools/sync_automata.py` ni sus escenas, y no deben añadirse hasta que el propietario las valide.
+
+## 9. Pendiente de la siguiente sesión
+
+- Aprobar o corregir el paquete del autómata e integrarlo en `animaciones/` con su propio `tools/sync_*.py`, siete escenas y páginas nuevas.
+- Elegir la **rejilla de tiles** de Ferruna y producir el conjunto mínimo de terreno, fondo por capas y un objeto de interacción, antes de construir la primera sala jugable.
+- Decidir la resolución interna definitiva y el mapeo de teclas.

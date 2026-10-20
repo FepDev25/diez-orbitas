@@ -22,7 +22,7 @@
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ ESTÁTICOS DUALES APROBADOS (V1) | `art/rusk/`: `rusk_static.pxo` y `veyr_rusk_static.pxo` + PNG, previews y comparativa. Ambos 32×48, traje azul, pelo canoso y gesto de ofrecimiento. Misma silueta/cuerpo; Veyr tiene sonrisa contenida y ceja ligeramente fruncida (5 píxeles faciales distintos). Ambas variantes aprobadas por el propietario; diseño estático cerrado. Forma verdadera no diseñada. Sin animaciones, retratos ni integración en Godot |
 
-Todo lo demás de esta lista **no tiene arte todavía**. Nico: **las siete animaciones aprobadas e integradas en Godot**, incluida la esquiva con rodillas corregidas y pies fijos. La derrota sigue sin definir; no forma parte de este lote. Esta integración es un banco visual, no gameplay implementado.
+**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **catorce animaciones** de Nico y del guardia ya integradas en Godot. El paquete de siete animaciones del autómata está producido y **pendiente de aprobación**. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje, IA ni colisiones.
 
 ---
 
@@ -108,21 +108,25 @@ Necesario para el objetivo observable de AGENTS.md §5.
 - **Cambiaformas**: Veyr imita usando los retratos ya existentes del hub — no produce arte extra significativo.
 - **Retratos de diálogo** 32×32 como piezas independientes y baratas para todo secundario con texto.
 
-## 8. Orden de trabajo propuesto (sesiones de diseño)
+## 8. Orden de trabajo (estado real)
 
-1. **Nico gameplay:** correr → salto → ataque → esquiva (A11).
-2. **Nave La Cuota 37** (A6) — pieza suelta, alta identidad, valida vehículos.
-3. **Brakk a pie + perforadora** (A1, A2) — primer boss, valida la fórmula jefe.
-4. **Guardia y autómata** (A3, A4) — valida los 2 arquetipos de enemigo base.
-5. **Dorna + retratos hub** (A5, A7–A10) — valida secundarios y retratos de diálogo.
-6. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.
+1. ~~**Nico gameplay:** correr → salto → ataque → esquiva~~ — **cerrado**, más recibir daño. Falta solo la derrota.
+2. ~~**Nave La Cuota 37** (A6)~~ — **estático cerrado**; faltan motores para la fase de viaje.
+3. **Autómata (A4)** — paquete de 7 animaciones producido, **pendiente de aprobación e integración**.
+4. **Terreno, fondo y objeto de interacción de Ferruna** — siguiente bloque de arte de nivel, previo a la primera sala jugable.
+5. **Brakk a pie + perforadora** (A1, A2) — primer boss, valida la fórmula jefe.
+6. **Dorna + animaciones del hub** (A5, A7–A10) — valida secundarios y gestos.
+7. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.
+
+El detalle operativo de cada bloque vive en [`docs/niveles/nivel-1.md`](docs/niveles/nivel-1.md).
 
 ## 9. Flujo por personaje (el mismo de Fase 0)
 
 1. Definir paleta + silueta (spans por script) → `draw_pixels_fast`.
-2. `apply_outline` 1px → `capture_canvas_image{scale:12}` → revisión (vision-reviewer).
-3. 1–2 correcciones → **guardar `.pxo` en `art/<personaje>/`** + exportar PNG.
-4. Si tiene animación: frames + `set_fps` → `export_godot_spriteframes`.
-5. Probar en Godot (importar + `AnimatedSprite2D`) cuando toque integración.
+2. Generar el outline de 1px **recolectando antes de aplicar** (ver `docs/aprendizajes-pixelorama-mcp.md`).
+3. `capture_canvas_image{scale:12}` → revisión visual del propietario.
+4. 1–2 correcciones → **guardar `.pxo` en `art/<personaje>/`** + exportar PNG y spritesheet.
+5. Si tiene animación: un proyecto `.pxo` por acción, frames + `set_fps` + tag por acción, y script `generar_animaciones.gd` en la carpeta del personaje.
+6. Verificar exports con el `verificar_previews.py` del personaje y, tras la aprobación, integrar en el proyecto único `animaciones/` con su propio `tools/sync_*.py`.
 
 **Criterio de confirmado:** sprite legible a 1× en 320×180, silueta reconocible, `.pxo` + PNG guardados, y aprobación visual del propietario.

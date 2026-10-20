@@ -67,6 +67,18 @@ Resumen de cómo se trabajó el arte y qué errores aparecieron.
 | El `.tres` de Godot no cargaba | Usa **rutas relativas** a los PNG | Mantener `.tres` + sus PNG **juntos en la misma carpeta** |
 | **Banda/bloque negro opaco hacia el borde derecho del canvas** al dibujar un sprite con outline propio | **Bug del script del agente, NO de Pixelorama**: la pasada de outline mutaba la rejilla *in situ*; un píxel recién marcado como outline cuenta como "sólido" para el vecino derecho → **cascada** que rellena hasta el borde. Aparece siempre a la derecha (orden de escaneo) | **Colectar** los píxeles de outline sobre la rejilla original y aplicarlos **después** (collect-then-apply). Verificar siempre con un diff exacto PNG-vs-rejilla (p. ej. PIL) en vez de confiar solo en `get_canvas_snapshot` |
 | `close_canvas` cerró el canvas equivocado | Con `name` del objetivo cerró el **activo** | Antes de cerrar: `switch_canvas` al que se quiere cerrar, luego `close_canvas` sin `name`; verificar con `list_canvases` |
+| Al reejecutar un script sobre un frame, el **dibujo anterior se acumulaba** con el nuevo | `draw_pixels_fast` **pinta encima**; no limpia el cel | Limpiar el cel antes de redibujar (`clear_cel`) o partir de `Image.create` + `fill(transparent)` en el propio script |
+| El PNG exportado mostraba un **bloque sólido donde debía estar el brazo** de una pieza con piezas separadas | El script pintaba la pieza sobre una copia del estático sin borrar la zona original | Separar por zonas con una función de máscara y **borrar explícitamente** el área affected antes de redibujarla; nunca confiar en que el color nuevo tape el antiguo |
+
+## 5.1 Patrones que funcionaron para animación
+
+- **Un `.pxo` por acción**, no un proyecto con todas las animaciones: permite revisar y ajustar cada una por separado, y cada proyecto conserva su propio tag y FPS.
+- **Capas separadas por piezas móviles** (cuerpo, arma, orugas) en lugar de un frame plano. Facilita corregir una parte sin redibujar el resto.
+- **Celda común con margen** mayor que el sprite: permite mostrar el arma extendida o la pinza abierta sin reescalar el personaje. El sprite original se coloca en una esquina y **no se reescala**.
+- **Celdas constantes y origen fijo** en todas las animaciones: el suelo y el apoyo no deben derivar entre frames.
+- **Anclaje derivado del PNG aprobado**, no del alto de la celda: si el original reserva una fila transparente (caso del autómata, apoyo real en `y=38` de 39 filas), el ancla debe reflejarlo o el personaje quedará flotando o enterrado.
+- **Enlace explícito entre acciones**: el último frame de una acción y el primero de la siguiente coinciden píxel a píxel, para que la cadena no dé un salto visible.
+- **Verificación por diff exacto de PNG**, no solo por la vista de Pixelorama: comparar el frame exportado con el frame reconstruido y con el PNG aprobado, y comprobar que el suelo y el margen se mantienen.
 
 ## 6. Límites observados
 
@@ -74,6 +86,9 @@ Resumen de cómo se trabajó el arte y qué errores aparecieron.
 - **Sin antialiasing manual**: el outline es algorítmico.
 - **Animación**: crear frames por código es viable (idle y walk de Nico salieron así), pero cada frame hay que pensarlo; no hay interpolación automática útil para pixel art.
 - A 32×48, ciertas zonas (brazos/armas) son un **compromiso** por falta de píxeles.
+- **Pinzas y mordazas**: escalar la silueta de la pinza produce una forma que ya no se lee como pinza. Dibujarla por segmentos (mordaza superior e inferior articuladas) permite animarla de verdad.
+- **Elementos con energía luminosa**: para "apagar" un núcleo o un visor basta con sustituir sus tonos por grises de la propia paleta; no hace falta una paleta nueva ni un efecto de partículas.
+- **Un proyecto de Godot con varias animaciones de tamaños distintos** funciona bien con `AtlasTexture` y celdas por personaje, siempre que cada escena use su propio `offset` y `centered=false`.
 
 ## 7. Resultado
 Pipeline **validado y adoptado** como herramienta de producción de arte del proyecto (ver `fase0-validacion.md`).

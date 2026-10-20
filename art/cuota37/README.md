@@ -23,7 +23,7 @@ Según `History.md`, es el carguero ligero de Nico, remendado con piezas de dist
 
 ## Escala y revisión
 
-El tamaño 48×32 corresponde a la **representación del viaje arcade**. No representa la escala física de la nave frente al Nico de 32×48. La futura vista del hangar debe resolver su tamaño por separado, conservando esta identidad si se aprueba.
+El tamaño 48×32 corresponde a la **representación del viaje arcade**. No representa la escala física de la nave frente al Nico de 32×48. La futura vista del hangar debe resolver su tamaño por separado, conservando la identidad aprobada.
 
 Se revisaron las vistas nativa y ampliada y se hizo una corrección de rejilla de motor y reparación de chapa. Verificados: dimensiones, alfa binario, margen transparente sin recortes, fuente `.pxo` y correspondencia exacta entre PNG nativo y preview 12×.
 

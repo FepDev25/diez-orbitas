@@ -109,6 +109,13 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Idle/patrulla en bucle; preparación, estocada, recuperación, daño y desarme aprobados como acciones `LOOP_NONE`. El desarme es una resolución visual no letal; todavía no hay IA, colisiones de ataque ni lógica de derrota.
 - Integración verificada en Godot 4.7.2: siete escenas individuales y páginas 5–8 de `animaciones/`, que ahora reúne **14 animaciones, 66 frames y ocho páginas** entre Nico y el guardia. Fuentes artísticas intactas; pruebas headless y revisión visual completas. Ver `docs/niveles/nivel-1.md` para el siguiente trabajo de Ferruna.
 
+### 3.8 Autómata de carga — paquete V1 producido, pendiente de aprobación
+
+- Fuentes canónicas en **`art/ferruna/automata/`**: siete animaciones producidas y verificadas en Pixelorama, 26 frames, con **tres capas editables** (orugas, chasis/núcleo/visor y brazo/pinza). El estático original de 24×32 se conserva en `art/ferruna/automata_carga.*`.
+- **Celda 48×40**, con el sprite original en `(12,8)`: el margen permite extender la pinza sin ampliar al robot. **Anclaje `(24,39)`** —no `(24,40)`— porque el PNG original reserva una fila transparente bajo las orugas; en Godot usar offset `(-24,-39)` con `centered=false`.
+- Reposo y desplazamiento son ciclos; preparación, pinza, recuperación, daño y desactivación son acciones `LOOP_NONE`. La desactivación apaga el núcleo y el visor, sin explosión ni sangre.
+- **Pendiente de aprobación del propietario y de integración en `animaciones/`.** No incorporarlo ni marcarlo como cerrado hasta esa validación, siguiendo el mismo patrón que el guardia.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
@@ -147,11 +154,14 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 
 **Si se aprueba continuar:**
 
-1. Movimiento y combate terrestre en sala corta de Ferruna; importar sprites validados.
-2. Enemigo/jefe, escenario y resultado del contrato.
-3. Hub mínimo, diálogos y transiciones de misión.
-4. Nave arcade breve y ciclo de ida/regreso.
-5. Pulido de ritmo, sonido, UI, visuales y demostración ejecutable.
+1. ~~Nico gameplay~~ — cerrado: siete animaciones aprobadas e integradas.
+2. ~~Enemigos de Ferruna~~ — guardia cerrado; autómata pendiente de aprobación.
+3. **Terreno, fondos y un objeto de interacción de Ferruna**, y con ello la primera sala corta.
+4. Movimiento y combate terrestre en esa sala, con los sprites validados.
+5. Enemigo/jefe, escenario y resultado del contrato.
+6. Hub mínimo, diálogos y transiciones de misión.
+7. Nave arcade breve y ciclo de ida/regreso.
+8. Pulido de ritmo, sonido, UI, visuales y demostración ejecutable.
 
 La meta de los **tres días** es un primer vertical jugable, no diez niveles ni arte completo. Este calendario es una prioridad de alcance, **no garantía** de plazo.
 
@@ -169,7 +179,9 @@ La meta de los **tres días** es un primer vertical jugable, no diez niveles ni 
 ## 9. Decisiones aplazadas
 
 - ~~Aspecto visual final del protagonista, paleta exacta, tamaño de sprites, herramienta definitiva de producción~~ **RESUELTO en Fase 0 (2026-10-15):** personaje **32×48**, paleta de Nico fijada, herramienta de producción **Pixelorama-MCP**, estilo con **outline 1px y luz desde arriba-izquierda**. El **número de frames** sigue abierto por animación concreta (idle 4, walk 8 de partida).
-- Mapeo definitivo de controles, resolución interna final, assets de música/sonido y exportador Windows.
+- ~~Diseño visual de Nico~~ **RESUELTO (2026-10-20):** **Nico V2** aprobado como reemplazo definitivo, con siete animaciones integradas en Godot.
+- Mapeo definitivo de controles, resolución interna final, **rejilla de tiles de Ferruna**, assets de música/sonido y exportador Windows.
+- Si La Cuota 37 tendrá vista propia a escala de hangar o reutiliza el sprite arcade de 48×32.
 - Implementación detallada de los niveles 2–10, eventos alternativos de viaje, progresión y final jugable.
 - Nombre definitivo de los personajes propuestos en `History.md`, sujeto a revisión del propietario.
 

@@ -63,6 +63,8 @@ python animaciones/tools/sync_guardia.py --check
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
 
+**Pendiente de incorporación:** el autómata de carga tiene siete animaciones producidas y verificadas en Pixelorama, a la espera de aprobación del propietario. Cuando se aprueben, siguen el mismo camino: `tools/sync_*.py`, escenas individuales y páginas nuevas de la galería.
+
 ## Añadir nuevas animaciones
 
 1. Crear y validar la animación en Pixelorama con fuente `.pxo` y PNG/spritesheet en `art/`.

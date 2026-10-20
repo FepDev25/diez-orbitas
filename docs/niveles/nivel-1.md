@@ -28,7 +28,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
 - [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
 - [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
-- [x] Banco `animaciones/` con siete escenas individuales, galería y pruebas de reproducción y controles.
+- [x] Banco `animaciones/` con **14 animaciones**, 14 escenas individuales, galería de 8 páginas y pruebas de reproducción y controles.
 
 Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
 
@@ -46,7 +46,17 @@ Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revis
 - [x] Ena Sol, 32×48.
 - [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
 
-Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico y el guardia tienen sus paquetes de animación integrados en el banco visual; los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico y el guardia tienen sus paquetes de animación integrados en el banco visual, y el autómata tiene el suyo producido y pendiente de aprobación. Los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
+
+### Paquetes de animación por personaje
+
+| Personaje | Estado | Detalle |
+|---|---|---|
+| Nico V2 | ✅ Aprobado e integrado | 7 animaciones, 37 frames, celda 32×48, anclaje `(-16,-48)` |
+| Guardia de Ferruna | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 80×48, anclaje `(-40,-48)` |
+| Autómata de carga | 👁️ Producido, pendiente de aprobación | 7 animaciones, 26 frames, celda 48×40, anclaje `(-24,-39)` |
+
+Los dos primeros comparten `animaciones/`, con páginas 1–4 para Nico y 5–8 para el guardia. El autómata se incorporará al aprobarse, en páginas 9 en adelante.
 
 ## 2. Paquete mínimo para empezar una sala corta
 
@@ -300,14 +310,31 @@ Priorizar una sala con Nico y un guardia antes de expandir sistemas, añadir el 
 
 No declarar el nivel listo sin probar movimiento, colisiones, combate, transiciones y finalización dentro de Godot.
 
-## 11. Orden recomendado
+## 11. Orden recomendado y punto de partida
 
-1. Animaciones del guardia.
-2. Terreno básico, fondo de mina y una interacción.
-3. Composición a escala de juego y validación de legibilidad.
-4. Sala corta de movimiento y combate.
-5. Autómata, jefe y ampliación del recorrido de Ferruna.
-6. Hub, viaje, diálogos y ciclo de contrato.
-7. Pulido y demostración ejecutable.
+1. ~~Animaciones del guardia.~~ — **cerrado**: aprobado e integrado.
+2. **Animaciones del autómata** — producidas; falta aprobación e integración en `animaciones/`.
+3. **Terreno básico, fondo de mina y una interacción** — siguiente bloque de arte.
+4. Composición a escala de juego y validación de legibilidad.
+5. Sala corta de movimiento y combate.
+6. Jefe y ampliación del recorrido de Ferruna.
+7. Hub, viaje, diálogos y ciclo de contrato.
+8. Pulido y demostración ejecutable.
+
+## 12. Estado al cierre de sesión (2026-10-20)
+
+**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A (Nico V2, Brakk, perforadora, guardia, autómata, Dorna, La Cuota 37, Mara, Bixo, Ena y los dos Rusk/Veyr). Catorce animaciones de Nico y del guardia aprobadas, integradas y probadas en Godot 4.7.2. Paquete de siete animaciones del autómata producido y verificado, pendiente de aprobación. Documentación de nivel, learnings y roadmap al día.
+
+**Sin tocar:** `History.md` conserva el canon sin cambios; no se ha modificado la narrativa ni los nombres.
+
+**Próxima sesión — bloque 1: terreno y fondo de Ferruna.**
+
+1. Revisar el paquete del autómata con el propietario y, si se aprueba, integrarlo en `animaciones/` (commit propio).
+2. Elegir la **rejilla de tiles** de Ferruna y producir un conjunto pequeño: suelo, borde superior, relleno, esquinas y una plataforma industrial. Empezar por piezas que sirvan tanto en la mina como en el depósito.
+3. Producir un **fondo de mina por capas** (caverna lejana, estructura intermedia y luz de cristales) con el mismo criterio de la escena de Fase 0, para evaluar contraste con Nico, el guardia y el autómata.
+4. Añadir un **objeto de interacción** simple (panel o interruptor) y una muestra compuesta a 320×180.
+5. Decidir la rejilla y el tamaño del tile antes de producir más piezas: corregirlos después obliga a redibujar todo.
+
+**Decisiones pendientes que conviene cerrar pronto:** resolución interna definitiva y rejilla de tiles, mapeo de teclas, y si La Cuota 37 tendrá una vista propia a escala de hangar o reutilizará el sprite arcade.
 
 **Fuera de alcance previo a este nivel:** arte o implementación de los niveles 2–10, forma verdadera de Veyr, transformaciones del jefe final, sistemas RPG amplios y un editor propio de sprites o mapas.
