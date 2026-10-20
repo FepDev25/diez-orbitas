@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parent
 BASE = Image.open(ROOT.parent / "nico_static_v2.png").convert("RGBA")
 PALETTE = set(BASE.get_flattened_data())
-MODES = {"run": (8, 14), "jump": (4, 8)}
+MODES = {"run": (8, 14), "jump": (4, 8), "attack": (5, 12)}
 
 
 def verify(mode):
@@ -31,6 +31,10 @@ def verify(mode):
         assert all(frames[i].getbbox()[3] == 48 for i in [0, 1, 2, 4, 5, 6])
     elif mode == "jump":
         assert [f.getbbox()[3] for f in frames] == [48, 44, 47, 48]
+    elif mode == "attack":
+        assert frames[0].tobytes() == frames[4].tobytes() == BASE.tobytes()
+        assert all(f.crop((0, 30, 32, 48)).tobytes() == BASE.crop((0, 30, 32, 48)).tobytes() for f in frames)
+        assert frames[2].getpixel((31, 20)) == (54, 191, 176, 255)
 
     previews = []
     contact = Image.new("RGB", (512, ((count + 3) // 4) * 212), "#485156")

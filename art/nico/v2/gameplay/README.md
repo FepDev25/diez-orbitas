@@ -6,10 +6,12 @@
 |---|---|---|---|
 | `nico_run_v2.pxo` | Correr | 8 / 14 | Bucle |
 | `nico_jump_v2.pxo` | Salto | 4 / 8 | Poses: impulso, ascenso, caída, aterrizaje |
+| `nico_attack_v2.pxo` | Disparo | 5 / 12 | Preparar, apuntar, disparar, recuperar, reposo; una ejecución |
 
 - Todos los cels conservan **32×48**, paleta de Nico V2, alfa binario, nearest y pies orientados a la derecha.
 - Correr usa zancada mayor, rodillas flexionadas, mano libre oscilante, inclinación leve y dos fases sin apoyo: no es simplemente caminar más rápido.
 - Salto separa anticipación, piernas recogidas en ascenso, extensión en caída y flexión al aterrizar. **No incluye el desplazamiento vertical del mundo:** la futura física moverá el personaje y seleccionará cada fase; el bucle de Pixelorama solo sirve para revisarlas.
+- Disparo mantiene pies, cuerpo y cabeza estables; mueve brazo/pistola y aplica retroceso. El primer y último frame coinciden con el estático aprobado. **Dos capas editables:** cuerpo y destello; el destello compacto solo aparece en el tercer frame. No hay proyectil, daño ni cadencia implementados. El bucle de preview no implica disparo automático.
 - La posición del lienzo es fija, pero los pies se levantan cuando corresponde; la suela de contacto permanece en `y=46` y el outline en `y=47`.
 - FPS provisionales de revisión, no reglas de movimiento o combate. No hay todavía control de personaje ni hitboxes.
 
