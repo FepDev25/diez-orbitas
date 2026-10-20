@@ -1,6 +1,6 @@
-# Autómata de carga modificado — animaciones V1 en revisión
+# Autómata de carga modificado — animaciones V1 aprobadas e integradas
 
-**Siete propuestas producidas en Pixelorama, pendientes de aprobación visual del propietario. No integradas en Godot.** El diseño aprobado [`../automata_carga.pxo`](../automata_carga.pxo) y su PNG permanecen intactos.
+**Siete animaciones aprobadas explícitamente por el propietario e integradas en Godot el 2026-10-20.** El diseño aprobado [`../automata_carga.pxo`](../automata_carga.pxo), las fuentes `.pxo` y sus PNG permanecen intactos.
 
 ## Proyectos de revisión
 
@@ -56,4 +56,4 @@ Desde la raíz:
 python art/ferruna/automata/verificar_previews.py
 ```
 
-Siguiente paso: **validación o correcciones del propietario en Pixelorama**. Solo después de aprobación y autorización se incorporará el paquete al proyecto único [`animaciones/`](../../../animaciones/README.md), con su propio `tools/sync_automata.py`, siete escenas individuales y páginas nuevas de la galería.
+Integrado en el proyecto único [`animaciones/`](../../../animaciones/README.md): `tools/sync_automata.py`, recurso `assets/automata/automata.tres`, siete escenas individuales y páginas 9–12. Verificados exports exactos, atlas, anclaje, FPS, bucles/acciones, pausa, repetición, escala y navegación mediante pruebas headless; cuatro páginas revisadas en capturas e inputs simulados, con logs finales sin errores. La repetición automática pertenece solo al visor; no hay IA ni combate implementados.

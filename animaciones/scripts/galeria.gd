@@ -9,6 +9,10 @@ const PAGES = [
 	[preload("res://scenes/guardia_anticipation.tscn"), preload("res://scenes/guardia_attack.tscn")],
 	[preload("res://scenes/guardia_recovery.tscn"), preload("res://scenes/guardia_hurt.tscn")],
 	[preload("res://scenes/guardia_defeat.tscn")],
+	[preload("res://scenes/automata_idle.tscn"), preload("res://scenes/automata_move.tscn")],
+	[preload("res://scenes/automata_anticipation.tscn"), preload("res://scenes/automata_attack.tscn")],
+	[preload("res://scenes/automata_recovery.tscn"), preload("res://scenes/automata_hurt.tscn")],
+	[preload("res://scenes/automata_deactivate.tscn")],
 ]
 var page: int = 0
 

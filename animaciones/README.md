@@ -4,7 +4,7 @@
 
 ## Abrir y reproducir
 
-Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **14 animaciones aprobadas**: siete de Nico V2 y siete del guardia de Ferruna, repartidas en ocho páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
+Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **21 animaciones aprobadas**: siete de Nico V2, siete del guardia y siete del autómata de Ferruna, repartidas en doce páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
 
 - **Espacio:** pausar/reanudar sin reiniciar el frame.
 - **Z:** alternar sprites a 1×/2×, manteniendo su apoyo en el suelo.
@@ -23,7 +23,7 @@ godot --path animaciones
 
 | Escena | Contenido |
 |---|---|
-| `scenes/galeria.tscn` | Inicio; páginas 1–4 de Nico y 5–8 del guardia |
+| `scenes/galeria.tscn` | Inicio; páginas 1–4 de Nico, 5–8 del guardia y 9–12 del autómata |
 | `scenes/nico_idle.tscn` | Nico V2, idle de 4 frames a 6 FPS en bucle |
 | `scenes/nico_walk.tscn` | Nico V2, caminar de 8 frames a 10 FPS en bucle |
 | `scenes/nico_run.tscn` | Correr, 8 frames a 14 FPS en bucle |
@@ -38,32 +38,43 @@ godot --path animaciones
 | `scenes/guardia_recovery.tscn` | Guardia: recuperación, 3 frames a 10 FPS, acción |
 | `scenes/guardia_hurt.tscn` | Guardia: daño, 2 frames a 10 FPS, acción |
 | `scenes/guardia_defeat.tscn` | Guardia: desarme aprobado, 5 frames a 8 FPS, acción |
+| `scenes/automata_idle.tscn` | Reposo, 4 frames a 6 FPS, bucle |
+| `scenes/automata_move.tscn` | Desplazamiento, 4 frames a 10 FPS, bucle |
+| `scenes/automata_anticipation.tscn` | Preparación, 3 frames a 8 FPS, acción |
+| `scenes/automata_attack.tscn` | Pinza, 5 frames a 12 FPS, acción |
+| `scenes/automata_recovery.tscn` | Recuperación, 3 frames a 10 FPS, acción |
+| `scenes/automata_hurt.tscn` | Daño, 2 frames a 10 FPS, acción |
+| `scenes/automata_deactivate.tscn` | Desactivación, 5 frames a 8 FPS, acción |
 
-Cada personaje comparte su `SpriteFrames` entre sus escenas. **14 animaciones y 66 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
+Cada personaje comparte su `SpriteFrames` entre sus escenas. **21 animaciones y 92 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
 | Personaje | Recurso | Frames | Celda | Offset, `centered=false` |
 |---|---|---:|---|---|
 | Nico V2 | `assets/nico_v2/nico_v2.tres` | 37 | 32×48 | `(-16,-48)` |
 | Guardia | `assets/guardia/guardia.tres` | 29 | 80×48 | `(-40,-48)` |
+| Autómata | `assets/automata/automata.tres` | 26 | 48×40 | `(-24,-39)` |
 
 El guardia conserva el sprite original de **32×40**, situado en `(24,8)` dentro de su celda; el margen acomoda la lanza. **No recortar ese margen ni interpretarlo como hitbox corporal.** Ambos personajes usan la misma escala visual del visor, sin agrandar al guardia para llenar el lienzo.
 
-Páginas: 1 idle/caminar de Nico; 2 correr/salto; 3 disparo/esquiva; 4 daño; **5 idle/patrulla del guardia; 6 preparación/estocada; 7 recuperación/daño; 8 desarme**.
+El autómata conserva su sprite 24×32 en `(12,8)` y una fila transparente bajo las orugas: el anclaje es `(24,39)`, no el alto de celda. Tampoco usar su margen como hitbox.
+
+Páginas: 1 idle/caminar de Nico; 2 correr/salto; 3 disparo/esquiva; 4 daño; **5 idle/patrulla del guardia; 6 preparación/estocada; 7 recuperación/daño; 8 desarme; 9 reposo/marcha del autómata; 10 preparación/pinza; 11 recuperación/daño; 12 desactivación**.
 
 Los ciclos de locomoción/reposo usan `LOOP_LINEAR`. Las acciones conservan `LOOP_NONE`; **solo el visor** las repite tras una pausa de 0,35s para facilitar la revisión. Espacio también congela esa espera. El desarme se repite únicamente para inspeccionarlo, no implica que el enemigo se reactive en gameplay. No hay física de salto, desplazamiento, IA, hitboxes, proyectiles ni salud implementados.
 
-**Fuentes artísticas canónicas:** `../art/nico/v2/` y `../art/ferruna/guardia/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
+**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/` y `../art/ferruna/automata/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
 
 Los scripts de sincronización copian los exports aprobados y generan cada `.tres`, conservando frames, FPS y bucles. Desde la raíz:
 
 ```bash
 python animaciones/tools/sync_nico_v2.py --check
 python animaciones/tools/sync_guardia.py --check
+python animaciones/tools/sync_automata.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
 
-**Pendiente de incorporación:** el autómata de carga tiene siete animaciones producidas y verificadas en Pixelorama, a la espera de aprobación del propietario. Cuando se aprueben, siguen el mismo camino: `tools/sync_*.py`, escenas individuales y páginas nuevas de la galería.
+**Autómata incorporado tras aprobación del propietario:** sus ciclos de reposo/marcha usan `LOOP_LINEAR`; las otras cinco acciones, `LOOP_NONE`. La desactivación se repite solo para revisión, no implica reactivación del enemigo.
 
 ## Añadir nuevas animaciones
 
@@ -79,6 +90,7 @@ Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar ca
 godot --headless --path animaciones --script res://tests/validar_animaciones.gd
 ```
 
-Comprueba las ocho páginas y las catorce escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
+Comprueba las doce páginas y las veintiuna escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
 
 También se revisaron visualmente las páginas de Nico y las cuatro del guardia mediante Godot MCP, incluida la extensión máxima de la lanza y el desarme. Controles probados con entradas reales simuladas, sin errores en los logs. Los recursos históricos de Nico anterior permanecen en `art/`, pero no se cargan aquí.
+Las cuatro páginas del autómata también se revisaron mediante capturas de Godot MCP, con pruebas de navegación, pausa, repetición y escala; logs finales sin errores.

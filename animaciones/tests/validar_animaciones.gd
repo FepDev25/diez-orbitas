@@ -11,9 +11,15 @@ const GUARD_EXPECTED = {
 	"anticipation": [3, 8.0, false], "attack": [4, 12.0, false],
 	"recovery": [3, 10.0, false], "hurt": [2, 10.0, false], "defeat": [5, 8.0, false],
 }
+const AUTOMATA_EXPECTED = {
+	"idle": [4, 6.0, true], "move": [4, 10.0, true],
+	"anticipation": [3, 8.0, false], "attack": [5, 12.0, false],
+	"recovery": [3, 10.0, false], "hurt": [2, 10.0, false], "deactivate": [5, 8.0, false],
+}
 const PAGES = [
 	["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"],
 	["idle", "walk"], ["anticipation", "attack"], ["recovery", "hurt"], ["defeat"],
+	["idle", "move"], ["anticipation", "attack"], ["recovery", "hurt"], ["deactivate"],
 ]
 
 
@@ -47,13 +53,23 @@ func load_scene(path: String) -> void:
 		await scene_changed
 
 
-func inspect(label: String, names: Array, guard: bool = false) -> void:
+func inspect(label: String, names: Array, actor: String = "nico") -> void:
 	var sprites := current_scene.find_children("*", "AnimatedSprite2D", true, false)
 	check(sprites.size() == names.size(), "Número de sprites: " + label)
-	var expected: Dictionary = GUARD_EXPECTED if guard else EXPECTED
-	var size := Vector2(80, 48) if guard else Vector2(32, 48)
-	var anchor := Vector2(-40, -48) if guard else Vector2(-16, -48)
-	var resource := "res://assets/guardia/guardia.tres" if guard else "res://assets/nico_v2/nico_v2.tres"
+	var expected: Dictionary = EXPECTED
+	var size := Vector2(32, 48)
+	var anchor := Vector2(-16, -48)
+	var resource := "res://assets/nico_v2/nico_v2.tres"
+	if actor == "guardia":
+		expected = GUARD_EXPECTED
+		size = Vector2(80, 48)
+		anchor = Vector2(-40, -48)
+		resource = "res://assets/guardia/guardia.tres"
+	elif actor == "automata":
+		expected = AUTOMATA_EXPECTED
+		size = Vector2(48, 40)
+		anchor = Vector2(-24, -39)
+		resource = "res://assets/automata/automata.tres"
 	var samples: Array[Dictionary] = []
 	for i in range(sprites.size()):
 		var sprite := sprites[i] as AnimatedSprite2D
@@ -122,7 +138,7 @@ func _run() -> void:
 		if page > 0:
 			await key(KEY_RIGHT)
 		check(current_scene.page == page, "Página de galería equivocada")
-		await inspect("galeria/%d" % page, PAGES[page], page >= 4)
+		await inspect("galeria/%d" % page, PAGES[page], "automata" if page >= 8 else ("guardia" if page >= 4 else "nico"))
 	await key(KEY_RIGHT)
 	check(current_scene.page == 0, "La galería no vuelve al principio")
 	await key(KEY_LEFT)
@@ -132,7 +148,10 @@ func _run() -> void:
 		await inspect("nico_" + name, [name])
 	for name in GUARD_EXPECTED:
 		await load_scene("guardia_" + name)
-		await inspect("guardia_" + name, [name], true)
+		await inspect("guardia_" + name, [name], "guardia")
+	for name in AUTOMATA_EXPECTED:
+		await load_scene("automata_" + name)
+		await inspect("automata_" + name, [name], "automata")
 	if failures.is_empty():
-		print("PASS: 14 animaciones, 8 páginas, 66 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
+		print("PASS: 21 animaciones, 12 páginas, 92 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
 	quit(0 if failures.is_empty() else 1)

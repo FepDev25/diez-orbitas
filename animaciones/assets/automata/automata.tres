@@ -1,0 +1,151 @@
+[gd_resource type="SpriteFrames" load_steps=34 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/automata/automata_idle_spritesheet.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/automata/automata_move_spritesheet.png" id="2_move"]
+[ext_resource type="Texture2D" path="res://assets/automata/automata_anticipation_spritesheet.png" id="3_anticipation"]
+[ext_resource type="Texture2D" path="res://assets/automata/automata_attack_spritesheet.png" id="4_attack"]
+[ext_resource type="Texture2D" path="res://assets/automata/automata_recovery_spritesheet.png" id="5_recovery"]
+[ext_resource type="Texture2D" path="res://assets/automata/automata_hurt_spritesheet.png" id="6_hurt"]
+[ext_resource type="Texture2D" path="res://assets/automata/automata_deactivate_spritesheet.png" id="7_deactivate"]
+
+[sub_resource type="AtlasTexture" id="Idle0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Idle1"]
+atlas = ExtResource("1_idle")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Idle2"]
+atlas = ExtResource("1_idle")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Idle3"]
+atlas = ExtResource("1_idle")
+region = Rect2(144, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Move0"]
+atlas = ExtResource("2_move")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Move1"]
+atlas = ExtResource("2_move")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Move2"]
+atlas = ExtResource("2_move")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Move3"]
+atlas = ExtResource("2_move")
+region = Rect2(144, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Anticipation0"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Anticipation1"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Anticipation2"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Attack0"]
+atlas = ExtResource("4_attack")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Attack1"]
+atlas = ExtResource("4_attack")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Attack2"]
+atlas = ExtResource("4_attack")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Attack3"]
+atlas = ExtResource("4_attack")
+region = Rect2(144, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Attack4"]
+atlas = ExtResource("4_attack")
+region = Rect2(192, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Recovery0"]
+atlas = ExtResource("5_recovery")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Recovery1"]
+atlas = ExtResource("5_recovery")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Recovery2"]
+atlas = ExtResource("5_recovery")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Hurt0"]
+atlas = ExtResource("6_hurt")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Hurt1"]
+atlas = ExtResource("6_hurt")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Deactivate0"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(0, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Deactivate1"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(48, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Deactivate2"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(96, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Deactivate3"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(144, 0, 48, 40)
+
+[sub_resource type="AtlasTexture" id="Deactivate4"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(192, 0, 48, 40)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Move0")}, {"duration": 1.0, "texture": SubResource("Move1")}, {"duration": 1.0, "texture": SubResource("Move2")}, {"duration": 1.0, "texture": SubResource("Move3")}],
+"loop": 1,
+"name": &"move",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Anticipation0")}, {"duration": 1.0, "texture": SubResource("Anticipation1")}, {"duration": 1.0, "texture": SubResource("Anticipation2")}],
+"loop": 0,
+"name": &"anticipation",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Attack0")}, {"duration": 1.0, "texture": SubResource("Attack1")}, {"duration": 1.0, "texture": SubResource("Attack2")}, {"duration": 1.0, "texture": SubResource("Attack3")}, {"duration": 1.0, "texture": SubResource("Attack4")}],
+"loop": 0,
+"name": &"attack",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Recovery0")}, {"duration": 1.0, "texture": SubResource("Recovery1")}, {"duration": 1.0, "texture": SubResource("Recovery2")}],
+"loop": 0,
+"name": &"recovery",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Hurt0")}, {"duration": 1.0, "texture": SubResource("Hurt1")}],
+"loop": 0,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Deactivate0")}, {"duration": 1.0, "texture": SubResource("Deactivate1")}, {"duration": 1.0, "texture": SubResource("Deactivate2")}, {"duration": 1.0, "texture": SubResource("Deactivate3")}, {"duration": 1.0, "texture": SubResource("Deactivate4")}],
+"loop": 0,
+"name": &"deactivate",
+"speed": 8.0
+}]

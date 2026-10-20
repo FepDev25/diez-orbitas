@@ -28,7 +28,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
 - [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
 - [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
-- [x] Banco `animaciones/` con **14 animaciones**, 14 escenas individuales, galería de 8 páginas y pruebas de reproducción y controles.
+- [x] Banco `animaciones/` con **21 animaciones**, 21 escenas individuales, galería de 12 páginas y pruebas de reproducción y controles.
 
 Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
 
@@ -46,7 +46,7 @@ Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revis
 - [x] Ena Sol, 32×48.
 - [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
 
-Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico y el guardia tienen sus paquetes de animación integrados en el banco visual, y el autómata tiene el suyo producido y pendiente de aprobación. Los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia y el autómata tienen sus paquetes de animación aprobados e integrados en el banco visual. Los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
 
 ### Paquetes de animación por personaje
 
@@ -54,9 +54,9 @@ Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico y el
 |---|---|---|
 | Nico V2 | ✅ Aprobado e integrado | 7 animaciones, 37 frames, celda 32×48, anclaje `(-16,-48)` |
 | Guardia de Ferruna | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 80×48, anclaje `(-40,-48)` |
-| Autómata de carga | 👁️ Producido, pendiente de aprobación | 7 animaciones, 26 frames, celda 48×40, anclaje `(-24,-39)` |
+| Autómata de carga | ✅ Aprobado e integrado | 7 animaciones, 26 frames, celda 48×40, anclaje `(-24,-39)` |
 
-Los dos primeros comparten `animaciones/`, con páginas 1–4 para Nico y 5–8 para el guardia. El autómata se incorporará al aprobarse, en páginas 9 en adelante.
+Los tres comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia y 9–12 para el autómata.
 
 ## 2. Paquete mínimo para empezar una sala corta
 
@@ -96,17 +96,17 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Autómata de carga — segundo enemigo
 
-**Paquete V1 producido en Pixelorama:** [fuentes y previews](../../art/ferruna/automata/README.md). Siete proyectos, 26 frames y tres capas editables: orugas, chasis y pinza. Celda 48×40 con el sprite original de 24×32 sin ampliar; anclaje `(24,39)` por la fila transparente inferior. Las casillas de animación permanecen abiertas hasta la validación visual del propietario; no se incorporó nada a Godot.
+**Paquete V1 aprobado e integrado:** [fuentes y previews](../../art/ferruna/automata/README.md). Siete proyectos, 26 frames y tres capas editables: orugas, chasis y pinza. Celda 48×40 con el sprite original de 24×32 sin ampliar; anclaje `(24,39)` por la fila transparente inferior. Aprobado explícitamente por el propietario el 2026-10-20; siete escenas y páginas 9–12 verificadas en Godot 4.7.2, con pruebas headless, capturas e inputs simulados. Fuentes artísticas intactas; IA y combate pendientes.
 
 - [x] Guardar y verificar técnicamente las siete fuentes `.pxo`, PNG y spritesheets, con paleta original, apoyo estable y transiciones consistentes.
-- [ ] Reposo/funcionamiento — producido, 4 frames a 6 FPS; pendiente de aprobación.
-- [ ] Desplazamiento — producido, 4 frames a 10 FPS; pendiente de aprobación.
-- [ ] Preparación del ataque de pinza — producida, 3 frames a 8 FPS; pendiente de aprobación.
-- [ ] Ataque — extensión y cierre de pinza producidos, 5 frames a 12 FPS; pendiente de aprobación.
-- [ ] Recuperación — producida, 3 frames a 10 FPS; pendiente de aprobación.
-- [ ] Reacción al daño — producida, 2 frames a 10 FPS; pendiente de aprobación.
-- [ ] Desactivación — pérdida de energía y brazo caído producidos, 5 frames a 8 FPS; pendiente de aprobación.
-- [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
+- [x] Reposo/funcionamiento — 4 frames a 6 FPS, aprobado e integrado.
+- [x] Desplazamiento — 4 frames a 10 FPS, aprobado e integrado.
+- [x] Preparación del ataque de pinza — 3 frames a 8 FPS, aprobada e integrada.
+- [x] Ataque — extensión y cierre de pinza, 5 frames a 12 FPS, aprobado e integrado.
+- [x] Recuperación — 3 frames a 10 FPS, aprobada e integrada.
+- [x] Reacción al daño — 2 frames a 10 FPS, aprobada e integrada.
+- [x] Desactivación — pérdida de energía y brazo caído, 5 frames a 8 FPS, aprobada e integrada.
+- [x] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
 
 ### Brakk y perforadora
 
@@ -313,7 +313,7 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 ## 11. Orden recomendado y punto de partida
 
 1. ~~Animaciones del guardia.~~ — **cerrado**: aprobado e integrado.
-2. **Animaciones del autómata** — producidas; falta aprobación e integración en `animaciones/`.
+2. ~~Animaciones del autómata.~~ — **cerrado**: aprobado e integrado en `animaciones/`.
 3. **Terreno básico, fondo de mina y una interacción** — siguiente bloque de arte.
 4. Composición a escala de juego y validación de legibilidad.
 5. Sala corta de movimiento y combate.
@@ -323,13 +323,13 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 ## 12. Estado al cierre de sesión (2026-10-20)
 
-**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A (Nico V2, Brakk, perforadora, guardia, autómata, Dorna, La Cuota 37, Mara, Bixo, Ena y los dos Rusk/Veyr). Catorce animaciones de Nico y del guardia aprobadas, integradas y probadas en Godot 4.7.2. Paquete de siete animaciones del autómata producido y verificado, pendiente de aprobación. Documentación de nivel, learnings y roadmap al día.
+**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A (Nico V2, Brakk, perforadora, guardia, autómata, Dorna, La Cuota 37, Mara, Bixo, Ena y los dos Rusk/Veyr). Veintiuna animaciones de Nico, guardia y autómata aprobadas, integradas y probadas en Godot 4.7.2: 92 frames, doce páginas y 21 escenas individuales. Documentación de nivel, learnings y roadmap al día.
 
 **Sin tocar:** `History.md` conserva el canon sin cambios; no se ha modificado la narrativa ni los nombres.
 
 **Próxima sesión — bloque 1: terreno y fondo de Ferruna.**
 
-1. Revisar el paquete del autómata con el propietario y, si se aprueba, integrarlo en `animaciones/` (commit propio).
+1. ~~Revisar e integrar el autómata.~~ — completado tras aprobación explícita del propietario.
 2. Elegir la **rejilla de tiles** de Ferruna y producir un conjunto pequeño: suelo, borde superior, relleno, esquinas y una plataforma industrial. Empezar por piezas que sirvan tanto en la mina como en el depósito.
 3. Producir un **fondo de mina por capas** (caverna lejana, estructura intermedia y luz de cristales) con el mismo criterio de la escena de Fase 0, para evaluar contraste con Nico, el guardia y el autómata.
 4. Añadir un **objeto de interacción** simple (panel o interruptor) y una muestra compuesta a 320×180.

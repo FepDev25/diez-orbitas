@@ -109,12 +109,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Idle/patrulla en bucle; preparación, estocada, recuperación, daño y desarme aprobados como acciones `LOOP_NONE`. El desarme es una resolución visual no letal; todavía no hay IA, colisiones de ataque ni lógica de derrota.
 - Integración verificada en Godot 4.7.2: siete escenas individuales y páginas 5–8 de `animaciones/`, que ahora reúne **14 animaciones, 66 frames y ocho páginas** entre Nico y el guardia. Fuentes artísticas intactas; pruebas headless y revisión visual completas. Ver `docs/niveles/nivel-1.md` para el siguiente trabajo de Ferruna.
 
-### 3.8 Autómata de carga — paquete V1 producido, pendiente de aprobación
+### 3.8 Autómata de carga — paquete V1 aprobado e integrado
 
 - Fuentes canónicas en **`art/ferruna/automata/`**: siete animaciones producidas y verificadas en Pixelorama, 26 frames, con **tres capas editables** (orugas, chasis/núcleo/visor y brazo/pinza). El estático original de 24×32 se conserva en `art/ferruna/automata_carga.*`.
 - **Celda 48×40**, con el sprite original en `(12,8)`: el margen permite extender la pinza sin ampliar al robot. **Anclaje `(24,39)`** —no `(24,40)`— porque el PNG original reserva una fila transparente bajo las orugas; en Godot usar offset `(-24,-39)` con `centered=false`.
 - Reposo y desplazamiento son ciclos; preparación, pinza, recuperación, daño y desactivación son acciones `LOOP_NONE`. La desactivación apaga el núcleo y el visor, sin explosión ni sangre.
-- **Pendiente de aprobación del propietario y de integración en `animaciones/`.** No incorporarlo ni marcarlo como cerrado hasta esa validación, siguiendo el mismo patrón que el guardia.
+- **Aprobado explícitamente por el propietario e integrado en `animaciones/` (2026-10-20).** Siete escenas individuales y páginas 9–12, verificadas con pruebas headless, capturas e inputs simulados en Godot 4.7.2. El banco reúne **21 animaciones y 92 frames**; fuentes artísticas intactas. No hay todavía IA ni combate funcional.
 
 ## 4. Dirección artística si fase 0 pasa
 
@@ -155,7 +155,7 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 **Si se aprueba continuar:**
 
 1. ~~Nico gameplay~~ — cerrado: siete animaciones aprobadas e integradas.
-2. ~~Enemigos de Ferruna~~ — guardia cerrado; autómata pendiente de aprobación.
+2. ~~Animaciones de enemigos de Ferruna~~ — guardia y autómata aprobados e integrados; IA y combate pendientes.
 3. **Terreno, fondos y un objeto de interacción de Ferruna**, y con ello la primera sala corta.
 4. Movimiento y combate terrestre en esa sala, con los sprites validados.
 5. Enemigo/jefe, escenario y resultado del contrato.
