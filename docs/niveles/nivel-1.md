@@ -72,13 +72,16 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Guardia contratado — primer enemigo
 
-- [ ] Idle.
-- [ ] Caminar/patrullar.
-- [ ] Preparación legible del ataque con lanza.
-- [ ] Ataque.
-- [ ] Recuperación del ataque.
-- [ ] Reacción al daño.
-- [ ] Derrota o desarme, según se concrete su resolución.
+**Paquete V1 producido en Pixelorama:** [fuentes y previews](../../art/ferruna/guardia/README.md). Siete animaciones, 29 frames, cuerpo y lanza en capas separadas. El margen de lienzo es 80×48, pero el personaje conserva el tamaño del estático aprobado 32×40. Las casillas de animación permanecen abiertas hasta la validación visual del propietario; no se incorporó nada a Godot.
+
+- [x] Guardar y verificar técnicamente las siete fuentes `.pxo`, PNG y spritesheets, con paleta, anclaje y transiciones consistentes.
+- [ ] Idle — producido, 4 frames a 6 FPS; pendiente de aprobación.
+- [ ] Caminar/patrullar — producido, 8 frames a 8 FPS; pendiente de aprobación.
+- [ ] Preparación legible del ataque con lanza — producida, 3 frames a 8 FPS; pendiente de aprobación.
+- [ ] Ataque — estocada producida, 4 frames a 12 FPS; pendiente de aprobación.
+- [ ] Recuperación del ataque — producida, 3 frames a 10 FPS; pendiente de aprobación.
+- [ ] Reacción al daño — producida, 2 frames a 10 FPS; pendiente de aprobación.
+- [ ] Derrota o desarme, según se concrete su resolución — propuesta de desarme no letal producida, 5 frames a 8 FPS; pendiente de aprobación.
 - [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
 
 ### Autómata de carga — segundo enemigo
