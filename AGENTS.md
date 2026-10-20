@@ -188,5 +188,6 @@ La meta de los **tres días** es un primer vertical jugable, no diez niveles ni 
 
 ## Commit
 
+- Por indicación del propietario, **realizar un commit al terminar cada cambio autocontenido**, tras probarlo; no acumular tareas distintas sin commitear. Guardar también recursos editables, exports y documentación pertinente. Esto no autoriza hacer push sin solicitud.
 - Commits pequeños, descriptivos y autocontenidos; no mezclar cambios de distintas tareas.
 - Estilo: "ft: add feature X", "fix: correct validation Y", "refactor: improve Z", "test: add unit tests for A", "docs: update README with B", "ci: configure GitHub Actions for C".
