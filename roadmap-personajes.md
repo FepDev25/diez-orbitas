@@ -16,13 +16,13 @@
 | **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO Y 7 ANIMACIONES APROBADOS E INTEGRADOS | Estático 32×40 en `art/ferruna/guardia.*`, intacto. `art/ferruna/guardia/`: idle 4f, patrulla 8f, preparación 3f, estocada 4f, recuperación 3f, daño 2f y desarme aprobado 5f; fuentes `.pxo` de dos capas y exports. Celda 80×48 con margen de lanza y anclaje 40,48, sin ampliar al personaje. Integrado y probado en Godot 4.7.2: siete escenas individuales y páginas 5–8 de `animaciones/`. Sin IA ni combate implementados |
 | **Autómata de carga modificado** (enemigo N1) | ✅ ESTÁTICO Y 7 ANIMACIONES APROBADOS E INTEGRADOS | Estático aprobado 24×32 en `art/ferruna/automata_carga.*`, intacto. `art/ferruna/automata/`: reposo 4f, desplazamiento 4f, preparación 3f, pinza 5f, recuperación 3f, daño 2f y desactivación 5f; tres capas editables y exports. Celda 48×40 con anclaje 24,39, sin ampliar al robot. Integrado y probado en Godot 4.7.2: siete escenas y páginas 9–12 de `animaciones/`. Sin IA ni combate implementados |
 | **Dorna** (capataz enana, N1) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 28×32 y reposo/gesto en `art/npc_ferruna_hub/dorna/`; página 22 y dos escenas en `animaciones/`. Sin interacción jugable |
-| **La Cuota 37** (nave del jugador) | ✅ ESTÁTICO / 👁️ ANIMACIONES EN REVISIÓN | Estático arcade 48×32 aprobado en `art/cuota37/`. Vuelo e impulso producidos en `art/cuota37/animaciones/`, celda 64×32 con margen de estelas, pendientes de aprobación e integración Godot. Escala de hangar pendiente |
+| **La Cuota 37** (nave del jugador) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático arcade 48×32 aprobado en `art/cuota37/`. Vuelo e impulso en `art/cuota37/animaciones/`, celda 64×32, anclaje `(-40,-16)` y página 27 en Godot. Impacto aplazado por decisión del propietario; escala de hangar y navegación jugable pendientes |
 | **Mara Quill** (operadora de contratos, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×48 y reposo/gesto en `art/npc_ferruna_hub/mara/`; página 23 y dos escenas. Retrato e interacción pendientes |
 | **Bixo** (mecánico anfibio, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×40 y reposo/gesto en `art/npc_ferruna_hub/bixo/`; página 24 y dos escenas. Retrato e interacción pendientes |
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×48 y reposo/gesto en `art/npc_ferruna_hub/ena/`; página 25 y dos escenas. Retrato e interacción pendientes |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ VEYR COMO RUSK ANIMADO E INTEGRADO | Estáticos duales aprobados en `art/rusk/`. Reposo y gesto de Veyr como Rusk en `art/npc_ferruna_hub/veyr_rusk/`, página 26 y dos escenas. Sin animación del Rusk auténtico ni forma verdadera de Veyr |
 
-**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **41 animaciones** aprobadas e integradas en Godot (178 frames, 26 páginas), incluidas Dorna y el hub. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje, IA ni colisiones.
+**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **43 animaciones** aprobadas e integradas en Godot (188 frames, 27 páginas), incluida La Cuota 37. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje, IA ni colisiones.
 
 ---
 
@@ -53,7 +53,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A3 | **Guardia contratado** | Enemigo básico N1 | Ferruna | ✅ Paquete V1 aprobado e integrado | Estático 32×40 y siete animaciones aprobados (`art/ferruna/guardia/`, 29 frames, celda 80×48, anclaje 40,48). Idle/patrulla/preparación/estocada/recuperación/daño/desarme integrados y probados en `animaciones/`; IA y combate pendientes |
 | A4 | **Autómata de carga modificado** | Enemigo básico N1 | Ferruna | ✅ Paquete V1 aprobado e integrado | Estático 24×32 aprobado. Siete animaciones (`art/ferruna/automata/`, 26 frames, celda 48×40, anclaje 24,39): reposo/desplazamiento/preparación/pinza/recuperación/daño/desactivación. Integradas y probadas en `animaciones/`; IA y combate pendientes |
 | A5 | **Dorna** | Secundaria N1 (capataz enana) | Ferruna | ✅ Animaciones integradas | Reposo y tablilla aprobados e integrados; interacción pendiente |
-| A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | 👁️ Animaciones en revisión | Estático arcade 48×32 aprobado; vuelo e impulso producidos con celda 64×32 y estelas editables. Pendientes de aprobación, integración y escala de hangar |
+| A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | ✅ Animaciones integradas | Vuelo e impulso aprobados y probados en Godot; sin impacto por ahora. Pendientes escala de hangar y nave jugable |
 | A7 | **Mara Quill** | Hub — operadora de contratos | Hub | ✅ Animaciones integradas | Reposo y formularios aprobados; retrato e interacción pendientes |
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Animaciones integradas | Reposo y herramienta aprobados; retrato e interacción pendientes |
 | A9 | **Ena Sol** | Hub — analista | Hub | ✅ Animaciones integradas | Reposo y receptor aprobados; retrato e interacción pendientes |
@@ -111,7 +111,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 ## 8. Orden de trabajo (estado real)
 
 1. ~~**Nico gameplay:** correr → salto → ataque → esquiva~~ — **cerrado**, más recibir daño. Falta solo la derrota.
-2. **Nave La Cuota 37** (A6) — estático cerrado; vuelo e impulso producidos, pendientes de revisión e integración.
+2. ~~**Nave La Cuota 37** (A6)~~ — vuelo e impulso aprobados e integrados; impacto aplazado y navegación jugable pendiente.
 3. ~~**Autómata (A4)**~~ — paquete de 7 animaciones **aprobado e integrado**.
 4. **Terreno, fondo y objeto de interacción de Ferruna** — siguiente bloque de arte de nivel, previo a la primera sala jugable.
 5. ~~**Brakk a pie + perforadora** (A1, A2)~~ — paquete artístico aprobado e integrado; implementación del primer boss pendiente.

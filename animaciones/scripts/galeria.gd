@@ -27,6 +27,7 @@ const PAGES = [
 	[preload("res://scenes/bixo_idle.tscn"), preload("res://scenes/bixo_gesture.tscn")],
 	[preload("res://scenes/ena_idle.tscn"), preload("res://scenes/ena_gesture.tscn")],
 	[preload("res://scenes/veyr_rusk_idle.tscn"), preload("res://scenes/veyr_rusk_gesture.tscn")],
+	[preload("res://scenes/cuota37_cruise.tscn"), preload("res://scenes/cuota37_boost.tscn")],
 ]
 var page: int = 0
 

@@ -26,6 +26,7 @@ const DRILL_EXPECTED = {
 }
 const NPC_EXPECTED = {"idle": [4, 6.0, true], "gesture": [5, 8.0, false]}
 const NPC_ACTORS = ["dorna", "mara", "bixo", "ena", "veyr_rusk"]
+const CUOTA_EXPECTED = {"cruise": [4, 8.0, true], "boost": [6, 10.0, false]}
 const PAGES = [
 	["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"],
 	["idle", "walk"], ["anticipation", "attack"], ["recovery", "hurt"], ["defeat"],
@@ -34,6 +35,7 @@ const PAGES = [
 	["charge"], ["recovery"], ["exposed"], ["deactivate"],
 	["idle", "gesture"], ["idle", "gesture"], ["idle", "gesture"],
 	["idle", "gesture"], ["idle", "gesture"],
+	["cruise", "boost"],
 ]
 
 
@@ -99,6 +101,11 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		size = Vector2(28, 32) if actor == "dorna" else (Vector2(32, 40) if actor == "bixo" else Vector2(32, 48))
 		anchor = Vector2(-size.x / 2, -size.y)
 		resource = "res://assets/%s/%s.tres" % [actor, actor]
+	elif actor == "cuota37":
+		expected = CUOTA_EXPECTED
+		size = Vector2(64, 32)
+		anchor = Vector2(-40, -16)
+		resource = "res://assets/cuota37/cuota37.tres"
 	var samples: Array[Dictionary] = []
 	for i in range(sprites.size()):
 		var sprite := sprites[i] as AnimatedSprite2D
@@ -110,6 +117,9 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		var loop: bool = spec[2]
 		check(sprite.is_playing(), "No reproduce: " + label)
 		check(sprite.offset == anchor and not sprite.centered, "Anclaje: " + label)
+		if actor == "cuota37":
+			check(sprite.position == Vector2(160, 104), "Centro de nave: " + label)
+			check(not sprite.get_parent().mostrar_suelo, "Suelo en vista espacial: " + label)
 		check(sprite.sprite_frames.resource_path == resource, "Recurso/personaje: " + label)
 		check(sprite.sprite_frames.get_frame_count(name) == count, "Frames: " + label)
 		check(sprite.sprite_frames.get_animation_speed(name) == fps, "FPS: " + label)
@@ -134,9 +144,13 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		var spec: Array = expected[String(sprite.animation)]
 		check(samples[i].seen.size() == spec[0], "No recorre todos los frames: " + label)
 		check(samples[i].loops > 0 if spec[2] else samples[i].finishes > 0, "No completa ciclo/acción: " + label)
-	await key(KEY_Z)
+	var positions: Array[Vector2] = []
 	for sprite in sprites:
-		check(sprite.scale == (Vector2(2, 2) if actor == "perforadora" else Vector2.ONE), "Alternar escala: " + label)
+		positions.append(sprite.global_position)
+	await key(KEY_Z)
+	for i in range(sprites.size()):
+		check(sprites[i].scale == (Vector2(2, 2) if actor == "perforadora" else Vector2.ONE), "Alternar escala: " + label)
+		check(sprites[i].global_position == positions[i], "Anclaje desplazado al escalar: " + label)
 	await key(KEY_Z)
 	await key(KEY_SPACE)
 	var paused: Array = []
@@ -168,7 +182,9 @@ func _run() -> void:
 			await key(KEY_RIGHT)
 		check(current_scene.page == page, "Página de galería equivocada")
 		var actor := "nico"
-		if page >= 21:
+		if page >= 26:
+			actor = "cuota37"
+		elif page >= 21:
 			actor = NPC_ACTORS[page - 21]
 		elif page >= 14:
 			actor = "perforadora"
@@ -202,6 +218,9 @@ func _run() -> void:
 		for name in NPC_EXPECTED:
 			await load_scene(actor + "_" + name)
 			await inspect(actor + "_" + name, [name], actor)
+	for name in CUOTA_EXPECTED:
+		await load_scene("cuota37_" + name)
+		await inspect("cuota37_" + name, [name], "cuota37")
 	if failures.is_empty():
-		print("PASS: 41 animaciones, 26 páginas, 178 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
+		print("PASS: 43 animaciones, 27 páginas, 188 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
 	quit(0 if failures.is_empty() else 1)

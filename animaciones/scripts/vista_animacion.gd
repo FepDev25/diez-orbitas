@@ -2,6 +2,7 @@ extends "res://scripts/visor.gd"
 
 @export var titulo: String = "Nico V2"
 @export var sprite_path: NodePath = ^"Nico"
+@export var mostrar_suelo: bool = true
 @onready var sprite: AnimatedSprite2D = get_node(sprite_path)
 var preview_paused: bool = false
 var repeat_delay: float = -1.0
@@ -59,6 +60,7 @@ func _draw() -> void:
 		draw_string(font, Vector2(96, 20), titulo, HORIZONTAL_ALIGNMENT_CENTER, 128, 12, color)
 		draw_string(font, Vector2(96, 34), "%d frames / %d FPS" % [count, int(fps)],
 			HORIZONTAL_ALIGNMENT_CENTER, 128, 10, Color("b8c7b6"))
-	draw_line(Vector2(104, 145), Vector2(216, 145), Color("999c8e"), 1)
+	if mostrar_suelo:
+		draw_line(Vector2(104, 145), Vector2(216, 145), Color("999c8e"), 1)
 	draw_string(font, Vector2(96, 160), "Frame %d / %d" % [sprite.frame + 1, count],
 		HORIZONTAL_ALIGNMENT_CENTER, 128, 10, color)

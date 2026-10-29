@@ -28,7 +28,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
 - [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
 - [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
-- [x] Banco `animaciones/` con **41 animaciones**, 41 escenas individuales, galería de 26 páginas y pruebas de reproducción y controles.
+- [x] Banco `animaciones/` con **43 animaciones**, 43 escenas individuales, galería de 27 páginas y pruebas de reproducción y controles.
 
 Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
 
@@ -46,7 +46,7 @@ Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revis
 - [x] Ena Sol, 32×48.
 - [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
 
-Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia, el autómata, Brakk, la perforadora, Dorna y los NPC del hub tienen sus paquetes de animación aprobados e integrados en el banco visual. La nave animada sigue pendiente. El visor todavía no implementa controles de personaje, diálogos ni IA de enemigos.
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia, el autómata, Brakk, la perforadora, Dorna, los NPC del hub y la nave tienen sus paquetes de animación aprobados e integrados en el banco visual. El visor todavía no implementa controles de personaje, diálogos, IA ni navegación de nave.
 
 ### Paquetes de animación por personaje
 
@@ -62,8 +62,9 @@ Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el 
 | Bixo | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×40, anclaje `(-16,-40)` |
 | Ena | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×48, anclaje `(-16,-48)` |
 | Veyr como Rusk | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×48, anclaje `(-16,-48)` |
+| La Cuota 37 | ✅ Aprobado e integrado | 2 animaciones, 10 frames, celda 64×32, anclaje `(-40,-16)` |
 
-Comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia, 9–12 para el autómata, 13–14 para Brakk, 15–21 para la perforadora y 22–26 para Dorna, Mara, Bixo, Ena y Veyr como Rusk.
+Comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia, 9–12 para el autómata, 13–14 para Brakk, 15–21 para la perforadora, 22–26 para Dorna y el elenco del hub y 27 para La Cuota 37.
 
 ## 2. Paquete mínimo para empezar una sala corta
 
@@ -145,12 +146,12 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### La Cuota 37 — para la fase de viaje
 
-**Propuestas V1 en revisión:** [fuentes y previews](../../art/cuota37/animaciones/README.md). Vuelo con motores encendidos (4f/8 FPS) e impulso (6f/10 FPS), en celdas 64×32 con la nave 48×32 intacta y capas de estela separadas. Producidas y verificadas en Pixelorama; pendientes de aprobación del propietario y de integración en Godot.
+**Paquete V1 aprobado e integrado:** [fuentes y previews](../../art/cuota37/animaciones/README.md). Vuelo con motores encendidos (4f/8 FPS) e impulso (6f/10 FPS), en celdas 64×32 con la nave 48×32 intacta y capas de estela separadas. Aprobadas por el propietario y verificadas en Godot 4.7.2: página 27 y dos escenas individuales.
 
-- [ ] Motores encendidos — producido, en revisión.
-- [ ] Variación de propulsión o maniobra — impulso producido, en revisión.
-- [ ] Condicional: impacto, si se decide que puede recibir daño durante el viaje.
-- [ ] Revisar, aprobar y probar la nave animada en Godot.
+- [x] Motores encendidos.
+- [x] Variación de propulsión — impulso visual.
+- [ ] Condicional: impacto, si se decide que puede recibir daño durante el viaje. **El propietario indicó no hacerlo por ahora.**
+- [x] Revisar, aprobar y probar la nave animada en Godot.
 
 ## 4. Escenario y paisajes de Ferruna
 
@@ -336,7 +337,7 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 ## 12. Estado al cierre de sesión (2026-10-20)
 
-**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. 41 animaciones de Nico, guardia, autómata, Brakk, perforadora, Dorna y el elenco del hub aprobadas, integradas y probadas en Godot 4.7.2: 178 frames, 26 páginas y 41 escenas individuales. Documentación de nivel, learnings y roadmap al día.
+**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. 43 animaciones de Nico, guardia, autómata, Brakk, perforadora, Dorna, el elenco del hub y La Cuota 37 aprobadas, integradas y probadas en Godot 4.7.2: 188 frames, 27 páginas y 43 escenas individuales. Documentación de nivel, learnings y roadmap al día.
 
 **Sin tocar:** `History.md` conserva el canon sin cambios; no se ha modificado la narrativa ni los nombres.
 

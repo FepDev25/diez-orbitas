@@ -129,11 +129,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **Aprobados por el propietario e integrados en `animaciones/`:** páginas 22–26, diez escenas individuales y cinco recursos `SpriteFrames`. Anclajes de Dorna `(-14,-32)`, Bixo `(-16,-40)` y Mara/Ena/Veyr como Rusk `(-16,-48)`, con `centered=false`. Reposos en bucle y gestos `LOOP_NONE`; la repetición de acciones es exclusiva del visor.
 - Banco completo: **41 animaciones, 178 frames, 26 páginas**, verificadas en Godot 4.7.2 con pruebas headless, capturas e inputs simulados. Solo se integró la apariencia de Veyr como Rusk, no animaciones del Rusk auténtico ni la forma verdadera de Veyr; no hay NPC funcionales ni diálogos implementados.
 
-### 3.11 La Cuota 37 — animaciones V1 pendientes de aprobación
+### 3.11 La Cuota 37 — animaciones V1 aprobadas e integradas
 
 - `art/cuota37/animaciones/`: dos propuestas editables con estelas separadas de los dos motores: vuelo **4 frames a 8 FPS** e impulso **6 frames a 10 FPS**. PNG, spritesheets, GIF y fuentes `.pxo` de tres capas; estático aprobado intacto.
 - Celda **64×32**, con nave original 48×32 en `(16,0)` y referencia de centro `(40,16)`. La ampliación es margen para las estelas, no escala de la nave ni hitbox. Impulso enlaza píxel a píxel con el primer frame de vuelo al entrar y salir.
-- **Pendientes de revisión y aprobación visual del propietario, sin integración en Godot.** Impacto sigue condicionado a decidir si la nave recibe daño; la escala del hangar permanece pendiente.
+- **Aprobadas por el propietario e integradas en `animaciones/`:** página 27 y dos escenas individuales, con `centered=false` y offset `(-40,-16)`. Vuelo usa `LOOP_LINEAR`; impulso, `LOOP_NONE`, con repetición solo en el visor. Banco completo: **43 animaciones, 188 frames, 27 páginas**, verificado en Godot 4.7.2 con pruebas headless, capturas e inputs simulados.
+- Por decisión del propietario, **no producir impacto/daño por ahora**. La escala del hangar sigue pendiente; la integración no implementa navegación, controles de nave ni viaje jugable.
 
 ## 4. Dirección artística si fase 0 pasa
 

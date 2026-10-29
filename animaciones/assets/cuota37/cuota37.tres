@@ -1,0 +1,57 @@
+[gd_resource type="SpriteFrames" load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/cuota37/cuota37_cruise_spritesheet.png" id="1_cruise"]
+[ext_resource type="Texture2D" path="res://assets/cuota37/cuota37_boost_spritesheet.png" id="2_boost"]
+
+[sub_resource type="AtlasTexture" id="Cruise0"]
+atlas = ExtResource("1_cruise")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Cruise1"]
+atlas = ExtResource("1_cruise")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Cruise2"]
+atlas = ExtResource("1_cruise")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Cruise3"]
+atlas = ExtResource("1_cruise")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Boost0"]
+atlas = ExtResource("2_boost")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Boost1"]
+atlas = ExtResource("2_boost")
+region = Rect2(64, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Boost2"]
+atlas = ExtResource("2_boost")
+region = Rect2(128, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Boost3"]
+atlas = ExtResource("2_boost")
+region = Rect2(192, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Boost4"]
+atlas = ExtResource("2_boost")
+region = Rect2(256, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="Boost5"]
+atlas = ExtResource("2_boost")
+region = Rect2(320, 0, 64, 32)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Cruise0")}, {"duration": 1.0, "texture": SubResource("Cruise1")}, {"duration": 1.0, "texture": SubResource("Cruise2")}, {"duration": 1.0, "texture": SubResource("Cruise3")}],
+"loop": 1,
+"name": &"cruise",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Boost0")}, {"duration": 1.0, "texture": SubResource("Boost1")}, {"duration": 1.0, "texture": SubResource("Boost2")}, {"duration": 1.0, "texture": SubResource("Boost3")}, {"duration": 1.0, "texture": SubResource("Boost4")}, {"duration": 1.0, "texture": SubResource("Boost5")}],
+"loop": 0,
+"name": &"boost",
+"speed": 10.0
+}]

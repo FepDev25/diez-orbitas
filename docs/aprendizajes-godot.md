@@ -141,3 +141,9 @@ Notas:
 - Dorna usa offset `(-14,-32)`, Bixo `(-16,-40)` y Mara/Ena/Veyr como Rusk `(-16,-48)`, todos `centered=false`. Veyr como Rusk no es el Rusk auténtico; solo se integró la versión aprobada.
 - Páginas 22–26 y diez escenas individuales; banco total 41 animaciones, 178 frames y 26 páginas. Pruebas headless de todas las escenas y páginas; revisión visual de los cinco NPC, navegación, pausa, escala y reinicio con MCP, sin errores finales.
 - No ejecutar la prueba headless en paralelo con `run_project`: el bridge MCP modifica temporalmente el autoload del proyecto y la prueba puede cargarlo también. Ejecutar la prueba después de `stop_project` evita advertencias ajenas al juego.
+
+## 12. La Cuota 37 — integración aprobada
+
+- `tools/sync_cuota37.py --check` compara los dos spritesheets y su recurso `SpriteFrames` con `art/cuota37/animaciones/`. Vuelo (4f/8 FPS) usa `LOOP_LINEAR`; impulso (6f/10 FPS), `LOOP_NONE` y repetición solo en el visor.
+- Celda 64×32 con casco original 48×32 en `(16,0)`: `centered=false`, offset `(-40,-16)` para conservar el centro del casco, no el centro del margen de estela. La vista espacial usa `mostrar_suelo=false` en el controlador compartido.
+- Página 27 y dos escenas individuales; banco completo de 43 animaciones, 188 frames y 27 páginas. Pruebas headless, captura y controles simulados con Godot MCP sin errores finales. Por decisión del propietario, impacto/daño no se produce por ahora; no hay viaje jugable.
