@@ -11,8 +11,8 @@
 | Personaje | Estado | Arte existente |
 |---|---|---|
 | **Nico Varela** (protagonista) | ✅ V2 DEFINITIVA E INTEGRADA | `art/nico/v2/`: estático 32×48 y siete animaciones aprobadas en Pixelorama y reproducidas en Godot 4.7.2 dentro de `animaciones/`: idle, caminar, correr, salto, disparo, esquiva y daño. Cuatro páginas dedicadas en la galería compartida y siete escenas individuales. El anterior V3.1 queda como histórico |
-| **Brakk Barrena** (enano, N1 Ferruna) | ✅ ESTÁTICO APROBADO | `art/brakk/`: estático 28×32 (casco bronce + lámpara teal, barba, chaleco, núcleo robado en mano alzada). Pendiente: animaciones (idle/hablando) |
-| **Perforadora blindada** (boss-vehículo N1) | ✅ ESTÁTICO APROBADO | `art/brakk/`: perforadora 96×64 (taladro helicoidal bronce, casco remachado, cúpula con lamp glow de Brakk, orugas, punto débil = núcleo teal trasero expuesto). Pendiente: frames de embestida/componente expuesto |
+| **Brakk Barrena** (enano, N1 Ferruna) | ✅ ESTÁTICO / 👁️ ANIMACIONES EN REVISIÓN | `art/brakk/`: estático aprobado 28×32. `art/brakk/animaciones/`: reposo valorado positivamente, conversación y rendición producidas y pendientes de aprobación; sin integración Godot |
+| **Perforadora blindada** (boss-vehículo N1) | ✅ ESTÁTICO / 👁️ ANIMACIONES EN REVISIÓN | `art/brakk/`: estático aprobado 96×64. `art/brakk/animaciones/`: reposo valorado positivamente, funcionamiento, preparación, embestida, recuperación, núcleo vulnerable y desactivación producidos y pendientes de aprobación; sin integración Godot |
 | **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO Y 7 ANIMACIONES APROBADOS E INTEGRADOS | Estático 32×40 en `art/ferruna/guardia.*`, intacto. `art/ferruna/guardia/`: idle 4f, patrulla 8f, preparación 3f, estocada 4f, recuperación 3f, daño 2f y desarme aprobado 5f; fuentes `.pxo` de dos capas y exports. Celda 80×48 con margen de lanza y anclaje 40,48, sin ampliar al personaje. Integrado y probado en Godot 4.7.2: siete escenas individuales y páginas 5–8 de `animaciones/`. Sin IA ni combate implementados |
 | **Autómata de carga modificado** (enemigo N1) | ✅ ESTÁTICO Y 7 ANIMACIONES APROBADOS E INTEGRADOS | Estático aprobado 24×32 en `art/ferruna/automata_carga.*`, intacto. `art/ferruna/automata/`: reposo 4f, desplazamiento 4f, preparación 3f, pinza 5f, recuperación 3f, daño 2f y desactivación 5f; tres capas editables y exports. Celda 48×40 con anclaje 24,39, sin ampliar al robot. Integrado y probado en Godot 4.7.2: siete escenas y páginas 9–12 de `animaciones/`. Sin IA ni combate implementados |
 | **Dorna** (capataz enana, N1) | ✅ ESTÁTICO APROBADO (V1) | `art/ferruna/dorna_static.pxo` + PNG y preview 12×: 28×32, casco de hierro con franja clara, trenza gris, chaqueta óxido y tablilla de inspección; vista derecha. Aprobado por el propietario. Sin animaciones todavía |
@@ -114,7 +114,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 2. ~~**Nave La Cuota 37** (A6)~~ — **estático cerrado**; faltan motores para la fase de viaje.
 3. ~~**Autómata (A4)**~~ — paquete de 7 animaciones **aprobado e integrado**.
 4. **Terreno, fondo y objeto de interacción de Ferruna** — siguiente bloque de arte de nivel, previo a la primera sala jugable.
-5. **Brakk a pie + perforadora** (A1, A2) — primer boss, valida la fórmula jefe.
+5. **Brakk a pie + perforadora** (A1, A2) — paquete V1 producido y pendiente de revisión artística e integración; luego implementar el primer boss.
 6. **Dorna + animaciones del hub** (A5, A7–A10) — valida secundarios y gestos.
 7. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.
 

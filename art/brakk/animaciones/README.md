@@ -1,16 +1,25 @@
-# Brakk y perforadora — primeras pruebas de reposo
+# Brakk y perforadora — paquete V1 para revisión
 
-Dos **borradores**, sin aprobación artística ni integración en Godot. Conservan intactos los diseños estáticos aprobados en `art/brakk/`.
+Propuestas originales producidas en Pixelorama con fuentes `.pxo` y PNG. El propietario valoró positivamente las dos primeras pruebas de reposo; **las restantes están pendientes de su revisión y aprobación**. No hay integración en Godot ni gameplay de jefe. Los diseños estáticos originales permanecen intactos.
 
-| Proyecto editable | Celda | Frames / FPS | Prueba |
-|---|---:|---:|---|
-| `brakk_idle.pxo` | 28×32 | 4 / 6 | Reflejo de barba y pequeño pulso luminoso. Pies y silueta fijos. |
-| `perforadora_idle.pxo` | 96×64 | 4 / 6 | Reflejo en banda superior de oruga y pulso del núcleo. Apoyo fijo. |
+| Proyecto | Acción | Celda | Frames / FPS | Uso previsto |
+|---|---|---:|---:|---|
+| `brakk_idle.pxo` | Reposo | 28×32 | 4 / 6 | Ciclo sutil de reflejos y luz |
+| `brakk_talk.pxo` | Conversación | 28×32 | 4 / 6 | Gesto de boca, ciclo de revisión |
+| `brakk_capture.pxo` | Rendición | 28×32 | 4 / 6 | Suelta el núcleo y levanta una mano; acción |
+| `perforadora_idle.pxo` | Reposo | 96×64 | 4 / 6 | Reflejos y pulso, ciclo |
+| `perforadora_running.pxo` | Funcionamiento | 96×64 | 4 / 8 | Estrías del taladro y banda de oruga, ciclo |
+| `perforadora_anticipation.pxo` | Preparación | 96×64 | 4 / 8 | Desplazamiento del chasis y señal ámbar; acción |
+| `perforadora_charge.pxo` | Embestida | 96×64 | 4 / 12 | Vibración mecánica y estrías, acción |
+| `perforadora_recovery.pxo` | Recuperación | 96×64 | 4 / 8 | Retorno del chasis, acción |
+| `perforadora_exposed.pxo` | Núcleo vulnerable | 96×64 | 4 / 6 | Pulso del núcleo trasero, ciclo |
+| `perforadora_deactivate.pxo` | Desactivación | 96×64 | 5 / 6 | Núcleo y visor se apagan, acción |
 
-Estos ciclos son **muy sutiles**: no incluyen respiración corporal, giro del taladro, motores animados ni desplazamiento de la perforadora. No sustituyen los estados de combate y aún no se ha establecido que basten para el personaje o jefe.
+**Lectura y límites:** los movimientos son deliberadamente pequeños: el desplazamiento real de la embestida no está dibujado y corresponderá al gameplay. El reposo de Brakk no contiene respiración corporal y la animación de conversación solo mueve la boca. Los proyectos tienen **una capa editable por frame**, no piezas mecánicas separadas. El núcleo estaba visible en el diseño original; su pulso es un indicador propuesto de vulnerabilidad, no una regla implementada. El GIF de una acción se repite para inspección y no establece un bucle en el juego.
 
-- `frames/`: exportaciones PNG y spritesheets desde Pixelorama. El primer frame coincide exactamente con cada PNG estático aprobado.
-- `previews/`: GIF exportado por Pixelorama y copia ampliada 6× para facilitar la revisión; no corresponde a escala jugable.
-- `*.gd`: recetas ejecutadas mediante `eval_gdscript` en Pixelorama; pasar `source` con la ruta absoluta al PNG original y `phase` con el índice de fase. No son código de gameplay.
+- `frames/`: PNG individuales y spritesheets exportados desde Pixelorama.
+- `previews/`: GIF nativos, GIF ampliados con fondo gris de revisión y hojas de contacto. Los primeros dos reposos también tienen GIF 6×. Los fondos de revisión no forman parte del arte.
+- `brakk_idle.gd`, `perforadora_idle.gd` y `generar_bloque.gd`: recetas ejecutadas mediante Pixelorama-MCP; no son código de juego. Las fuentes de imagen se pasan por ruta absoluta en `source`.
+- `verificar_bloque.py`: comprueba dimensiones, alfa, atlas, anclaje inferior, diferencias de frames, duración de GIF y transiciones exactas preparación→embestida→recuperación; genera previews 4× a partir de los PNG. La comprobación no sustituye la revisión artística.
 
-Verificados dimensiones constantes, primer frame idéntico al original, ausencia de movimiento en las cuatro filas inferiores y diferencias reales en cada frame. Revisados los frames en Pixelorama. Las variaciones son solo propuestas y requieren revisión artística del propietario; todavía faltan conversación, captura, animaciones de taladro y los estados de embestida, recuperación, vulnerabilidad y desactivación.
+En `generar_bloque.gd`, `mode` es `talk`, `capture`, `running`, `anticipation`, `charge`, `recovery`, `exposed` o `deactivate`; `index` es el frame de la acción. Conservar todos los `.pxo` y PNG aprobados sin reescribirlos al integrar en Godot.
