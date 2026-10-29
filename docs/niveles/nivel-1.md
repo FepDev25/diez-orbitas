@@ -145,8 +145,10 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### La Cuota 37 — para la fase de viaje
 
-- [ ] Motores encendidos.
-- [ ] Variación de propulsión o maniobra.
+**Propuestas V1 en revisión:** [fuentes y previews](../../art/cuota37/animaciones/README.md). Vuelo con motores encendidos (4f/8 FPS) e impulso (6f/10 FPS), en celdas 64×32 con la nave 48×32 intacta y capas de estela separadas. Producidas y verificadas en Pixelorama; pendientes de aprobación del propietario y de integración en Godot.
+
+- [ ] Motores encendidos — producido, en revisión.
+- [ ] Variación de propulsión o maniobra — impulso producido, en revisión.
 - [ ] Condicional: impacto, si se decide que puede recibir daño durante el viaje.
 - [ ] Revisar, aprobar y probar la nave animada en Godot.
 
