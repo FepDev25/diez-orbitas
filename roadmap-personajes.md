@@ -22,7 +22,7 @@
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×48 y reposo/gesto en `art/npc_ferruna_hub/ena/`; página 25 y dos escenas. Retrato e interacción pendientes |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ VEYR COMO RUSK ANIMADO E INTEGRADO | Estáticos duales aprobados en `art/rusk/`. Reposo y gesto de Veyr como Rusk en `art/npc_ferruna_hub/veyr_rusk/`, página 26 y dos escenas. Sin animación del Rusk auténtico ni forma verdadera de Veyr |
 
-**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **43 animaciones** aprobadas e integradas en Godot (188 frames, 27 páginas), incluida La Cuota 37. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje, IA ni colisiones.
+**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **43 animaciones** aprobadas e integradas en Godot (188 frames, 27 páginas), incluida La Cuota 37. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje ni IA. Existe aparte una escena técnica de terreno 16×16 con colisiones y sonda; no son hitboxes ni gameplay de personajes.
 
 ---
 
@@ -113,7 +113,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 1. ~~**Nico gameplay:** correr → salto → ataque → esquiva~~ — **cerrado**, más recibir daño. Falta solo la derrota.
 2. ~~**Nave La Cuota 37** (A6)~~ — vuelo e impulso aprobados e integrados; impacto aplazado y navegación jugable pendiente.
 3. ~~**Autómata (A4)**~~ — paquete de 7 animaciones **aprobado e integrado**.
-4. **Terreno, fondo y objeto de interacción de Ferruna** — terreno completo propuesto en Pixelorama con alternativas 16×16/32×32, pendiente de revisión/elección e importación en Godot: [`art/ferruna/terreno/`](art/ferruna/terreno/README.md). Fondo artístico y primera sala pendientes; objetos iniciales aprobados sin medidas definitivas.
+4. **Terreno, fondo y objeto de interacción de Ferruna** — terreno **16×16 elegido, aprobado e integrado** en la escena técnica `animaciones/scenes/terreno_ferruna.tscn`, con pruebas de colisiones; alternativa 32×32 histórica. [`art/ferruna/terreno/`](art/ferruna/terreno/README.md). Fondo artístico y primera sala pendientes; objetos iniciales aprobados sin medidas definitivas. La sonda de prueba no es un controlador de personaje.
 5. ~~**Brakk a pie + perforadora** (A1, A2)~~ — paquete artístico aprobado e integrado; implementación del primer boss pendiente.
 6. ~~**Dorna + animaciones del hub** (A5, A7–A10)~~ — aprobadas e integradas en el banco; NPC funcionales pendientes.
 7. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.

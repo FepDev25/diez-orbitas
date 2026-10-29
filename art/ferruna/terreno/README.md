@@ -1,8 +1,8 @@
-# Ferruna — propuestas de escala y terreno construible
+# Ferruna — terreno 16×16 aprobado e integrado
 
-**2026-10-29 · Pendientes de revisión y aprobación del propietario.**
+**2026-10-29 · Rejilla 16×16 elegida y conjunto A autorizado para integración por el propietario.** La propuesta B de 32×32 se conserva como histórico no elegido.
 
-Dos atlas completos producidos mediante **Pixelorama-MCP**, no imágenes externas ni un mapa jugable. Cubren el diseño artístico de «Escala y terreno construible» de `docs/niveles/nivel-1.md`. La elección de rejilla, aprobación, importación en Godot y comprobación de colisiones **siguen pendientes**. No se ha modificado `animaciones/` ni el arte aprobado anterior.
+Dos atlas completos producidos mediante **Pixelorama-MCP**, no imágenes externas ni un mapa jugable. El de 16×16 está copiado exactamente en `animaciones/assets/ferruna_terreno/`, con `TileSet` de 64 celdas y escena técnica `animaciones/scenes/terreno_ferruna.tscn`. Revisión visual a 320×180, pruebas físicas y entradas reales simuladas completadas en Godot 4.7.2. **No hay todavía una sala jugable de Nico ni fondo artístico de mina.** Fuentes `.pxo` y PNG originales intactos.
 
 ## Revisar primero
 
@@ -75,6 +75,14 @@ func run(api, image: Image, project, params: Dictionary):
 
 La constante `ROOT` de la receta apunta a este checkout; ajustarla si cambia la ubicación. **Guardar un proyecto cambia el nombre de su pestaña al nombre del archivo**: usar índices confirmados con `list_canvases`, comprobar errores tras cada llamada y no continuar si falla `switch_canvas`.
 
-## Decisión pendiente
+## Integración y comprobaciones en Godot
 
-Revisar **A/B**, materiales y cada familia; indicar correcciones antes de incorporar una propuesta al banco Godot. Después: importar en el proyecto único `animaciones/`, comprobar terreno y colisiones en una escena técnica y validar contraste con el futuro fondo. No se han marcado como completas las casillas de terreno del nivel: exigen aprobación y, donde corresponde, prueba real en Godot.
+Desde la galería, **T** abre la prueba; **G** regresa. **Tab** alterna el catálogo de 64 tiles, **C** muestra los polígonos reales, **D** alterna mina/raíles; flechas, Espacio y R mueven, hacen saltar y reinician una **sonda rectangular de 8×12**, no a Nico. Referencias animadas canónicas a 1× con sus anclajes correctos. La galería conserva sus 32 páginas.
+
+Colisiones técnicas explícitas: roca y base/foso sólidos de 16×16; pasarelas de 16×8; cubierta de elevador de 16×10. Paredes, vigas, raíles, guías, cable y mecanismos son decoración sin colisión. Las cubiertas son sólidas por ambos lados en esta prueba; esto **no decide** plataformas atravesables, colisiones móviles, cuerpo de Nico ni reglas del nivel. El ascensor no se mueve.
+
+`godot --headless --path animaciones --script res://tests/validar_terreno_ferruna.gd` pasa **397 comprobaciones**: atlas, clasificación y polígonos de todas las celdas, raycasts físicos, continuidad de pasarelas píxel a píxel, alfa inferior sin colisión, caída/recorrido/choque inferior de un cuerpo, escala/anclajes y controles. La regresión de 43 animaciones/188 frames/16 objetos/32 páginas también pasa. Logs del runtime MCP sin errores. Un lote largo de inputs en modo oculto agotó el timeout; se comprobó el estado y se completaron las entradas en lotes cortos, sin reenviar acciones a ciegas.
+
+Capturas reales: [composición](../../../docs/niveles/evidencias/terreno-ferruna/muestra_3x.png), [colisiones](../../../docs/niveles/evidencias/terreno-ferruna/colisiones_3x.png), [catálogo](../../../docs/niveles/evidencias/terreno-ferruna/catalogo_3x.png). Detalle de reproducción en `animaciones/README.md`.
+
+**Siguiente bloque:** fondo de mina por capas y contraste con este terreno. La validación de salto/alcances de Nico, límites reales del nivel y plataformas móviles sigue pendiente de la primera sala jugable.

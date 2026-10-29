@@ -58,6 +58,10 @@ func show_page(index: int) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_T:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file("res://scenes/terreno_ferruna.tscn")
+			return
 		if event.keycode in [KEY_LEFT, KEY_RIGHT]:
 			show_page(page + (1 if event.keycode == KEY_RIGHT else -1))
 			get_viewport().set_input_as_handled()
@@ -67,8 +71,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func help_text() -> String:
 	if page >= 27:
-		return "<- / -> pagina | Disenos sin medidas finales"
-	return "<-/-> pagina | ESPACIO pausa | Z escala | R repetir"
+		return "<-/-> pagina | Objetos sin medidas | T terreno"
+	return "<-/-> pagina | ESP pausa | Z escala | R repetir | T terreno"
 
 
 func _draw() -> void:

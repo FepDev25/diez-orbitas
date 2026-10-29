@@ -13,6 +13,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La gale
 - Viewport **320×180**, ventana inicial **960×540**, escalado entero y filtro nearest. Los títulos indican frames y FPS; el contador permite ver el avance real.
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 - Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
+- **T:** abrir la prueba técnica de terreno Ferruna 16×16; **G** regresa a la galería. Es una escena adicional, no una página nueva ni el controlador jugable de Nico.
 
 Desde la raíz del repositorio:
 
@@ -69,6 +70,7 @@ godot --path animaciones
 | `scenes/objetos_ferruna_3.tscn` | Panel y acceso inactivos/activos; muestra estática |
 | `scenes/objetos_ferruna_4.tscn` | Plataforma, lámpara, señal e indicador; muestra estática |
 | `scenes/objetos_ferruna_5.tscn` | Tubería, codo, unión y ejemplo de empalme; muestra estática |
+| `scenes/terreno_ferruna.tscn` | Terreno 16×16 aprobado: composición con TileMapLayer, catálogo de 64 tiles y sonda física |
 
 Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 188 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
@@ -118,6 +120,7 @@ python animaciones/tools/sync_brakk.py --check
 python animaciones/tools/sync_npc_ferruna_hub.py --check
 python animaciones/tools/sync_cuota37.py --check
 python animaciones/tools/sync_objetos_ferruna.py --check
+python animaciones/tools/sync_terreno_ferruna.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
@@ -146,3 +149,32 @@ Brakk y la perforadora: reproducción y controles verificados en las diez escena
 Las cinco páginas de Dorna y el hub se revisaron mediante capturas y entradas simuladas; los diez exports son copias exactas de los aprobados.
 La página de La Cuota 37 y sus dos escenas se verificaron con pruebas headless, captura de Godot MCP y entradas simuladas. No implementan la nave jugable.
 Las cinco páginas de objetos se revisaron visualmente con Godot MCP y entradas de navegación; las pruebas verifican las 16 texturas y sus estados sin implementar lógica de interacción.
+
+## Terreno Ferruna 16×16 — prueba técnica
+
+El propietario eligió y autorizó integrar el conjunto A de `art/ferruna/terreno/`. El atlas local es una copia exacta del PNG de Pixelorama y `ferruna_16.tres` contiene sus 64 celdas con polígonos explícitos. La alternativa de 32×32 **no se carga**. Las 32 páginas de la galería y sus pruebas permanecen intactas; este banco incluye ahora, aparte, colisiones de terreno de prueba, no gameplay de personajes.
+
+Ejecutar **T desde la galería** o:
+
+```bash
+godot --path animaciones --scene res://scenes/terreno_ferruna.tscn
+```
+
+- **Tab:** composición / catálogo numerado de los 64 tiles.
+- **C:** mostrar/ocultar los polígonos de colisión reales.
+- **D:** alternar mina/raíles sobre el mismo suelo.
+- **Flechas:** mover la sonda teal de 8×12; **Espacio:** salto de prueba; **R:** reiniciar.
+- **G:** volver a la galería.
+
+Nico, guardia y autómata se muestran con animaciones/anclajes canónicos y escala 1×. **No se controlan ni tienen hitboxes.** Las plataformas son estáticas; la sonda sirve para detectar huecos, atascos y superficies desalineadas, no para validar la sensación de control del protagonista.
+
+Colisiones: roca y base/foso 16×16; pasarelas 16×8; cubiertas del elevador 16×10. Paredes, raíles, soportes y mecanismos sin colisiones. Las plataformas son sólidas por ambos lados; las reglas de atravesado y movimiento se decidirán con el gameplay. La decoración se compone en una capa sin colisiones. Los raíles se desplazan 4px hacia arriba para alinear su línea de rodadura con el suelo; las vigas se colocan bajo la cubierta de 8px sin huecos.
+
+```bash
+python animaciones/tools/sync_terreno_ferruna.py
+godot --headless --import --path animaciones
+python animaciones/tools/sync_terreno_ferruna.py --check
+godot --headless --path animaciones --script res://tests/validar_terreno_ferruna.gd
+```
+
+Resultado: **397 comprobaciones, cero fallos**, además de la regresión de animaciones. Comprueba 64 celdas y polígonos, raycasts, empalmes de cubierta, ausencia de colisión en el margen transparente, caída y recorrido de un cuerpo, techo de la pasarela, anclajes y entradas. Revisión de capturas e inputs por MCP en Godot 4.7.2 completada; logs finales sin errores. [Evidencias](../docs/niveles/evidencias/terreno-ferruna/). Fondo neutro: no es el fondo de mina pendiente ni un nivel listo.

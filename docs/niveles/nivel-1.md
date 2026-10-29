@@ -71,7 +71,7 @@ Comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia, 9
 Esta es la preparación prioritaria; no exige terminar de antemano el jefe, todo el hub ni todos los paisajes.
 
 - [x] Completar el paquete inicial de animaciones del guardia de la sección 3, con aprobación e integración en el banco Godot.
-- [ ] Crear un pequeño conjunto de suelo, bordes y plataformas de Ferruna.
+- [x] Crear un pequeño conjunto de suelo, bordes y plataformas de Ferruna: atlas 16×16 aprobado e integrado, ver sección 4.
 - [ ] Crear un fondo de mina sencillo que permita evaluar contraste y profundidad.
 - [ ] Crear un objeto de interacción básico: panel, interruptor o compuerta.
 - [ ] Componer una muestra con Nico, guardia, suelo, fondo e interacción a escala de juego.
@@ -157,18 +157,18 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### Escala y terreno construible
 
-**Propuestas artísticas disponibles (2026-10-29), pendientes de aprobación:** [`art/ferruna/terreno/`](../../art/ferruna/terreno/README.md). Dos atlas nativos de **16×16 y 32×32**, 64 celdas por propuesta, fuentes `.pxo` de tres capas y PNG, catálogos completos, empalmes y cuatro composiciones técnicas a 320×180 con personajes canónicos. Cubren roca/bordes/esquinas, plataformas, paredes, vigas/pasarelas, raíles y piezas del ascensor. Reapertura de los seis `.pxo` y exports idénticos verificados en Pixelorama; sin importación ni colisiones de Godot todavía. **No fijan la rejilla ni sustituyen el fondo de mina pendiente.** Las casillas permanecen abiertas hasta revisión y validación correspondiente.
+**Conjunto A 16×16 elegido y autorizado para integración (2026-10-29):** [`art/ferruna/terreno/`](../../art/ferruna/terreno/README.md). Atlas de 64 celdas con fuentes `.pxo` de tres capas y PNG intactos, copiado exactamente a `animaciones/` e importado como `TileSet`. Escena técnica `scenes/terreno_ferruna.tscn`, accesible con T desde la galería: composición a 320×180, catálogo y sonda física. **397 comprobaciones, capturas e inputs reales simulados en Godot 4.7.2.** La alternativa de 32×32 queda histórica. Esto cierra el paquete inicial de terreno, no el fondo de mina ni el diseño de todo el recorrido.
 
-- [ ] Elegir y probar una rejilla de tiles, por ejemplo 16×16 o 32×32; todavía no es una decisión cerrada.
-- [ ] Suelo rocoso: superficie y relleno.
-- [ ] Bordes, esquinas y terminaciones del terreno.
-- [ ] Plataformas industriales.
-- [ ] Paredes y límites visuales de la mina.
-- [ ] Vigas, soportes y pasarelas.
-- [ ] Piezas ferroviarias y raíles para el depósito.
-- [ ] Piezas visuales del ascensor/plataforma móvil.
-- [ ] Probar un pequeño conjunto de tiles contiguos sin costuras ni diferencias de tamaño de píxel.
-- [ ] Importar el conjunto en Godot y comprobar su correspondencia con las colisiones.
+- [x] Elegir y probar la rejilla de tiles: **16×16** por decisión del propietario.
+- [x] Suelo rocoso: superficie y relleno; conjunto inicial aprobado e integrado.
+- [x] Bordes, esquinas y terminaciones del terreno; piezas iniciales y montajes de empalme.
+- [x] Plataformas industriales.
+- [x] Paredes y límites visuales de la mina; piezas modulares, no límites del recorrido definitivo.
+- [x] Vigas, soportes y pasarelas.
+- [x] Piezas ferroviarias y raíles para el depósito.
+- [x] Piezas visuales del ascensor/plataforma móvil; estáticas, sin movimiento funcional.
+- [x] Probar un pequeño conjunto de tiles contiguos sin costuras ni diferencias de tamaño de píxel.
+- [x] Importar el conjunto en Godot y comprobar su correspondencia con colisiones técnicas: roca 16×16, pasarela 16×8 y cubierta de elevador 16×10; decoración sin colisión. Reglas definitivas de gameplay pendientes.
 
 ### Fondos por capas
 
@@ -355,6 +355,8 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 **Decisiones pendientes que conviene cerrar pronto:** resolución interna definitiva y rejilla de tiles, mapeo de teclas, y si La Cuota 37 tendrá una vista propia a escala de hangar o reutilizará el sprite arcade.
 
+> Actualización 2026-10-29: la rejilla se cerró en **16×16**; ver sección 14. Este cierre de sesión conserva el estado histórico de 2026-10-20.
+
 **Fuera de alcance previo a este nivel:** arte o implementación de los niveles 2–10, forma verdadera de Veyr, transformaciones del jefe final, sistemas RPG amplios y un editor propio de sprites o mapas.
 
 ## 13. Propuestas de terreno para revisión (2026-10-29)
@@ -363,3 +365,12 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - Catálogos, comparativa y fuentes en [`art/ferruna/terreno/README.md`](../../art/ferruna/terreno/README.md). Las muestras usan fondo neutro, no un paisaje final ni una sala jugable.
 - Comprobadas dimensiones, alfa, celdas, continuidad de superficies y reapertura/exportación exacta de los seis proyectos Pixelorama. Falta aprobación artística, importación y prueba de colisiones en Godot; no se ha cambiado `animaciones/` ni su galería de 32 páginas.
 - Siguiente paso: revisión del propietario y correcciones/elección de rejilla; después comprobación técnica en Godot y fondo de mina por capas. Personajes, objetos aprobados, narrativa y gameplay intactos.
+
+## 14. Terreno 16×16 aprobado e integrado (2026-10-29)
+
+- El propietario eligió **16×16** y autorizó integrar el conjunto A. B se conserva como histórico; no se carga en Godot.
+- Copia exacta del atlas, `TileSet` de 64 celdas, escena técnica en `animaciones/` y acceso **T** desde la galería, **G** para regresar. Las 32 páginas existentes se conservan.
+- Catálogo completo, composición con Nico/guardia/autómata a 1×, mina/raíles y visualización de polígonos. Sonda de 8×12 con movimiento/salto/reinicio solo para comprobar física; no es el controlador de Nico.
+- **397 comprobaciones** de importación, polígonos, raycasts, continuidad, cuerpos, escala/anclajes y controles; regresión de 43 animaciones/188 frames/16 objetos/32 páginas aprobada. Capturas y entradas simuladas revisadas en Godot 4.7.2, logs finales sin errores. [Evidencias](evidencias/terreno-ferruna/).
+- Fuentes `.pxo` y PNG artísticos originales intactos. Cubiertas sólidas por ambos lados solo en la prueba; no se fijan hitboxes de personajes, plataformas atravesables ni comportamiento de ascensor. No hay combate ni nivel jugable.
+- **Siguiente trabajo mínimo:** fondo de mina por capas y validación de contraste; después primera sala de movimiento y combate. Resolución definitiva y controles de gameplay siguen abiertos.

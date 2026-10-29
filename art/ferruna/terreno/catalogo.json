@@ -1,5 +1,6 @@
 {
-  "status": "propuesta pendiente de revisión",
+  "status": "16×16 aprobado e integrado; 32×32 histórico no elegido",
+  "selected_tile_size": 16,
   "columns": 8,
   "rows": 8,
   "tiles": [

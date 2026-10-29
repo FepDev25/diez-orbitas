@@ -143,6 +143,13 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **Aprobados por el propietario e integrados como diseños iniciales en `animaciones/`:** 16 PNG copiados exactamente, cinco escenas estáticas y páginas 28–32. La galería reúne 43 animaciones y 16 diseños estáticos en 32 páginas; pruebas headless, capturas e inputs en Godot 4.7.2.
 - **Sin medidas definitivas:** el tamaño de los PNG y la escala de visualización no fijan dimensiones de gameplay ni la rejilla de tiles. No hay colisiones, plataforma móvil, detección de interacción ni iluminación funcional. La animación de impacto de la nave sigue aplazada por decisión del propietario.
 
+### 3.13 Terreno de Ferruna — 16×16 elegido e integrado (2026-10-29)
+
+- **Rejilla de Ferruna fijada en 16×16 por el propietario.** Conjunto A de `art/ferruna/terreno/` autorizado para integración: 64 celdas y fuente `.pxo` de tres capas; propuesta de 32×32 conservada como histórico no elegido. Fuentes y PNG de atlas originales intactos.
+- Atlas 16×16 copiado exactamente e integrado como `TileSet` en `animaciones/assets/ferruna_terreno/`. Escena técnica `scenes/terreno_ferruna.tscn`, **T** desde la galería, **G** para regresar; no añade páginas a las 32 existentes.
+- Composición a 320×180, referencias canónicas a 1×, catálogo y sonda física de 8×12. **397 comprobaciones**, regresión del banco, capturas y entradas simuladas en Godot 4.7.2. Colisiones técnicas: roca/base 16×16, pasarela 16×8, cubierta elevador 16×10; decoración sin colisión. Cubiertas sólidas por ambos lados solo para esta prueba.
+- No hay controlador de Nico, IA, combate ni ascensor móvil. La escena no cierra hitboxes ni reglas de plataformas del gameplay. Fondo de mina por capas y primera sala pendientes. Resolución interna definitiva y mapeo de controles siguen abiertos. Ver `docs/niveles/nivel-1.md`, sección 14.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
@@ -207,7 +214,8 @@ La meta de los **tres días** es un primer vertical jugable, no diez niveles ni 
 
 - ~~Aspecto visual final del protagonista, paleta exacta, tamaño de sprites, herramienta definitiva de producción~~ **RESUELTO en Fase 0 (2026-10-15):** personaje **32×48**, paleta de Nico fijada, herramienta de producción **Pixelorama-MCP**, estilo con **outline 1px y luz desde arriba-izquierda**. El **número de frames** sigue abierto por animación concreta (idle 4, walk 8 de partida).
 - ~~Diseño visual de Nico~~ **RESUELTO (2026-10-20):** **Nico V2** aprobado como reemplazo definitivo, con siete animaciones integradas en Godot.
-- Mapeo definitivo de controles, resolución interna final, **rejilla de tiles de Ferruna**, assets de música/sonido y exportador Windows.
+- **Rejilla de tiles de Ferruna: RESUELTA (2026-10-29), 16×16.** Atlas elegido integrado y probado en escena técnica, sin fijar aún geometría del nivel ni reglas de plataformas.
+- Mapeo definitivo de controles, resolución interna final, assets de música/sonido y exportador Windows.
 - Si La Cuota 37 tendrá vista propia a escala de hangar o reutiliza el sprite arcade de 48×32.
 - Implementación detallada de los niveles 2–10, eventos alternativos de viaje, progresión y final jugable.
 - Nombre definitivo de los personajes propuestos en `History.md`, sujeto a revisión del propietario.

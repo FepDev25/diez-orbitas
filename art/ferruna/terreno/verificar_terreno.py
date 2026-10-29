@@ -43,7 +43,8 @@ def catalog(sheet, size):
     cell_w, cell_h = 152, 118
     image = Image.new("RGB", (cell_w * 8, 52 + cell_h * 8), BG)
     draw = ImageDraw.Draw(image)
-    draw.text((16, 10), f"FERRUNA / {size}×{size} / 64 piezas / PROPUESTA SIN APROBAR", font=TITLE, fill="#d5a353")
+    status = "APROBADO E INTEGRADO" if size == 16 else "ALTERNATIVA HISTÓRICA NO ELEGIDA"
+    draw.text((16, 10), f"FERRUNA / {size}×{size} / 64 piezas / {status}", font=TITLE, fill="#d5a353")
     for index, name in enumerate(NAMES):
         x, y = index % 8 * cell_w, 52 + index // 8 * cell_h
         draw.rectangle((x + 5, y + 3, x + cell_w - 5, y + cell_h - 5), outline="#343938")
@@ -122,7 +123,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--roundtrip", type=Path)
     args = parser.parse_args()
-    manifest = {"status": "propuesta pendiente de revisión", "columns": 8, "rows": 8, "tiles": []}
+    manifest = {"status": "16×16 aprobado e integrado; 32×32 histórico no elegido",
+                "selected_tile_size": 16, "columns": 8, "rows": 8, "tiles": []}
     assert len(NAMES) == 64
     palette = {tuple(bytes.fromhex(color)) + (255,) for color in re.findall(
         r'Color\("([0-9a-f]{6})"\)', (ROOT / "generar_terreno.gd").read_text()
