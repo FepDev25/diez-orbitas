@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/vista_animacion.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/bixo/bixo.tres" id="2_frames"]
+
+[node name="BixoIdle" type="Node2D"]
+script = ExtResource("1_script")
+titulo = "Bixo - Reposo"
+sprite_path = NodePath("Bixo")
+
+[node name="Bixo" type="AnimatedSprite2D" parent="."]
+position = Vector2(160, 144)
+scale = Vector2(2, 2)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+centered = false
+offset = Vector2(-16, -40)

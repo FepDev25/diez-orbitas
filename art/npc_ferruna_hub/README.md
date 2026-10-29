@@ -1,6 +1,6 @@
-# Dorna y elenco del hub — paquete V1 para revisión
+# Dorna y elenco del hub — paquete V1 aprobado e integrado
 
-Diez animaciones originales producidas en Pixelorama a partir de los diseños estáticos aprobados. **Pendientes de aprobación visual del propietario y sin integrar en Godot.** No modifican los diseños estáticos ni implementan NPC, diálogos o interacciones.
+Diez animaciones originales producidas en Pixelorama a partir de los diseños estáticos aprobados. **Aprobadas por el propietario e integradas en `animaciones/`**, páginas 22–26 y diez escenas individuales. No modifican los diseños estáticos ni implementan NPC, diálogos o interacciones.
 
 | Personaje | Celda | Reposo | Gesto propuesto |
 |---|---|---|---|
@@ -19,5 +19,7 @@ Cada proyecto `.pxo` tiene tres capas editables: `Apoyo`, `Cuerpo` y `Gesto` (la
 ## Verificación
 
 Desde la raíz, `python art/npc_ferruna_hub/verificar_animaciones.py` comprueba tamaños, primera pose, enlace del gesto con reposo, alfa binario, paleta, atlas, apoyo y que cada frame forme una sola silueta conectada. También verifica frames/duración de los GIF exportados por Pixelorama y regenera previews. Se reabrieron los diez `.pxo` en Pixelorama y se comprobaron capas, tags, frames y FPS.
+
+`python animaciones/tools/sync_npc_ferruna_hub.py --check` compara las diez copias y los cinco recursos Godot con los exports aprobados. El banco completo de 41 animaciones pasó las pruebas headless en Godot 4.7.2; las cinco páginas nuevas se revisaron con capturas, navegación y controles simulados, sin errores finales. Los reposos usan `LOOP_LINEAR`; los gestos, `LOOP_NONE`, y se repiten únicamente en el visor.
 
 `generar_animaciones.gd` es la receta ejecutada dentro de Pixelorama mediante `eval_gdscript`, con parámetros `source` (ruta absoluta del PNG), `actor`, `action`, `part` e `index`; no es código del juego. La verificación técnica no sustituye una revisión visual, especialmente de las uniones entre brazos y objetos.

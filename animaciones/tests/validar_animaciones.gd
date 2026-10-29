@@ -24,12 +24,16 @@ const DRILL_EXPECTED = {
 	"anticipation": [4, 8.0, false], "charge": [4, 12.0, false],
 	"recovery": [4, 8.0, false], "exposed": [4, 6.0, true], "deactivate": [5, 6.0, false],
 }
+const NPC_EXPECTED = {"idle": [4, 6.0, true], "gesture": [5, 8.0, false]}
+const NPC_ACTORS = ["dorna", "mara", "bixo", "ena", "veyr_rusk"]
 const PAGES = [
 	["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"],
 	["idle", "walk"], ["anticipation", "attack"], ["recovery", "hurt"], ["defeat"],
 	["idle", "move"], ["anticipation", "attack"], ["recovery", "hurt"], ["deactivate"],
 	["idle", "talk"], ["capture"], ["idle"], ["running"], ["anticipation"],
 	["charge"], ["recovery"], ["exposed"], ["deactivate"],
+	["idle", "gesture"], ["idle", "gesture"], ["idle", "gesture"],
+	["idle", "gesture"], ["idle", "gesture"],
 ]
 
 
@@ -90,6 +94,11 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		size = Vector2(96, 64)
 		anchor = Vector2(-48, -63)
 		resource = "res://assets/perforadora/perforadora.tres"
+	elif actor in NPC_ACTORS:
+		expected = NPC_EXPECTED
+		size = Vector2(28, 32) if actor == "dorna" else (Vector2(32, 40) if actor == "bixo" else Vector2(32, 48))
+		anchor = Vector2(-size.x / 2, -size.y)
+		resource = "res://assets/%s/%s.tres" % [actor, actor]
 	var samples: Array[Dictionary] = []
 	for i in range(sprites.size()):
 		var sprite := sprites[i] as AnimatedSprite2D
@@ -159,7 +168,9 @@ func _run() -> void:
 			await key(KEY_RIGHT)
 		check(current_scene.page == page, "Página de galería equivocada")
 		var actor := "nico"
-		if page >= 14:
+		if page >= 21:
+			actor = NPC_ACTORS[page - 21]
+		elif page >= 14:
 			actor = "perforadora"
 		elif page >= 12:
 			actor = "brakk"
@@ -187,6 +198,10 @@ func _run() -> void:
 	for name in DRILL_EXPECTED:
 		await load_scene("perforadora_" + name)
 		await inspect("perforadora_" + name, [name], "perforadora")
+	for actor in NPC_ACTORS:
+		for name in NPC_EXPECTED:
+			await load_scene(actor + "_" + name)
+			await inspect(actor + "_" + name, [name], actor)
 	if failures.is_empty():
-		print("PASS: 31 animaciones, 21 páginas, 133 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
+		print("PASS: 41 animaciones, 26 páginas, 178 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
 	quit(0 if failures.is_empty() else 1)

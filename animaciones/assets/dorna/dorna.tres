@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/dorna/dorna_idle_spritesheet.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/dorna/dorna_gesture_spritesheet.png" id="2_gesture"]
+
+[sub_resource type="AtlasTexture" id="Idle0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Idle1"]
+atlas = ExtResource("1_idle")
+region = Rect2(28, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Idle2"]
+atlas = ExtResource("1_idle")
+region = Rect2(56, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Idle3"]
+atlas = ExtResource("1_idle")
+region = Rect2(84, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Gesture0"]
+atlas = ExtResource("2_gesture")
+region = Rect2(0, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Gesture1"]
+atlas = ExtResource("2_gesture")
+region = Rect2(28, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Gesture2"]
+atlas = ExtResource("2_gesture")
+region = Rect2(56, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Gesture3"]
+atlas = ExtResource("2_gesture")
+region = Rect2(84, 0, 28, 32)
+
+[sub_resource type="AtlasTexture" id="Gesture4"]
+atlas = ExtResource("2_gesture")
+region = Rect2(112, 0, 28, 32)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Gesture0")}, {"duration": 1.0, "texture": SubResource("Gesture1")}, {"duration": 1.0, "texture": SubResource("Gesture2")}, {"duration": 1.0, "texture": SubResource("Gesture3")}, {"duration": 1.0, "texture": SubResource("Gesture4")}],
+"loop": 0,
+"name": &"gesture",
+"speed": 8.0
+}]

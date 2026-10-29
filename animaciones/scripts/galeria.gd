@@ -22,6 +22,11 @@ const PAGES = [
 	[preload("res://scenes/perforadora_recovery.tscn")],
 	[preload("res://scenes/perforadora_exposed.tscn")],
 	[preload("res://scenes/perforadora_deactivate.tscn")],
+	[preload("res://scenes/dorna_idle.tscn"), preload("res://scenes/dorna_gesture.tscn")],
+	[preload("res://scenes/mara_idle.tscn"), preload("res://scenes/mara_gesture.tscn")],
+	[preload("res://scenes/bixo_idle.tscn"), preload("res://scenes/bixo_gesture.tscn")],
+	[preload("res://scenes/ena_idle.tscn"), preload("res://scenes/ena_gesture.tscn")],
+	[preload("res://scenes/veyr_rusk_idle.tscn"), preload("res://scenes/veyr_rusk_gesture.tscn")],
 ]
 var page: int = 0
 

@@ -4,7 +4,7 @@
 
 ## Abrir y reproducir
 
-Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **31 animaciones aprobadas**: Nico V2, guardia, autómata, Brakk y perforadora, repartidas en 21 páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
+Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **41 animaciones aprobadas**, repartidas en 26 páginas, incluyendo a Dorna y el elenco del hub. Seleccionar una escena individual y pulsar **F6** para verla sola.
 
 - **Espacio:** pausar/reanudar sin reiniciar el frame.
 - **Z:** alternar sprites a 1×/2×, manteniendo su apoyo en el suelo.
@@ -24,7 +24,7 @@ godot --path animaciones
 
 | Escena | Contenido |
 |---|---|
-| `scenes/galeria.tscn` | Inicio; páginas 1–4 Nico, 5–8 guardia, 9–12 autómata, 13–14 Brakk y 15–21 perforadora |
+| `scenes/galeria.tscn` | Inicio; páginas 1–4 Nico, 5–8 guardia, 9–12 autómata, 13–14 Brakk, 15–21 perforadora y 22–26 NPC |
 | `scenes/nico_idle.tscn` | Nico V2, idle de 4 frames a 6 FPS en bucle |
 | `scenes/nico_walk.tscn` | Nico V2, caminar de 8 frames a 10 FPS en bucle |
 | `scenes/nico_run.tscn` | Correr, 8 frames a 14 FPS en bucle |
@@ -56,8 +56,13 @@ godot --path animaciones
 | `scenes/perforadora_recovery.tscn` | Perforadora: recuperación, 4 frames a 8 FPS, acción |
 | `scenes/perforadora_exposed.tscn` | Perforadora: núcleo vulnerable, 4 frames a 6 FPS, bucle |
 | `scenes/perforadora_deactivate.tscn` | Perforadora: desactivación, 5 frames a 6 FPS, acción |
+| `scenes/dorna_idle.tscn` / `dorna_gesture.tscn` | Dorna: reposo y tablilla |
+| `scenes/mara_idle.tscn` / `mara_gesture.tscn` | Mara: reposo y formularios |
+| `scenes/bixo_idle.tscn` / `bixo_gesture.tscn` | Bixo: reposo y herramienta |
+| `scenes/ena_idle.tscn` / `ena_gesture.tscn` | Ena: reposo y receptor |
+| `scenes/veyr_rusk_idle.tscn` / `veyr_rusk_gesture.tscn` | Veyr como Rusk: reposo y ofrecimiento |
 
-Cada personaje comparte su `SpriteFrames` entre sus escenas. **31 animaciones y 133 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
+Cada personaje comparte su `SpriteFrames` entre sus escenas. **41 animaciones y 178 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
 | Personaje | Recurso | Frames | Celda | Offset, `centered=false` |
 |---|---|---:|---|---|
@@ -66,6 +71,11 @@ Cada personaje comparte su `SpriteFrames` entre sus escenas. **31 animaciones y 
 | Autómata | `assets/automata/automata.tres` | 26 | 48×40 | `(-24,-39)` |
 | Brakk | `assets/brakk/brakk.tres` | 12 | 28×32 | `(-14,-32)` |
 | Perforadora | `assets/perforadora/perforadora.tres` | 29 | 96×64 | `(-48,-63)` |
+| Dorna | `assets/dorna/dorna.tres` | 9 | 28×32 | `(-14,-32)` |
+| Mara | `assets/mara/mara.tres` | 9 | 32×48 | `(-16,-48)` |
+| Bixo | `assets/bixo/bixo.tres` | 9 | 32×40 | `(-16,-40)` |
+| Ena | `assets/ena/ena.tres` | 9 | 32×48 | `(-16,-48)` |
+| Veyr como Rusk | `assets/veyr_rusk/veyr_rusk.tres` | 9 | 32×48 | `(-16,-48)` |
 
 El guardia conserva el sprite original de **32×40**, situado en `(24,8)` dentro de su celda; el margen acomoda la lanza. **No recortar ese margen ni interpretarlo como hitbox corporal.** Ambos personajes usan la misma escala visual del visor, sin agrandar al guardia para llenar el lienzo.
 
@@ -77,9 +87,11 @@ Páginas: 1 idle/caminar de Nico; 2 correr/salto; 3 disparo/esquiva; 4 daño; **
 
 **13** reposo/conversación de Brakk; **14** rendición; **15–21** reposo, funcionamiento, preparación, embestida, recuperación, núcleo y desactivación de la perforadora. Cada animación de la máquina tiene página propia para conservar espacio visible.
 
+**22–26:** Dorna, Mara, Bixo, Ena y Veyr como Rusk, una página por personaje con reposo de 4 frames a 6 FPS en bucle y gesto de 5 frames a 8 FPS sin bucle. La etiqueta visible «Rusk» representa a Veyr con su apariencia, no una animación del director auténtico.
+
 Los ciclos de locomoción/reposo usan `LOOP_LINEAR`. Las acciones conservan `LOOP_NONE`; **solo el visor** las repite tras una pausa de 0,35s para facilitar la revisión. Espacio también congela esa espera. El desarme se repite únicamente para inspeccionarlo, no implica que el enemigo se reactive en gameplay. No hay física de salto, desplazamiento, IA, hitboxes, proyectiles ni salud implementados.
 
-**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/`, `../art/ferruna/automata/` y `../art/brakk/animaciones/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
+**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/`, `../art/ferruna/automata/`, `../art/brakk/animaciones/` y `../art/npc_ferruna_hub/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
 
 Los scripts de sincronización copian los exports aprobados y generan cada `.tres`, conservando frames, FPS y bucles. Desde la raíz:
 
@@ -88,6 +100,7 @@ python animaciones/tools/sync_nico_v2.py --check
 python animaciones/tools/sync_guardia.py --check
 python animaciones/tools/sync_automata.py --check
 python animaciones/tools/sync_brakk.py --check
+python animaciones/tools/sync_npc_ferruna_hub.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
@@ -108,8 +121,9 @@ Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar ca
 godot --headless --path animaciones --script res://tests/validar_animaciones.gd
 ```
 
-Comprueba las 21 páginas y las 31 escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
+Comprueba las 26 páginas y las 41 escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
 
 También se revisaron visualmente las páginas de Nico y las cuatro del guardia mediante Godot MCP, incluida la extensión máxima de la lanza y el desarme. Controles probados con entradas reales simuladas, sin errores en los logs. Los recursos históricos de Nico anterior permanecen en `art/`, pero no se cargan aquí.
 Las cuatro páginas del autómata también se revisaron mediante capturas de Godot MCP, con pruebas de navegación, pausa, repetición y escala; logs finales sin errores.
 Brakk y la perforadora: reproducción y controles verificados en las diez escenas y nueve páginas por pruebas headless; capturas de rendición y preparación, escalas y controles simulados por Godot MCP sin errores finales.
+Las cinco páginas de Dorna y el hub se revisaron mediante capturas y entradas simuladas; los diez exports son copias exactas de los aprobados.

@@ -28,7 +28,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
 - [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
 - [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
-- [x] Banco `animaciones/` con **31 animaciones**, 31 escenas individuales, galería de 21 páginas y pruebas de reproducción y controles.
+- [x] Banco `animaciones/` con **41 animaciones**, 41 escenas individuales, galería de 26 páginas y pruebas de reproducción y controles.
 
 Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
 
@@ -46,7 +46,7 @@ Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revis
 - [x] Ena Sol, 32×48.
 - [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
 
-Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia, el autómata, Brakk y la perforadora tienen sus paquetes de animación aprobados e integrados en el banco visual. Los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia, el autómata, Brakk, la perforadora, Dorna y los NPC del hub tienen sus paquetes de animación aprobados e integrados en el banco visual. La nave animada sigue pendiente. El visor todavía no implementa controles de personaje, diálogos ni IA de enemigos.
 
 ### Paquetes de animación por personaje
 
@@ -57,8 +57,13 @@ Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el 
 | Autómata de carga | ✅ Aprobado e integrado | 7 animaciones, 26 frames, celda 48×40, anclaje `(-24,-39)` |
 | Brakk | ✅ Aprobado e integrado | 3 animaciones, 12 frames, celda 28×32, anclaje `(-14,-32)` |
 | Perforadora | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 96×64, anclaje `(-48,-63)` |
+| Dorna | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 28×32, anclaje `(-14,-32)` |
+| Mara | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×48, anclaje `(-16,-48)` |
+| Bixo | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×40, anclaje `(-16,-40)` |
+| Ena | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×48, anclaje `(-16,-48)` |
+| Veyr como Rusk | ✅ Aprobado e integrado | 2 animaciones, 9 frames, celda 32×48, anclaje `(-16,-48)` |
 
-Los cinco comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia, 9–12 para el autómata, 13–14 para Brakk y 15–21 para la perforadora.
+Comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia, 9–12 para el autómata, 13–14 para Brakk, 15–21 para la perforadora y 22–26 para Dorna, Mara, Bixo, Ena y Veyr como Rusk.
 
 ## 2. Paquete mínimo para empezar una sala corta
 
@@ -127,14 +132,14 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Dorna y elenco del hub
 
-**Paquete V1 producido, pendiente de aprobación:** [fuentes y previews](../../art/npc_ferruna_hub/README.md). Diez `.pxo` con tres capas y 45 frames: reposo 4f/6 FPS y gesto 5f/8 FPS por personaje. Se verificaron paleta, pies, conectividad, atlas, FPS y retorno a pose inicial, y se reabrieron en Pixelorama. Todavía no se han aprobado ni integrado en Godot; la versión del director es Veyr con apariencia de Rusk.
+**Paquete V1 aprobado e integrado:** [fuentes y previews](../../art/npc_ferruna_hub/README.md). Diez `.pxo` con tres capas y 45 frames: reposo 4f/6 FPS y gesto 5f/8 FPS por personaje. Aprobados por el propietario y probados en Godot 4.7.2: páginas 22–26 y diez escenas individuales. La versión del director es Veyr con apariencia de Rusk.
 
-- [ ] Dorna: idle y gesto de conversación/interacción — producidos, en revisión.
-- [ ] Mara: idle y gesto breve de tramitar o revisar formularios — producidos, en revisión.
-- [ ] Bixo: idle y gesto breve de trabajo con su herramienta — producidos, en revisión.
-- [ ] Ena: idle y gesto breve de escucha/análisis — producidos, en revisión.
-- [ ] Rusk/Veyr: idle y gesto de ofrecimiento/conversación — producidos para Veyr como Rusk, en revisión.
-- [ ] Revisar, aprobar y probar en Godot las animaciones que se produzcan.
+- [x] Dorna: idle y gesto de conversación/interacción.
+- [x] Mara: idle y gesto breve de revisar formularios.
+- [x] Bixo: idle y gesto breve con su herramienta.
+- [x] Ena: idle y gesto breve con el receptor.
+- [x] Veyr como Rusk: idle y gesto de ofrecimiento.
+- [x] Revisar, aprobar y probar estas animaciones en Godot.
 
 No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El Rusk auténtico y la forma verdadera de Veyr no requieren contenido jugable para este primer contrato.
 
@@ -329,7 +334,7 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 ## 12. Estado al cierre de sesión (2026-10-20)
 
-**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. Treinta y una animaciones de Nico, guardia, autómata, Brakk y perforadora aprobadas, integradas y probadas en Godot 4.7.2: 133 frames, 21 páginas y 31 escenas individuales. Documentación de nivel, learnings y roadmap al día.
+**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. 41 animaciones de Nico, guardia, autómata, Brakk, perforadora, Dorna y el elenco del hub aprobadas, integradas y probadas en Godot 4.7.2: 178 frames, 26 páginas y 41 escenas individuales. Documentación de nivel, learnings y roadmap al día.
 
 **Sin tocar:** `History.md` conserva el canon sin cambios; no se ha modificado la narrativa ni los nombres.
 

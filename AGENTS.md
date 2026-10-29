@@ -122,11 +122,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Integradas en `animaciones/`: páginas 13–14 de Brakk y 15–21 de la perforadora, diez escenas individuales. Anclajes `(-14,-32)` y `(-48,-63)` con `centered=false`: la perforadora deja una fila transparente inferior. Reposo/conversación y reposo/funcionamiento/núcleo expuesto son ciclos; las demás son acciones `LOOP_NONE`. Repetición de acciones solo para revisión.
 - Banco completo: **31 animaciones, 133 frames, 21 páginas**, pruebas headless y revisión visual en Godot 4.7.2. La perforadora se muestra inicialmente a 1× para dejar legibles los títulos; a 2× se ocultan sus rótulos de detalle. No hay boss funcional, hitboxes, IA ni desplazamiento de embestida.
 
-### 3.10 Dorna y elenco del hub — paquete V1 pendiente de aprobación
+### 3.10 Dorna y elenco del hub — paquete V1 aprobado e integrado
 
 - `art/npc_ferruna_hub/`: reposo y gesto propuestos para Dorna, Mara, Bixo, Ena y Veyr bajo la apariencia de Rusk; **diez proyectos `.pxo`, 45 frames**, PNG/spritesheets y previews. Cada proyecto tiene capas editables de apoyo, cuerpo y gesto.
 - Reposos: 4 frames a 6 FPS; gestos: 5 frames a 8 FPS y retorno exacto a la pose inicial. Pies fijos, paleta original y silueta conectada verificados; revisión de frames y apertura de los diez proyectos en Pixelorama. Los gestos son deliberadamente sutiles.
-- **Pendientes de revisión y aprobación visual del propietario; no integrar en Godot ni marcarlos como cerrados hasta esa validación.** Solo se produjo la apariencia de Veyr como Rusk, no animaciones del Rusk auténtico ni la forma verdadera de Veyr.
+- **Aprobados por el propietario e integrados en `animaciones/`:** páginas 22–26, diez escenas individuales y cinco recursos `SpriteFrames`. Anclajes de Dorna `(-14,-32)`, Bixo `(-16,-40)` y Mara/Ena/Veyr como Rusk `(-16,-48)`, con `centered=false`. Reposos en bucle y gestos `LOOP_NONE`; la repetición de acciones es exclusiva del visor.
+- Banco completo: **41 animaciones, 178 frames, 26 páginas**, verificadas en Godot 4.7.2 con pruebas headless, capturas e inputs simulados. Solo se integró la apariencia de Veyr como Rusk, no animaciones del Rusk auténtico ni la forma verdadera de Veyr; no hay NPC funcionales ni diálogos implementados.
 
 ## 4. Dirección artística si fase 0 pasa
 

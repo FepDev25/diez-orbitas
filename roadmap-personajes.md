@@ -15,14 +15,14 @@
 | **Perforadora blindada** (boss-vehículo N1) | ✅ ESTÁTICO Y ANIMACIONES APROBADOS E INTEGRADOS | `art/brakk/animaciones/`: reposo, funcionamiento, preparación, embestida, recuperación, núcleo vulnerable y desactivación, 29 frames de 96×64; bandas corregidas, anclaje `(-48,-63)` y páginas 15–21. Sin jefe funcional |
 | **Guardia contratado** (enemigo básico N1) | ✅ ESTÁTICO Y 7 ANIMACIONES APROBADOS E INTEGRADOS | Estático 32×40 en `art/ferruna/guardia.*`, intacto. `art/ferruna/guardia/`: idle 4f, patrulla 8f, preparación 3f, estocada 4f, recuperación 3f, daño 2f y desarme aprobado 5f; fuentes `.pxo` de dos capas y exports. Celda 80×48 con margen de lanza y anclaje 40,48, sin ampliar al personaje. Integrado y probado en Godot 4.7.2: siete escenas individuales y páginas 5–8 de `animaciones/`. Sin IA ni combate implementados |
 | **Autómata de carga modificado** (enemigo N1) | ✅ ESTÁTICO Y 7 ANIMACIONES APROBADOS E INTEGRADOS | Estático aprobado 24×32 en `art/ferruna/automata_carga.*`, intacto. `art/ferruna/automata/`: reposo 4f, desplazamiento 4f, preparación 3f, pinza 5f, recuperación 3f, daño 2f y desactivación 5f; tres capas editables y exports. Celda 48×40 con anclaje 24,39, sin ampliar al robot. Integrado y probado en Godot 4.7.2: siete escenas y páginas 9–12 de `animaciones/`. Sin IA ni combate implementados |
-| **Dorna** (capataz enana, N1) | ✅ ESTÁTICO APROBADO (V1) | `art/ferruna/dorna_static.pxo` + PNG y preview 12×: 28×32, casco de hierro con franja clara, trenza gris, chaqueta óxido y tablilla de inspección; vista derecha. Aprobado por el propietario. Sin animaciones todavía |
+| **Dorna** (capataz enana, N1) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 28×32 y reposo/gesto en `art/npc_ferruna_hub/dorna/`; página 22 y dos escenas en `animaciones/`. Sin interacción jugable |
 | **La Cuota 37** (nave del jugador) | ✅ ESTÁTICO APROBADO (V1) | `art/cuota37/cuota37_static.pxo` + PNG y preview 12×: 48×32, lateral derecha, casco crema/gris con piezas terracota y ocre, cabina teal, motores traseros desiguales y numeral 37. Aprobado por el propietario. Tamaño de viaje arcade; escala de hangar pendiente. Sin animaciones ni integración en Godot |
-| **Mara Quill** (operadora de contratos, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/mara/mara_static.pxo` + PNG y preview 12×: 32×48, moño cobrizo, chaqueta verde petróleo, blusa crema, acreditación y tableta de formularios; vista derecha con ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
-| **Bixo** (mecánico anfibio, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/bixo/bixo_static.pxo` + PNG y preview 12×: 32×40, cabeza anfibia, ojo ámbar elevado, piel salvia/teal, mono ocre remendado y llave de boca abierta; lateral derecha, ambas botas hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
-| **Ena Sol** (analista de comunicaciones, hub) | ✅ ESTÁTICO APROBADO (V1) | `art/ena/ena_static.pxo` + PNG y preview 12×: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor con forma de onda; postura de escucha, lateral derecha y ambos zapatos hacia la derecha. Aprobado por el propietario. Sin animaciones, retrato ni integración en Godot |
-| **Director Rusk / Veyr** (jefe visible, hub) | ✅ ESTÁTICOS DUALES APROBADOS (V1) | `art/rusk/`: `rusk_static.pxo` y `veyr_rusk_static.pxo` + PNG, previews y comparativa. Ambos 32×48, traje azul, pelo canoso y gesto de ofrecimiento. Misma silueta/cuerpo; Veyr tiene sonrisa contenida y ceja ligeramente fruncida (5 píxeles faciales distintos). Ambas variantes aprobadas por el propietario; diseño estático cerrado. Forma verdadera no diseñada. Sin animaciones, retratos ni integración en Godot |
+| **Mara Quill** (operadora de contratos, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×48 y reposo/gesto en `art/npc_ferruna_hub/mara/`; página 23 y dos escenas. Retrato e interacción pendientes |
+| **Bixo** (mecánico anfibio, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×40 y reposo/gesto en `art/npc_ferruna_hub/bixo/`; página 24 y dos escenas. Retrato e interacción pendientes |
+| **Ena Sol** (analista de comunicaciones, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×48 y reposo/gesto en `art/npc_ferruna_hub/ena/`; página 25 y dos escenas. Retrato e interacción pendientes |
+| **Director Rusk / Veyr** (jefe visible, hub) | ✅ VEYR COMO RUSK ANIMADO E INTEGRADO | Estáticos duales aprobados en `art/rusk/`. Reposo y gesto de Veyr como Rusk en `art/npc_ferruna_hub/veyr_rusk/`, página 26 y dos escenas. Sin animación del Rusk auténtico ni forma verdadera de Veyr |
 
-**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **31 animaciones** de Nico, guardia, autómata, Brakk y perforadora aprobadas e integradas en Godot (133 frames, 21 páginas). El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje, IA ni colisiones.
+**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **41 animaciones** aprobadas e integradas en Godot (178 frames, 26 páginas), incluidas Dorna y el hub. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje, IA ni colisiones.
 
 ---
 
@@ -52,12 +52,12 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A2 | **Perforadora blindada de Brakk** | Boss-vehículo N1 | Ferruna | ✅ Animaciones integradas | Siete acciones/ciclos aprobados, orugas corregidas; quedan comportamiento, colisiones y vulnerabilidad funcional |
 | A3 | **Guardia contratado** | Enemigo básico N1 | Ferruna | ✅ Paquete V1 aprobado e integrado | Estático 32×40 y siete animaciones aprobados (`art/ferruna/guardia/`, 29 frames, celda 80×48, anclaje 40,48). Idle/patrulla/preparación/estocada/recuperación/daño/desarme integrados y probados en `animaciones/`; IA y combate pendientes |
 | A4 | **Autómata de carga modificado** | Enemigo básico N1 | Ferruna | ✅ Paquete V1 aprobado e integrado | Estático 24×32 aprobado. Siete animaciones (`art/ferruna/automata/`, 26 frames, celda 48×40, anclaje 24,39): reposo/desplazamiento/preparación/pinza/recuperación/daño/desactivación. Integradas y probadas en `animaciones/`; IA y combate pendientes |
-| A5 | **Dorna** | Secundaria N1 (capataz enana) | Ferruna | ✅ Estático listo | Estático V1 aprobado: 28×32, casco marcado, trenza gris, chaqueta óxido y tablilla de inspección. Pendiente: animaciones |
+| A5 | **Dorna** | Secundaria N1 (capataz enana) | Ferruna | ✅ Animaciones integradas | Reposo y tablilla aprobados e integrados; interacción pendiente |
 | A6 | **La Cuota 37** | Nave del jugador | Hub/viaje | ✅ Estático listo | Estático arcade V1 aprobado: 48×32, carguero remendado con motores desiguales, cabina teal y numeral 37. Pendiente: animaciones y escala de hangar |
-| A7 | **Mara Quill** | Hub — operadora de contratos | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, moño cobrizo, chaqueta verde petróleo, acreditación y formularios. Pendiente: retrato 32×32 y animaciones |
-| A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Estático listo | Estático V1 aprobado: 32×40, cabeza anfibia, piel salvia, ojo ámbar, mono ocre remendado y llave de taller. Pendiente: retrato y animaciones |
-| A9 | **Ena Sol** | Hub — analista | Hub | ✅ Estático listo | Estático V1 aprobado: 32×48, pelo corto oscuro, chaqueta ciruela, auricular y receptor de señales. Pendiente: retrato y animaciones |
-| A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | ✅ Estáticos listos | Estáticos V1 aprobados: mismo traje y cuerpo; Veyr con sonrisa contenida y ceja levemente fruncida, en capa separada (5 píxeles distintos). Diseño cerrado. Pendiente: retratos y animaciones |
+| A7 | **Mara Quill** | Hub — operadora de contratos | Hub | ✅ Animaciones integradas | Reposo y formularios aprobados; retrato e interacción pendientes |
+| A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Animaciones integradas | Reposo y herramienta aprobados; retrato e interacción pendientes |
+| A9 | **Ena Sol** | Hub — analista | Hub | ✅ Animaciones integradas | Reposo y receptor aprobados; retrato e interacción pendientes |
+| A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | ✅ Veyr como Rusk integrado | Reposo y ofrecimiento aprobados; forma verdadera y animación del Rusk auténtico fuera del vertical |
 | A11 | **Nico — animaciones de gameplay** | Protagonista | — | ✅ Aprobadas e integradas | `art/nico/v2/gameplay/`: correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS, esquiva baja corregida 6f @12FPS y daño 2f @10FPS. Aprobadas en Pixelorama e integradas/probadas en `animaciones/`, sin sistemas de gameplay todavía |
 
 ## 4. FASE B — Niveles 2–4
@@ -115,12 +115,12 @@ Necesario para el objetivo observable de AGENTS.md §5.
 3. ~~**Autómata (A4)**~~ — paquete de 7 animaciones **aprobado e integrado**.
 4. **Terreno, fondo y objeto de interacción de Ferruna** — siguiente bloque de arte de nivel, previo a la primera sala jugable.
 5. ~~**Brakk a pie + perforadora** (A1, A2)~~ — paquete artístico aprobado e integrado; implementación del primer boss pendiente.
-6. **Dorna + animaciones del hub** (A5, A7–A10) — valida secundarios y gestos.
+6. ~~**Dorna + animaciones del hub** (A5, A7–A10)~~ — aprobadas e integradas en el banco; NPC funcionales pendientes.
 7. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.
 
 El detalle operativo de cada bloque vive en [`docs/niveles/nivel-1.md`](docs/niveles/nivel-1.md).
 
-**Actualización:** Dorna, Mara, Bixo, Ena y Veyr como Rusk tienen reposo y gesto V1 producidos en [`art/npc_ferruna_hub/`](art/npc_ferruna_hub/README.md), pendientes de revisión y aprobación; todavía no se integran en Godot. El Rusk auténtico no requiere animación para este vertical.
+**Actualización:** Dorna, Mara, Bixo, Ena y Veyr como Rusk tienen reposo y gesto V1 aprobados en [`art/npc_ferruna_hub/`](art/npc_ferruna_hub/README.md) e integrados en `animaciones/`, páginas 22–26. El Rusk auténtico no requiere animación para este vertical.
 
 ## 9. Flujo por personaje (el mismo de Fase 0)
 

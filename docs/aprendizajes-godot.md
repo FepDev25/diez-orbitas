@@ -134,3 +134,10 @@ Notas:
 - Galería: páginas 13–14 de Brakk y 15–21 de la perforadora; cada animación de la máquina tiene su propia página. Banco completo: 31 animaciones, 133 frames, 21 páginas y 31 escenas individuales.
 - La máquina se muestra a 1× inicialmente. A 2×, el visor oculta título y FPS para que no se superpongan a su silueta; mantiene el contador y encabezado de página. Los controles siguen alternando la escala sin desplazar el apoyo.
 - Pruebas headless de las 31 escenas y 21 páginas; capturas reales de la rendición corregida y preparación de la perforadora, con pausa, reinicio, escala y navegación mediante MCP. Logs finales sin errores.
+
+## 11. Dorna y elenco del hub — integración aprobada
+
+- `tools/sync_npc_ferruna_hub.py --check` compara diez spritesheets y cinco recursos `SpriteFrames` contra `art/npc_ferruna_hub/`; reutiliza el generador `spriteframes` de `sync_brakk.py`. Reposos `LOOP_LINEAR`, gestos `LOOP_NONE` y repetición exclusivamente en el visor.
+- Dorna usa offset `(-14,-32)`, Bixo `(-16,-40)` y Mara/Ena/Veyr como Rusk `(-16,-48)`, todos `centered=false`. Veyr como Rusk no es el Rusk auténtico; solo se integró la versión aprobada.
+- Páginas 22–26 y diez escenas individuales; banco total 41 animaciones, 178 frames y 26 páginas. Pruebas headless de todas las escenas y páginas; revisión visual de los cinco NPC, navegación, pausa, escala y reinicio con MCP, sin errores finales.
+- No ejecutar la prueba headless en paralelo con `run_project`: el bridge MCP modifica temporalmente el autoload del proyecto y la prueba puede cargarlo también. Ejecutar la prueba después de `stop_project` evita advertencias ajenas al juego.
