@@ -1,0 +1,519 @@
+{
+  "status": "propuesta pendiente de revisión",
+  "columns": 8,
+  "rows": 8,
+  "tiles": [
+    {
+      "id": 0,
+      "name": "Roca sup. izq.",
+      "atlas_cell": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "name": "Roca superficie",
+      "atlas_cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Roca sup. der.",
+      "atlas_cell": [
+        2,
+        0
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Roca lateral izq.",
+      "atlas_cell": [
+        3,
+        0
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Roca relleno A",
+      "atlas_cell": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Roca lateral der.",
+      "atlas_cell": [
+        5,
+        0
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Roca inf. izq.",
+      "atlas_cell": [
+        6,
+        0
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Roca inf. der.",
+      "atlas_cell": [
+        7,
+        0
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Roca inferior",
+      "atlas_cell": [
+        0,
+        1
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Roca relleno B",
+      "atlas_cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Roca con veta",
+      "atlas_cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Roca aislada",
+      "atlas_cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Cóncava sup. izq.",
+      "atlas_cell": [
+        4,
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Cóncava sup. der.",
+      "atlas_cell": [
+        5,
+        1
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Cóncava inf. izq.",
+      "atlas_cell": [
+        6,
+        1
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Cóncava inf. der.",
+      "atlas_cell": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Pasarela izq.",
+      "atlas_cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Pasarela centro",
+      "atlas_cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Pasarela der.",
+      "atlas_cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Plataforma corta",
+      "atlas_cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Apoyo diagonal \\",
+      "atlas_cell": [
+        4,
+        2
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Apoyo vertical",
+      "atlas_cell": [
+        5,
+        2
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Apoyo diagonal /",
+      "atlas_cell": [
+        6,
+        2
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Rejilla colgante",
+      "atlas_cell": [
+        7,
+        2
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Pared sup. izq.",
+      "atlas_cell": [
+        0,
+        3
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Pared superior",
+      "atlas_cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Pared sup. der.",
+      "atlas_cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Pared izq.",
+      "atlas_cell": [
+        3,
+        3
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Pared relleno",
+      "atlas_cell": [
+        4,
+        3
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Pared der.",
+      "atlas_cell": [
+        5,
+        3
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Pared inf. izq.",
+      "atlas_cell": [
+        6,
+        3
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Pared inferior",
+      "atlas_cell": [
+        7,
+        3
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Pared inf. der.",
+      "atlas_cell": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Viga vertical",
+      "atlas_cell": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Viga horizontal",
+      "atlas_cell": [
+        2,
+        4
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Cruce de vigas",
+      "atlas_cell": [
+        3,
+        4
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Pie de viga",
+      "atlas_cell": [
+        4,
+        4
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Arriostramiento \\",
+      "atlas_cell": [
+        5,
+        4
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Arriostramiento /",
+      "atlas_cell": [
+        6,
+        4
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Escuadra",
+      "atlas_cell": [
+        7,
+        4
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Raíl inicio",
+      "atlas_cell": [
+        0,
+        5
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Raíl continuo",
+      "atlas_cell": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Raíl final",
+      "atlas_cell": [
+        2,
+        5
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Tope izquierdo",
+      "atlas_cell": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Tope derecho",
+      "atlas_cell": [
+        4,
+        5
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Raíl / traviesas",
+      "atlas_cell": [
+        5,
+        5
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Palanca izq.",
+      "atlas_cell": [
+        6,
+        5
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Palanca der.",
+      "atlas_cell": [
+        7,
+        5
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Elevador izq.",
+      "atlas_cell": [
+        0,
+        6
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Elevador centro",
+      "atlas_cell": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Elevador der.",
+      "atlas_cell": [
+        2,
+        6
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Guía izquierda",
+      "atlas_cell": [
+        3,
+        6
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Guía derecha",
+      "atlas_cell": [
+        4,
+        6
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Carro izquierdo",
+      "atlas_cell": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Carro derecho",
+      "atlas_cell": [
+        6,
+        6
+      ]
+    },
+    {
+      "id": 55,
+      "name": "Cable",
+      "atlas_cell": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Foso izq.",
+      "atlas_cell": [
+        0,
+        7
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Foso centro",
+      "atlas_cell": [
+        1,
+        7
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Foso der.",
+      "atlas_cell": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Motor",
+      "atlas_cell": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Polea",
+      "atlas_cell": [
+        4,
+        7
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Contrapeso",
+      "atlas_cell": [
+        5,
+        7
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Banda advertencia",
+      "atlas_cell": [
+        6,
+        7
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Placa de unión",
+      "atlas_cell": [
+        7,
+        7
+      ]
+    }
+  ]
+}

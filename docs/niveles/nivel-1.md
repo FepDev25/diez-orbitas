@@ -157,6 +157,8 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### Escala y terreno construible
 
+**Propuestas artísticas disponibles (2026-10-29), pendientes de aprobación:** [`art/ferruna/terreno/`](../../art/ferruna/terreno/README.md). Dos atlas nativos de **16×16 y 32×32**, 64 celdas por propuesta, fuentes `.pxo` de tres capas y PNG, catálogos completos, empalmes y cuatro composiciones técnicas a 320×180 con personajes canónicos. Cubren roca/bordes/esquinas, plataformas, paredes, vigas/pasarelas, raíles y piezas del ascensor. Reapertura de los seis `.pxo` y exports idénticos verificados en Pixelorama; sin importación ni colisiones de Godot todavía. **No fijan la rejilla ni sustituyen el fondo de mina pendiente.** Las casillas permanecen abiertas hasta revisión y validación correspondiente.
+
 - [ ] Elegir y probar una rejilla de tiles, por ejemplo 16×16 o 32×32; todavía no es una decisión cerrada.
 - [ ] Suelo rocoso: superficie y relleno.
 - [ ] Bordes, esquinas y terminaciones del terreno.
@@ -354,3 +356,10 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 **Decisiones pendientes que conviene cerrar pronto:** resolución interna definitiva y rejilla de tiles, mapeo de teclas, y si La Cuota 37 tendrá una vista propia a escala de hangar o reutilizará el sprite arcade.
 
 **Fuera de alcance previo a este nivel:** arte o implementación de los niveles 2–10, forma verdadera de Veyr, transformaciones del jefe final, sistemas RPG amplios y un editor propio de sprites o mapas.
+
+## 13. Propuestas de terreno para revisión (2026-10-29)
+
+- Dibujado mediante Pixelorama-MCP el conjunto artístico completo de «Escala y terreno construible», en dos propuestas de rejilla: **A 16×16 / B 32×32**. Recomendación técnica: A para ajustes finos, usando motivos mayores de varios tiles; decisión del propietario pendiente.
+- Catálogos, comparativa y fuentes en [`art/ferruna/terreno/README.md`](../../art/ferruna/terreno/README.md). Las muestras usan fondo neutro, no un paisaje final ni una sala jugable.
+- Comprobadas dimensiones, alfa, celdas, continuidad de superficies y reapertura/exportación exacta de los seis proyectos Pixelorama. Falta aprobación artística, importación y prueba de colisiones en Godot; no se ha cambiado `animaciones/` ni su galería de 32 páginas.
+- Siguiente paso: revisión del propietario y correcciones/elección de rejilla; después comprobación técnica en Godot y fondo de mina por capas. Personajes, objetos aprobados, narrativa y gameplay intactos.

@@ -113,7 +113,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 1. ~~**Nico gameplay:** correr → salto → ataque → esquiva~~ — **cerrado**, más recibir daño. Falta solo la derrota.
 2. ~~**Nave La Cuota 37** (A6)~~ — vuelo e impulso aprobados e integrados; impacto aplazado y navegación jugable pendiente.
 3. ~~**Autómata (A4)**~~ — paquete de 7 animaciones **aprobado e integrado**.
-4. **Terreno, fondo y objeto de interacción de Ferruna** — siguiente bloque de arte de nivel, previo a la primera sala jugable.
+4. **Terreno, fondo y objeto de interacción de Ferruna** — terreno completo propuesto en Pixelorama con alternativas 16×16/32×32, pendiente de revisión/elección e importación en Godot: [`art/ferruna/terreno/`](art/ferruna/terreno/README.md). Fondo artístico y primera sala pendientes; objetos iniciales aprobados sin medidas definitivas.
 5. ~~**Brakk a pie + perforadora** (A1, A2)~~ — paquete artístico aprobado e integrado; implementación del primer boss pendiente.
 6. ~~**Dorna + animaciones del hub** (A5, A7–A10)~~ — aprobadas e integradas en el banco; NPC funcionales pendientes.
 7. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.
