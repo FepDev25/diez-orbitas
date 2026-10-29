@@ -150,6 +150,13 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Composición a 320×180, referencias canónicas a 1×, catálogo y sonda física de 8×12. **397 comprobaciones**, regresión del banco, capturas y entradas simuladas en Godot 4.7.2. Colisiones técnicas: roca/base 16×16, pasarela 16×8, cubierta elevador 16×10; decoración sin colisión. Cubiertas sólidas por ambos lados solo para esta prueba.
 - No hay controlador de Nico, IA, combate ni ascensor móvil. La escena no cierra hitboxes ni reglas de plataformas del gameplay. Fondo de mina por capas y primera sala pendientes. Resolución interna definitiva y mapeo de controles siguen abiertos. Ver `docs/niveles/nivel-1.md`, sección 14.
 
+### 3.14 Fondos de Ferruna — propuestas A/B producidas, sin aprobación (2026-10-29)
+
+- `art/ferruna/fondos/`: **A caverna mineral / B mina industrial**, dos `.pxo` de cinco capas 640×180, diez PNG independientes y dos composites; muestras a 320×180 con terreno/personajes canónicos, sin cambiar recursos previos.
+- Capas: atmósfera, caverna lejana, industria intermedia, cristales/halo y marco opcional. Halo con alfa por bandas intencional, sin blur; marco totalmente transparente en y24…167. Cinco fuentes reabiertas y 15 PNG reexportados idénticos, tamaños, alfa, repetición y referencias verificados.
+- GIF de parallax **solo simulados**, 24 frames/10 FPS con píxeles enteros. Luces se desplazan con su soporte (A roca, B industria). No hay integración nueva en Godot ni aprobación artística implícita.
+- Siguiente paso: propietario elige/corrige la dirección y decide marco/parallax; después integrar lo aprobado en `animaciones/`, validar contraste/cámara y continuar hacia la primera sala. Ver `docs/niveles/nivel-1.md`, sección 15.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

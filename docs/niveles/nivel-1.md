@@ -172,6 +172,8 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### Fondos por capas
 
+**Dos propuestas producidas en Pixelorama (2026-10-29), pendientes de aprobación:** [`art/ferruna/fondos/`](../../art/ferruna/fondos/README.md). **A caverna mineral / B mina industrial**, cada una con cinco capas editables 640×180 (atmósfera, caverna, industria, cristales/luz, marco opcional), PNG separados y muestras a 320×180 con terreno 16×16 y personajes aprobados. Cinco `.pxo` reabiertos y 15 PNG reexportados idénticos; comprobados alfa, repetición y franja libre del marco. Hay simulaciones GIF de parallax, **no implementación en Godot**. Las casillas permanecen abiertas hasta elección/aprobación y validación correspondiente en el motor.
+
 - [ ] Cavernas lejanas y siluetas de profundidad.
 - [ ] Estructuras industriales intermedias.
 - [ ] Iluminación ambiental de cristales, compatible con el contraste de personajes y enemigos.
@@ -374,3 +376,11 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - **397 comprobaciones** de importación, polígonos, raycasts, continuidad, cuerpos, escala/anclajes y controles; regresión de 43 animaciones/188 frames/16 objetos/32 páginas aprobada. Capturas y entradas simuladas revisadas en Godot 4.7.2, logs finales sin errores. [Evidencias](evidencias/terreno-ferruna/).
 - Fuentes `.pxo` y PNG artísticos originales intactos. Cubiertas sólidas por ambos lados solo en la prueba; no se fijan hitboxes de personajes, plataformas atravesables ni comportamiento de ascensor. No hay combate ni nivel jugable.
 - **Siguiente trabajo mínimo:** fondo de mina por capas y validación de contraste; después primera sala de movimiento y combate. Resolución definitiva y controles de gameplay siguen abiertos.
+
+## 15. Fondos por capas — propuestas para revisión (2026-10-29)
+
+- Dibujadas en Pixelorama dos direcciones completas: **A caverna mineral** (roca dominante, tonos petróleo, cristales naturales) y **B mina industrial** (galerías excavadas, pórticos/tuberías, hierro y bronce apagados, lámparas de cristal).
+- Dos fuentes `.pxo` 640×180 de cinco capas; diez capas PNG y dos composites. Dos muestras y una referencia de terreno/personajes guardadas también como `.pxo` 320×180. Terreno y sprites canónicos intactos.
+- Composiciones revisadas visualmente; corregidos halos opacos y posición de luces. Reapertura de cinco fuentes y reexportación exacta de 15 PNG, alfa por bandas intencional solo en halos, repetición y marco libre en y24…167 verificados. [Comparativa](../../art/ferruna/fondos/previews/comparativa.png).
+- Marco y parallax siguen opcionales. GIF de 24 frames/10 FPS con desplazamientos enteros solo como simulación visual; no equivale a una integración ni prueba de cámara de Godot.
+- **Pendiente:** elección/aprobación del propietario y posibles correcciones. Después integrar la dirección aprobada en `animaciones/` y comprobar contraste/movimiento. No se ha cambiado el banco Godot ni hay nuevas mecánicas o un nivel terminado.

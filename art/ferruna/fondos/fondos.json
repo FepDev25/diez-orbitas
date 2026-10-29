@@ -1,0 +1,45 @@
+{
+  "status": "Dos propuestas sin aprobación ni integración en Godot",
+  "canvas": [
+    640,
+    180
+  ],
+  "viewport_reference": [
+    320,
+    180
+  ],
+  "tile_grid_unchanged": [
+    16,
+    16
+  ],
+  "variants": [
+    "mineral",
+    "industrial"
+  ],
+  "layers_bottom_to_top": [
+    "atmosfera",
+    "caverna",
+    "industria",
+    "cristales",
+    "marco"
+  ],
+  "parallax_preview_only": {
+    "atmosfera": 0,
+    "caverna": 0.125,
+    "industria": 0.25,
+    "cristales_mineral": 0.125,
+    "cristales_industrial": 0.25,
+    "marco": 0.5
+  },
+  "foreground_clear_band_y": [
+    24,
+    168
+  ],
+  "light_alpha_levels": [
+    0,
+    20,
+    40,
+    70,
+    255
+  ]
+}
