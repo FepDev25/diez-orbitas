@@ -1,5 +1,11 @@
 {
-  "status": "Dos propuestas sin aprobación ni integración en Godot",
+  "status": "Ambas aprobadas e integradas en Godot: A mina, B depósito",
+  "assignments": {
+    "mina": "mineral",
+    "deposito": "industrial"
+  },
+  "godot_scene": "res://scenes/terreno_ferruna.tscn",
+  "parallax_default_enabled": false,
   "canvas": [
     640,
     180
@@ -23,7 +29,7 @@
     "cristales",
     "marco"
   ],
-  "parallax_preview_only": {
+  "parallax_factors": {
     "atmosfera": 0,
     "caverna": 0.125,
     "industria": 0.25,

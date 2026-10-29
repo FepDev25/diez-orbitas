@@ -85,7 +85,7 @@ def main():
         layers["light_factor"] = 1 if variant == "mineral" else 2
         breakdown = Image.new("RGBA", (640, 1090), BG)
         bd = ImageDraw.Draw(breakdown)
-        bd.text((10, 8), title + " / cinco capas / PROPUESTA", font=TITLE, fill="#d5a353")
+        bd.text((10, 8), title + " / cinco capas / APROBADO", font=TITLE, fill="#d5a353")
         for index, part in enumerate(PARTS):
             image = layers[part]
             assert image.size == (640, 180), (variant, part, image.size)
@@ -121,7 +121,7 @@ def main():
         sample.resize((960, 540), Image.Resampling.NEAREST).save(HERE / "previews" / f"muestra_{variant}_3x.png")
         sample_without_frame = compose(layers, references, foreground=False)
         sample_without_frame.save(HERE / "previews" / f"sin_marco_{variant}.png")
-        draw.text((column * 640 + 12, 9), title + " / pendiente de aprobación", font=TITLE, fill="#d5a353")
+        draw.text((column * 640 + 12, 9), title + (" / MINA aprobada" if variant == "mineral" else " / DEPÓSITO aprobado"), font=TITLE, fill="#d5a353")
         comparison.paste(sample.resize((640, 360), Image.Resampling.NEAREST).convert("RGB"), (column * 640, 42))
         draw.text((column * 640 + 12, 408), "320×180 ampliado 2× / terreno y sprites aprobados a 1×", font=FONT, fill="#aeb3a1")
         # Banda que cruza la unión 639->0, sin líneas guía que escondan la junta.
@@ -147,10 +147,13 @@ def main():
         check_roundtrip(args.roundtrip, "referencias_terreno", HERE / "previews/referencias_terreno.png")
     comparison.save(HERE / "previews/comparativa.png")
     manifest = {
-        "status": "Dos propuestas sin aprobación ni integración en Godot",
+        "status": "Ambas aprobadas e integradas en Godot: A mina, B depósito",
+        "assignments": {"mina": "mineral", "deposito": "industrial"},
+        "godot_scene": "res://scenes/terreno_ferruna.tscn",
+        "parallax_default_enabled": False,
         "canvas": [640, 180], "viewport_reference": [320, 180], "tile_grid_unchanged": [16, 16],
         "variants": list(VARIANTS), "layers_bottom_to_top": PARTS,
-        "parallax_preview_only": {"atmosfera": 0, "caverna": 0.125, "industria": 0.25,
+        "parallax_factors": {"atmosfera": 0, "caverna": 0.125, "industria": 0.25,
                                   "cristales_mineral": 0.125, "cristales_industrial": 0.25, "marco": 0.5},
         "foreground_clear_band_y": [24, 168],
         "light_alpha_levels": [0, 20, 40, 70, 255],

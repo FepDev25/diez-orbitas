@@ -121,6 +121,7 @@ python animaciones/tools/sync_npc_ferruna_hub.py --check
 python animaciones/tools/sync_cuota37.py --check
 python animaciones/tools/sync_objetos_ferruna.py --check
 python animaciones/tools/sync_terreno_ferruna.py --check
+python animaciones/tools/sync_fondos_ferruna.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
@@ -162,7 +163,9 @@ godot --path animaciones --scene res://scenes/terreno_ferruna.tscn
 
 - **Tab:** composición / catálogo numerado de los 64 tiles.
 - **C:** mostrar/ocultar los polígonos de colisión reales.
-- **D:** alternar mina/raíles sobre el mismo suelo.
+- **D:** alternar **mina A / depósito B** con sus fondos aprobados y raíles sobre el mismo suelo.
+- **P:** activar/pausar parallax de prueba; apagado por defecto. **F:** alternar marco. **B:** fondo aprobado/neutro.
+- **N:** revisar siete grupos de poses de Nico/guardia/autómata; no ejecuta ataques ni cambia reglas de gameplay.
 - **Flechas:** mover la sonda teal de 8×12; **Espacio:** salto de prueba; **R:** reiniciar.
 - **G:** volver a la galería.
 
@@ -177,4 +180,21 @@ python animaciones/tools/sync_terreno_ferruna.py --check
 godot --headless --path animaciones --script res://tests/validar_terreno_ferruna.gd
 ```
 
-Resultado: **397 comprobaciones, cero fallos**, además de la regresión de animaciones. Comprueba 64 celdas y polígonos, raycasts, empalmes de cubierta, ausencia de colisión en el margen transparente, caída y recorrido de un cuerpo, techo de la pasarela, anclajes y entradas. Revisión de capturas e inputs por MCP en Godot 4.7.2 completada; logs finales sin errores. [Evidencias](../docs/niveles/evidencias/terreno-ferruna/). Fondo neutro: no es el fondo de mina pendiente ni un nivel listo.
+Resultado: **397 comprobaciones, cero fallos**, además de la regresión de animaciones. Comprueba 64 celdas y polígonos, raycasts, empalmes de cubierta, ausencia de colisión en el margen transparente, caída y recorrido de un cuerpo, techo de la pasarela, anclajes y entradas. Revisión de capturas e inputs por MCP en Godot 4.7.2 completada. [Evidencias iniciales de terreno con fondo neutro](../docs/niveles/evidencias/terreno-ferruna/). La escena incorpora ahora los fondos aprobados siguientes; todavía no es un nivel listo.
+
+## Fondos por capas — A mina / B depósito
+
+Fuentes originales en `art/ferruna/fondos/`, diez PNG 640×180 copiados exactamente a `assets/ferruna_fondos/`. `scripts/fondo_ferruna.gd` crea cinco planos **Parallax2D**, con sprites sin centrar a 1×, nearest y repetición horizontal de 640px. No se importa un composite aplanado. Atmósfera, caverna, industria y cristales se dibujan detrás del terreno; el marco va encima de actores y debajo del HUD.
+
+Movimiento técnico de ida/vuelta: factores 0 / 0,125 / 0,25 / luz según soporte / 0,5. Cristales A acompañan a la caverna, lámparas B a la industria. Desplazamientos cuantizados a píxeles nativos. Se aplican a `scroll_offset` con `ignore_camera_scroll=true` y `scroll_scale=Vector2.ONE`: **no hay Camera2D ni seguimiento jugable** en este banco. P está inicialmente desactivado y puede pausarse sin reiniciar; R reinicia también el encuadre. Marco y fondo se pueden ocultar de forma independiente. El catálogo no muestra fondos por encima de sus tiles.
+
+```bash
+python animaciones/tools/sync_fondos_ferruna.py
+godot --headless --import --path animaciones
+python animaciones/tools/sync_fondos_ferruna.py --check
+godot --headless --path animaciones --script res://tests/validar_fondos_ferruna.gd
+```
+
+**2.185 comprobaciones sin fallos**: cinco planos por variante, tamaño/orden/alfa, ausencia de física, marco libre, repetición, offsets enteros positivos/negativos, anclaje de luz/soporte, frames de las 21 animaciones de referencia, controles y conservación del terreno. La regresión de las 32 páginas del banco también pasa.
+
+Se revisaron catorce capturas, siete poses representativas de Nico/guardia/autómata por zona, a 320×180 ampliado entero 3×. Las poses ancladas no equivalen a jugar sus acciones. La vuelta común de parallax a offsets 0/5120 produjo **el mismo viewport píxel a píxel**, con referencias congeladas; unión y movimiento también revisados visualmente. [Composición A/B, empalme y contraste](../docs/niveles/evidencias/fondos-ferruna/). Fuentes artísticas y reglas físicas del terreno intactas. No hay gameplay de personajes, IA, combate ni ascensor móvil.

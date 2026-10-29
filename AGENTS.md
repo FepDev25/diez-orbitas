@@ -150,12 +150,14 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Composición a 320×180, referencias canónicas a 1×, catálogo y sonda física de 8×12. **397 comprobaciones**, regresión del banco, capturas y entradas simuladas en Godot 4.7.2. Colisiones técnicas: roca/base 16×16, pasarela 16×8, cubierta elevador 16×10; decoración sin colisión. Cubiertas sólidas por ambos lados solo para esta prueba.
 - No hay controlador de Nico, IA, combate ni ascensor móvil. La escena no cierra hitboxes ni reglas de plataformas del gameplay. Fondo de mina por capas y primera sala pendientes. Resolución interna definitiva y mapeo de controles siguen abiertos. Ver `docs/niveles/nivel-1.md`, sección 14.
 
-### 3.14 Fondos de Ferruna — propuestas A/B producidas, sin aprobación (2026-10-29)
+### 3.14 Fondos de Ferruna — A mina / B depósito aprobados e integrados (2026-10-29)
 
 - `art/ferruna/fondos/`: **A caverna mineral / B mina industrial**, dos `.pxo` de cinco capas 640×180, diez PNG independientes y dos composites; muestras a 320×180 con terreno/personajes canónicos, sin cambiar recursos previos.
 - Capas: atmósfera, caverna lejana, industria intermedia, cristales/halo y marco opcional. Halo con alfa por bandas intencional, sin blur; marco totalmente transparente en y24…167. Cinco fuentes reabiertas y 15 PNG reexportados idénticos, tamaños, alfa, repetición y referencias verificados.
-- GIF de parallax **solo simulados**, 24 frames/10 FPS con píxeles enteros. Luces se desplazan con su soporte (A roca, B industria). No hay integración nueva en Godot ni aprobación artística implícita.
-- Siguiente paso: propietario elige/corrige la dirección y decide marco/parallax; después integrar lo aprobado en `animaciones/`, validar contraste/cámara y continuar hacia la primera sala. Ver `docs/niveles/nivel-1.md`, sección 15.
+- **El propietario aprobó ambas: A para mina, B para depósito.** Diez capas copiadas exactamente a `animaciones/assets/ferruna_fondos/` y cinco planos Parallax2D en la escena técnica de terreno existente, sin añadir páginas a la galería.
+- **D** alterna zonas; **P** mueve/pausa parallax (apagado por defecto), **F** marco, **B** fondo/neutro, **N** siete grupos de poses. Desplazamientos enteros; luces acompañan a su soporte (A roca, B industria). Marco encima de actores y debajo del HUD. Los GIF artísticos siguen siendo simulaciones, no capturas de Godot.
+- **2.185 comprobaciones de fondos + 397 de terreno**, regresión del banco, catorce capturas de contraste y entradas simuladas en Godot 4.7.2. Viewport idéntico tras vuelta común de parallax; fuentes y PNG de producción intactos. No hay Camera2D de gameplay: movimiento técnico de fondo, no recorrido ni cámara jugable.
+- Siguiente paso: primera sala de movimiento/combate e interacción sencilla. No hay aún controlador de Nico, IA, combate, diálogos ni ascensor móvil. Ver `docs/niveles/nivel-1.md`, sección 16.
 
 ## 4. Dirección artística si fase 0 pasa
 
@@ -197,7 +199,7 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 
 1. ~~Nico gameplay~~ — cerrado: siete animaciones aprobadas e integradas.
 2. ~~Animaciones de enemigos de Ferruna~~ — guardia y autómata aprobados e integrados; IA y combate pendientes.
-3. **Terreno, fondos y un objeto de interacción de Ferruna**, y con ello la primera sala corta.
+3. **Objeto de interacción de Ferruna y primera sala corta** — terreno 16×16 y fondos A mina/B depósito ya aprobados e integrados (§3.13–3.14); falta interacción funcional y sala jugable.
 4. Movimiento y combate terrestre en esa sala, con los sprites validados.
 5. Enemigo/jefe, escenario y resultado del contrato.
 6. Hub mínimo, diálogos y transiciones de misión.

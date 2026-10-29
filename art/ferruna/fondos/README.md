@@ -1,6 +1,6 @@
-# Ferruna — fondos por capas, propuestas A/B
+# Ferruna — fondos por capas aprobados e integrados
 
-**2026-10-29 · Arte producido y verificado en Pixelorama; pendiente de elección/aprobación del propietario. No integrado en Godot.**
+**2026-10-29 · El propietario aprobó ambas variantes: A para mina y B para depósito.** Diez capas copiadas exactamente a `animaciones/assets/ferruna_fondos/` e integradas en la escena técnica existente de terreno. Fuentes `.pxo` y PNG originales intactos.
 
 ## Revisar
 
@@ -11,7 +11,7 @@
 | **A — Caverna mineral** | Dominio de roca, bóvedas y pilares; profundidad verde petróleo, cristales naturales, industria más dispersa | [Imagen](previews/muestra_mineral_3x.png) | [Cinco capas](previews/capas_mineral.png) | [GIF](previews/parallax_mineral.gif) |
 | **B — Mina industrial** | Galerías excavadas, pórticos, tuberías y tolvas; roca gris cálida, bronce apagado y lámparas de cristal | [Imagen](previews/muestra_industrial_3x.png) | [Cinco capas](previews/capas_industrial.png) | [GIF](previews/parallax_industrial.gif) |
 
-**Recomendación:** A como base para la primera sala de mina: su franja central es más tranquila y separa mejor el plano jugable. B tiene sentido como variante más mecanizada del depósito, pero eso es una propuesta, no una decisión narrativa ni autorización para dibujar todo el recorrido. También se puede elegir solo B o solicitar una mezcla/corrección acotada.
+**Decisión del propietario:** A es el fondo de la mina; B el del depósito. Se conserva esta distinción sin ampliar el recorrido, crear mapas ni cambiar narrativa. La composición técnica permite comparar ambas zonas sobre la misma geometría de terreno.
 
 ## Capas y archivos
 
@@ -67,10 +67,22 @@ Los GIF derivados tienen **24 frames a 10 FPS**, ida/vuelta de un encuadre de pr
 
 Factores explorados: atmósfera 0, caverna 0,125, industria 0,25, marco 0,5. Cristales de A usan 0,125 para acompañar a la roca; lámparas de B usan 0,25 para acompañar a su estructura. No se debe separar una luz de su soporte con velocidades distintas. Los GIF son vistas de revisión con paleta indexada; los assets de producción siguen siendo PNG RGBA sin esa cuantización.
 
-No hay obligación de incluir parallax ni marco: la composición estática funciona sin ellos. Su aprobación exige comprobar también en Godot cámara, repetición y lectura durante movimiento real.
+No hay obligación de incluir parallax ni marco en gameplay: la composición estática funciona sin ellos. Repetición y movimiento de fondo ya están comprobados en el visor Godot; la cámara y lectura durante una partida real se validarán con la primera sala.
 
-## Puerta de decisión y próximo paso
+## Integración en Godot y próximo paso
 
-El propietario debe elegir **A, B o una combinación/corrección concreta**, y decidir si quiere marco/parallax. No se ha supuesto aprobación, añadido un proyecto Godot ni modificado `animaciones/`.
+**T desde la galería** abre `animaciones/scenes/terreno_ferruna.tscn`. **D** alterna mina A / depósito B con raíles. **P** activa/pausa movimiento de prueba (apagado por defecto); **F** alterna el marco y **B** fondo aprobado/neutro. **N** recorre siete grupos de poses de Nico/guardia/autómata; las acciones no se convierten en ciclos de gameplay. Tab, C y G mantienen catálogo, colisiones y regreso. Se conservan las 32 páginas del banco, el atlas de terreno y sus polígonos.
 
-Después de aprobar: integrar la dirección elegida en la escena técnica existente, conservar terreno/colisiones, probar capas y repetición, revisar contraste de las animaciones a 320×180 y decidir si el movimiento aporta o distrae. Solo entonces cerrar las casillas correspondientes de «Fondos por capas». Esto no sustituye la construcción y prueba de la primera sala jugable.
+`fondo_ferruna.gd` crea cinco planos **Parallax2D** con repetición horizontal 640px y sprites a 1×. Atmósfera/caverna/industria/cristales quedan detrás del terreno; marco encima de actores y debajo del HUD. Factores iguales a la simulación, redondeados antes de asignar `scroll_offset`; luz y soporte se desplazan juntos. El visor **no tiene Camera2D ni recorrido jugable**: el movimiento es un encuadre técnico de ida/vuelta, no valida aún seguimiento de cámara durante saltos reales. No se impone parallax a la entrega jugable.
+
+Pruebas: **2.185 comprobaciones de fondos**, **397 de terreno** y regresión del banco (43 animaciones/188 frames/16 objetos/32 páginas), sin fallos. Se revisaron **14 capturas nativas**, siete poses representativas por zona a resolución interna 320×180; no se confunden esas poses ancladas con saltos o desplazamientos funcionales. Repetición GPU comprobada: el viewport completo es idéntico a offsets 0 y 5120 con las referencias congeladas; también se inspeccionó el cruce de unión. Entradas reales simuladas de D/P/F/B/N y controles heredados verificadas. Una consulta auxiliar MCP con lambda no compiló; se reemplazó por un bucle explícito, sin cambiar código del proyecto.
+
+[Capturas y hoja de contraste](../../../docs/niveles/evidencias/fondos-ferruna/). Comandos:
+
+```bash
+python animaciones/tools/sync_fondos_ferruna.py --check
+godot --headless --path animaciones --script res://tests/validar_fondos_ferruna.gd
+godot --headless --path animaciones --script res://tests/validar_terreno_ferruna.gd
+```
+
+**Siguiente trabajo mínimo:** primera sala de movimiento/combate e interacción simple. Los fondos no reemplazan TileMapLayer, colisiones, diseño del recorrido ni pruebas de jugabilidad. Los GIF de `previews/` siguen siendo simulaciones de revisión, no capturas del runtime; las evidencias de Godot están en `docs/`.

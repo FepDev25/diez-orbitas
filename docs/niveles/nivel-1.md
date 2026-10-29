@@ -72,10 +72,10 @@ Esta es la preparación prioritaria; no exige terminar de antemano el jefe, todo
 
 - [x] Completar el paquete inicial de animaciones del guardia de la sección 3, con aprobación e integración en el banco Godot.
 - [x] Crear un pequeño conjunto de suelo, bordes y plataformas de Ferruna: atlas 16×16 aprobado e integrado, ver sección 4.
-- [ ] Crear un fondo de mina sencillo que permita evaluar contraste y profundidad.
+- [x] Crear un fondo de mina sencillo que permita evaluar contraste y profundidad: A para mina y B para depósito, aprobados e integrados por capas en Godot.
 - [ ] Crear un objeto de interacción básico: panel, interruptor o compuerta.
-- [ ] Componer una muestra con Nico, guardia, suelo, fondo e interacción a escala de juego.
-- [ ] Validar esa composición a 320×180: legibilidad, tamaño de enemigos, plataformas y espacio visible para jugar.
+- [x] Componer una muestra con Nico, guardia, suelo, fondo y panel visual de interacción a escala de juego; panel todavía sin funcionalidad.
+- [x] Validar esa composición técnica a 320×180: legibilidad, tamaño de enemigos, plataformas y espacio visible. La sensación de control y cámara durante juego real sigue pendiente de la primera sala.
 
 Con este paquete puede empezar la implementación de movimiento y combate en una sala. Si se usan temporales aprobados como tales, dejar identificado qué recurso los sustituirá.
 
@@ -172,14 +172,14 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### Fondos por capas
 
-**Dos propuestas producidas en Pixelorama (2026-10-29), pendientes de aprobación:** [`art/ferruna/fondos/`](../../art/ferruna/fondos/README.md). **A caverna mineral / B mina industrial**, cada una con cinco capas editables 640×180 (atmósfera, caverna, industria, cristales/luz, marco opcional), PNG separados y muestras a 320×180 con terreno 16×16 y personajes aprobados. Cinco `.pxo` reabiertos y 15 PNG reexportados idénticos; comprobados alfa, repetición y franja libre del marco. Hay simulaciones GIF de parallax, **no implementación en Godot**. Las casillas permanecen abiertas hasta elección/aprobación y validación correspondiente en el motor.
+**Ambas variantes aprobadas e integradas (2026-10-29):** [`art/ferruna/fondos/`](../../art/ferruna/fondos/README.md). **A caverna mineral para mina / B mina industrial para depósito**, cinco capas editables 640×180 por variante y diez PNG copiados exactamente a Godot. Escena técnica existente, D alterna zonas; parallax nativo opcional con P, marco con F y comparación neutra con B. **2.185 comprobaciones** de fondos, 397 de terreno y regresión del banco sin fallos; catorce capturas representativas y entradas simuladas revisadas a 320×180. Las fuentes artísticas siguen intactas. Esto valida el paquete artístico y su montaje técnico, no un recorrido ni seguimiento de cámara jugable.
 
-- [ ] Cavernas lejanas y siluetas de profundidad.
-- [ ] Estructuras industriales intermedias.
-- [ ] Iluminación ambiental de cristales, compatible con el contraste de personajes y enemigos.
-- [ ] Opcional: elementos de primer plano que no oculten plataformas, ataques ni interacciones.
-- [ ] Opcional: parallax sencillo si mejora la profundidad sin perjudicar la lectura.
-- [ ] Aprobar una composición de hierro, bronce, roca y cristales, sin copiar símbolos o escenarios reconocibles de otros juegos.
+- [x] Cavernas lejanas y siluetas de profundidad.
+- [x] Estructuras industriales intermedias.
+- [x] Iluminación ambiental pintada de cristales, compatible con el contraste de personajes y enemigos; no luces dinámicas.
+- [x] Opcional: marco de primer plano que deja libre y24…167; desactivable y debajo del HUD.
+- [x] Opcional: parallax sencillo probado mediante Parallax2D, offsets enteros y luces ancladas a su soporte; apagado por defecto. Seguimiento de cámara real pendiente.
+- [x] Aprobar una composición original de hierro, bronce, roca y cristales: A mina / B depósito por decisión del propietario.
 
 ### Zonas del recorrido — construcción durante el nivel
 
@@ -334,9 +334,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 1. ~~Animaciones del guardia.~~ — **cerrado**: aprobado e integrado.
 2. ~~Animaciones del autómata.~~ — **cerrado**: aprobado e integrado en `animaciones/`.
-3. **Terreno básico, fondo de mina y una interacción** — siguiente bloque de arte.
-4. Composición a escala de juego y validación de legibilidad.
-5. Sala corta de movimiento y combate.
+3. ~~Terreno básico y fondo de mina~~ — aprobados e integrados; interacción funcional pendiente dentro de la sala.
+4. ~~Composición técnica a escala de juego y validación de legibilidad~~ — cerrada; no sustituye probar jugabilidad.
+5. **Sala corta de movimiento, combate e interacción** — siguiente bloque.
 6. Jefe y ampliación del recorrido de Ferruna.
 7. Hub, viaje, diálogos y ciclo de contrato.
 8. Pulido y demostración ejecutable.
@@ -384,3 +384,13 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - Composiciones revisadas visualmente; corregidos halos opacos y posición de luces. Reapertura de cinco fuentes y reexportación exacta de 15 PNG, alfa por bandas intencional solo en halos, repetición y marco libre en y24…167 verificados. [Comparativa](../../art/ferruna/fondos/previews/comparativa.png).
 - Marco y parallax siguen opcionales. GIF de 24 frames/10 FPS con desplazamientos enteros solo como simulación visual; no equivale a una integración ni prueba de cámara de Godot.
 - **Pendiente:** elección/aprobación del propietario y posibles correcciones. Después integrar la dirección aprobada en `animaciones/` y comprobar contraste/movimiento. No se ha cambiado el banco Godot ni hay nuevas mecánicas o un nivel terminado.
+
+> Actualización posterior: el propietario aprobó ambas con A para mina y B para depósito; integración y pruebas cerradas en sección 16.
+
+## 16. Fondos aprobados e integrados — A mina / B depósito (2026-10-29)
+
+- Diez capas PNG exactas en `animaciones/assets/ferruna_fondos/`, cinco planos Parallax2D en la escena técnica de terreno ya existente. Sin proyecto ni páginas nuevas; se conservan terreno, colisiones y personajes canónicos.
+- **D** cambia zona y raíles; **P** mueve/pausa el fondo, **F** alterna marco, **B** comparación neutra, **N** siete grupos de poses. Parallax apagado por defecto y con desplazamiento técnico cuantizado, no Camera2D de gameplay.
+- **2.185 pruebas de fondos + 397 de terreno**, cero fallos, y regresión completa de las 43 animaciones/188 frames/16 objetos/32 páginas. Catorce capturas de contraste, repetición GPU exacta tras vuelta común de 5120px y entradas reales simuladas verificadas. [Evidencias](evidencias/fondos-ferruna/).
+- Paquete «Fondos por capas» cerrado como arte y montaje técnico. No hay control funcional de Nico, combate, IA, diálogos ni ascensor móvil. Saltos/cámara y contraste durante una partida se comprobarán al implementar la sala.
+- **Siguiente trabajo mínimo:** primera sala de movimiento/combate con una interacción sencilla; no ampliar todo Ferruna antes de probar ese bucle.
