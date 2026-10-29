@@ -127,11 +127,13 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Dorna y elenco del hub
 
-- [ ] Dorna: idle y gesto de conversación/interacción.
-- [ ] Mara: idle y gesto breve de tramitar o revisar formularios.
-- [ ] Bixo: idle y gesto breve de trabajo con su herramienta.
-- [ ] Ena: idle y gesto breve de escucha/análisis.
-- [ ] Rusk/Veyr: idle y gesto de ofrecimiento/conversación, reutilizando el cuerpo compartido.
+**Paquete V1 producido, pendiente de aprobación:** [fuentes y previews](../../art/npc_ferruna_hub/README.md). Diez `.pxo` con tres capas y 45 frames: reposo 4f/6 FPS y gesto 5f/8 FPS por personaje. Se verificaron paleta, pies, conectividad, atlas, FPS y retorno a pose inicial, y se reabrieron en Pixelorama. Todavía no se han aprobado ni integrado en Godot; la versión del director es Veyr con apariencia de Rusk.
+
+- [ ] Dorna: idle y gesto de conversación/interacción — producidos, en revisión.
+- [ ] Mara: idle y gesto breve de tramitar o revisar formularios — producidos, en revisión.
+- [ ] Bixo: idle y gesto breve de trabajo con su herramienta — producidos, en revisión.
+- [ ] Ena: idle y gesto breve de escucha/análisis — producidos, en revisión.
+- [ ] Rusk/Veyr: idle y gesto de ofrecimiento/conversación — producidos para Veyr como Rusk, en revisión.
 - [ ] Revisar, aprobar y probar en Godot las animaciones que se produzcan.
 
 No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El Rusk auténtico y la forma verdadera de Veyr no requieren contenido jugable para este primer contrato.

@@ -120,6 +120,8 @@ Necesario para el objetivo observable de AGENTS.md §5.
 
 El detalle operativo de cada bloque vive en [`docs/niveles/nivel-1.md`](docs/niveles/nivel-1.md).
 
+**Actualización:** Dorna, Mara, Bixo, Ena y Veyr como Rusk tienen reposo y gesto V1 producidos en [`art/npc_ferruna_hub/`](art/npc_ferruna_hub/README.md), pendientes de revisión y aprobación; todavía no se integran en Godot. El Rusk auténtico no requiere animación para este vertical.
+
 ## 9. Flujo por personaje (el mismo de Fase 0)
 
 1. Definir paleta + silueta (spans por script) → `draw_pixels_fast`.
