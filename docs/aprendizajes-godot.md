@@ -147,3 +147,9 @@ Notas:
 - `tools/sync_cuota37.py --check` compara los dos spritesheets y su recurso `SpriteFrames` con `art/cuota37/animaciones/`. Vuelo (4f/8 FPS) usa `LOOP_LINEAR`; impulso (6f/10 FPS), `LOOP_NONE` y repetición solo en el visor.
 - Celda 64×32 con casco original 48×32 en `(16,0)`: `centered=false`, offset `(-40,-16)` para conservar el centro del casco, no el centro del margen de estela. La vista espacial usa `mostrar_suelo=false` en el controlador compartido.
 - Página 27 y dos escenas individuales; banco completo de 43 animaciones, 188 frames y 27 páginas. Pruebas headless, captura y controles simulados con Godot MCP sin errores finales. Por decisión del propietario, impacto/daño no se produce por ahora; no hay viaje jugable.
+
+## 13. Objetos de Ferruna — diseños iniciales
+
+- `tools/sync_objetos_ferruna.py --check` compara los 16 PNG locales con `art/ferruna/objetos/frames/`. Cinco escenas estáticas y páginas 28–32 muestran núcleo/cargamento/caja, compuertas, paneles/accesos, plataforma/lámpara/señal/indicador y tuberías. `Sprite2D` y coordenadas pertenecen solo al visor.
+- La galería contiene ahora 32 páginas: 43 animaciones y 16 PNG estáticos. Los controles de pausa/escala/repetición no aplican a estas páginas; la navegación con flechas sí.
+- Probados importación, texturas, ausencia de colisiones, cinco escenas individuales y navegación por pruebas headless; revisión de las cinco páginas mediante capturas e inputs en Godot MCP sin errores finales. Las medidas de juego y la rejilla de tiles continúan abiertas.

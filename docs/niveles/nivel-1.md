@@ -28,7 +28,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
 - [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
 - [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
-- [x] Banco `animaciones/` con **43 animaciones**, 43 escenas individuales, galería de 27 páginas y pruebas de reproducción y controles.
+- [x] Banco `animaciones/` con **43 animaciones**, 43 escenas individuales y cinco escenas estáticas de objetos, galería de 32 páginas y pruebas de reproducción y controles.
 
 Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
 
@@ -190,7 +190,7 @@ Una ilustración de fondo no sustituye el terreno jugable, las plataformas ni su
 
 ## 5. Objetos e interacciones
 
-**Propuestas V1 producidas, pendientes de aprobación:** [fuentes, catálogo y muestras](../../art/ferruna/objetos/README.md). 13 proyectos `.pxo` de tres capas y 16 PNG; dos composiciones técnicas a 320×180 con Nico y el guardia. Fuentes/exportaciones, tamaños, alfa, estados, hueco de compuerta y empalmes horizontales de tuberías verificados. No hay integración Godot, gameplay ni terreno definitivo; las casillas siguen abiertas hasta aprobación y pruebas correspondientes.
+**Diseños iniciales V1 aprobados e integrados:** [fuentes, catálogo y muestras](../../art/ferruna/objetos/README.md). 13 proyectos `.pxo` de tres capas y 16 PNG, copiados sin cambios a `animaciones/`, páginas 28–32. El propietario los aprobó **sin medidas definitivas**; las escalas de revisión no fijan la rejilla ni las colisiones. Fuentes/exportaciones, alfa, estados y empalmes verificados en Pixelorama; galería y escenas probadas en Godot. Las casillas siguen abiertas porque falta probar las funcionalidades en una escena jugable.
 
 - [ ] Núcleos energéticos robados y representación de su cargamento — propuestas producidas.
 - [ ] Puertas o compuertas — propuesta con dos estados producida.
@@ -339,7 +339,7 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 ## 12. Estado al cierre de sesión (2026-10-20)
 
-**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. 43 animaciones de Nico, guardia, autómata, Brakk, perforadora, Dorna, el elenco del hub y La Cuota 37 aprobadas, integradas y probadas en Godot 4.7.2: 188 frames, 27 páginas y 43 escenas individuales. Documentación de nivel, learnings y roadmap al día.
+**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. 43 animaciones (188 frames) y 16 diseños iniciales de objetos integrados y probados en Godot 4.7.2: 32 páginas, 43 escenas de animación y cinco de objetos. Medidas de objetos pendientes. Documentación de nivel, learnings y roadmap al día.
 
 **Sin tocar:** `History.md` conserva el canon sin cambios; no se ha modificado la narrativa ni los nombres.
 

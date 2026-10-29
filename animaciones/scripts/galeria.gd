@@ -28,6 +28,11 @@ const PAGES = [
 	[preload("res://scenes/ena_idle.tscn"), preload("res://scenes/ena_gesture.tscn")],
 	[preload("res://scenes/veyr_rusk_idle.tscn"), preload("res://scenes/veyr_rusk_gesture.tscn")],
 	[preload("res://scenes/cuota37_cruise.tscn"), preload("res://scenes/cuota37_boost.tscn")],
+	[preload("res://scenes/objetos_ferruna_1.tscn")],
+	[preload("res://scenes/objetos_ferruna_2.tscn")],
+	[preload("res://scenes/objetos_ferruna_3.tscn")],
+	[preload("res://scenes/objetos_ferruna_4.tscn")],
+	[preload("res://scenes/objetos_ferruna_5.tscn")],
 ]
 var page: int = 0
 
@@ -61,6 +66,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func help_text() -> String:
+	if page >= 27:
+		return "<- / -> pagina | Disenos sin medidas finales"
 	return "<-/-> pagina | ESPACIO pausa | Z escala | R repetir"
 
 

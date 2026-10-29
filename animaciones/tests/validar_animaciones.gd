@@ -27,6 +27,22 @@ const DRILL_EXPECTED = {
 const NPC_EXPECTED = {"idle": [4, 6.0, true], "gesture": [5, 8.0, false]}
 const NPC_ACTORS = ["dorna", "mara", "bixo", "ena", "veyr_rusk"]
 const CUOTA_EXPECTED = {"cruise": [4, 8.0, true], "boost": [6, 10.0, false]}
+const OBJECT_PAGES = [
+	["nucleo", "cargamento", "caja"],
+	["compuerta_inactivo", "compuerta_activo"],
+	["panel_inactivo", "panel_activo", "acceso_inactivo", "acceso_activo"],
+	["ascensor", "lampara", "senal", "indicador"],
+	["tuberia", "tuberia_codo", "tuberia_t", "tuberia", "tuberia_t", "tuberia", "tuberia_codo"],
+]
+const OBJECT_SIZE = {
+	"nucleo": Vector2(16, 24), "cargamento": Vector2(48, 28), "caja": Vector2(24, 24),
+	"compuerta_inactivo": Vector2(48, 64), "compuerta_activo": Vector2(48, 64),
+	"panel_inactivo": Vector2(16, 24), "panel_activo": Vector2(16, 24),
+	"acceso_inactivo": Vector2(16, 24), "acceso_activo": Vector2(16, 24),
+	"ascensor": Vector2(64, 20), "lampara": Vector2(16, 24), "senal": Vector2(16, 20),
+	"indicador": Vector2(12, 12), "tuberia": Vector2(48, 16),
+	"tuberia_codo": Vector2(16, 16), "tuberia_t": Vector2(16, 16),
+}
 const PAGES = [
 	["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"],
 	["idle", "walk"], ["anticipation", "attack"], ["recovery", "hurt"], ["defeat"],
@@ -36,6 +52,7 @@ const PAGES = [
 	["idle", "gesture"], ["idle", "gesture"], ["idle", "gesture"],
 	["idle", "gesture"], ["idle", "gesture"],
 	["cruise", "boost"],
+	[], [], [], [], [],
 ]
 
 
@@ -175,12 +192,33 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 	print("Validado: ", label)
 
 
+func inspect_objects(label: String, index: int) -> void:
+	var sprites := current_scene.find_children("*", "Sprite2D", true, false)
+	var expected: Array = OBJECT_PAGES[index]
+	check(sprites.size() == expected.size(), "Número de objetos: " + label)
+	for i in range(mini(sprites.size(), expected.size())):
+		var sprite := sprites[i] as Sprite2D
+		var object_name: String = expected[i]
+		var path := "res://assets/ferruna_objetos/ferruna_%s.png" % object_name
+		check(sprite.texture != null, "Textura ausente: " + label)
+		if sprite.texture == null:
+			continue
+		check(sprite.texture.resource_path == path, "Textura incorrecta: " + label)
+		check(sprite.texture.get_size() == OBJECT_SIZE[object_name], "Dimensión del PNG: " + label)
+		check(not sprite.centered, "Alineación del visor: " + label)
+	check(current_scene.find_children("*", "CollisionObject2D", true, false).is_empty(), "No debe haber colisiones: " + label)
+	print("Validado: ", label)
+
+
 func _run() -> void:
 	await load_scene("galeria")
 	for page in range(PAGES.size()):
 		if page > 0:
 			await key(KEY_RIGHT)
 		check(current_scene.page == page, "Página de galería equivocada")
+		if page >= 27:
+			inspect_objects("galeria/objetos_%d" % (page - 26), page - 27)
+			continue
 		var actor := "nico"
 		if page >= 26:
 			actor = "cuota37"
@@ -221,6 +259,9 @@ func _run() -> void:
 	for name in CUOTA_EXPECTED:
 		await load_scene("cuota37_" + name)
 		await inspect("cuota37_" + name, [name], "cuota37")
+	for index in range(OBJECT_PAGES.size()):
+		await load_scene("objetos_ferruna_%d" % (index + 1))
+		inspect_objects("objetos_ferruna_%d" % (index + 1), index)
 	if failures.is_empty():
-		print("PASS: 43 animaciones, 27 páginas, 188 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
+		print("PASS: 43 animaciones, 188 frames, 16 diseños de objetos y 32 páginas de revisión.")
 	quit(0 if failures.is_empty() else 1)

@@ -1,6 +1,6 @@
-# Ferruna — objetos e interacciones V1 para revisión
+# Ferruna — diseños iniciales de objetos V1 aprobados
 
-Conjunto **propuesto, pendiente de aprobación visual del propietario y sin integración en Godot**. Son diseños de objetos, no objetos jugables ni un mapa. Fuentes nativas `.pxo` con tres capas (`Estructura`, `Cuerpo`, `Detalle`) y exportaciones PNG RGBA en `frames/`.
+Conjunto **aprobado por el propietario e integrado en Godot como diseños iniciales, sin medidas finales**. Son diseños de objetos, no objetos jugables ni un mapa. Fuentes nativas `.pxo` con tres capas (`Estructura`, `Cuerpo`, `Detalle`) y exportaciones PNG RGBA en `frames/`.
 
 | Proyecto | Tamaño | Contenido |
 |---|---:|---|
@@ -29,6 +29,8 @@ Las muestras son **composiciones técnicas de escala**, sobre fondo neutro, con 
 
 ## Verificación y repetibilidad
 
-Los 13 proyectos se reabrieron en Pixelorama; se exportaron los 16 estados y se compararon píxel a píxel con los PNG conservados. `python art/ferruna/objetos/verificar_objetos.py` verifica tamaños, alfa binario, paleta, estados distintos, hueco transparente de la compuerta abierta y coincidencia de los empalmes horizontales de tuberías; regenera el catálogo y las muestras. Esto no equivale a aprobar el arte ni a probar interacciones.
+Los 13 proyectos se reabrieron en Pixelorama; se exportaron los 16 estados y se compararon píxel a píxel con los PNG conservados. `python art/ferruna/objetos/verificar_objetos.py` verifica tamaños, alfa binario, paleta, estados distintos, hueco transparente de la compuerta abierta y coincidencia de los empalmes horizontales de tuberías; regenera el catálogo y las muestras. Esta verificación técnica no prueba las interacciones jugables.
+
+Los 16 PNG se integraron sin modificar en `animaciones/assets/ferruna_objetos/`; `python animaciones/tools/sync_objetos_ferruna.py --check` comprueba copias exactas. Páginas **28–32** de la galería y cinco escenas estáticas independientes, verificadas mediante pruebas headless, capturas y navegación simulada en Godot 4.7.2. Las posiciones y escalas son solo del visor y no establecen medidas de juego.
 
 `generar_objetos.gd` es la receta ejecutada mediante Pixelorama-MCP con `kind`, `layer`, `state`, `width` y `height`; no es código del juego. Se usó arte original del proyecto y no se añadieron assets externos.

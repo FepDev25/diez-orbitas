@@ -4,7 +4,7 @@
 
 ## Abrir y reproducir
 
-Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **43 animaciones aprobadas**, repartidas en 27 páginas, incluyendo a Dorna, el elenco del hub y La Cuota 37. Seleccionar una escena individual y pulsar **F6** para verla sola.
+Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **43 animaciones y 16 diseños estáticos aprobados**, repartidos en 32 páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
 
 - **Espacio:** pausar/reanudar sin reiniciar el frame.
 - **Z:** alternar sprites a 1×/2×, manteniendo su apoyo en el suelo.
@@ -12,6 +12,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La gale
 - **R:** repetir desde el primer frame; si está en pausa, permanece pausado.
 - Viewport **320×180**, ventana inicial **960×540**, escalado entero y filtro nearest. Los títulos indican frames y FPS; el contador permite ver el avance real.
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
+- Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
 
 Desde la raíz del repositorio:
 
@@ -24,7 +25,7 @@ godot --path animaciones
 
 | Escena | Contenido |
 |---|---|
-| `scenes/galeria.tscn` | Inicio; páginas 1–4 Nico, 5–8 guardia, 9–12 autómata, 13–14 Brakk, 15–21 perforadora, 22–26 NPC y 27 nave |
+| `scenes/galeria.tscn` | Inicio; páginas 1–4 Nico, 5–8 guardia, 9–12 autómata, 13–14 Brakk, 15–21 perforadora, 22–26 NPC, 27 nave y 28–32 objetos |
 | `scenes/nico_idle.tscn` | Nico V2, idle de 4 frames a 6 FPS en bucle |
 | `scenes/nico_walk.tscn` | Nico V2, caminar de 8 frames a 10 FPS en bucle |
 | `scenes/nico_run.tscn` | Correr, 8 frames a 14 FPS en bucle |
@@ -63,6 +64,11 @@ godot --path animaciones
 | `scenes/veyr_rusk_idle.tscn` / `veyr_rusk_gesture.tscn` | Veyr como Rusk: reposo y ofrecimiento |
 | `scenes/cuota37_cruise.tscn` | La Cuota 37: vuelo, 4 frames a 8 FPS, bucle |
 | `scenes/cuota37_boost.tscn` | La Cuota 37: impulso, 6 frames a 10 FPS, acción |
+| `scenes/objetos_ferruna_1.tscn` | Núcleo, cargamento y caja; muestra estática |
+| `scenes/objetos_ferruna_2.tscn` | Compuerta cerrada/abierta; muestra estática |
+| `scenes/objetos_ferruna_3.tscn` | Panel y acceso inactivos/activos; muestra estática |
+| `scenes/objetos_ferruna_4.tscn` | Plataforma, lámpara, señal e indicador; muestra estática |
+| `scenes/objetos_ferruna_5.tscn` | Tubería, codo, unión y ejemplo de empalme; muestra estática |
 
 Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 188 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
@@ -96,9 +102,11 @@ Páginas: 1 idle/caminar de Nico; 2 correr/salto; 3 disparo/esquiva; 4 daño; **
 
 **27:** vuelo e impulso de La Cuota 37. No se produjo animación de impacto por decisión del propietario.
 
+**28–32:** los 16 PNG aprobados de objetos de Ferruna. No hay interacciones, colisiones ni medidas finales; la galería es un catálogo visual, no una escena de nivel.
+
 Los ciclos de locomoción/reposo usan `LOOP_LINEAR`. Las acciones conservan `LOOP_NONE`; **solo el visor** las repite tras una pausa de 0,35s para facilitar la revisión. Espacio también congela esa espera. El desarme se repite únicamente para inspeccionarlo, no implica que el enemigo se reactive en gameplay. No hay física de salto, desplazamiento, IA, hitboxes, proyectiles ni salud implementados.
 
-**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/`, `../art/ferruna/automata/`, `../art/brakk/animaciones/`, `../art/npc_ferruna_hub/` y `../art/cuota37/animaciones/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
+**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/`, `../art/ferruna/automata/`, `../art/brakk/animaciones/`, `../art/npc_ferruna_hub/`, `../art/cuota37/animaciones/` y `../art/ferruna/objetos/`. Los PNG locales son copias exactas de sus exports de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
 
 Los scripts de sincronización copian los exports aprobados y generan cada `.tres`, conservando frames, FPS y bucles. Desde la raíz:
 
@@ -109,6 +117,7 @@ python animaciones/tools/sync_automata.py --check
 python animaciones/tools/sync_brakk.py --check
 python animaciones/tools/sync_npc_ferruna_hub.py --check
 python animaciones/tools/sync_cuota37.py --check
+python animaciones/tools/sync_objetos_ferruna.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
@@ -129,10 +138,11 @@ Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar ca
 godot --headless --path animaciones --script res://tests/validar_animaciones.gd
 ```
 
-Comprueba las 27 páginas y las 43 escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
+Comprueba las 32 páginas, las 43 escenas de animación y cinco estáticas: recursos, tamaños originales de PNG, anclajes, frames, atlas, FPS, bucles y acciones, controles y navegación; además verifica que el catálogo no incluya colisiones. Los tamaños comprobados describen los PNG, no son medidas de juego. Ejecutado sin errores en Godot 4.7.2.
 
 También se revisaron visualmente las páginas de Nico y las cuatro del guardia mediante Godot MCP, incluida la extensión máxima de la lanza y el desarme. Controles probados con entradas reales simuladas, sin errores en los logs. Los recursos históricos de Nico anterior permanecen en `art/`, pero no se cargan aquí.
 Las cuatro páginas del autómata también se revisaron mediante capturas de Godot MCP, con pruebas de navegación, pausa, repetición y escala; logs finales sin errores.
 Brakk y la perforadora: reproducción y controles verificados en las diez escenas y nueve páginas por pruebas headless; capturas de rendición y preparación, escalas y controles simulados por Godot MCP sin errores finales.
 Las cinco páginas de Dorna y el hub se revisaron mediante capturas y entradas simuladas; los diez exports son copias exactas de los aprobados.
 La página de La Cuota 37 y sus dos escenas se verificaron con pruebas headless, captura de Godot MCP y entradas simuladas. No implementan la nave jugable.
+Las cinco páginas de objetos se revisaron visualmente con Godot MCP y entradas de navegación; las pruebas verifican las 16 texturas y sus estados sin implementar lógica de interacción.
