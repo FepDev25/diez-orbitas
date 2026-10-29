@@ -1,4 +1,4 @@
-# Fondos aprobados; desplazamiento técnico cuantizado, NO cámara de gameplay.
+# Fondos aprobados; desplazamiento cuantizado recibido del visor o de la sala.
 extends Node2D
 
 const PARTS = ["Atmosfera", "Caverna", "Industria", "Cristales", "Marco"]
@@ -25,8 +25,8 @@ func _ready() -> void:
 	for index in range(5):
 		var plane = Parallax2D.new()
 		plane.name = PARTS[index]
-		# El visor no tiene Camera2D: aplicamos los factores a scroll_offset
-		# explícitamente para redondear a píxeles antes de la repetición nativa.
+		# El caller proporciona el desplazamiento (demo o cámara de la sala).
+		# Redondeamos antes de la repetición nativa para mantener píxeles enteros.
 		plane.ignore_camera_scroll = true
 		plane.scroll_scale = Vector2.ONE
 		plane.repeat_size = Vector2(640, 0)

@@ -1,6 +1,6 @@
 # animaciones — banco único de revisión en Godot
 
-Único proyecto Godot del repositorio. Sustituye al antiguo `godot_test/`, eliminado por petición del propietario. Es un visor de arte animado, **no un prototipo de gameplay**.
+Único proyecto Godot del repositorio. Sustituye al antiguo `godot_test/`, eliminado por petición del propietario. Conserva el banco de arte y contiene ahora **una primera sala experimental de recorrido con Nico**, no un nivel completo ni el vertical de Ferruna.
 
 ## Abrir y reproducir
 
@@ -14,6 +14,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La gale
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 - Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
 - **T:** abrir la prueba técnica de terreno Ferruna 16×16; **G** regresa a la galería. Es una escena adicional, no una página nueva ni el controlador jugable de Nico.
+- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. Controles provisionales de la sala: A/D o flechas, Shift correr, Espacio saltar, E panel, R reiniciar. Sin combate todavía.
 
 Desde la raíz del repositorio:
 
@@ -71,6 +72,8 @@ godot --path animaciones
 | `scenes/objetos_ferruna_4.tscn` | Plataforma, lámpara, señal e indicador; muestra estática |
 | `scenes/objetos_ferruna_5.tscn` | Tubería, codo, unión y ejemplo de empalme; muestra estática |
 | `scenes/terreno_ferruna.tscn` | Terreno 16×16 aprobado: composición con TileMapLayer, catálogo de 64 tiles y sonda física |
+| `scenes/ferruna_sala_01.tscn` | Primera sala de mina: 800px, plataformas, Camera2D y compuerta funcional; sin enemigos ni combate |
+| `scenes/nico_sala.tscn` | Cuerpo y controlador provisional de recorrido, reutiliza el SpriteFrames canónico |
 
 Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 188 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
@@ -197,4 +200,24 @@ godot --headless --path animaciones --script res://tests/validar_fondos_ferruna.
 
 **2.185 comprobaciones sin fallos**: cinco planos por variante, tamaño/orden/alfa, ausencia de física, marco libre, repetición, offsets enteros positivos/negativos, anclaje de luz/soporte, frames de las 21 animaciones de referencia, controles y conservación del terreno. La regresión de las 32 páginas del banco también pasa.
 
-Se revisaron catorce capturas, siete poses representativas de Nico/guardia/autómata por zona, a 320×180 ampliado entero 3×. Las poses ancladas no equivalen a jugar sus acciones. La vuelta común de parallax a offsets 0/5120 produjo **el mismo viewport píxel a píxel**, con referencias congeladas; unión y movimiento también revisados visualmente. [Composición A/B, empalme y contraste](../docs/niveles/evidencias/fondos-ferruna/). Fuentes artísticas y reglas físicas del terreno intactas. No hay gameplay de personajes, IA, combate ni ascensor móvil.
+Se revisaron catorce capturas, siete poses representativas de Nico/guardia/autómata por zona, a 320×180 ampliado entero 3×. Las poses ancladas no equivalen a jugar sus acciones. La vuelta común de parallax a offsets 0/5120 produjo **el mismo viewport píxel a píxel**, con referencias congeladas; unión y movimiento también revisados visualmente. [Composición A/B, empalme y contraste](../docs/niveles/evidencias/fondos-ferruna/). Fuentes artísticas y reglas físicas del terreno intactas. Esta escena técnica no implementa gameplay de personajes; la primera sala descrita debajo sí conecta movimiento e interacción, todavía sin IA, combate ni ascensor móvil.
+
+## Primera sala de recorrido — L desde la galería
+
+**Excepción al banco visual anterior:** `scenes/ferruna_sala_01.tscn` sí tiene movimiento de Nico y una interacción funcional. La escena técnica T sigue siendo independiente y conserva su sonda. La galería mantiene sus 32 páginas.
+
+```bash
+godot --path animaciones --scene res://scenes/ferruna_sala_01.tscn
+godot --headless --path animaciones --script res://tests/validar_sala_01.gd
+```
+
+- **A/D o flechas:** caminar 64px/s; **Shift:** correr 112px/s; **Espacio:** salto (200px/s inicial, gravedad 500px/s²). Valores de prueba; no controles definitivos.
+- **E:** activar el panel al alcance, cambiar sus estados y abrir la compuerta. **R:** reinicio completo desde entrada con puerta cerrada. **Esc/G:** galería.
+- Terreno nativo guardado en TileMapLayer 16×16: escalón de 16px, pasarela a 32px y desnivel no letal de 16px. No plataformas móviles aún.
+- Cuerpo provisional 14×40 anclado a pies, separado del arma; sprite original 32×48 a 1×, reflejo, ciclos de locomoción y fases de salto/aterrizaje. Sin doble salto; coyote/buffer de 0,10/0,12s. No hurtbox, disparo, esquiva ni salud.
+- **Camera2D real**, limitada a la sala de 800×180, redondeada y sin suavizado. El fondo A se monta en CanvasLayer y recibe el avance real de cámara, reutilizando el componente de fondos; marco separado bajo HUD. El visor T continúa sin cámara de gameplay.
+- Apoyo de recuperación x512 tras el desnivel; caída fuera de pantalla vuelve al apoyo sin inventar un sistema de muerte. El final de sala **no** completa un contrato ni carga el ascensor pendiente.
+
+**33 comprobaciones sin fallos**, con recorrido completo por teclado (único teletransporte: inyección explícita de caída para probar recuperación). Incluye reflejo, carrera, salto sin doble salto, plataformas, desnivel, cámara/parallax, colisión de compuerta, E, salida y reinicio. Regresiones del banco, terreno y fondos intactas. Capturas e inputs MCP reales revisados en Godot 4.7.2, logs finales sin errores. [Evidencias](../docs/niveles/evidencias/sala-01/) y [bosquejo de las cuatro zonas](../docs/niveles/ferruna-recorrido.md).
+
+`tools/construir_sala_01.gd` es la receta del trazado inicial; **no se ejecuta durante juego/tests** y regenerarla sobrescribe únicamente esa escena. Revisar cualquier edición manual del mapa antes de usarla. Fuentes artísticas sin cambios. No hay aún guardia funcional, combate, Dorna/diálogos, ascensor, depósito ni arena construidos. Antes de ampliar el recorrido: revisión humana del control y primer guardia en esta sala.

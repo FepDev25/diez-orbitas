@@ -73,7 +73,7 @@ Esta es la preparación prioritaria; no exige terminar de antemano el jefe, todo
 - [x] Completar el paquete inicial de animaciones del guardia de la sección 3, con aprobación e integración en el banco Godot.
 - [x] Crear un pequeño conjunto de suelo, bordes y plataformas de Ferruna: atlas 16×16 aprobado e integrado, ver sección 4.
 - [x] Crear un fondo de mina sencillo que permita evaluar contraste y profundidad: A para mina y B para depósito, aprobados e integrados por capas en Godot.
-- [ ] Crear un objeto de interacción básico: panel, interruptor o compuerta.
+- [x] Crear un objeto de interacción básico: panel y compuerta conectados y probados en la primera sala.
 - [x] Componer una muestra con Nico, guardia, suelo, fondo y panel visual de interacción a escala de juego; panel todavía sin funcionalidad.
 - [x] Validar esa composición técnica a 320×180: legibilidad, tamaño de enemigos, plataformas y espacio visible. La sensación de control y cámara durante juego real sigue pendiente de la primera sala.
 
@@ -183,12 +183,14 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 ### Zonas del recorrido — construcción durante el nivel
 
-- [ ] Bosquejar una ruta principal corta con puntos de entrada, salida y encuentros.
-- [ ] Entrada y recorrido de mina.
+**Bosquejo completo y primera sala construida (2026-10-29):** [`ferruna-recorrido.md`](ferruna-recorrido.md). Ruta provisional mina → ascensor → depósito → arena. Solo `animaciones/scenes/ferruna_sala_01.tscn` está construida: 800px, terreno editable, Nico con movimiento/salto, cámara real, panel y compuerta. **33 comprobaciones** con recorrido de teclado completo y revisión visual en Godot; sin combate ni transición al resto del nivel. Las zonas restantes no se dan por construidas a partir del bosquejo.
+
+- [x] Bosquejar una ruta principal corta con puntos de entrada, salida y encuentros.
+- [ ] Entrada y recorrido de mina — primera sala recorrible construida y probada; guardia/combate y Dorna pendientes antes de cerrar la zona.
 - [ ] Tramo de ascensor y plataformas.
 - [ ] Depósito ferroviario.
 - [ ] Espacio legible para el enfrentamiento con la perforadora y sus dos patrones.
-- [ ] Revisar continuidad visual, orientación y lectura de peligros entre zonas.
+- [ ] Revisar continuidad visual, orientación y lectura de peligros entre zonas — S1 revisada; continuidad S2–S4 pendiente de construcción real.
 
 Una ilustración de fondo no sustituye el terreno jugable, las plataformas ni sus colisiones. No dibujar el recorrido entero antes de comprobar la primera sala.
 
@@ -197,8 +199,8 @@ Una ilustración de fondo no sustituye el terreno jugable, las plataformas ni su
 **Diseños iniciales V1 aprobados e integrados:** [fuentes, catálogo y muestras](../../art/ferruna/objetos/README.md). 13 proyectos `.pxo` de tres capas y 16 PNG, copiados sin cambios a `animaciones/`, páginas 28–32. El propietario los aprobó **sin medidas definitivas**; las escalas de revisión no fijan la rejilla ni las colisiones. Fuentes/exportaciones, alfa, estados y empalmes verificados en Pixelorama; galería y escenas probadas en Godot. Las casillas siguen abiertas porque falta probar las funcionalidades en una escena jugable.
 
 - [ ] Núcleos energéticos robados y representación de su cargamento — propuestas producidas.
-- [ ] Puertas o compuertas — propuesta con dos estados producida.
-- [ ] Paneles, palancas o interruptores, con estados legibles de activo/inactivo — panel propuesto con dos estados.
+- [x] Puerta/compuerta básica: ejemplar estático funcional en S1, con dos estados y colisión central removible; no sistema universal de puertas.
+- [x] Panel básico con estados legibles de activo/inactivo: E al alcance abre la compuerta de S1 y cambia ambos PNG de estado.
 - [ ] Ascensor/plataforma móvil y puntos de acceso — arte de plataforma y acceso producido; movimiento pendiente.
 - [ ] Cajas y elementos de carga del depósito — propuestas producidas.
 - [ ] Tuberías y piezas industriales reutilizables — tramo, codo y T producidos; verificar composición en Godot.
@@ -231,12 +233,12 @@ Los efectos de pulido no bloquean la primera prueba de combate; pueden comenzar 
 ### Interfaz mínima del juego
 
 - [ ] Salud de Nico.
-- [ ] Indicador de interacción.
+- [x] Indicador de interacción básico: aviso E al alcance del panel en S1; otros objetos pendientes.
 - [ ] Caja de diálogo con nombre del interlocutor y fuente legible.
 - [ ] Objetivo actual del contrato.
 - [ ] Indicación de salud o vulnerabilidad del jefe.
 - [ ] Pausa y opción de reintentar dentro de la escena jugable, no solo en el visor.
-- [ ] Mensajes breves de controles/tutorial.
+- [x] Mensajes breves de controles/tutorial para la sala inicial, con controles provisionales.
 - [ ] Comprobar textos y HUD a la resolución interna propuesta antes de fijarla definitivamente.
 
 ### Diálogos y retratos
@@ -269,21 +271,21 @@ No se exige doblaje ni una banda sonora completa para probar Ferruna.
 
 ## 8. Implementación jugable — parte del trabajo del nivel
 
-Estas tareas todavía no están hechas. **Los sprites y el visor de animaciones no implementan estos sistemas.**
+El visor de animaciones no implementa estos sistemas. **La sala experimental S1 sí conecta ahora movimiento, cámara e interacción**, según las casillas cerradas; no significa que exista el combate ni el nivel completo.
 
-- [ ] Control de Nico: caminar, correr, salto y orientación.
-- [ ] Conectar los estados de movimiento con las animaciones aprobadas, incluidas las fases de salto.
-- [ ] Reflejo hacia la izquierda, comprobando arma y anclajes.
+- [x] Control provisional de Nico en S1: caminar, correr, salto y orientación; velocidades/mapeo sujetos a revisión de sensación.
+- [x] Conectar los estados de movimiento con las animaciones aprobadas, incluidas las fases de salto/aterrizaje.
+- [x] Reflejo hacia la izquierda, comprobando arma y anclajes a escala de juego.
 - [ ] Disparo y detección de impactos.
 - [ ] Salud, aplicación de daño y reacción visual.
 - [ ] Esquiva: concretar duración, desplazamiento, colisión y posible protección; no deducir esas reglas del GIF de revisión.
-- [ ] Colisiones de personaje y terreno.
+- [x] Colisiones de personaje y terreno en S1: cuerpo provisional 14×40, separado de arma y márgenes; sin hurtbox de combate.
 - [ ] Zonas de ataque/daño coherentes con los sprites y telegráficos.
 - [ ] Guardia funcional: patrulla, preparación, ataque y recuperación.
 - [ ] Autómata funcional, después de validar el primer enemigo.
-- [ ] Cámara, límites del escenario y lectura del espacio a escala de juego.
-- [ ] Interacción básica y diálogos.
-- [ ] Derrota y reintento; definir un punto de reinicio sencillo sin construir persistencia compleja.
+- [x] Cámara real y límites de S1: 800×180, posición entera, sin suavizado y parallax ligado al avance; otros tramos pendientes.
+- [ ] Interacción básica y diálogos — panel/compuerta funcionales en S1; diálogos pendientes.
+- [ ] Derrota y reintento — R y recuperación de caídas al apoyo x512 probados; derrota por salud/daño aún no existe.
 - [ ] Ascensor/plataformas móviles con colisiones comprobadas.
 - [ ] Jefe con embestida y ventana de componente expuesto, sin añadir patrones innecesarios.
 - [ ] Captura de Brakk y recuperación del cargamento.
@@ -394,3 +396,12 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - **2.185 pruebas de fondos + 397 de terreno**, cero fallos, y regresión completa de las 43 animaciones/188 frames/16 objetos/32 páginas. Catorce capturas de contraste, repetición GPU exacta tras vuelta común de 5120px y entradas reales simuladas verificadas. [Evidencias](evidencias/fondos-ferruna/).
 - Paquete «Fondos por capas» cerrado como arte y montaje técnico. No hay control funcional de Nico, combate, IA, diálogos ni ascensor móvil. Saltos/cámara y contraste durante una partida se comprobarán al implementar la sala.
 - **Siguiente trabajo mínimo:** primera sala de movimiento/combate con una interacción sencilla; no ampliar todo Ferruna antes de probar ese bucle.
+
+## 17. Bosquejo del recorrido y primera sala recorrible (2026-10-29)
+
+- Bosquejadas las cuatro zonas en [`ferruna-recorrido.md`](ferruna-recorrido.md), con entradas/salidas, encuentros futuros y arena de una pantalla. Dimensiones y segundo patrón del jefe son propuestas para iterar, no contenido implementado.
+- S1 guardada en Godot: 800px de TileMapLayer editable, escalón, pasarela y desnivel no letal. **L** desde la galería; no se añadió otro proyecto ni se reemplazaron T o las 32 páginas del banco.
+- Nico con cuerpo/controles provisionales, caminar/correr/saltar, reflejo y animación de salto por fase. Camera2D real limitada y redondeada; fondo A por avance de cámara. Panel E abre compuerta; R reinicia y la caída vuelve al apoyo. Salida termina solo la prueba de sala, no el contrato.
+- **33 comprobaciones**, recorrido completo con entradas de teclado, revisión visual e inputs MCP en Godot 4.7.2; regresiones 397 terreno, 2.185 fondos y banco completo sin fallos. [Evidencias](evidencias/sala-01/). Fuentes `.pxo` y PNG canónicos intactos.
+- **No implementado:** ataque/esquiva/salud, guardia/IA/combate, Dorna/diálogos, ascensor móvil, depósito, arena ni captura. S1 aún requiere revisión humana de sensaciones; no se declara lista toda la zona ni Ferruna.
+- **Siguiente incremento mínimo:** ajustar el control con el propietario y añadir el primer guardia/combate en esta sala antes de construir S2–S4.

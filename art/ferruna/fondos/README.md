@@ -85,4 +85,4 @@ godot --headless --path animaciones --script res://tests/validar_fondos_ferruna.
 godot --headless --path animaciones --script res://tests/validar_terreno_ferruna.gd
 ```
 
-**Siguiente trabajo mínimo:** primera sala de movimiento/combate e interacción simple. Los fondos no reemplazan TileMapLayer, colisiones, diseño del recorrido ni pruebas de jugabilidad. Los GIF de `previews/` siguen siendo simulaciones de revisión, no capturas del runtime; las evidencias de Godot están en `docs/`.
+**Actualización de recorrido:** ya existe `animaciones/scenes/ferruna_sala_01.tscn`, con Nico controlable, panel/compuerta y Camera2D real. Reutiliza el fondo A en CanvasLayer, conducido por el desplazamiento de cámara; la escena técnica T conserva su demo independiente. Ver [`ferruna-recorrido.md`](../../../docs/niveles/ferruna-recorrido.md). Siguiente incremento: revisión humana del control y primer guardia/combate antes de extender zonas. Los GIF de `previews/` siguen siendo simulaciones de revisión, no capturas del runtime; las evidencias de Godot están en `docs/`.

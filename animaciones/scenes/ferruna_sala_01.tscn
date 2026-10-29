@@ -1,0 +1,94 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/ferruna_sala_01.gd" id="1_hx76s"]
+[ext_resource type="TileSet" path="res://assets/ferruna_terreno/ferruna_16.tres" id="2_5nbn5"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_terreno/ferruna_16.png" id="3_c8kpa"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_senal.png" id="4_d41fa"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_lampara.png" id="5_3siki"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_panel_inactivo.png" id="6_khsl8"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_compuerta_inactivo.png" id="7_ki6tl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0w6fn"]
+size = Vector2(32, 52)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afcg3"]
+size = Vector2(16, 180)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0xn4"]
+size = Vector2(16, 180)
+
+[node name="FerrunaSala01" type="Node2D" unique_id=494086630]
+script = ExtResource("1_hx76s")
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=1586276579]
+tile_map_data = PackedByteArray("AAAAAAkAAAABAAAAAAAAAAoAAAAEAAAAAAAAAAsAAAAEAAAAAAABAAkAAAABAAAAAAABAAoAAAABAAEAAAABAAsAAAAEAAAAAAACAAkAAAABAAAAAAACAAoAAAAEAAAAAAACAAsAAAAEAAAAAAADAAkAAAABAAAAAAADAAoAAAABAAEAAAADAAsAAAAEAAAAAAAEAAkAAAABAAAAAAAEAAoAAAAEAAAAAAAEAAsAAAAEAAAAAAAFAAkAAAABAAAAAAAFAAoAAAABAAEAAAAFAAsAAAAEAAAAAAAGAAkAAAABAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAEAAAAAAAHAAkAAAABAAAAAAAHAAoAAAABAAEAAAAHAAsAAAAEAAAAAAAIAAkAAAABAAAAAAAIAAoAAAAEAAAAAAAIAAsAAAAEAAAAAAAJAAkAAAABAAAAAAAJAAoAAAABAAEAAAAJAAsAAAAEAAAAAAAKAAkAAAABAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAEAAAAAAALAAkAAAABAAAAAAALAAoAAAABAAEAAAALAAsAAAAEAAAAAAAMAAkAAAAEAAAAAAAMAAoAAAAEAAAAAAAMAAsAAAAEAAAAAAANAAkAAAAEAAAAAAANAAoAAAABAAEAAAANAAsAAAAEAAAAAAAOAAkAAAAEAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAEAAAAAAAPAAkAAAABAAAAAAAPAAoAAAABAAEAAAAPAAsAAAAEAAAAAAAQAAkAAAABAAAAAAAQAAoAAAAEAAAAAAAQAAsAAAAEAAAAAAARAAkAAAABAAAAAAARAAoAAAABAAEAAAARAAsAAAAEAAAAAAASAAkAAAABAAAAAAASAAoAAAAEAAAAAAASAAsAAAAEAAAAAAATAAkAAAABAAAAAAATAAoAAAABAAEAAAATAAsAAAAEAAAAAAAUAAkAAAABAAAAAAAUAAoAAAAEAAAAAAAUAAsAAAAEAAAAAAAVAAkAAAABAAAAAAAVAAoAAAABAAEAAAAVAAsAAAAEAAAAAAAWAAkAAAABAAAAAAAWAAoAAAAEAAAAAAAWAAsAAAAEAAAAAAAXAAkAAAABAAAAAAAXAAoAAAABAAEAAAAXAAsAAAAEAAAAAAAYAAkAAAABAAAAAAAYAAoAAAAEAAAAAAAYAAsAAAAEAAAAAAAZAAkAAAABAAAAAAAZAAoAAAABAAEAAAAZAAsAAAAEAAAAAAAaAAkAAAACAAAAAAAaAAoAAAAFAAAAAAAaAAsAAAAEAAAAAAAbAAoAAAABAAAAAAAbAAsAAAAEAAAAAAAcAAoAAAABAAAAAAAcAAsAAAAEAAAAAAAdAAkAAAAAAAAAAAAdAAoAAAADAAAAAAAdAAsAAAAEAAAAAAAeAAkAAAABAAAAAAAeAAoAAAAEAAAAAAAeAAsAAAAEAAAAAAAfAAkAAAABAAAAAAAfAAoAAAABAAEAAAAfAAsAAAAEAAAAAAAgAAkAAAABAAAAAAAgAAoAAAAEAAAAAAAgAAsAAAAEAAAAAAAhAAkAAAABAAAAAAAhAAoAAAABAAEAAAAhAAsAAAAEAAAAAAAiAAkAAAABAAAAAAAiAAoAAAAEAAAAAAAiAAsAAAAEAAAAAAAjAAkAAAABAAAAAAAjAAoAAAABAAEAAAAjAAsAAAAEAAAAAAAkAAkAAAABAAAAAAAkAAoAAAAEAAAAAAAkAAsAAAAEAAAAAAAlAAkAAAABAAAAAAAlAAoAAAABAAEAAAAlAAsAAAAEAAAAAAAmAAkAAAABAAAAAAAmAAoAAAAEAAAAAAAmAAsAAAAEAAAAAAAnAAkAAAABAAAAAAAnAAoAAAABAAEAAAAnAAsAAAAEAAAAAAAoAAkAAAABAAAAAAAoAAoAAAAEAAAAAAAoAAsAAAAEAAAAAAApAAkAAAABAAAAAAApAAoAAAABAAEAAAApAAsAAAAEAAAAAAAqAAkAAAABAAAAAAAqAAoAAAAEAAAAAAAqAAsAAAAEAAAAAAArAAkAAAABAAAAAAArAAoAAAABAAEAAAArAAsAAAAEAAAAAAAsAAkAAAABAAAAAAAsAAoAAAAEAAAAAAAsAAsAAAAEAAAAAAAtAAkAAAABAAAAAAAtAAoAAAABAAEAAAAtAAsAAAAEAAAAAAAuAAkAAAABAAAAAAAuAAoAAAAEAAAAAAAuAAsAAAAEAAAAAAAvAAkAAAABAAAAAAAvAAoAAAABAAEAAAAvAAsAAAAEAAAAAAAwAAkAAAABAAAAAAAwAAoAAAAEAAAAAAAwAAsAAAAEAAAAAAAxAAkAAAABAAAAAAAxAAoAAAABAAEAAAAxAAsAAAAEAAAAAAAMAAgAAAAAAAAAAAANAAgAAAABAAAAAAAOAAgAAAACAAAAAAAUAAcAAAAAAAIAAAAVAAcAAAABAAIAAAAWAAcAAAACAAIAAAA=")
+tile_set = ExtResource("2_5nbn5")
+
+[node name="VigaPasarela_20" type="Sprite2D" parent="." unique_id=539256967]
+position = Vector2(320, 120)
+texture = ExtResource("3_c8kpa")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="PiePasarela_20" type="Sprite2D" parent="." unique_id=1638281205]
+position = Vector2(320, 136)
+texture = ExtResource("3_c8kpa")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 8)
+
+[node name="VigaPasarela_22" type="Sprite2D" parent="." unique_id=451773634]
+position = Vector2(352, 120)
+texture = ExtResource("3_c8kpa")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 16)
+
+[node name="PiePasarela_22" type="Sprite2D" parent="." unique_id=1285693730]
+position = Vector2(352, 136)
+texture = ExtResource("3_c8kpa")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 64, 16, 8)
+
+[node name="AvisoDesnivel" type="Sprite2D" parent="." unique_id=1151062082]
+position = Vector2(400, 124)
+texture = ExtResource("4_d41fa")
+centered = false
+
+[node name="ApoyoSeguro" type="Sprite2D" parent="." unique_id=1197547515]
+position = Vector2(504, 120)
+texture = ExtResource("5_3siki")
+centered = false
+
+[node name="Panel" type="Sprite2D" parent="." unique_id=768587480]
+position = Vector2(672, 120)
+texture = ExtResource("6_khsl8")
+centered = false
+
+[node name="Compuerta" type="StaticBody2D" parent="." unique_id=1259277565]
+position = Vector2(704, 80)
+collision_mask = 2
+
+[node name="Colision" type="CollisionShape2D" parent="Compuerta" unique_id=293247549]
+position = Vector2(24, 34)
+shape = SubResource("RectangleShape2D_0w6fn")
+
+[node name="Imagen" type="Sprite2D" parent="Compuerta" unique_id=941051610]
+texture = ExtResource("7_ki6tl")
+centered = false
+
+[node name="LimiteIzquierdo" type="StaticBody2D" parent="." unique_id=658976917]
+position = Vector2(-8, 90)
+collision_mask = 2
+
+[node name="Colision" type="CollisionShape2D" parent="LimiteIzquierdo" unique_id=383167487]
+shape = SubResource("RectangleShape2D_afcg3")
+
+[node name="LimiteDerecho" type="StaticBody2D" parent="." unique_id=389844325]
+position = Vector2(808, 90)
+collision_mask = 2
+
+[node name="Colision" type="CollisionShape2D" parent="LimiteDerecho" unique_id=2100100133]
+shape = SubResource("RectangleShape2D_u0xn4")

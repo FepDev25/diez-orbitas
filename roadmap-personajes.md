@@ -22,7 +22,7 @@
 | **Ena Sol** (analista de comunicaciones, hub) | ✅ ANIMACIONES APROBADAS E INTEGRADAS | Estático 32×48 y reposo/gesto en `art/npc_ferruna_hub/ena/`; página 25 y dos escenas. Retrato e interacción pendientes |
 | **Director Rusk / Veyr** (jefe visible, hub) | ✅ VEYR COMO RUSK ANIMADO E INTEGRADO | Estáticos duales aprobados en `art/rusk/`. Reposo y gesto de Veyr como Rusk en `art/npc_ferruna_hub/veyr_rusk/`, página 26 y dos escenas. Sin animación del Rusk auténtico ni forma verdadera de Veyr |
 
-**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **43 animaciones** aprobadas e integradas en Godot (188 frames, 27 páginas), incluida La Cuota 37. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. La integración en Godot es un **banco visual**, no gameplay implementado: no hay control de personaje ni IA. Existe aparte una escena técnica de terreno 16×16 con colisiones y sonda; no son hitboxes ni gameplay de personajes.
+**Resumen:** hay diseño estático aprobado para los once personajes y vehículos de la Fase A, más **43 animaciones** aprobadas e integradas en Godot (188 frames, 27 páginas), incluida La Cuota 37. El resto de la lista sigue sin arte. La derrota de Nico sigue sin definir y no forma parte de los lotes cerrados. El banco visual conserva sus escenas de arte y sonda; **existe aparte una primera sala experimental con Nico controlable**, movimiento/salto/cámara y panel/compuerta. No hay IA, combate, salud ni hitboxes de ataque. Ver `docs/niveles/ferruna-recorrido.md`.
 
 ---
 
@@ -58,7 +58,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 | A8 | **Bixo** | Hub — mecánico anfibio | Hub | ✅ Animaciones integradas | Reposo y herramienta aprobados; retrato e interacción pendientes |
 | A9 | **Ena Sol** | Hub — analista | Hub | ✅ Animaciones integradas | Reposo y receptor aprobados; retrato e interacción pendientes |
 | A10 | **Director Rusk / Veyr** | Hub — jefe visible | Hub | ✅ Veyr como Rusk integrado | Reposo y ofrecimiento aprobados; forma verdadera y animación del Rusk auténtico fuera del vertical |
-| A11 | **Nico — animaciones de gameplay** | Protagonista | — | ✅ Aprobadas e integradas | `art/nico/v2/gameplay/`: correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS, esquiva baja corregida 6f @12FPS y daño 2f @10FPS. Aprobadas en Pixelorama e integradas/probadas en `animaciones/`, sin sistemas de gameplay todavía |
+| A11 | **Nico — animaciones de gameplay** | Protagonista | — | ✅ Aprobadas e integradas | `art/nico/v2/gameplay/`: correr 8f @14FPS, salto 4f @8FPS, disparo 5f @12FPS, esquiva baja corregida 6f @12FPS y daño 2f @10FPS. Locomoción y fases de salto conectadas en S1; disparo/esquiva/daño funcionales pendientes |
 
 ## 4. FASE B — Niveles 2–4
 
@@ -113,7 +113,7 @@ Necesario para el objetivo observable de AGENTS.md §5.
 1. ~~**Nico gameplay:** correr → salto → ataque → esquiva~~ — **cerrado**, más recibir daño. Falta solo la derrota.
 2. ~~**Nave La Cuota 37** (A6)~~ — vuelo e impulso aprobados e integrados; impacto aplazado y navegación jugable pendiente.
 3. ~~**Autómata (A4)**~~ — paquete de 7 animaciones **aprobado e integrado**.
-4. **Terreno, fondo y objeto de interacción de Ferruna** — terreno **16×16 aprobado e integrado**, con pruebas de colisiones; alternativa 32×32 histórica. Fondos de cinco capas **aprobados e integrados: A mina / B depósito**, parallax y marco opcionales en la misma escena técnica `animaciones/scenes/terreno_ferruna.tscn`: [`art/ferruna/fondos/`](art/ferruna/fondos/README.md). Primera sala e interacción funcional pendientes; la sonda no es un controlador de personaje.
+4. **Terreno, fondo y primera sala de Ferruna** — terreno 16×16 y fondos A mina/B depósito aprobados e integrados. Primera sala **recorrible** `animaciones/scenes/ferruna_sala_01.tscn`: Nico con movimiento/salto, cámara y panel/compuerta, 33 comprobaciones y revisión visual. Combate/guardia y resto del recorrido pendientes. La escena técnica T con sonda se conserva aparte.
 5. ~~**Brakk a pie + perforadora** (A1, A2)~~ — paquete artístico aprobado e integrado; implementación del primer boss pendiente.
 6. ~~**Dorna + animaciones del hub** (A5, A7–A10)~~ — aprobadas e integradas en el banco; NPC funcionales pendientes.
 7. Fases B–D según avance de niveles; cada nivel nuevo empieza por su criminal/jefe y sus variantes de arquetipo.

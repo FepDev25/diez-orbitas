@@ -1,0 +1,130 @@
+# Primera sala de recorrido con arte aprobado; no es el nivel ni el contrato completo.
+extends Node2D
+
+const WIDTH = 800
+const FLOOR_Y = 144
+const NICO = preload("res://scenes/nico_sala.tscn")
+const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
+const OPEN_GATE = preload("res://assets/ferruna_objetos/ferruna_compuerta_activo.png")
+const CLOSED_GATE = preload("res://assets/ferruna_objetos/ferruna_compuerta_inactivo.png")
+const ACTIVE_PANEL = preload("res://assets/ferruna_objetos/ferruna_panel_activo.png")
+const INACTIVE_PANEL = preload("res://assets/ferruna_objetos/ferruna_panel_inactivo.png")
+var player: CharacterBody2D
+var camera: Camera2D
+var background: Node2D
+var hud: Node2D
+var checkpoint_x := 80.0
+var gate_open := false
+var completed := false
+var falls := 0
+var notice := ""
+var notice_time := 0.0
+
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	# Seguir a Nico DESPUÉS de moverlo en este mismo tick, sin un frame de retraso.
+	process_physics_priority = 1
+	var back_canvas = CanvasLayer.new()
+	back_canvas.name = "FondoPantalla"
+	back_canvas.layer = -1
+	add_child(back_canvas)
+	background = BACKGROUND.new()
+	back_canvas.add_child(background)
+	# El marco conserva su franja libre, pero NO debe quedar detrás del terreno
+	# por pertenecer al canvas de fondo: lo reubicamos en otro canvas, bajo el HUD.
+	var front_canvas = CanvasLayer.new()
+	front_canvas.name = "MarcoPantalla"
+	front_canvas.layer = 1
+	add_child(front_canvas)
+	background.planes[4].reparent(front_canvas, false)
+	player = NICO.instantiate()
+	add_child(player)
+	player.reset_at(Vector2(80, FLOOR_Y))
+	camera = Camera2D.new()
+	camera.name = "Camara"
+	camera.position_smoothing_enabled = false
+	camera.limit_left = 0
+	camera.limit_right = WIDTH
+	camera.limit_top = 0
+	camera.limit_bottom = 180
+	camera.position = Vector2(160, 90)
+	add_child(camera)
+	camera.make_current()
+	var ui = CanvasLayer.new()
+	ui.layer = 2
+	ui.name = "Interfaz"
+	add_child(ui)
+	hud = Node2D.new()
+	hud.draw.connect(draw_hud)
+	ui.add_child(hud)
+
+
+func _physics_process(delta: float) -> void:
+	notice_time = maxf(0, notice_time - delta)
+	if player.position.y > 208:
+		falls += 1
+		player.reset_at(Vector2(checkpoint_x, FLOOR_Y))
+		notice = "Vuelta al apoyo seguro; no hay salud implementada."
+		notice_time = 3.0
+	if player.position.x >= 496: checkpoint_x = 512
+	if gate_open and player.position.x >= 776 and not completed:
+		completed = true
+		player.active = false
+		player.clear_input()
+	# Cámara real de esta sala, redondeada, con 48px de anticipación y sin scroll vertical.
+	camera.position = Vector2(roundf(clampf(player.position.x + 48, 160, WIDTH - 160)), 90)
+	background.apply_offset(camera.position.x - 160)
+	if hud: hud.queue_redraw()
+
+
+func interact() -> bool:
+	if completed or gate_open or absf(player.position.x - 680) > 32 or absf(player.position.y - FLOOR_Y) > 12:
+		return false
+	gate_open = true
+	$Compuerta/Colision.set_deferred("disabled", true)
+	$Compuerta/Imagen.texture = OPEN_GATE
+	$Panel.texture = ACTIVE_PANEL
+	notice = "Compuerta abierta. Salida de prueba hacia el ascensor."
+	notice_time = 3
+	return true
+
+
+func restart() -> void:
+	gate_open = false
+	completed = false
+	checkpoint_x = 80
+	$Compuerta/Colision.set_deferred("disabled", false)
+	$Compuerta/Imagen.texture = CLOSED_GATE
+	$Panel.texture = INACTIVE_PANEL
+	player.reset_at(Vector2(80, FLOOR_Y))
+	notice_time = 0
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo: return
+	match event.keycode:
+		KEY_E: interact()
+		KEY_R: restart()
+		KEY_ESCAPE, KEY_G:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file("res://scenes/galeria.tscn")
+			return
+		_: return
+	get_viewport().set_input_as_handled()
+
+
+func draw_hud() -> void:
+	var font = ThemeDB.fallback_font
+	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20e8"))
+	var label = "MINA / SALA 01 - PRUEBA SIN COMBATE"
+	if completed: label = "SALA RECORRIDA - ASCENSOR AUN PENDIENTE"
+	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
+	var hint = "A/D o flechas | SHIFT correr | ESP saltar"
+	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
+	elif notice_time > 0: hint = notice
+	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
+	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
+	elif player.position.x >= 496: hint = "Panel al este > | Apoyo seguro alcanzado"
+	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
+	hud.draw_string(font, Vector2(4, 178), "E interactuar | R reiniciar | ESC galeria", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

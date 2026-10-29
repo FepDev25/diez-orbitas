@@ -159,6 +159,15 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **2.185 comprobaciones de fondos + 397 de terreno**, regresión del banco, catorce capturas de contraste y entradas simuladas en Godot 4.7.2. Viewport idéntico tras vuelta común de parallax; fuentes y PNG de producción intactos. No hay Camera2D de gameplay: movimiento técnico de fondo, no recorrido ni cámara jugable.
 - Siguiente paso: primera sala de movimiento/combate e interacción sencilla. No hay aún controlador de Nico, IA, combate, diálogos ni ascensor móvil. Ver `docs/niveles/nivel-1.md`, sección 16.
 
+### 3.15 Recorrido de Ferruna — bosquejo y primera sala experimental (2026-10-29)
+
+- `docs/niveles/ferruna-recorrido.md`: bosquejo provisional de mina → ascensor → depósito → arena. **Solo S1 está construida**, no se producen mapas completos de S2–S4 antes de probar combate en la primera sala.
+- `animaciones/scenes/ferruna_sala_01.tscn`: sala de 800×180 con TileMapLayer nativo editable, escalón 16px, pasarela 32px y desnivel seguro 16px. **L** desde galería, Esc/G para regresar; T y las 32 páginas permanecen intactas.
+- Nico reutiliza sus animaciones canónicas: caminar/correr/saltar, orientación y fases de salto/aterrizaje. **Controles provisionales:** A/D/flechas, Shift correr, Espacio salto, E panel y R reinicio. Cuerpo provisional 14×40 anclado a pies, separado del arma; no hurtbox. Velocidades 64/112px/s, impulso 200 y gravedad 500; no fijan el feel ni mapeo final.
+- Camera2D real redondeada, límites 800×180 y fondo A ligado a avance real. Panel/compuerta funcionales, recuperación de caída al apoyo x512 y salida solo de sala; no completa contrato. No hay persistencia ni managers globales.
+- **33 comprobaciones** con recorrido de teclado completo, capturas e inputs MCP en Godot 4.7.2; regresiones de terreno/fondos/galería sin fallos. Fuentes artísticas intactas. La receta `tools/construir_sala_01.gd` sobrescribe solo esa escena al regenerar; revisar antes cualquier edición manual del mapa.
+- **Pendientes:** revisión humana del control, ataque/esquiva/salud, primer guardia y combate, Dorna/diálogos y construcción real de ascensor/depósito/arena. No declarar Ferruna ni toda la mina completos por esta sala. Siguiente paso: validar control e incorporar primer guardia antes de extender.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
@@ -199,8 +208,8 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 
 1. ~~Nico gameplay~~ — cerrado: siete animaciones aprobadas e integradas.
 2. ~~Animaciones de enemigos de Ferruna~~ — guardia y autómata aprobados e integrados; IA y combate pendientes.
-3. **Objeto de interacción de Ferruna y primera sala corta** — terreno 16×16 y fondos A mina/B depósito ya aprobados e integrados (§3.13–3.14); falta interacción funcional y sala jugable.
-4. Movimiento y combate terrestre en esa sala, con los sprites validados.
+3. ~~Terreno, fondos, primera sala corta e interacción básica~~ — S1 recorrible con panel/compuerta (§3.13–3.15); todavía sin combate ni validación humana del control.
+4. **Ajustar movimiento y añadir primer guardia/combate terrestre en esa sala**, antes de extender al ascensor y al resto de zonas.
 5. Enemigo/jefe, escenario y resultado del contrato.
 6. Hub mínimo, diálogos y transiciones de misión.
 7. Nave arcade breve y ciclo de ida/regreso.
