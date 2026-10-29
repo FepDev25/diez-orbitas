@@ -1,0 +1,163 @@
+[gd_resource type="SpriteFrames" load_steps=37 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_idle_spritesheet.png" id="1_idle"]
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_running_spritesheet.png" id="2_running"]
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_anticipation_spritesheet.png" id="3_anticipation"]
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_charge_spritesheet.png" id="4_charge"]
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_recovery_spritesheet.png" id="5_recovery"]
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_exposed_spritesheet.png" id="6_exposed"]
+[ext_resource type="Texture2D" path="res://assets/perforadora/perforadora_deactivate_spritesheet.png" id="7_deactivate"]
+
+[sub_resource type="AtlasTexture" id="Idle0"]
+atlas = ExtResource("1_idle")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Idle1"]
+atlas = ExtResource("1_idle")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Idle2"]
+atlas = ExtResource("1_idle")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Idle3"]
+atlas = ExtResource("1_idle")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Running0"]
+atlas = ExtResource("2_running")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Running1"]
+atlas = ExtResource("2_running")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Running2"]
+atlas = ExtResource("2_running")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Running3"]
+atlas = ExtResource("2_running")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Anticipation0"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Anticipation1"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Anticipation2"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Anticipation3"]
+atlas = ExtResource("3_anticipation")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Charge0"]
+atlas = ExtResource("4_charge")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Charge1"]
+atlas = ExtResource("4_charge")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Charge2"]
+atlas = ExtResource("4_charge")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Charge3"]
+atlas = ExtResource("4_charge")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Recovery0"]
+atlas = ExtResource("5_recovery")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Recovery1"]
+atlas = ExtResource("5_recovery")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Recovery2"]
+atlas = ExtResource("5_recovery")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Recovery3"]
+atlas = ExtResource("5_recovery")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Exposed0"]
+atlas = ExtResource("6_exposed")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Exposed1"]
+atlas = ExtResource("6_exposed")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Exposed2"]
+atlas = ExtResource("6_exposed")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Exposed3"]
+atlas = ExtResource("6_exposed")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Deactivate0"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(0, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Deactivate1"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(96, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Deactivate2"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(192, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Deactivate3"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(288, 0, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Deactivate4"]
+atlas = ExtResource("7_deactivate")
+region = Rect2(384, 0, 96, 64)
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Running0")}, {"duration": 1.0, "texture": SubResource("Running1")}, {"duration": 1.0, "texture": SubResource("Running2")}, {"duration": 1.0, "texture": SubResource("Running3")}],
+"loop": 1,
+"name": &"running",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Anticipation0")}, {"duration": 1.0, "texture": SubResource("Anticipation1")}, {"duration": 1.0, "texture": SubResource("Anticipation2")}, {"duration": 1.0, "texture": SubResource("Anticipation3")}],
+"loop": 0,
+"name": &"anticipation",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Charge0")}, {"duration": 1.0, "texture": SubResource("Charge1")}, {"duration": 1.0, "texture": SubResource("Charge2")}, {"duration": 1.0, "texture": SubResource("Charge3")}],
+"loop": 0,
+"name": &"charge",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Recovery0")}, {"duration": 1.0, "texture": SubResource("Recovery1")}, {"duration": 1.0, "texture": SubResource("Recovery2")}, {"duration": 1.0, "texture": SubResource("Recovery3")}],
+"loop": 0,
+"name": &"recovery",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Exposed0")}, {"duration": 1.0, "texture": SubResource("Exposed1")}, {"duration": 1.0, "texture": SubResource("Exposed2")}, {"duration": 1.0, "texture": SubResource("Exposed3")}],
+"loop": 1,
+"name": &"exposed",
+"speed": 6.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Deactivate0")}, {"duration": 1.0, "texture": SubResource("Deactivate1")}, {"duration": 1.0, "texture": SubResource("Deactivate2")}, {"duration": 1.0, "texture": SubResource("Deactivate3")}, {"duration": 1.0, "texture": SubResource("Deactivate4")}],
+"loop": 0,
+"name": &"deactivate",
+"speed": 6.0
+}]

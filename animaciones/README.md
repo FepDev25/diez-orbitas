@@ -4,13 +4,14 @@
 
 ## Abrir y reproducir
 
-Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **21 animaciones aprobadas**: siete de Nico V2, siete del guardia y siete del autómata de Ferruna, repartidas en doce páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
+Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **31 animaciones aprobadas**: Nico V2, guardia, autómata, Brakk y perforadora, repartidas en 21 páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
 
 - **Espacio:** pausar/reanudar sin reiniciar el frame.
 - **Z:** alternar sprites a 1×/2×, manteniendo su apoyo en el suelo.
 - **Izquierda/derecha:** cambiar de página, con vuelta al principio/final.
 - **R:** repetir desde el primer frame; si está en pausa, permanece pausado.
 - Viewport **320×180**, ventana inicial **960×540**, escalado entero y filtro nearest. Los títulos indican frames y FPS; el contador permite ver el avance real.
+- La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 
 Desde la raíz del repositorio:
 
@@ -23,7 +24,7 @@ godot --path animaciones
 
 | Escena | Contenido |
 |---|---|
-| `scenes/galeria.tscn` | Inicio; páginas 1–4 de Nico, 5–8 del guardia y 9–12 del autómata |
+| `scenes/galeria.tscn` | Inicio; páginas 1–4 Nico, 5–8 guardia, 9–12 autómata, 13–14 Brakk y 15–21 perforadora |
 | `scenes/nico_idle.tscn` | Nico V2, idle de 4 frames a 6 FPS en bucle |
 | `scenes/nico_walk.tscn` | Nico V2, caminar de 8 frames a 10 FPS en bucle |
 | `scenes/nico_run.tscn` | Correr, 8 frames a 14 FPS en bucle |
@@ -45,24 +46,40 @@ godot --path animaciones
 | `scenes/automata_recovery.tscn` | Recuperación, 3 frames a 10 FPS, acción |
 | `scenes/automata_hurt.tscn` | Daño, 2 frames a 10 FPS, acción |
 | `scenes/automata_deactivate.tscn` | Desactivación, 5 frames a 8 FPS, acción |
+| `scenes/brakk_idle.tscn` | Brakk: reposo, 4 frames a 6 FPS, bucle |
+| `scenes/brakk_talk.tscn` | Brakk: conversación, 4 frames a 6 FPS, bucle |
+| `scenes/brakk_capture.tscn` | Brakk: rendición corregida, 4 frames a 6 FPS, acción |
+| `scenes/perforadora_idle.tscn` | Perforadora: reposo, 4 frames a 6 FPS, bucle |
+| `scenes/perforadora_running.tscn` | Perforadora: funcionamiento, 4 frames a 8 FPS, bucle |
+| `scenes/perforadora_anticipation.tscn` | Perforadora: preparación, 4 frames a 8 FPS, acción |
+| `scenes/perforadora_charge.tscn` | Perforadora: embestida, 4 frames a 12 FPS, acción |
+| `scenes/perforadora_recovery.tscn` | Perforadora: recuperación, 4 frames a 8 FPS, acción |
+| `scenes/perforadora_exposed.tscn` | Perforadora: núcleo vulnerable, 4 frames a 6 FPS, bucle |
+| `scenes/perforadora_deactivate.tscn` | Perforadora: desactivación, 5 frames a 6 FPS, acción |
 
-Cada personaje comparte su `SpriteFrames` entre sus escenas. **21 animaciones y 92 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
+Cada personaje comparte su `SpriteFrames` entre sus escenas. **31 animaciones y 133 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
 | Personaje | Recurso | Frames | Celda | Offset, `centered=false` |
 |---|---|---:|---|---|
 | Nico V2 | `assets/nico_v2/nico_v2.tres` | 37 | 32×48 | `(-16,-48)` |
 | Guardia | `assets/guardia/guardia.tres` | 29 | 80×48 | `(-40,-48)` |
 | Autómata | `assets/automata/automata.tres` | 26 | 48×40 | `(-24,-39)` |
+| Brakk | `assets/brakk/brakk.tres` | 12 | 28×32 | `(-14,-32)` |
+| Perforadora | `assets/perforadora/perforadora.tres` | 29 | 96×64 | `(-48,-63)` |
 
 El guardia conserva el sprite original de **32×40**, situado en `(24,8)` dentro de su celda; el margen acomoda la lanza. **No recortar ese margen ni interpretarlo como hitbox corporal.** Ambos personajes usan la misma escala visual del visor, sin agrandar al guardia para llenar el lienzo.
 
 El autómata conserva su sprite 24×32 en `(12,8)` y una fila transparente bajo las orugas: el anclaje es `(24,39)`, no el alto de celda. Tampoco usar su margen como hitbox.
 
+La perforadora reserva la fila `y=63` transparente; su apoyo real es `y=62` y su anclaje `(48,63)`. El tamaño de celda no es una hitbox. El banco usa las versiones corregidas de las bandas de las orugas y la rendición de Brakk.
+
 Páginas: 1 idle/caminar de Nico; 2 correr/salto; 3 disparo/esquiva; 4 daño; **5 idle/patrulla del guardia; 6 preparación/estocada; 7 recuperación/daño; 8 desarme; 9 reposo/marcha del autómata; 10 preparación/pinza; 11 recuperación/daño; 12 desactivación**.
+
+**13** reposo/conversación de Brakk; **14** rendición; **15–21** reposo, funcionamiento, preparación, embestida, recuperación, núcleo y desactivación de la perforadora. Cada animación de la máquina tiene página propia para conservar espacio visible.
 
 Los ciclos de locomoción/reposo usan `LOOP_LINEAR`. Las acciones conservan `LOOP_NONE`; **solo el visor** las repite tras una pausa de 0,35s para facilitar la revisión. Espacio también congela esa espera. El desarme se repite únicamente para inspeccionarlo, no implica que el enemigo se reactive en gameplay. No hay física de salto, desplazamiento, IA, hitboxes, proyectiles ni salud implementados.
 
-**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/` y `../art/ferruna/automata/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
+**Fuentes artísticas canónicas:** `../art/nico/v2/`, `../art/ferruna/guardia/`, `../art/ferruna/automata/` y `../art/brakk/animaciones/`. Los PNG locales son copias exactas de sus spritesheets de Pixelorama; los `.pxo` no se duplican en el proyecto Godot.
 
 Los scripts de sincronización copian los exports aprobados y generan cada `.tres`, conservando frames, FPS y bucles. Desde la raíz:
 
@@ -70,6 +87,7 @@ Los scripts de sincronización copian los exports aprobados y generan cada `.tre
 python animaciones/tools/sync_nico_v2.py --check
 python animaciones/tools/sync_guardia.py --check
 python animaciones/tools/sync_automata.py --check
+python animaciones/tools/sync_brakk.py --check
 ```
 
 Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar cambios artísticos y reimportar luego en Godot.
@@ -90,7 +108,8 @@ Sin `--check`, sincroniza los exports; usarlo únicamente después de aprobar ca
 godot --headless --path animaciones --script res://tests/validar_animaciones.gd
 ```
 
-Comprueba las doce páginas y las veintiuna escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
+Comprueba las 21 páginas y las 31 escenas individuales: personaje/recurso correcto, tamaños de celda y anclajes distintos, frames, regiones del atlas, FPS, bucles frente a acciones, pausa de frame/progreso y de la repetición automática, reanudación, escala, repetición manual y navegación. Ejecutado sin errores en Godot 4.7.2.
 
 También se revisaron visualmente las páginas de Nico y las cuatro del guardia mediante Godot MCP, incluida la extensión máxima de la lanza y el desarme. Controles probados con entradas reales simuladas, sin errores en los logs. Los recursos históricos de Nico anterior permanecen en `art/`, pero no se cargan aquí.
 Las cuatro páginas del autómata también se revisaron mediante capturas de Godot MCP, con pruebas de navegación, pausa, repetición y escala; logs finales sin errores.
+Brakk y la perforadora: reproducción y controles verificados en las diez escenas y nueve páginas por pruebas headless; capturas de rendición y preparación, escalas y controles simulados por Godot MCP sin errores finales.

@@ -127,3 +127,10 @@ Notas:
 - Autómata cerrado: aprobación e integración completadas; no quedan animaciones de ese paquete por incorporar.
 - Elegir la **rejilla de tiles** de Ferruna y producir el conjunto mínimo de terreno, fondo por capas y un objeto de interacción, antes de construir la primera sala jugable.
 - Decidir la resolución interna definitiva y el mapeo de teclas.
+
+## 10. Brakk y perforadora — integración aprobada
+
+- `tools/sync_brakk.py` sincroniza tres spritesheets de Brakk y siete de la perforadora; `--check` comprueba la copia exacta de los exports corregidos y los recursos generados. Brakk usa celda 28×32 y offset `(-14,-32)`; la perforadora, 96×64 y `(-48,-63)`, ya que la última fila del PNG es transparente. Ambos con `centered=false`.
+- Galería: páginas 13–14 de Brakk y 15–21 de la perforadora; cada animación de la máquina tiene su propia página. Banco completo: 31 animaciones, 133 frames, 21 páginas y 31 escenas individuales.
+- La máquina se muestra a 1× inicialmente. A 2×, el visor oculta título y FPS para que no se superpongan a su silueta; mantiene el contador y encabezado de página. Los controles siguen alternando la escala sin desplazar el apoyo.
+- Pruebas headless de las 31 escenas y 21 páginas; capturas reales de la rendición corregida y preparación de la perforadora, con pausa, reinicio, escala y navegación mediante MCP. Logs finales sin errores.

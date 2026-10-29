@@ -26,6 +26,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		for node in get_tree().current_scene.find_children("*", "AnimatedSprite2D", true, false):
 			var sprite := node as AnimatedSprite2D
 			sprite.scale = Vector2.ONE if sprite.scale.x == 2.0 else Vector2(2, 2)
+			sprite.get_parent().queue_redraw()
 	get_viewport().set_input_as_handled()
 
 

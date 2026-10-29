@@ -16,10 +16,20 @@ const AUTOMATA_EXPECTED = {
 	"anticipation": [3, 8.0, false], "attack": [5, 12.0, false],
 	"recovery": [3, 10.0, false], "hurt": [2, 10.0, false], "deactivate": [5, 8.0, false],
 }
+const BRAKK_EXPECTED = {
+	"idle": [4, 6.0, true], "talk": [4, 6.0, true], "capture": [4, 6.0, false],
+}
+const DRILL_EXPECTED = {
+	"idle": [4, 6.0, true], "running": [4, 8.0, true],
+	"anticipation": [4, 8.0, false], "charge": [4, 12.0, false],
+	"recovery": [4, 8.0, false], "exposed": [4, 6.0, true], "deactivate": [5, 6.0, false],
+}
 const PAGES = [
 	["idle", "walk"], ["run", "jump"], ["attack", "dodge"], ["hurt"],
 	["idle", "walk"], ["anticipation", "attack"], ["recovery", "hurt"], ["defeat"],
 	["idle", "move"], ["anticipation", "attack"], ["recovery", "hurt"], ["deactivate"],
+	["idle", "talk"], ["capture"], ["idle"], ["running"], ["anticipation"],
+	["charge"], ["recovery"], ["exposed"], ["deactivate"],
 ]
 
 
@@ -70,6 +80,16 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		size = Vector2(48, 40)
 		anchor = Vector2(-24, -39)
 		resource = "res://assets/automata/automata.tres"
+	elif actor == "brakk":
+		expected = BRAKK_EXPECTED
+		size = Vector2(28, 32)
+		anchor = Vector2(-14, -32)
+		resource = "res://assets/brakk/brakk.tres"
+	elif actor == "perforadora":
+		expected = DRILL_EXPECTED
+		size = Vector2(96, 64)
+		anchor = Vector2(-48, -63)
+		resource = "res://assets/perforadora/perforadora.tres"
 	var samples: Array[Dictionary] = []
 	for i in range(sprites.size()):
 		var sprite := sprites[i] as AnimatedSprite2D
@@ -107,7 +127,7 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		check(samples[i].loops > 0 if spec[2] else samples[i].finishes > 0, "No completa ciclo/acción: " + label)
 	await key(KEY_Z)
 	for sprite in sprites:
-		check(sprite.scale == Vector2.ONE, "Escala 1x: " + label)
+		check(sprite.scale == (Vector2(2, 2) if actor == "perforadora" else Vector2.ONE), "Alternar escala: " + label)
 	await key(KEY_Z)
 	await key(KEY_SPACE)
 	var paused: Array = []
@@ -115,7 +135,7 @@ func inspect(label: String, names: Array, actor: String = "nico") -> void:
 		paused.append([sprites[i].frame, sprites[i].frame_progress, samples[i].changes])
 	await create_timer(0.45).timeout
 	for i in range(sprites.size()):
-		check(sprites[i].scale == Vector2(2, 2), "Escala 2x: " + label)
+		check(sprites[i].scale == (Vector2.ONE if actor == "perforadora" else Vector2(2, 2)), "Escala inicial: " + label)
 		check(sprites[i].frame == paused[i][0], "Frame en pausa: " + label)
 		check(is_equal_approx(sprites[i].frame_progress, paused[i][1]), "Progreso en pausa: " + label)
 		check(samples[i].changes == paused[i][2], "Repetición avanzó en pausa: " + label)
@@ -138,7 +158,16 @@ func _run() -> void:
 		if page > 0:
 			await key(KEY_RIGHT)
 		check(current_scene.page == page, "Página de galería equivocada")
-		await inspect("galeria/%d" % page, PAGES[page], "automata" if page >= 8 else ("guardia" if page >= 4 else "nico"))
+		var actor := "nico"
+		if page >= 14:
+			actor = "perforadora"
+		elif page >= 12:
+			actor = "brakk"
+		elif page >= 8:
+			actor = "automata"
+		elif page >= 4:
+			actor = "guardia"
+		await inspect("galeria/%d" % page, PAGES[page], actor)
 	await key(KEY_RIGHT)
 	check(current_scene.page == 0, "La galería no vuelve al principio")
 	await key(KEY_LEFT)
@@ -152,6 +181,12 @@ func _run() -> void:
 	for name in AUTOMATA_EXPECTED:
 		await load_scene("automata_" + name)
 		await inspect("automata_" + name, [name], "automata")
+	for name in BRAKK_EXPECTED:
+		await load_scene("brakk_" + name)
+		await inspect("brakk_" + name, [name], "brakk")
+	for name in DRILL_EXPECTED:
+		await load_scene("perforadora_" + name)
+		await inspect("perforadora_" + name, [name], "perforadora")
 	if failures.is_empty():
-		print("PASS: 21 animaciones, 12 páginas, 92 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
+		print("PASS: 31 animaciones, 21 páginas, 133 frames, anclajes por personaje, atlas, FPS, acciones y controles.")
 	quit(0 if failures.is_empty() else 1)

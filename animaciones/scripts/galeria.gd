@@ -13,6 +13,15 @@ const PAGES = [
 	[preload("res://scenes/automata_anticipation.tscn"), preload("res://scenes/automata_attack.tscn")],
 	[preload("res://scenes/automata_recovery.tscn"), preload("res://scenes/automata_hurt.tscn")],
 	[preload("res://scenes/automata_deactivate.tscn")],
+	[preload("res://scenes/brakk_idle.tscn"), preload("res://scenes/brakk_talk.tscn")],
+	[preload("res://scenes/brakk_capture.tscn")],
+	[preload("res://scenes/perforadora_idle.tscn")],
+	[preload("res://scenes/perforadora_running.tscn")],
+	[preload("res://scenes/perforadora_anticipation.tscn")],
+	[preload("res://scenes/perforadora_charge.tscn")],
+	[preload("res://scenes/perforadora_recovery.tscn")],
+	[preload("res://scenes/perforadora_exposed.tscn")],
+	[preload("res://scenes/perforadora_deactivate.tscn")],
 ]
 var page: int = 0
 

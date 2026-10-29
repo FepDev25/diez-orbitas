@@ -116,6 +116,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Reposo y desplazamiento son ciclos; preparación, pinza, recuperación, daño y desactivación son acciones `LOOP_NONE`. La desactivación apaga el núcleo y el visor, sin explosión ni sangre.
 - **Aprobado explícitamente por el propietario e integrado en `animaciones/` (2026-10-20).** Siete escenas individuales y páginas 9–12, verificadas con pruebas headless, capturas e inputs simulados en Godot 4.7.2. El banco reúne **21 animaciones y 92 frames**; fuentes artísticas intactas. No hay todavía IA ni combate funcional.
 
+### 3.9 Brakk y perforadora — paquetes V1 aprobados e integrados
+
+- El propietario aprobó las versiones corregidas: **tres animaciones de Brakk** (12 frames, 28×32) y **siete de la perforadora** (29 frames, 96×64). Fuentes canónicas `.pxo` y exports en `art/brakk/animaciones/`. La captura tiene brazo conectado; ambas bandas de las orugas animan en sentidos opuestos. Solo las versiones corregidas están en el banco vigente; el historial de Git conserva los commits anteriores.
+- Integradas en `animaciones/`: páginas 13–14 de Brakk y 15–21 de la perforadora, diez escenas individuales. Anclajes `(-14,-32)` y `(-48,-63)` con `centered=false`: la perforadora deja una fila transparente inferior. Reposo/conversación y reposo/funcionamiento/núcleo expuesto son ciclos; las demás son acciones `LOOP_NONE`. Repetición de acciones solo para revisión.
+- Banco completo: **31 animaciones, 133 frames, 21 páginas**, pruebas headless y revisión visual en Godot 4.7.2. La perforadora se muestra inicialmente a 1× para dejar legibles los títulos; a 2× se ocultan sus rótulos de detalle. No hay boss funcional, hitboxes, IA ni desplazamiento de embestida.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

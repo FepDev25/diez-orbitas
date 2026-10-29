@@ -1,6 +1,6 @@
-# Brakk y perforadora — paquete V1 para revisión
+# Brakk y perforadora — paquete V1 aprobado e integrado
 
-Propuestas originales producidas en Pixelorama con fuentes `.pxo` y PNG. Tras la revisión del propietario se corrigieron la captura de Brakk y las dos bandas de las orugas; **las versiones modificadas requieren nueva revisión visual**. No hay integración en Godot ni gameplay de jefe. Los diseños estáticos originales permanecen intactos.
+El propietario aprobó las versiones corregidas de la captura de Brakk y de las bandas de las orugas, junto con el resto del paquete. Integradas en el banco `animaciones/` como diez escenas y páginas 13–21. No hay gameplay de jefe. Los diseños estáticos originales y las fuentes editables permanecen intactos. No hay copias obsoletas activas en el proyecto; las revisiones anteriores permanecen únicamente en el historial de Git.
 
 | Proyecto | Acción | Celda | Frames / FPS | Uso previsto |
 |---|---|---:|---:|---|
@@ -21,5 +21,6 @@ Propuestas originales producidas en Pixelorama con fuentes `.pxo` y PNG. Tras la
 - `previews/`: GIF nativos, GIF ampliados con fondo gris de revisión y hojas de contacto. Los primeros dos reposos también tienen GIF 6×. Los fondos de revisión no forman parte del arte.
 - `brakk_idle.gd` y `generar_bloque.gd`: recetas ejecutadas mediante Pixelorama-MCP; no son código de juego. `perforadora_idle.gd` es histórico: el reposo corregido se genera con `generar_bloque.gd`. Las fuentes de imagen se pasan por ruta absoluta en `source`.
 - `verificar_bloque.py`: comprueba dimensiones, alfa, atlas, anclaje inferior, movimiento opuesto de las bandas, continuidad del brazo, duración de GIF y transiciones exactas preparación→embestida→recuperación; genera previews 4× a partir de los PNG. La comprobación no sustituye la revisión artística.
+- `python animaciones/tools/sync_brakk.py --check` verifica que las copias Godot son idénticas a estos spritesheets aprobados y que los recursos `.tres` coinciden con la receta. Integración probada con 31 escenas, 21 páginas, controles, capturas y anclajes en Godot 4.7.2.
 
 En `generar_bloque.gd`, `mode` es `talk`, `capture`, `idle` (perforadora), `running`, `anticipation`, `charge`, `recovery`, `exposed` o `deactivate`; `index` es el frame de la acción. Conservar todos los `.pxo` y PNG aprobados sin reescribirlos al integrar en Godot.

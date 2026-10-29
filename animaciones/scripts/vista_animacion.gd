@@ -52,9 +52,13 @@ func _draw() -> void:
 	var count := frames.get_frame_count(sprite.animation)
 	var fps := frames.get_animation_speed(sprite.animation)
 	var color := Color("f1dfb1")
-	draw_string(font, Vector2(96, 20), titulo, HORIZONTAL_ALIGNMENT_CENTER, 128, 12, color)
-	draw_string(font, Vector2(96, 34), "%d frames / %d FPS" % [count, int(fps)],
-		HORIZONTAL_ALIGNMENT_CENTER, 128, 10, Color("b8c7b6"))
+	# A 2× la perforadora ocupa casi todo el alto: ocultar estos rótulos evita solaparlos.
+	var texture := frames.get_frame_texture(sprite.animation, sprite.frame)
+	var hide_heading := texture != null and texture.get_height() >= 64 and sprite.scale.y >= 2.0
+	if not hide_heading:
+		draw_string(font, Vector2(96, 20), titulo, HORIZONTAL_ALIGNMENT_CENTER, 128, 12, color)
+		draw_string(font, Vector2(96, 34), "%d frames / %d FPS" % [count, int(fps)],
+			HORIZONTAL_ALIGNMENT_CENTER, 128, 10, Color("b8c7b6"))
 	draw_line(Vector2(104, 145), Vector2(216, 145), Color("999c8e"), 1)
 	draw_string(font, Vector2(96, 160), "Frame %d / %d" % [sprite.frame + 1, count],
 		HORIZONTAL_ALIGNMENT_CENTER, 128, 10, color)

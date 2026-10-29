@@ -28,7 +28,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Disparo: 5 frames a 12 FPS, incluido destello editable, aprobado e integrado.
 - [x] Esquiva baja: 6 frames a 12 FPS, con rodillas corregidas y pies fijos, aprobada e integrada.
 - [x] Recibir daño: 2 frames a 10 FPS, aprobado e integrado.
-- [x] Banco `animaciones/` con **21 animaciones**, 21 escenas individuales, galería de 12 páginas y pruebas de reproducción y controles.
+- [x] Banco `animaciones/` con **31 animaciones**, 31 escenas individuales, galería de 21 páginas y pruebas de reproducción y controles.
 
 Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revisión en [`animaciones/`](../../animaciones/README.md). **El visor no implementa movimiento, combate ni física de juego.**
 
@@ -46,7 +46,7 @@ Fuentes de Nico en [`art/nico/v2/`](../../art/nico/v2/README.md); banco de revis
 - [x] Ena Sol, 32×48.
 - [x] Rusk auténtico y Veyr bajo su apariencia, 32×48, con diferencia sutil de expresión.
 
-Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia y el autómata tienen sus paquetes de animación aprobados e integrados en el banco visual. Los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
+Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el guardia, el autómata, Brakk y la perforadora tienen sus paquetes de animación aprobados e integrados en el banco visual. Los demás siguen pendientes. El visor todavía no implementa controles de personaje ni IA de enemigos.
 
 ### Paquetes de animación por personaje
 
@@ -55,8 +55,10 @@ Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el 
 | Nico V2 | ✅ Aprobado e integrado | 7 animaciones, 37 frames, celda 32×48, anclaje `(-16,-48)` |
 | Guardia de Ferruna | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 80×48, anclaje `(-40,-48)` |
 | Autómata de carga | ✅ Aprobado e integrado | 7 animaciones, 26 frames, celda 48×40, anclaje `(-24,-39)` |
+| Brakk | ✅ Aprobado e integrado | 3 animaciones, 12 frames, celda 28×32, anclaje `(-14,-32)` |
+| Perforadora | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 96×64, anclaje `(-48,-63)` |
 
-Los tres comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia y 9–12 para el autómata.
+Los cinco comparten `animaciones/`, con páginas 1–4 para Nico, 5–8 para el guardia, 9–12 para el autómata, 13–14 para Brakk y 15–21 para la perforadora.
 
 ## 2. Paquete mínimo para empezar una sala corta
 
@@ -110,18 +112,18 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Brakk y perforadora
 
-**Paquete V1 producido para revisión:** [`art/brakk/animaciones/`](../../art/brakk/animaciones/README.md) contiene diez proyectos `.pxo` y sus PNG/GIF. Tras las observaciones del propietario, la rendición y las orugas de la perforadora fueron corregidas y requieren nueva revisión visual. Las bandas superior e inferior se desplazan en sentidos opuestos y se detienen al final de la desactivación. Cada proyecto tiene una capa por frame; no hay gameplay ni integración Godot. Las casillas siguientes permanecen abiertas hasta revisar, aprobar e integrar el paquete.
+**Paquete V1 aprobado e integrado:** [`art/brakk/animaciones/`](../../art/brakk/animaciones/README.md) contiene diez proyectos `.pxo` y sus PNG/GIF. El propietario aprobó expresamente las versiones corregidas de rendición y orugas. Integrados en Godot 4.7.2 con diez escenas individuales y páginas 13–21; verificados atlas, anclajes, reproducción y controles. No hay gameplay ni jefe funcional.
 
-- [ ] Idle de Brakk a pie.
-- [ ] Gesto de conversación de Brakk.
-- [ ] Pose de captura o rendición para cerrar el contrato.
-- [ ] Funcionamiento de motores, orugas y taladro de la perforadora.
-- [ ] Anticipación clara de la embestida.
-- [ ] Embestida.
-- [ ] Recuperación tras la embestida.
-- [ ] Estado visual del núcleo/componente expuesto.
-- [ ] Desactivación final de la máquina, conservando la captura de Brakk como resultado narrativo.
-- [ ] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
+- [x] Idle de Brakk a pie.
+- [x] Gesto de conversación de Brakk.
+- [x] Pose de captura o rendición para cerrar el contrato.
+- [x] Funcionamiento visual de orugas y taladro de la perforadora.
+- [x] Anticipación visual de la embestida.
+- [x] Embestida visual; desplazamiento físico pendiente de gameplay.
+- [x] Recuperación tras la embestida.
+- [x] Estado visual del núcleo/componente expuesto.
+- [x] Desactivación visual de la máquina; captura funcional pendiente.
+- [x] Revisar y aprobar el conjunto en Pixelorama e incorporarlo al banco Godot.
 
 ### Dorna y elenco del hub
 
@@ -325,7 +327,7 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 
 ## 12. Estado al cierre de sesión (2026-10-20)
 
-**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A (Nico V2, Brakk, perforadora, guardia, autómata, Dorna, La Cuota 37, Mara, Bixo, Ena y los dos Rusk/Veyr). Veintiuna animaciones de Nico, guardia y autómata aprobadas, integradas y probadas en Godot 4.7.2: 92 frames, doce páginas y 21 escenas individuales. Documentación de nivel, learnings y roadmap al día.
+**Terminado:** diseño estático aprobado de los once personajes y vehículos de la Fase A. Treinta y una animaciones de Nico, guardia, autómata, Brakk y perforadora aprobadas, integradas y probadas en Godot 4.7.2: 133 frames, 21 páginas y 31 escenas individuales. Documentación de nivel, learnings y roadmap al día.
 
 **Sin tocar:** `History.md` conserva el canon sin cambios; no se ha modificado la narrativa ni los nombres.
 
