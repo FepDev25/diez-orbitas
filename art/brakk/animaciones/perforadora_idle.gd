@@ -1,4 +1,4 @@
-# Receta de revisión de la perforadora, ejecutada en Pixelorama-MCP.
+# Receta histórica de la primera prueba; la versión actual usa generar_bloque.gd (mode idle).
 extends RefCounted
 
 func run(api, image: Image, project, params: Dictionary):

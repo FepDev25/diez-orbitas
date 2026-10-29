@@ -25,24 +25,22 @@ func brakk(mode: String, index: int) -> void:
 			box(15, 16, 4, 2, dark)
 			box(16, 17, 2, 1, Color("d07a44"))
 	elif mode == "capture" and index > 0:
-		# Brakk suelta el núcleo y levanta una mano libre: no representa violencia.
+		# El núcleo desaparece y el brazo se baja como una sola pieza conectada.
 		for y in range(9, 19):
 			for x in range(24, 28):
 				pixel(x, y, Color.TRANSPARENT)
-		# Conservar la continuidad de la manga y dibujar una palma abierta.
-		box(22, 14, 3, 4, dark)
-		box(22, 14, 2, 3, Color("c08358"))
-		if index >= 2:
-			box(23, 10, 4, 5, dark)
-			box(24, 10, 2, 4, Color("eeb98c"))
-			box(21, 22, 4, 3, dark)
-			box(21, 22, 3, 2, Color("c08358"))
-		if index >= 3:
-			# Marca de esposas sin heridas ni cambios de vestuario.
-			box(21, 23, 3, 1, Color("8f8b86"))
+		# El antebrazo nace en el hombro; el extremo conserva contacto con la manga.
+		box(21, 17, 4, 3, dark)
+		box(21, 18, 3, 2, Color("5a3a28"))
+		var hand_y := 20 if index == 1 else (22 if index == 2 else 24)
+		box(22, 19, 4, hand_y - 18, dark)
+		box(22, 19, 3, hand_y - 19, Color("5a3a28"))
+		box(22, hand_y, 4, 3, dark)
+		box(23, hand_y, 2, 2, Color("eeb98c"))
 
 func machine(mode: String, index: int) -> void:
 	var states := {
+		"idle": [0, 0, 0, 0],
 		"running": [0, 0, 0, 0],
 		"anticipation": [-0, -1, -2, -2],
 		"charge": [-2, -1, 0, -1],
@@ -58,15 +56,17 @@ func machine(mode: String, index: int) -> void:
 			var c := original.get_pixel(x, y)
 			if c.a > 0:
 				pixel(x + (dx if y < 47 else 0), y, c)
-	var phases := {"running": [0, 1, 2, 3], "anticipation": [0, 1, 2, 3], "charge": [3, 1, 2, 3], "recovery": [3, 2, 1, 0]}
+	var phases := {"idle": [0, 1, 2, 3], "running": [0, 1, 2, 3], "anticipation": [0, 1, 2, 3], "charge": [3, 1, 2, 3], "recovery": [3, 2, 1, 0], "exposed": [0, 1, 2, 3], "deactivate": [0, 1, 2, 3, 0]}
 	var phase: int = phases[mode][index] if mode in phases else 0
 	if phase > 0:
-		# Alternar las bandas visibles de la oruga, conservando ruedas y contacto.
+		# Las bandas recorren sentidos opuestos; el borde de apoyo permanece fijo.
 		for x in range(8, 79):
-			var c := original.get_pixel(x, 48)
-			var shifted := original.get_pixel(8 + posmod(x - 8 - phase, 71), 48)
-			if c in [Color("6e6a66"), Color("8f8b86")] and shifted in [Color("6e6a66"), Color("8f8b86")]:
-				pixel(x, 48, shifted)
+			for y in [48, 59]:
+				var direction := -1 if y == 48 else 1
+				var c := original.get_pixel(x, y)
+				var shifted := original.get_pixel(8 + posmod(x - 8 + direction * phase, 71), y)
+				if c in [Color("6e6a66"), Color("8f8b86")] and shifted in [Color("6e6a66"), Color("8f8b86")]:
+					pixel(x, y, shifted)
 		# Desplazar las estrías dentro de la silueta existente, sin alterar el borde.
 		var drill_colors := [Color("b5762a"), Color("e3a94f"), Color("8f8b86"), Color("6e6a66")]
 		for y in range(26, 42):

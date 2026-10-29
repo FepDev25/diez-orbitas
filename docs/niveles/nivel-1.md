@@ -110,7 +110,7 @@ No hace falta rehacer salto o aterrizaje: sus poses ya existen. Tampoco producir
 
 ### Brakk y perforadora
 
-**Paquete V1 producido para revisión:** [`art/brakk/animaciones/`](../../art/brakk/animaciones/README.md) contiene diez proyectos `.pxo` y sus PNG/GIF: reposos de Brakk y perforadora valorados positivamente por el propietario, más conversación, rendición, funcionamiento, preparación, embestida, recuperación, vulnerabilidad y desactivación pendientes de su aprobación. El movimiento es sutil y cada proyecto tiene una capa por frame; no hay gameplay ni integración Godot. Las casillas siguientes permanecen abiertas hasta revisar, aprobar e integrar el paquete.
+**Paquete V1 producido para revisión:** [`art/brakk/animaciones/`](../../art/brakk/animaciones/README.md) contiene diez proyectos `.pxo` y sus PNG/GIF. Tras las observaciones del propietario, la rendición y las orugas de la perforadora fueron corregidas y requieren nueva revisión visual. Las bandas superior e inferior se desplazan en sentidos opuestos y se detienen al final de la desactivación. Cada proyecto tiene una capa por frame; no hay gameplay ni integración Godot. Las casillas siguientes permanecen abiertas hasta revisar, aprobar e integrar el paquete.
 
 - [ ] Idle de Brakk a pie.
 - [ ] Gesto de conversación de Brakk.
