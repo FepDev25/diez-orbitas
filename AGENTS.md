@@ -136,6 +136,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **Aprobadas por el propietario e integradas en `animaciones/`:** página 27 y dos escenas individuales, con `centered=false` y offset `(-40,-16)`. Vuelo usa `LOOP_LINEAR`; impulso, `LOOP_NONE`, con repetición solo en el visor. Banco completo: **43 animaciones, 188 frames, 27 páginas**, verificado en Godot 4.7.2 con pruebas headless, capturas e inputs simulados.
 - Por decisión del propietario, **no producir impacto/daño por ahora**. La escala del hangar sigue pendiente; la integración no implementa navegación, controles de nave ni viaje jugable.
 
+### 3.12 Ferruna — objetos e interacciones V1 pendientes de aprobación
+
+- `art/ferruna/objetos/`: 13 proyectos `.pxo` de tres capas y 16 PNG de estados para núcleos, cargamento, compuerta, panel, acceso, plataforma, caja, tres piezas de tubería, lámpara, señal e indicador. Compuerta/panel/acceso ofrecen dos estados visuales; no son mecánicas implementadas.
+- Fuentes reabiertas y exports comprobados píxel a píxel en Pixelorama. Paleta, alfa, estados, apertura y empalmes horizontales verificados; catálogo y dos composiciones técnicas a 320×180 junto a Nico/guardia. No equivalen a un nivel ni a una prueba jugable.
+- **Pendientes de aprobación visual del propietario y de integración/prueba en Godot.** Las dimensiones son propuestas de objetos y no fijan la rejilla de tiles de Ferruna. La animación de impacto de la nave sigue aplazada por decisión del propietario.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

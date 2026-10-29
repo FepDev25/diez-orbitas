@@ -10,6 +10,7 @@ Documentación técnica acumulada del proyecto. Recoge **qué se probó, qué fu
 | [`aprendizajes-entorno-arch.md`](aprendizajes-entorno-arch.md) | Instalación en Arch Linux: AUR, `yay`, `sudo`, Node/npm, y configuración de MCP en OpenCode v2. |
 | [`../animaciones/README.md`](../animaciones/README.md) | Banco Godot único vigente: 43 animaciones de Nico, Ferruna, el hub y La Cuota 37; controles de revisión, importación y pruebas. |
 | [`niveles/nivel-1.md`](niveles/nivel-1.md) | Checklist de Ferruna: estado actual, preparación mínima, animaciones, escenarios, objetos, efectos, UI, audio, implementación y cierre del vertical. **Punto de partida de la próxima sesión.** |
+| [`../art/ferruna/objetos/README.md`](../art/ferruna/objetos/README.md) | Propuestas V1 de objetos e interacciones de Ferruna: fuentes, estados, muestras de escala y verificación. Pendientes de aprobación. |
 
 ## Resumen de una línea
 Fase 0 validó que un agente puede **producir pixel art original, editable y animable** con Pixelorama-MCP y **reproducirlo en Godot** — aprobado para continuar al primer vertical.

@@ -190,16 +190,18 @@ Una ilustración de fondo no sustituye el terreno jugable, las plataformas ni su
 
 ## 5. Objetos e interacciones
 
-- [ ] Núcleos energéticos robados y representación de su cargamento; no asumir que el cristal de prueba sustituye automáticamente este objeto narrativo.
-- [ ] Puertas o compuertas.
-- [ ] Paneles, palancas o interruptores, con estados legibles de activo/inactivo.
-- [ ] Ascensor/plataforma móvil y puntos de acceso.
-- [ ] Cajas y elementos de carga del depósito.
-- [ ] Tuberías y piezas industriales reutilizables.
-- [ ] Lámparas o soportes de cristales.
-- [ ] Señalización minera y señales de acceso/peligro.
-- [ ] Indicación visual consistente de qué se puede activar o recoger.
-- [ ] Verificar escala, transparencia y legibilidad de los objetos junto a Nico.
+**Propuestas V1 producidas, pendientes de aprobación:** [fuentes, catálogo y muestras](../../art/ferruna/objetos/README.md). 13 proyectos `.pxo` de tres capas y 16 PNG; dos composiciones técnicas a 320×180 con Nico y el guardia. Fuentes/exportaciones, tamaños, alfa, estados, hueco de compuerta y empalmes horizontales de tuberías verificados. No hay integración Godot, gameplay ni terreno definitivo; las casillas siguen abiertas hasta aprobación y pruebas correspondientes.
+
+- [ ] Núcleos energéticos robados y representación de su cargamento — propuestas producidas.
+- [ ] Puertas o compuertas — propuesta con dos estados producida.
+- [ ] Paneles, palancas o interruptores, con estados legibles de activo/inactivo — panel propuesto con dos estados.
+- [ ] Ascensor/plataforma móvil y puntos de acceso — arte de plataforma y acceso producido; movimiento pendiente.
+- [ ] Cajas y elementos de carga del depósito — propuestas producidas.
+- [ ] Tuberías y piezas industriales reutilizables — tramo, codo y T producidos; verificar composición en Godot.
+- [ ] Lámparas o soportes de cristales — lámpara propuesta.
+- [ ] Señalización minera y señales de acceso/peligro — señal propuesta.
+- [ ] Indicación visual consistente de qué se puede activar o recoger — símbolo propuesto, pendiente de validación en juego.
+- [ ] Verificar escala, transparencia y legibilidad de los objetos junto a Nico — muestras técnicas generadas; falta aprobación y revisión en Godot.
 
 No se presupone un inventario profundo ni un sistema de equipamiento. Recuperar el cargamento puede resolverse con una interacción y estado de misión simples.
 
