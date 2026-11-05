@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario validó el movimiento de S1 y ya existe un primer combate experimental con un guardia; ver sección 18. Las secciones de cierre fechadas conservan su contexto histórico.
+**Estado vigente:** el propietario validó el movimiento y la sensación inicial del combate de S1; aprobó las revisiones de carrera de Nico y caída del guardia, integradas en S1. Ver secciones 18–19. Las secciones de cierre fechadas conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
@@ -55,7 +55,7 @@ Estos diseños no equivalen a personajes funcionales dentro del nivel. Nico, el 
 | Personaje | Estado | Detalle |
 |---|---|---|
 | Nico V2 | ✅ Aprobado e integrado | 7 animaciones, 37 frames, celda 32×48, anclaje `(-16,-48)` |
-| Guardia de Ferruna | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 80×48, anclaje `(-40,-48)` |
+| Guardia de Ferruna | ✅ Aprobado e integrado | 7 animaciones, 32 frames, celda 80×48, anclaje `(-40,-48)` |
 | Autómata de carga | ✅ Aprobado e integrado | 7 animaciones, 26 frames, celda 48×40, anclaje `(-24,-39)` |
 | Brakk | ✅ Aprobado e integrado | 3 animaciones, 12 frames, celda 28×32, anclaje `(-14,-32)` |
 | Perforadora | ✅ Aprobado e integrado | 7 animaciones, 29 frames, celda 96×64, anclaje `(-48,-63)` |
@@ -415,3 +415,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - El disparo es instantáneo con trazo visual, no proyectil físico ni detección de obstáculos. El guardia no bloquea el panel. Alcances, tiempos, controles y balance siguen provisionales; falta revisión humana del combate.
 - Pruebas de combate (15), recorrido (33), terreno (397) y fondos (2.185) sin fallos; también entradas J simuladas y revisión visual en Godot MCP. Detalles y limitaciones en [`ferruna-recorrido.md`](ferruna-recorrido.md).
 - Siguiente paso: probar y ajustar este encuentro con el propietario antes de construir S2–S4. No hay autómata funcional, jefe, Dorna/diálogos ni contrato completo.
+
+## 19. Carrera y caída revisadas e integradas
+
+- El propietario aprobó ambas propuestas y autorizó sustituir las animaciones existentes. Carrera de Nico: 8 frames a 14 FPS; caída no letal del guardia: 8 frames a 8 FPS, ojo cerrado. Las fuentes y exportaciones canónicas se actualizaron sin cambiar controles o reglas de combate.
+- Sincronización de atlas y recursos comprobada; galería de **43 animaciones y 191 frames**, 32 páginas. Pruebas de combate (16, incluida la pose final persistente) y recorrido (33) sin fallos; revisión visual en Godot de la carrera y pose final forzada para inspección.
+- Pendiente: valoración de las animaciones en una partida por el propietario; no se han construido las demás zonas.

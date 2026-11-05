@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=37 format=3]
+[gd_resource type="SpriteFrames" load_steps=40 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/guardia/guardia_idle_spritesheet.png" id="1_idle"]
 [ext_resource type="Texture2D" path="res://assets/guardia/guardia_walk_spritesheet.png" id="2_walk"]
@@ -124,6 +124,18 @@ region = Rect2(240, 0, 80, 48)
 atlas = ExtResource("7_defeat")
 region = Rect2(320, 0, 80, 48)
 
+[sub_resource type="AtlasTexture" id="Defeat5"]
+atlas = ExtResource("7_defeat")
+region = Rect2(400, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat6"]
+atlas = ExtResource("7_defeat")
+region = Rect2(480, 0, 80, 48)
+
+[sub_resource type="AtlasTexture" id="Defeat7"]
+atlas = ExtResource("7_defeat")
+region = Rect2(560, 0, 80, 48)
+
 [resource]
 animations = [{
 "frames": [{"duration": 1.0, "texture": SubResource("Idle0")}, {"duration": 1.0, "texture": SubResource("Idle1")}, {"duration": 1.0, "texture": SubResource("Idle2")}, {"duration": 1.0, "texture": SubResource("Idle3")}],
@@ -156,7 +168,7 @@ animations = [{
 "name": &"hurt",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.0, "texture": SubResource("Defeat0")}, {"duration": 1.0, "texture": SubResource("Defeat1")}, {"duration": 1.0, "texture": SubResource("Defeat2")}, {"duration": 1.0, "texture": SubResource("Defeat3")}, {"duration": 1.0, "texture": SubResource("Defeat4")}],
+"frames": [{"duration": 1.0, "texture": SubResource("Defeat0")}, {"duration": 1.0, "texture": SubResource("Defeat1")}, {"duration": 1.0, "texture": SubResource("Defeat2")}, {"duration": 1.0, "texture": SubResource("Defeat3")}, {"duration": 1.0, "texture": SubResource("Defeat4")}, {"duration": 1.0, "texture": SubResource("Defeat5")}, {"duration": 1.0, "texture": SubResource("Defeat6")}, {"duration": 1.0, "texture": SubResource("Defeat7")}],
 "loop": 0,
 "name": &"defeat",
 "speed": 8.0

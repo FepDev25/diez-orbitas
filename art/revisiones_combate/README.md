@@ -1,6 +1,6 @@
 # Revisión de animaciones para S1
 
-El propietario validó la sensación del primer combate y pidió revisar la carrera de Nico y la caída del guardia. Estas son **propuestas pendientes de aprobación**, no sustituyen los recursos aprobados ni están integradas en Godot.
+El propietario validó la sensación del primer combate y aprobó estas revisiones de la carrera de Nico y la caída del guardia. Las versiones aprobadas ya sustituyen los recursos canónicos y están integradas en Godot; esta carpeta conserva las propuestas originales.
 
 ## Nico: carrera
 
@@ -15,4 +15,4 @@ El propietario validó la sensación del primer combate y pidió revisar la carr
 - **Limitación visual:** las tres poses añadidas se generaron transformando el cuerpo original, no mediante un redibujado articulado. La caída puede sentirse rígida y el cuerpo se superpone visualmente a la lanza; necesita valoración y posiblemente corrección antes de considerarla natural o integrarla.
 - `guardia/caida.gd` y `guardia/cuerpo_base.png` permiten reproducir los tres cels adicionales.
 
-Ambos proyectos se guardaron y reabrieron en Pixelorama; sus spritesheets reexportados coinciden píxel a píxel con los exports. Se verificaron tamaños, ocho frames y transparencia. Los GIF son ayudas visuales; los FPS exactos están en los `.pxo`. No se han probado estas variantes en Godot ni se han alterado las fuentes o animaciones vigentes.
+Ambos proyectos se guardaron y reabrieron en Pixelorama; sus spritesheets reexportados coinciden píxel a píxel con los exports. Se verificaron tamaños, ocho frames y transparencia. Los GIF son ayudas visuales; los FPS exactos están en los `.pxo`. Los recursos actualizados se probaron en la galería y S1; la pose final del guardia fue inspeccionada en Godot con frame forzado, además de comprobarse su reproducción completa por test automatizado.

@@ -41,7 +41,7 @@ godot --path animaciones
 | `scenes/guardia_attack.tscn` | Guardia: estocada, 4 frames a 12 FPS, acción |
 | `scenes/guardia_recovery.tscn` | Guardia: recuperación, 3 frames a 10 FPS, acción |
 | `scenes/guardia_hurt.tscn` | Guardia: daño, 2 frames a 10 FPS, acción |
-| `scenes/guardia_defeat.tscn` | Guardia: desarme aprobado, 5 frames a 8 FPS, acción |
+| `scenes/guardia_defeat.tscn` | Guardia: desarme y caída aprobados, 8 frames a 8 FPS, acción |
 | `scenes/automata_idle.tscn` | Reposo, 4 frames a 6 FPS, bucle |
 | `scenes/automata_move.tscn` | Desplazamiento, 4 frames a 10 FPS, bucle |
 | `scenes/automata_anticipation.tscn` | Preparación, 3 frames a 8 FPS, acción |
@@ -75,12 +75,12 @@ godot --path animaciones
 | `scenes/ferruna_sala_01.tscn` | Primera sala de mina: 800px, plataformas, cámara, compuerta y primer combate experimental |
 | `scenes/nico_sala.tscn` | Cuerpo y controlador provisional de recorrido, reutiliza el SpriteFrames canónico |
 
-Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 188 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
+Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 191 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
 
 | Personaje | Recurso | Frames | Celda | Offset, `centered=false` |
 |---|---|---:|---|---|
 | Nico V2 | `assets/nico_v2/nico_v2.tres` | 37 | 32×48 | `(-16,-48)` |
-| Guardia | `assets/guardia/guardia.tres` | 29 | 80×48 | `(-40,-48)` |
+| Guardia | `assets/guardia/guardia.tres` | 32 | 80×48 | `(-40,-48)` |
 | Autómata | `assets/automata/automata.tres` | 26 | 48×40 | `(-24,-39)` |
 | Brakk | `assets/brakk/brakk.tres` | 12 | 28×32 | `(-14,-32)` |
 | Perforadora | `assets/perforadora/perforadora.tres` | 29 | 96×64 | `(-48,-63)` |

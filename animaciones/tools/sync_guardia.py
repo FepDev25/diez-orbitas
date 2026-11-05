@@ -15,7 +15,7 @@ ANIMATIONS = [
     ("attack", 4, 12, False),
     ("recovery", 3, 10, False),
     ("hurt", 2, 10, False),
-    ("defeat", 5, 8, False),
+    ("defeat", 8, 8, False),
 ]
 
 

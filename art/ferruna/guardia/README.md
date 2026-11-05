@@ -1,5 +1,7 @@
 # Guardia contratado de Ferruna — paquete de animaciones V1
 
+**Actualización:** el propietario aprobó la caída revisada de 8 frames, integrada en Godot y S1. Sustituye el desarme de 5 frames descrito históricamente abajo; el paquete suma 32 frames. Fuentes y pruebas en `art/revisiones_combate/` y `docs/niveles/ferruna-recorrido.md`.
+
 **Las siete animaciones V1 están aprobadas visualmente por el propietario e integradas/probadas en Godot 4.7.2.** El estático aprobado [`../guardia.pxo`](../guardia.pxo), los `.pxo` y los PNG artísticos permanecen intactos.
 
 ## Proyectos aprobados
@@ -12,9 +14,9 @@
 | `guardia_attack.pxo` | `attack` — estocada | 4 | 12 | Avance corto del cuerpo y extensión de la lanza |
 | `guardia_recovery.pxo` | `recovery` — recuperación | 3 | 10 | Retirar la lanza y volver a guardia |
 | `guardia_hurt.pxo` | `hurt` — recibir daño | 2 | 10 | Reacción breve y retorno al reposo |
-| `guardia_defeat.pxo` | `defeat` — desarme aprobado | 5 | 8 | Descenso a postura arrodillada y lanza en el suelo |
+| `guardia_defeat.pxo` | `defeat` — caída aprobada | 8 | 8 | Desarme y caída al suelo, ojo cerrado |
 
-**29 frames** en total. Los FPS son de revisión artística: no fijan aún velocidad, alcance, ventanas de daño o dificultad del enemigo. Preparación, ataque, recuperación, daño y desarme son acciones de una ejecución; sus bucles en Pixelorama sirven para inspeccionarlas, no son comportamiento de IA.
+**32 frames** en total. Los FPS son de revisión artística: no fijan aún velocidad, alcance, ventanas de daño o dificultad del enemigo. Preparación, ataque, recuperación, daño y desarme son acciones de una ejecución; sus bucles en Pixelorama sirven para inspeccionarlas, no son comportamiento de IA.
 
 ## Escala, anclaje y capas
 
@@ -33,7 +35,7 @@
 - El último frame de preparación es idéntico al primero del ataque.
 - El último frame del ataque es idéntico al primero de recuperación.
 - Recuperación y daño terminan exactamente en el reposo aprobado.
-- **Desarme no letal aprobado:** suelta la lanza y queda rendido en postura baja, sin sangre. Esta resolución visual no implementa por sí sola una regla narrativa ni mecánica del contrato.
+- **Desarme no letal aprobado:** suelta la lanza y cae al suelo con el ojo cerrado, sin sangre.
 - Se corrigieron el apoyo de la lanza al caer y la lectura de la rodilla en las poses de desarme.
 
 No se implementaron desplazamiento en el mundo, IA, hitboxes, salud, señales de daño, sonidos ni lógica de derrota.
@@ -54,7 +56,7 @@ Idle/patrulla son bucles de recurso. Las otras acciones usan `LOOP_NONE`; el vis
 
 ## Repetibilidad y comprobaciones
 
-- `generar_animaciones.gd`: receta ejecutada dentro de Pixelorama mediante `eval_gdscript`, params `{mode, index, part: "body" | "weapon"}`. Su ruta `SOURCE` apunta al PNG aprobado de este entorno y debe ajustarse si se mueve el repositorio. No es código del videojuego.
+- `generar_animaciones.gd`: receta original ejecutada dentro de Pixelorama mediante `eval_gdscript`, params `{mode, index, part: "body" | "weapon"}`. Para los tres últimos cuadros de caída revisada se utiliza además `art/revisiones_combate/guardia/caida.gd`; la receta original sola genera el desarme anterior de cinco cuadros. No es código del videojuego.
 - `verificar_previews.py`: comprueba paleta, alfa binario, tamaño, número de poses, márgenes de la lanza, suelo, correspondencia frame/atlas, retorno al estático y continuidad entre acciones. Solo genera previews desde los exports reales.
 
 Desde la raíz del repositorio:

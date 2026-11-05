@@ -175,6 +175,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Disparo instantáneo con trazo temporal y alcance limitado; no es proyectil físico. Duraciones, alcance, invulnerabilidad, IA y balance son provisionales. No hay autómata, jefe, diálogos ni contrato completo. La revisión humana del combate queda pendiente.
 - Pruebas de combate y regresión documentadas en `docs/niveles/ferruna-recorrido.md`. No regenerar la sala sin revisar la receta existente.
 
+### 3.17 Carrera de Nico y caída del guardia revisadas
+
+- El propietario aprobó ambas revisiones en `art/revisiones_combate/`. Sustituyen los recursos canónicos: carrera de Nico 8 frames a 14 FPS con zancada trasera más baja y desarme/caída no letal del guardia 8 frames a 8 FPS con ojo cerrado.
+- Fuentes `.pxo`, PNG, atlas y previews actualizados en `art/nico/v2/gameplay/` y `art/ferruna/guardia/`; integrados en el banco y la S1 actual. La galería suma **43 animaciones y 191 frames**; guardia **32 frames**. El historial de Git conserva los originales.
+- Caída `LOOP_NONE` con pose final persistente; movimiento y reglas de combate sin cambios. Falta la valoración del propietario dentro del gameplay. Ver `docs/niveles/ferruna-recorrido.md`.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

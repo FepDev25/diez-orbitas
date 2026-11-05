@@ -9,7 +9,7 @@ El propietario aprobó el estático como **reemplazo definitivo** del Nico anter
 | Estático | `nico_static_v2.pxo` | `nico_static_v2.png`, `nico_static_v2_12x.png` | **Aprobado** |
 | Idle | `nico_idle_v2.pxo` | `frames/nico_idle_v2_0000..0003.png`, spritesheet 128×48 | **Aprobado por el propietario** |
 | Caminar | `nico_walk_v2.pxo` | `frames/nico_walk_v2_0000..0007.png`, spritesheet 256×48 | **Aprobado por el propietario** |
-| Correr | `gameplay/nico_run_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **Aprobado e integrado en Godot** |
+| Correr | `gameplay/nico_run_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **Revisión de pierna trasera aprobada e integrada en Godot y S1** |
 | Salto | `gameplay/nico_jump_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **Aprobado e integrado en Godot** |
 | Disparo | `gameplay/nico_attack_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **Aprobado e integrado en Godot** |
 | Esquiva baja | `gameplay/nico_dodge_v2.pxo` | `gameplay/frames/`, `gameplay/previews/` | **Aprobado e integrado en Godot, rodillas corregidas** |

@@ -16,7 +16,7 @@ MODES = {
     "attack": (4, 12, "Estocada"),
     "recovery": (3, 10, "Recuperacion"),
     "hurt": (2, 10, "Dano"),
-    "defeat": (5, 8, "Desarme"),
+    "defeat": (8, 8, "Desarme"),
 }
 
 
@@ -51,7 +51,8 @@ def main():
             bounds = frame.getbbox()
             assert 0 < bounds[0] and bounds[2] < 80 and bounds[1] > 0
             assert bounds[3] == 48, (mode, i, bounds)
-            assert all(frame.getpixel((x, 47))[3] == 0 or frame.getpixel((x, 47)) == EDGE for x in range(80))
+            if mode != "defeat" or i < 5:
+                assert all(frame.getpixel((x, 47))[3] == 0 or frame.getpixel((x, 47)) == EDGE for x in range(80))
             frames.append(frame)
         assert len({f.tobytes() for f in frames}) >= (3 if mode == "idle" else count)
         all_frames[mode] = frames
@@ -81,7 +82,7 @@ def main():
     combat = all_frames["anticipation"] + all_frames["attack"][1:] + all_frames["recovery"][1:]
     rates = [8] * 3 + [12] * 3 + [10] * 2
     save_gif(ROOT / "previews" / "guardia_combate_completo.gif", combat, rates)
-    print("29 frames verificados. Estático intacto y transiciones preparación/ataque/recuperación exactas.")
+    print("32 frames verificados. Estático intacto y transiciones preparación/ataque/recuperación exactas.")
 
 
 if __name__ == "__main__":

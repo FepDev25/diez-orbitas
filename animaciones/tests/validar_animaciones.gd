@@ -9,7 +9,7 @@ const EXPECTED = {
 const GUARD_EXPECTED = {
 	"idle": [4, 6.0, true], "walk": [8, 8.0, true],
 	"anticipation": [3, 8.0, false], "attack": [4, 12.0, false],
-	"recovery": [3, 10.0, false], "hurt": [2, 10.0, false], "defeat": [5, 8.0, false],
+	"recovery": [3, 10.0, false], "hurt": [2, 10.0, false], "defeat": [8, 8.0, false],
 }
 const AUTOMATA_EXPECTED = {
 	"idle": [4, 6.0, true], "move": [4, 10.0, true],
@@ -263,5 +263,5 @@ func _run() -> void:
 		await load_scene("objetos_ferruna_%d" % (index + 1))
 		inspect_objects("objetos_ferruna_%d" % (index + 1), index)
 	if failures.is_empty():
-		print("PASS: 43 animaciones, 188 frames, 16 diseños de objetos y 32 páginas de revisión.")
+		print("PASS: 43 animaciones, 191 frames, 16 diseños de objetos y 32 páginas de revisión.")
 	quit(0 if failures.is_empty() else 1)

@@ -1,5 +1,7 @@
 # Nico V2 — animaciones de gameplay aprobadas e integradas
 
+**Actualización:** la carrera revisada con menor elevación de la pierna trasera fue aprobada e integrada en S1. El proyecto, frames, atlas y receta de carrera corresponden a esta versión; los originales están en el historial de Git.
+
 **Las cinco animaciones aprobadas visualmente por el propietario, incluida la última corrección de rodillas de la esquiva.** Integradas y probadas en el proyecto único [`../../../../animaciones/`](../../../../animaciones/README.md). El estático, idle y caminar aprobados se mantienen intactos.
 
 | Archivo editable | Animación | Frames / FPS | Uso futuro |
