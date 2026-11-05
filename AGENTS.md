@@ -181,6 +181,11 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Fuentes `.pxo`, PNG, atlas y previews actualizados en `art/nico/v2/gameplay/` y `art/ferruna/guardia/`; integrados en el banco y la S1 actual. La galería suma **43 animaciones y 191 frames**; guardia **32 frames**. El historial de Git conserva los originales.
 - Caída `LOOP_NONE` con pose final persistente; movimiento y reglas de combate sin cambios. Falta la valoración del propietario dentro del gameplay. Ver `docs/niveles/ferruna-recorrido.md`.
 
+### 3.18 Controles de S1 revisados
+
+- Por petición del propietario, en S1 **J salta, K dispara y L mantenida agacha**. Sin dirección el agachado no desplaza; con A/D o flechas se desplaza a 48px/s. Shift sigue para correr, E panel y R reinicio. Espacio ya no salta en S1, pero conserva su uso en galería y sonda técnica.
+- La protección anterior dura 0,32s al pulsar L en suelo y no se prolonga al mantenerla; colisión física aún no se reduce, y no se dispara ni salta con L mantenida. Control y reglas siguen sujetos a revisión de gameplay. Pruebas de recorrido, combate e inputs reales simulados en `docs/niveles/ferruna-recorrido.md`.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

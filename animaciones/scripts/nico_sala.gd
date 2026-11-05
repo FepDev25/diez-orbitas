@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 const WALK_SPEED = 64.0
 const RUN_SPEED = 112.0
+const CROUCH_SPEED = 48.0
 const GRAVITY = 500.0
 const JUMP_SPEED = 200.0
 const COYOTE_TIME = 0.10
@@ -20,17 +21,17 @@ var dodge_time := 0.0
 var shot_cooldown := 0.0
 var dodge_cooldown := 0.0
 var shot_flash := 0.0
-var dodge_direction := 1
+var crouching := false
 @onready var sprite: AnimatedSprite2D = $Sprite
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo: return
-	if event.keycode not in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT, KEY_SHIFT, KEY_SPACE, KEY_J, KEY_K]: return
+	if event.keycode not in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT, KEY_SHIFT, KEY_J, KEY_K, KEY_L]: return
 	pressed_keys[event.keycode] = event.pressed
-	if event.keycode == KEY_SPACE and event.pressed and active: jump_buffer = BUFFER_TIME
-	if event.pressed and active and event.keycode == KEY_J: shoot()
-	if event.pressed and active and event.keycode == KEY_K: dodge()
+	if event.keycode == KEY_J and event.pressed and active and not pressed_keys.get(KEY_L, false): jump_buffer = BUFFER_TIME
+	if event.pressed and active and event.keycode == KEY_K: shoot()
+	if event.pressed and active and event.keycode == KEY_L: dodge()
 	get_viewport().set_input_as_handled()
 
 
@@ -41,6 +42,7 @@ func _notification(what: int) -> void:
 func clear_input() -> void:
 	pressed_keys.clear()
 	jump_buffer = 0.0
+	crouching = false
 
 
 func reset_at(pos: Vector2) -> void:
@@ -62,7 +64,7 @@ func reset_at(pos: Vector2) -> void:
 
 
 func shoot() -> void:
-	if shot_cooldown > 0 or dodge_time > 0: return
+	if shot_cooldown > 0 or dodge_time > 0 or pressed_keys.get(KEY_L, false): return
 	shot_cooldown = 0.42
 	attack_time = 0.30
 	shot_flash = 0.10
@@ -71,10 +73,10 @@ func shoot() -> void:
 
 func dodge() -> void:
 	if dodge_cooldown > 0 or not is_on_floor(): return
-	dodge_direction = -1 if sprite.flip_h else 1
 	dodge_time = 0.32
 	dodge_cooldown = 0.65
 	attack_time = 0.0
+	jump_buffer = 0.0
 
 
 func receive_hit() -> bool:
@@ -102,19 +104,21 @@ func _physics_process(delta: float) -> void:
 	landing = maxf(0.0, landing - delta)
 	var direction = int(pressed_keys.get(KEY_D, false) or pressed_keys.get(KEY_RIGHT, false)) - int(pressed_keys.get(KEY_A, false) or pressed_keys.get(KEY_LEFT, false))
 	var running: bool = pressed_keys.get(KEY_SHIFT, false)
-	velocity.x = direction * (RUN_SPEED if running else WALK_SPEED) if active else 0.0
-	if dodge_time > 0 and active: velocity.x = dodge_direction * 130.0
+	crouching = active and was_on_floor and pressed_keys.get(KEY_L, false)
+	velocity.x = direction * (CROUCH_SPEED if crouching else RUN_SPEED if running else WALK_SPEED) if active else 0.0
 	velocity.y = minf(velocity.y + GRAVITY * delta, 300.0)
-	if active and dodge_time <= 0 and jump_buffer > 0 and coyote > 0:
+	if active and not crouching and jump_buffer > 0 and coyote > 0:
 		velocity.y = -JUMP_SPEED
 		jump_buffer = 0.0
 		coyote = 0.0
 		jumps += 1
 	move_and_slide()
 	if not was_on_floor and is_on_floor(): landing = 0.06
-	if direction != 0 and active and dodge_time <= 0: sprite.flip_h = direction < 0
-	if dodge_time > 0:
-		if sprite.animation != &"dodge": sprite.play("dodge")
+	if direction != 0 and active: sprite.flip_h = direction < 0
+	if crouching:
+		if sprite.animation != &"dodge": sprite.animation = &"dodge"
+		sprite.pause()
+		sprite.frame = 2
 	elif attack_time > 0:
 		if sprite.animation != &"attack": sprite.play("attack")
 	elif invulnerable > 0.75 or not active:

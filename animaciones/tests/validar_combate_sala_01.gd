@@ -16,14 +16,13 @@ func frames(count: int) -> void:
 		await process_frame
 
 func tap(code: int) -> void:
+	await key(code, true)
+	await key(code, false)
+
+func key(code: int, pressed: bool) -> void:
 	var event = InputEventKey.new()
 	event.keycode = code
-	event.pressed = true
-	Input.parse_input_event(event)
-	await process_frame
-	event = InputEventKey.new()
-	event.keycode = code
-	event.pressed = false
+	event.pressed = pressed
 	Input.parse_input_event(event)
 	await process_frame
 
@@ -36,29 +35,29 @@ func run() -> void:
 	room = current_scene
 	await frames(4)
 	check(room.player.health == 3 and room.guard.health == 3, "Salud inicial")
-	await tap(KEY_J)
+	await tap(KEY_K)
 	check(room.guard.health == 3, "Disparo fuera de alcance no alcanza")
 	room.player.position = Vector2(540, 144)
 	room.guard.position = Vector2(620, 144)
 	room.guard.set_physics_process(false)
 	await frames(30)
 	room.player.sprite.flip_h = true
-	await tap(KEY_J)
+	await tap(KEY_K)
 	check(room.guard.health == 3, "Disparo hacia atrás no alcanza")
 	await frames(30)
 	room.player.sprite.flip_h = false
-	await tap(KEY_J)
+	await tap(KEY_K)
 	check(room.guard.health == 2 and room.guard.state == "hurt", "Disparo con tecla causa daño y reacción")
-	await tap(KEY_J)
+	await tap(KEY_K)
 	check(room.guard.health == 2, "Cadencia impide disparos instantáneos repetidos")
 	await frames(30)
-	await tap(KEY_J)
+	await tap(KEY_K)
 	await frames(30)
-	await tap(KEY_J)
+	await tap(KEY_K)
 	check(room.guard.health == 0 and room.guard.state == "defeat", "Tres disparos desarman al guardia")
 	await frames(75)
 	check(room.guard.sprite.animation == &"defeat" and room.guard.sprite.frame == 7 and not room.guard.sprite.is_playing(), "Caída completa de ocho frames permanece en pose final")
-	await tap(KEY_J)
+	await tap(KEY_K)
 	check(room.guard.health == 0, "Guardia desarmado no recibe más daño")
 	room.restart()
 	await frames(4)
@@ -75,10 +74,30 @@ func run() -> void:
 	room.guard.set_physics_process(false)
 	room.player.position = Vector2(540, 144)
 	await frames(3)
+	var start_x = room.player.position.x
+	await key(KEY_L, true)
+	await frames(3)
+	check(room.player.crouching and room.player.sprite.animation == &"dodge" and room.player.sprite.frame == 2, "L mantiene postura agachada")
+	check(absf(room.player.position.x - start_x) < 0.1, "Agacharse sin dirección no desplaza")
+	check(room.player.dodge_time > 0 and not room.player.receive_hit(), "Protección inicial temporal conservada")
+	await key(KEY_D, true)
+	await frames(8)
+	check(room.player.position.x > start_x + 3 and is_equal_approx(room.player.velocity.x, room.player.CROUCH_SPEED), "L con derecha desplaza agachado")
+	await key(KEY_D, false)
+	start_x = room.player.position.x
+	await key(KEY_A, true)
+	await frames(8)
+	check(room.player.position.x < start_x - 3 and room.player.sprite.flip_h, "L con izquierda cambia dirección")
+	await key(KEY_A, false)
+	var previous_jumps = room.player.jumps
+	await tap(KEY_J)
 	await tap(KEY_K)
-	check(room.player.dodge_time > 0 and not room.player.receive_hit(), "Esquiva terrestre protege")
+	check(room.player.jumps == previous_jumps and room.player.shot_cooldown <= 0, "Agachado no salta ni dispara")
+	await key(KEY_L, false)
+	await frames(2)
+	check(not room.player.crouching, "Soltar L termina postura")
 	await frames(25)
-	check(room.player.receive_hit() and room.player.health == 1, "Daño vuelve tras esquiva")
+	check(room.player.receive_hit() and room.player.health == 1, "Daño vuelve tras protección inicial")
 	await frames(65)
 	check(room.player.receive_hit() and room.player.health == 0 and not room.player.active, "Derrota detiene a Nico")
 	await tap(KEY_R)

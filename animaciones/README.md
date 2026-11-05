@@ -14,7 +14,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La gale
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 - Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
 - **T:** abrir la prueba técnica de terreno Ferruna 16×16; **G** regresa a la galería. Es una escena adicional, no una página nueva ni el controlador jugable de Nico.
-- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. Controles provisionales: A/D o flechas, Shift correr, Espacio saltar, J disparar, K esquivar, E panel, R reiniciar. Un guardia y combate experimental.
+- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. En la sala: A/D o flechas, Shift correr, J saltar, K disparar, mantener L para agacharse, E panel, R reiniciar. L con dirección desplaza agachado; sin dirección permanece quieto.
 
 Desde la raíz del repositorio:
 
@@ -204,7 +204,7 @@ Se revisaron catorce capturas, siete poses representativas de Nico/guardia/autó
 
 ## Primera sala de recorrido — L desde la galería
 
-**Actualización:** movimiento validado por el propietario; combate experimental con un guardia, descrito en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md). J dispara, K esquiva, tres puntos de salud y R reintenta. El combate y sus reglas aún necesitan revisión humana. Las notas de implementación inicial que siguen son históricas en lo referente a ausencia de combate.
+**Actualización:** combate experimental con un guardia, descrito en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md). J salta, K dispara y mantener L agacha; con dirección se desplaza agachado. Tres puntos de salud y R reintenta. Las notas de implementación inicial que siguen son históricas en lo referente a controles y ausencia de combate.
 
 **Excepción al banco visual anterior:** `scenes/ferruna_sala_01.tscn` sí tiene movimiento de Nico y una interacción funcional. La escena técnica T sigue siendo independiente y conserva su sonda. La galería mantiene sus 32 páginas.
 

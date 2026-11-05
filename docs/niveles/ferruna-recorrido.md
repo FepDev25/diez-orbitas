@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; el propietario validó el movimiento de S1. El combate y sus parámetros siguen en prueba.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; el propietario validó el movimiento de S1. El combate y sus parámetros siguen en prueba. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
 
 ## 1. Ruta principal corta
 
@@ -81,3 +81,10 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 ## 6. Revisión de carrera y caída
 
 El propietario aprobó la carrera de Nico con menor elevación de la pierna posterior y la caída no letal de ocho frames del guardia. Ambas reemplazan los recursos canónicos y están integradas en S1 y la galería. El guardia conserva el último frame tras la acción; no se alteraron las reglas del combate ni el movimiento. Pruebas: 16 comprobaciones de combate, 33 de recorrido y regresión de la galería completa; los atlas sincronizados coinciden con los PNG artísticos. Carrera inspeccionada con entradas de movimiento y pose final del guardia forzada para captura; la reproducción completa se verificó en test headless. Falta valoración humana en gameplay.
+
+## 7. Controles de S1 y agachado revisados
+
+- **J** salto, **K** disparo, **L mantenida** agacharse; A/D o flechas mueven, Shift corre, E activa panel, R reinicia y Esc/G vuelve a galería. Espacio ya no salta en S1; sigue siendo el control de la galería y la prueba técnica de terreno.
+- Sin dirección, L mantiene a Nico inmóvil en la pose baja; con izquierda/derecha se desplaza a **48px/s** y puede cambiar de orientación. Al soltar L se levanta. La pose se utiliza en suelo, no en el aire. No se dispara ni se inicia salto mientras L está mantenida.
+- Se conserva la protección inicial existente de **0,32s** al pulsar L en el suelo, con 0,65s entre activaciones; sostener L no la prolonga. El cuerpo físico sigue siendo 14×40: la pose baja aún no reduce colisiones ni hurtbox. Parámetros provisionales para revisar jugando.
+- Pruebas de combate ampliadas (22) y recorrido completo (33) sin fallos; entradas reales simuladas y captura en Godot MCP verifican L inmóvil, L+D, J y K. La galería y el visor técnico conservan sus controles originales.

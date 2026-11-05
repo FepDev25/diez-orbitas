@@ -145,11 +145,11 @@ func draw_hud() -> void:
 	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
 	if completed: label = "SALA RECORRIDA - ASCENSOR AUN PENDIENTE"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
-	var hint = "A/D mover | SHIFT correr | ESP saltar"
+	var hint = "A/D mover | SHIFT correr | J saltar"
 	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
 	elif notice_time > 0: hint = notice
 	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
-	elif player.position.x >= 496: hint = "J disparar | K esquivar | Panel al este >"
+	elif player.position.x >= 496: hint = "K disparar | L agacharse | Panel al este >"
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "J disparar | K esquivar | E panel | R reiniciar", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "J salto | K disparo | L agachar | E panel | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

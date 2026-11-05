@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario validó el movimiento y la sensación inicial del combate de S1; aprobó las revisiones de carrera de Nico y caída del guardia, integradas en S1. Ver secciones 18–19. Las secciones de cierre fechadas conservan su contexto histórico.
+**Estado vigente:** el propietario validó el movimiento y la sensación inicial del combate de S1; aprobó las revisiones de carrera y caída. En S1, J salta, K dispara y L mantenida agacha, sin desplazamiento salvo que se pulse una dirección. Ver sección 20. Las secciones de cierre conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
@@ -421,3 +421,8 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - El propietario aprobó ambas propuestas y autorizó sustituir las animaciones existentes. Carrera de Nico: 8 frames a 14 FPS; caída no letal del guardia: 8 frames a 8 FPS, ojo cerrado. Las fuentes y exportaciones canónicas se actualizaron sin cambiar controles o reglas de combate.
 - Sincronización de atlas y recursos comprobada; galería de **43 animaciones y 191 frames**, 32 páginas. Pruebas de combate (16, incluida la pose final persistente) y recorrido (33) sin fallos; revisión visual en Godot de la carrera y pose final forzada para inspección.
 - Pendiente: valoración de las animaciones en una partida por el propietario; no se han construido las demás zonas.
+
+## 20. Controles y agachado de S1
+
+- Por petición del propietario: J salta, K dispara y L mantenida agacha; L quieta no desliza y L con dirección desplaza lentamente. A/D o flechas, Shift, E, R y Esc/G se conservan. Detalles, protección temporal y limitaciones en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 7.
+- Recorrido completo (33 comprobaciones) y combate/controles (22) sin fallos; revisión con entradas simuladas y captura en Godot. Pendiente valoración humana del cambio.
