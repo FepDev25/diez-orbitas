@@ -186,6 +186,11 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Por petición del propietario, en S1 **J salta, K dispara y L mantenida agacha**. Sin dirección el agachado no desplaza; con A/D o flechas se desplaza a 48px/s. Shift sigue para correr, E panel y R reinicio. Espacio ya no salta en S1, pero conserva su uso en galería y sonda técnica.
 - La protección anterior dura 0,32s al pulsar L en suelo y no se prolonga al mantenerla; colisión física aún no se reduce, y no se dispara ni salta con L mantenida. Control y reglas siguen sujetos a revisión de gameplay. Pruebas de recorrido, combate e inputs reales simulados en `docs/niveles/ferruna-recorrido.md`.
 
+### 3.19 Primera escena S1 aprobada
+
+- El propietario aprobó la primera escena S1 como base suficientemente sólida para continuar, tras revisar movimiento, combate, animaciones y controles. La aprobación no declara terminado Ferruna ni implica que Dorna, los diálogos o las reglas pendientes estén implementados.
+- Siguiente incremento según `docs/niveles/ferruna-recorrido.md`: S2 con conexión desde S1, ascensor/plataformas funcionales y salida hacia el depósito; probar primero la plataforma móvil antes de añadir encuentros. S3 y S4 siguen siendo bosquejos.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

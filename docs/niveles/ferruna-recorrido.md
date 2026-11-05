@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; el propietario validó el movimiento de S1. El combate y sus parámetros siguen en prueba. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; el propietario aprobó la primera escena S1 como base para continuar. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
 
 ## 1. Ruta principal corta
 
@@ -66,8 +66,8 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 
 ## 4. Próximo incremento
 
-1. Revisar con el propietario la sensación, claridad y balance del primer combate; iterar antes de expandir.
-2. Después construir S2: ascensor real, transferencia al depósito y encuentros aislados.
+1. ~~Revisar con el propietario el primer combate y la primera sala.~~ **Aprobada S1 como base.**
+2. Construir S2: ascensor real, conexión con S1 y salida hacia el depósito; probar primero la plataforma móvil antes de introducir otro encuentro.
 3. Montar depósito y arena manteniendo orientación hacia el este, apoyos seguros y retorno sencillo ante un fallo. Validar jefe/captura/cargamento antes de declarar Ferruna terminado.
 
 ## 5. Primer combate experimental

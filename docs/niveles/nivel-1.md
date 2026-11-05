@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario validó el movimiento y la sensación inicial del combate de S1; aprobó las revisiones de carrera y caída. En S1, J salta, K dispara y L mantenida agacha, sin desplazamiento salvo que se pulse una dirección. Ver sección 20. Las secciones de cierre conservan su contexto histórico.
+**Estado vigente:** el propietario aprobó S1 como primera escena y base para continuar. En S1, J salta, K dispara y L mantenida agacha, sin desplazamiento salvo que se pulse una dirección. Siguiente tramo: ascensor S2; Dorna y diálogos siguen pendientes. Las secciones de cierre conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
