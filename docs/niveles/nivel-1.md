@@ -2,6 +2,8 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
+**Estado vigente:** el propietario validó el movimiento de S1 y ya existe un primer combate experimental con un guardia; ver sección 18. Las secciones de cierre fechadas conservan su contexto histórico.
+
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
 **Objetivo del contrato:** recuperar los núcleos energéticos robados y capturar a Brakk Barrena. Recorrido previsto: mina → ascensor/plataformas → depósito ferroviario → enfrentamiento con la perforadora.
@@ -276,12 +278,12 @@ El visor de animaciones no implementa estos sistemas. **La sala experimental S1 
 - [x] Control provisional de Nico en S1: caminar, correr, salto y orientación; velocidades/mapeo sujetos a revisión de sensación.
 - [x] Conectar los estados de movimiento con las animaciones aprobadas, incluidas las fases de salto/aterrizaje.
 - [x] Reflejo hacia la izquierda, comprobando arma y anclajes a escala de juego.
-- [ ] Disparo y detección de impactos.
-- [ ] Salud, aplicación de daño y reacción visual.
-- [ ] Esquiva: concretar duración, desplazamiento, colisión y posible protección; no deducir esas reglas del GIF de revisión.
+- [ ] Disparo y detección de impactos — primera versión instantánea en S1; revisión y reglas definitivas pendientes.
+- [ ] Salud, aplicación de daño y reacción visual — primera versión en S1; revisión pendiente.
+- [ ] Esquiva — primera versión terrestre con protección en S1; revisión de sensación y reglas definitivas pendiente.
 - [x] Colisiones de personaje y terreno en S1: cuerpo provisional 14×40, separado de arma y márgenes; sin hurtbox de combate.
 - [ ] Zonas de ataque/daño coherentes con los sprites y telegráficos.
-- [ ] Guardia funcional: patrulla, preparación, ataque y recuperación.
+- [ ] Guardia funcional: primera versión en S1 con patrulla, preparación, ataque, recuperación y desarme; revisión de balance pendiente.
 - [ ] Autómata funcional, después de validar el primer enemigo.
 - [x] Cámara real y límites de S1: 800×180, posición entera, sin suavizado y parallax ligado al avance; otros tramos pendientes.
 - [ ] Interacción básica y diálogos — panel/compuerta funcionales en S1; diálogos pendientes.
@@ -405,3 +407,11 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - **33 comprobaciones**, recorrido completo con entradas de teclado, revisión visual e inputs MCP en Godot 4.7.2; regresiones 397 terreno, 2.185 fondos y banco completo sin fallos. [Evidencias](evidencias/sala-01/). Fuentes `.pxo` y PNG canónicos intactos.
 - **No implementado:** ataque/esquiva/salud, guardia/IA/combate, Dorna/diálogos, ascensor móvil, depósito, arena ni captura. S1 aún requiere revisión humana de sensaciones; no se declara lista toda la zona ni Ferruna.
 - **Siguiente incremento mínimo:** ajustar el control con el propietario y añadir el primer guardia/combate en esta sala antes de construir S2–S4.
+
+## 18. Primer combate de S1
+
+- El propietario confirmó la validación del movimiento; sus parámetros permanecen intactos. Se añadió un guardia funcional y combate experimental sin ampliar el mapa.
+- J dispara, K esquiva en suelo, R reinicia. Nico y el guardia tienen 3 puntos; el guardia se desarma sin muerte. Un ataque anunciado puede causar un punto de daño; hay invulnerabilidad temporal y reintento.
+- El disparo es instantáneo con trazo visual, no proyectil físico ni detección de obstáculos. El guardia no bloquea el panel. Alcances, tiempos, controles y balance siguen provisionales; falta revisión humana del combate.
+- Pruebas de combate (15), recorrido (33), terreno (397) y fondos (2.185) sin fallos; también entradas J simuladas y revisión visual en Godot MCP. Detalles y limitaciones en [`ferruna-recorrido.md`](ferruna-recorrido.md).
+- Siguiente paso: probar y ajustar este encuentro con el propietario antes de construir S2–S4. No hay autómata funcional, jefe, Dorna/diálogos ni contrato completo.

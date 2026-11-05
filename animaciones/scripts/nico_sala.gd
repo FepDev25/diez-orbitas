@@ -1,4 +1,4 @@
-# Control provisional exclusivo de la primera sala; sin ataque, esquiva ni salud.
+# Control y combate experimental de la primera sala.
 extends CharacterBody2D
 
 const WALK_SPEED = 64.0
@@ -13,14 +13,24 @@ var jump_buffer := 0.0
 var landing := 0.0
 var active := true
 var jumps := 0
+var health := 3
+var invulnerable := 0.0
+var attack_time := 0.0
+var dodge_time := 0.0
+var shot_cooldown := 0.0
+var dodge_cooldown := 0.0
+var shot_flash := 0.0
+var dodge_direction := 1
 @onready var sprite: AnimatedSprite2D = $Sprite
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo: return
-	if event.keycode not in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT, KEY_SHIFT, KEY_SPACE]: return
+	if event.keycode not in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT, KEY_SHIFT, KEY_SPACE, KEY_J, KEY_K]: return
 	pressed_keys[event.keycode] = event.pressed
 	if event.keycode == KEY_SPACE and event.pressed and active: jump_buffer = BUFFER_TIME
+	if event.pressed and active and event.keycode == KEY_J: shoot()
+	if event.pressed and active and event.keycode == KEY_K: dodge()
 	get_viewport().set_input_as_handled()
 
 
@@ -40,10 +50,51 @@ func reset_at(pos: Vector2) -> void:
 	landing = 0.0
 	active = true
 	jumps = 0
+	health = 3
+	invulnerable = 0.0
+	attack_time = 0.0
+	dodge_time = 0.0
+	shot_cooldown = 0.0
+	dodge_cooldown = 0.0
+	shot_flash = 0.0
+	sprite.modulate = Color.WHITE
 	clear_input()
 
 
+func shoot() -> void:
+	if shot_cooldown > 0 or dodge_time > 0: return
+	shot_cooldown = 0.42
+	attack_time = 0.30
+	shot_flash = 0.10
+	get_parent().fire_shot(-1 if sprite.flip_h else 1)
+
+
+func dodge() -> void:
+	if dodge_cooldown > 0 or not is_on_floor(): return
+	dodge_direction = -1 if sprite.flip_h else 1
+	dodge_time = 0.32
+	dodge_cooldown = 0.65
+	attack_time = 0.0
+
+
+func receive_hit() -> bool:
+	if not active or invulnerable > 0 or dodge_time > 0: return false
+	health -= 1
+	invulnerable = 1.0
+	attack_time = 0.0
+	if health <= 0:
+		active = false
+		clear_input()
+	return true
+
+
 func _physics_process(delta: float) -> void:
+	invulnerable = maxf(0.0, invulnerable - delta)
+	attack_time = maxf(0.0, attack_time - delta)
+	dodge_time = maxf(0.0, dodge_time - delta)
+	shot_cooldown = maxf(0.0, shot_cooldown - delta)
+	dodge_cooldown = maxf(0.0, dodge_cooldown - delta)
+	shot_flash = maxf(0.0, shot_flash - delta)
 	var was_on_floor = is_on_floor()
 	if was_on_floor: coyote = COYOTE_TIME
 	else: coyote = maxf(0.0, coyote - delta)
@@ -52,16 +103,23 @@ func _physics_process(delta: float) -> void:
 	var direction = int(pressed_keys.get(KEY_D, false) or pressed_keys.get(KEY_RIGHT, false)) - int(pressed_keys.get(KEY_A, false) or pressed_keys.get(KEY_LEFT, false))
 	var running: bool = pressed_keys.get(KEY_SHIFT, false)
 	velocity.x = direction * (RUN_SPEED if running else WALK_SPEED) if active else 0.0
+	if dodge_time > 0 and active: velocity.x = dodge_direction * 130.0
 	velocity.y = minf(velocity.y + GRAVITY * delta, 300.0)
-	if active and jump_buffer > 0 and coyote > 0:
+	if active and dodge_time <= 0 and jump_buffer > 0 and coyote > 0:
 		velocity.y = -JUMP_SPEED
 		jump_buffer = 0.0
 		coyote = 0.0
 		jumps += 1
 	move_and_slide()
 	if not was_on_floor and is_on_floor(): landing = 0.06
-	if direction != 0 and active: sprite.flip_h = direction < 0
-	if not is_on_floor() or landing > 0:
+	if direction != 0 and active and dodge_time <= 0: sprite.flip_h = direction < 0
+	if dodge_time > 0:
+		if sprite.animation != &"dodge": sprite.play("dodge")
+	elif attack_time > 0:
+		if sprite.animation != &"attack": sprite.play("attack")
+	elif invulnerable > 0.75 or not active:
+		if sprite.animation != &"hurt": sprite.play("hurt")
+	elif not is_on_floor() or landing > 0:
 		if sprite.animation != &"jump": sprite.animation = &"jump"
 		sprite.pause()
 		sprite.frame = 3 if is_on_floor() else 0 if velocity.y < -90 else 1 if velocity.y < 0 else 2
@@ -70,3 +128,4 @@ func _physics_process(delta: float) -> void:
 		if sprite.animation != action or not sprite.is_playing(): sprite.play(action)
 	# Física continua; solo el dibujo se compensa a píxel entero.
 	sprite.position = position.round() - position
+	sprite.modulate = Color(1, 1, 1, 0.45) if invulnerable > 0 and int(invulnerable * 10) % 2 == 0 else Color.WHITE

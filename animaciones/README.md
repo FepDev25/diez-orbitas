@@ -14,7 +14,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La gale
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 - Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
 - **T:** abrir la prueba técnica de terreno Ferruna 16×16; **G** regresa a la galería. Es una escena adicional, no una página nueva ni el controlador jugable de Nico.
-- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. Controles provisionales de la sala: A/D o flechas, Shift correr, Espacio saltar, E panel, R reiniciar. Sin combate todavía.
+- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. Controles provisionales: A/D o flechas, Shift correr, Espacio saltar, J disparar, K esquivar, E panel, R reiniciar. Un guardia y combate experimental.
 
 Desde la raíz del repositorio:
 
@@ -72,7 +72,7 @@ godot --path animaciones
 | `scenes/objetos_ferruna_4.tscn` | Plataforma, lámpara, señal e indicador; muestra estática |
 | `scenes/objetos_ferruna_5.tscn` | Tubería, codo, unión y ejemplo de empalme; muestra estática |
 | `scenes/terreno_ferruna.tscn` | Terreno 16×16 aprobado: composición con TileMapLayer, catálogo de 64 tiles y sonda física |
-| `scenes/ferruna_sala_01.tscn` | Primera sala de mina: 800px, plataformas, Camera2D y compuerta funcional; sin enemigos ni combate |
+| `scenes/ferruna_sala_01.tscn` | Primera sala de mina: 800px, plataformas, cámara, compuerta y primer combate experimental |
 | `scenes/nico_sala.tscn` | Cuerpo y controlador provisional de recorrido, reutiliza el SpriteFrames canónico |
 
 Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 188 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
@@ -203,6 +203,8 @@ godot --headless --path animaciones --script res://tests/validar_fondos_ferruna.
 Se revisaron catorce capturas, siete poses representativas de Nico/guardia/autómata por zona, a 320×180 ampliado entero 3×. Las poses ancladas no equivalen a jugar sus acciones. La vuelta común de parallax a offsets 0/5120 produjo **el mismo viewport píxel a píxel**, con referencias congeladas; unión y movimiento también revisados visualmente. [Composición A/B, empalme y contraste](../docs/niveles/evidencias/fondos-ferruna/). Fuentes artísticas y reglas físicas del terreno intactas. Esta escena técnica no implementa gameplay de personajes; la primera sala descrita debajo sí conecta movimiento e interacción, todavía sin IA, combate ni ascensor móvil.
 
 ## Primera sala de recorrido — L desde la galería
+
+**Actualización:** movimiento validado por el propietario; combate experimental con un guardia, descrito en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md). J dispara, K esquiva, tres puntos de salud y R reintenta. El combate y sus reglas aún necesitan revisión humana. Las notas de implementación inicial que siguen son históricas en lo referente a ausencia de combate.
 
 **Excepción al banco visual anterior:** `scenes/ferruna_sala_01.tscn` sí tiene movimiento de Nico y una interacción funcional. La escena técnica T sigue siendo independiente y conserva su sonda. La galería mantiene sus 32 páginas.
 

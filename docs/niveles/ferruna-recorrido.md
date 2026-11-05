@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**2026-10-29 · Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; las medidas de recorrido, controles y colisiones de personaje que siguen son valores de prueba, no decisiones definitivas.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; el propietario validó el movimiento de S1. El combate y sus parámetros siguen en prueba.
 
 ## 1. Ruta principal corta
 
@@ -13,7 +13,7 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 
 | Zona | Tamaño de partida | Entrada / salida | Encuentros propuestos | Estado real |
 |---|---|---|---|---|
-| S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | **Primera sala recorrible construida y probada**. Dorna y guardia aún no están colocados ni son funcionales |
+| S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
 | S2 — ascensor/plataformas | ~320×360, dos alturas de pantalla | Desde S1 → panel de ascensor → rellano hacia depósito | Encuentro aislado solo después de probar la plataforma móvil; no combatir sobre un salto ciego | **Solo bosquejo**, sin escena, ascensor ni transición |
 | S3 — depósito ferroviario | ~640×180 | Rellano → pasarela junto a vía → cargamento → antesala | Autómata, separado del guardia para presentar su telegráfico; no oleadas | **Solo bosquejo**, fondo B aprobado pero sin mapa ni IA |
 | S4 — arena de perforadora | ~320×180, una pantalla sin scroll | Entrada por izquierda; salida/recogida tras resolución | Brakk en perforadora: 1) embestida anunciada; 2) taladro frontal corto sin desplazamiento; recuperación y núcleo expuesto | **Solo bosquejo**, sin boss, hitboxes ni captura funcional |
@@ -37,7 +37,7 @@ suelo:      y144       y128          y112         y160      y144             y14
 - **Pasarela x320–368:** subida de 32px, cubierta de 8px con apoyos decorativos hasta suelo; distancia suficiente para aterrizar entre saltos. Sólida por ambos lados, como en el TileSet de prueba.
 - **Desnivel x432–464:** hueco de 32px de ancho y **solo 16px de profundidad**, con apoyo visible en y160. No pinchos ni daño: se sale saltando. El aviso x400 y el HUD explican que no es un peligro letal.
 - **Apoyo seguro x512:** lámpara canónica y punto de recuperación de caídas accidentales. Sin persistencia, autoload ni guardado de partida. El control R reinicia la sala entera; una caída fuera de vista vuelve a este apoyo si se alcanzó, conservando el estado del panel.
-- **Tramo seguro x528–656:** reservado para el futuro primer guardia; actualmente vacío a propósito. Sin enemigos quietos que parezcan estar funcionando.
+- **Tramo seguro x528–656:** un guardia patrulla entre x568 y x640, anuncia y ejecuta estocadas; puede desarmarse de forma no letal.
 - **Panel x672 y compuerta x704–752:** E cerca del panel y a altura del suelo cambia ambos estados artísticos y retira la colisión central. No hay inventario, llave ni combate que bloquee esta prueba.
 - **Salida x776:** muestra que se recorrió **esta sala**. No carga una escena inexistente, no completa el contrato ni da recompensa. El ascensor sigue pendiente.
 
@@ -49,7 +49,7 @@ suelo:      y144       y128          y112         y160      y144             y14
 - Cuerpo de prueba **14×40**, apoyado en el anclaje de pies, separado del arma y del margen del PNG 32×48. No es una hurtbox ni determina daño. Sprites canónicos a 1× y reflejo horizontal; fases de salto/aterrizaje conectadas al estado físico.
 - **Camera2D real** limitada a x0…800/y0…180, sin suavizado, con 48px de anticipación y posición entera. Fondo A anclado al viewport mediante CanvasLayer; su parallax recibe el desplazamiento real de cámara. Marco en canvas separado sobre mundo y bajo HUD.
 
-No hay ataque, esquiva, salud, IA, diálogos, plataformas móviles ni transición al ascensor. No se han fijado aún los controles definitivos ni la resolución final. El propietario debe revisar respuesta/velocidad/salto en una partida: una prueba automatizada no demuestra que el control sea divertido.
+El propietario validó el movimiento. Hay una primera prueba de combate descrita abajo; todavía no hay diálogos, plataformas móviles ni transición al ascensor. Los controles definitivos y la resolución final siguen abiertos.
 
 ## 3. Construcción, pruebas y evidencias
 
@@ -66,7 +66,14 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 
 ## 4. Próximo incremento
 
-1. Revisión humana de esta sala: legibilidad, velocidades, salto y tamaño visible; ajustar sin cambiar el arte aprobado.
-2. Primer guardia funcional y combate en el tramo seguro, con reglas de daño/esquiva explícitas y sus pruebas.
-3. Solo entonces construir S2: ascensor real, transferencia al depósito y encuentros aislados.
-4. Montar depósito y arena manteniendo orientación hacia el este, apoyos seguros y retorno sencillo ante un fallo. Validar jefe/captura/cargamento antes de declarar Ferruna terminado.
+1. Revisar con el propietario la sensación, claridad y balance del primer combate; iterar antes de expandir.
+2. Después construir S2: ascensor real, transferencia al depósito y encuentros aislados.
+3. Montar depósito y arena manteniendo orientación hacia el este, apoyos seguros y retorno sencillo ante un fallo. Validar jefe/captura/cargamento antes de declarar Ferruna terminado.
+
+## 5. Primer combate experimental
+
+- **J:** disparo instantáneo con trazo temporal, alcance 150px, cadencia 0,42s y detección horizontal simplificada; todavía no es un proyectil físico ni comprueba obstáculos. Tres impactos desarman al guardia. No hay bloqueo de la compuerta por combate.
+- **K:** esquiva terrestre de 0,32s, desplazamiento 130px/s y protección durante la esquiva; espera de 0,65s entre esquivas. Sin salto durante la esquiva.
+- Nico tiene **3 puntos de salud** y 1s de invulnerabilidad tras daño; al agotarse se detiene y **R** reinicia la sala y ambos combatientes. Una caída normal conserva la salud.
+- Guardia: patrulla, anticipación 0,55s, estocada 0,34s, recuperación 0,55s, reacción y desarme. El ataque puede hacer como máximo un daño por estocada; la colisión corporal y el margen de la lanza no son hitboxes definitivas.
+- Son reglas y controles provisionales, no balance aprobado. Sin autómata, diálogo, ascensor ni contrato completo. Pruebas: `godot --headless --path animaciones --script res://tests/validar_combate_sala_01.gd` (15 comprobaciones); recorrido S1 anterior (33), terreno (397) y fondos (2.185) sin fallos. Entradas J simuladas y captura de inspección en Godot MCP; posiciones de combate inyectadas solo para dicha inspección.

@@ -168,6 +168,13 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **33 comprobaciones** con recorrido de teclado completo, capturas e inputs MCP en Godot 4.7.2; regresiones de terreno/fondos/galería sin fallos. Fuentes artísticas intactas. La receta `tools/construir_sala_01.gd` sobrescribe solo esa escena al regenerar; revisar antes cualquier edición manual del mapa.
 - **Pendientes:** revisión humana del control, ataque/esquiva/salud, primer guardia y combate, Dorna/diálogos y construcción real de ascensor/depósito/arena. No declarar Ferruna ni toda la mina completos por esta sala. Siguiente paso: validar control e incorporar primer guardia antes de extender.
 
+### 3.16 S1 — primer combate experimental
+
+- El propietario confirmó que validó el movimiento de S1. Se conservan sus parámetros; controles definitivos y resolución final siguen abiertos.
+- Un guardia patrulla el tramo seguro y usa anticipación, estocada, recuperación, daño y desarme no letal. Nico tiene disparo de prueba con **J**, esquiva terrestre con **K**, tres puntos de salud y reintento con **R**. El guardia resiste tres disparos. El panel no exige derrotarlo.
+- Disparo instantáneo con trazo temporal y alcance limitado; no es proyectil físico. Duraciones, alcance, invulnerabilidad, IA y balance son provisionales. No hay autómata, jefe, diálogos ni contrato completo. La revisión humana del combate queda pendiente.
+- Pruebas de combate y regresión documentadas en `docs/niveles/ferruna-recorrido.md`. No regenerar la sala sin revisar la receta existente.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

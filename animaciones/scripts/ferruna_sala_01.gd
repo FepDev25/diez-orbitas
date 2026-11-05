@@ -4,12 +4,14 @@ extends Node2D
 const WIDTH = 800
 const FLOOR_Y = 144
 const NICO = preload("res://scenes/nico_sala.tscn")
+const GUARD = preload("res://scripts/guardia_sala.gd")
 const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
 const OPEN_GATE = preload("res://assets/ferruna_objetos/ferruna_compuerta_activo.png")
 const CLOSED_GATE = preload("res://assets/ferruna_objetos/ferruna_compuerta_inactivo.png")
 const ACTIVE_PANEL = preload("res://assets/ferruna_objetos/ferruna_panel_activo.png")
 const INACTIVE_PANEL = preload("res://assets/ferruna_objetos/ferruna_panel_inactivo.png")
 var player: CharacterBody2D
+var guard: Node2D
 var camera: Camera2D
 var background: Node2D
 var hud: Node2D
@@ -41,6 +43,11 @@ func _ready() -> void:
 	player = NICO.instantiate()
 	add_child(player)
 	player.reset_at(Vector2(80, FLOOR_Y))
+	guard = GUARD.new()
+	guard.name = "Guardia"
+	guard.player = player
+	add_child(guard)
+	guard.reset_guard()
 	camera = Camera2D.new()
 	camera.name = "Camara"
 	camera.position_smoothing_enabled = false
@@ -62,13 +69,15 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	notice_time = maxf(0, notice_time - delta)
-	if player.position.y > 208:
+	if player.position.y > 208 and player.active:
 		falls += 1
+		var previous_health = player.health
 		player.reset_at(Vector2(checkpoint_x, FLOOR_Y))
-		notice = "Vuelta al apoyo seguro; no hay salud implementada."
+		player.health = previous_health
+		notice = "Vuelta al apoyo seguro."
 		notice_time = 3.0
 	if player.position.x >= 496: checkpoint_x = 512
-	if gate_open and player.position.x >= 776 and not completed:
+	if gate_open and player.position.x >= 776 and not completed and player.active:
 		completed = true
 		player.active = false
 		player.clear_input()
@@ -76,6 +85,20 @@ func _physics_process(delta: float) -> void:
 	camera.position = Vector2(roundf(clampf(player.position.x + 48, 160, WIDTH - 160)), 90)
 	background.apply_offset(camera.position.x - 160)
 	if hud: hud.queue_redraw()
+	queue_redraw()
+
+
+func fire_shot(direction: int) -> void:
+	var dx = (guard.position.x - player.position.x) * direction
+	if dx >= 0 and dx <= 150 and absf(guard.position.y - player.position.y) < 24:
+		guard.receive_shot()
+
+
+func _draw() -> void:
+	if is_instance_valid(player) and player.shot_flash > 0:
+		var direction = -1 if player.sprite.flip_h else 1
+		var start = player.position + Vector2(direction * 12, -25)
+		draw_line(start, start + Vector2(direction * 150, 0), Color("ffe69a"), 1.0)
 
 
 func interact() -> bool:
@@ -98,6 +121,7 @@ func restart() -> void:
 	$Compuerta/Imagen.texture = CLOSED_GATE
 	$Panel.texture = INACTIVE_PANEL
 	player.reset_at(Vector2(80, FLOOR_Y))
+	guard.reset_guard()
 	notice_time = 0
 
 
@@ -117,14 +141,15 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func draw_hud() -> void:
 	var font = ThemeDB.fallback_font
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20e8"))
-	var label = "MINA / SALA 01 - PRUEBA SIN COMBATE"
+	var label = "MINA / COMBATE  |  SALUD: %s/3" % player.health
+	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
 	if completed: label = "SALA RECORRIDA - ASCENSOR AUN PENDIENTE"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
-	var hint = "A/D o flechas | SHIFT correr | ESP saltar"
+	var hint = "A/D mover | SHIFT correr | ESP saltar"
 	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
 	elif notice_time > 0: hint = notice
 	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
-	elif player.position.x >= 496: hint = "Panel al este > | Apoyo seguro alcanzado"
+	elif player.position.x >= 496: hint = "J disparar | K esquivar | Panel al este >"
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "E interactuar | R reiniciar | ESC galeria", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "J disparar | K esquivar | E panel | R reiniciar", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
