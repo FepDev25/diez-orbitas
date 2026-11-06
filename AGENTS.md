@@ -213,6 +213,13 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **29 comprobaciones de S4**, partida completa por teclado, pruebas de transiciones y regresiones de S1–S3, combate y galería; capturas e inputs MCP en Godot 4.7.2. Ciertas pruebas aisladas e inspecciones preparan posiciones. Sin cambio de recursos artísticos aprobados.
 - **Pendiente aprobación humana del combate.** El chasis no bloquea físicamente a Nico; solo los ataques activos dañan. La desactivación no implementa captura de Brakk, recuperación de núcleos ni contrato completo. Valores y hitboxes provisionales. Detalles en `docs/niveles/ferruna-recorrido.md`, sección 10; receta `tools/construir_sala_04.gd` sobrescribe la escena al regenerar.
 
+### 3.24 Resolución terrestre de Ferruna
+
+- El propietario aceptó el combate de S4 como primer diseño y pidió continuar; **la falta de colisión sólida del chasis sigue pendiente de corrección**, no aprobada como comportamiento definitivo.
+- Al terminar la desactivación aparece Brakk; **E** cerca ejecuta su rendición aprobada. Tras capturarlo, **E** en el cargamento de S3 recupera los núcleos y marca `contract_complete` en el estado temporal entre escenas. Sin ambas condiciones no se resuelve. El cargamento desaparece visualmente y la resolución sobrevive al recorrido S1–S4; no hay guardado de campaña.
+- **20 comprobaciones de resolución**, combate S4 (29), S3 (23), S2 (28), S1 (34), combate S1 (22), sync de arte, capturas e inputs MCP en Godot 4.7.2. La prueba de combate/captura/recogida usa teclado tras preparar el acceso inicial a S3; algunas comprobaciones de propagación preparan posiciones. **R en S4 reinicia al jefe y borra captura/cargamento/resolución.**
+- **No se implementaron salida a la Oficina, pago/deuda, Dorna ni hub/viaje.** La resolución terrestre no equivale al vertical completo; falta valoración humana y corregir la colisión del jefe. Ver `docs/niveles/ferruna-recorrido.md`, sección 11.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

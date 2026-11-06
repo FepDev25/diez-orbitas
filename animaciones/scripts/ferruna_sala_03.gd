@@ -49,6 +49,7 @@ func _ready() -> void:
 	automata.reset_automata()
 	automata.position = carried_state.get("automata_position", automata.position)
 	automata.health = carried_state.get("automata_health", 3)
+	$Cargamento.visible = not carried_state.get("cargo_recovered", false)
 	if automata.health <= 0:
 		automata.set_state("deactivate")
 		automata.sprite.stop()
@@ -108,7 +109,15 @@ func fire_shot(direction: int) -> void:
 
 func interact() -> bool:
 	if not player.active or absf(player.position.x - 544) > 35 or absf(player.position.y - FLOOR_Y) > 12: return false
-	notice = "Nucleos localizados. Brakk sigue adelante."
+	if carried_state.get("cargo_recovered", false):
+		notice = "Los nucleos ya estan recuperados."
+	elif carried_state.get("brakk_captured", false) and carried_state.get("boss_health", 5) <= 0:
+		carried_state["cargo_recovered"] = true
+		carried_state["contract_complete"] = true
+		$Cargamento.visible = false
+		notice = "Nucleos recuperados. Contrato resuelto."
+	else:
+		notice = "Nucleos localizados. Brakk sigue adelante."
 	notice_time = 3.5
 	return true
 
@@ -144,9 +153,11 @@ func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20e8"))
 	var label = "DEPOSITO FERROVIARIO  |  SALUD: %s/3" % player.health
 	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
+	elif carried_state.get("contract_complete", false): label = "CONTRATO RESUELTO - REGRESO PENDIENTE"
 	elif completed: label = "ANTESALA - BRAKK Y ARENA PENDIENTES"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
 	var hint = "Autómata de carga | E: examinar cargamento"
+	if carried_state.get("contract_complete", false): hint = "Brakk capturado. Nucleos recuperados."
 	if notice_time > 0: hint = notice
 	elif completed: hint = "Fin de S3; el contrato aun no esta completo."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))

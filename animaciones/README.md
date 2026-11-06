@@ -251,7 +251,7 @@ godot --headless --path animaciones --script res://tests/validar_sala_03.gd
 
 ## S4 — arena y combate de Brakk
 
-La salida derecha de S3 carga S4; desde el extremo izquierdo de S4 puede regresarse. Esquivar los avisos de embestida/taladro y disparar con K al núcleo **desde detrás** durante la ventana marcada. R reinicia. El chasis todavía no bloquea físicamente a Nico y la desactivación no implementa captura ni final de contrato.
+La salida derecha de S3 carga S4; desde el extremo izquierdo de S4 puede regresarse. Esquivar los avisos de embestida/taladro y disparar con K al núcleo **desde detrás** durante la ventana marcada. Tras desactivar la máquina, E cerca de Brakk lo captura; volver al cargamento en S3 y pulsar E recupera los núcleos y marca el contrato terrestre como resuelto. R en S4 reinicia el jefe y borra la resolución. El chasis todavía no bloquea físicamente a Nico; no hay regreso a la Oficina ni pago implementados.
 
 ```bash
 godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn
@@ -259,3 +259,5 @@ godot --headless --path animaciones --script res://tests/validar_sala_04.gd
 ```
 
 29 comprobaciones de S4 y regresiones de salas anteriores. La receta `tools/construir_sala_04.gd` sobrescribe S4. [Reglas, limitaciones y evidencias](../docs/niveles/ferruna-recorrido.md). Falta revisión humana del combate.
+
+Resolución terrestre: `godot --headless --path animaciones --script res://tests/validar_resolucion_ferruna.gd` — 20 comprobaciones. [Detalles y evidencias](../docs/niveles/ferruna-recorrido.md#11-captura-y-resolución-terrestre).

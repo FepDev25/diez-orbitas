@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2/S3 aprobadas por el propietario. S4 tiene arena y combate experimental, pendientes de revisión. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2/S3 aprobadas por el propietario. El combate S4 se aceptó como primer diseño, con colisión del chasis pendiente. La resolución terrestre está implementada y pendiente de revisión. Las secciones anteriores registran estados históricos.
 
 ## 1. Ruta principal corta
 
@@ -16,7 +16,7 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 | S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
 | S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Sin enemigos | **Aprobada por el propietario**, conectada con S1 y S3 |
 | S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Aprobada por el propietario**; conectada con S4 |
-| S4 — arena de perforadora | **320×180**, una pantalla sin scroll | Entrada por izquierda; regreso a S3 | Embestida, taladro frontal, recuperación y núcleo expuesto | **Combate experimental construido**; captura y contrato pendientes, revisión del propietario pendiente |
+| S4 — arena de perforadora | **320×180**, una pantalla sin scroll | Entrada por izquierda; regreso a S3 | Embestida, taladro frontal, recuperación, captura de Brakk | Combate aceptado como primer diseño; captura y resolución terrestre implementadas, pendientes de revisión |
 
 Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**. S1–S3 están aprobadas; la arena y combate de S4 requieren revisión.
 
@@ -69,7 +69,8 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 1. ~~Revisar con el propietario el primer combate y la primera sala.~~ **Aprobada S1 como base.**
 2. ~~Construir S2 con ascensor real y conexión con S1.~~ Aprobada por el propietario.
 3. ~~Construir depósito S3 y primer autómata.~~ Aprobados por el propietario.
-4. ~~Construir arena S4 y primera versión del jefe.~~ Revisar combate con el propietario; después implementar captura y recuperación del cargamento antes de declarar Ferruna terminado.
+4. ~~Construir arena S4 y primera versión del jefe.~~ Primer diseño aceptado; colisión del chasis pendiente de corrección.
+5. ~~Implementar captura y recuperación del cargamento.~~ Resolución terrestre implementada, pendiente de revisión; después integrar hub/viaje y retorno para completar el vertical.
 
 ## 5. Primer combate experimental
 
@@ -121,3 +122,15 @@ El propietario aprobó S2 y su ascensor. La salida superior de S2 carga `animaci
 - R reinicia el combate y la salud de Nico en S4. Al volver a S3 y reentrar se conserva temporalmente la salud del jugador y del jefe; un jefe desactivado permanece apagado. Los patrones se reinician al entrar: no hay persistencia de campaña.
 - **29 comprobaciones de S4**: patrones, daño único, dirección/altura/alcance del núcleo, derrota y reintento, combate completo por teclado sin teletransportar al jugador, y transiciones/estado; **23 S3, 28 S2, 34 S1, 22 combate S1** y regresión de 43 animaciones sin fallos. Algunas pruebas aisladas de daño, transición e inspección usaron posiciones preparadas. Capturas MCP: [arena](evidencias/sala-04/arena.png) y [núcleo para inspección](evidencias/sala-04/nucleo_inspeccion.png); la segunda usa ventana y posiciones forzadas. Un disparo K real simulado redujo salud del núcleo.
 - Prueba directa: `godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn`; test: `godot --headless --path animaciones --script res://tests/validar_sala_04.gd`. La receta `tools/construir_sala_04.gd` sobrescribe S4: revisar cambios manuales antes de regenerar.
+
+## 11. Captura y resolución terrestre
+
+El propietario aceptó S4 como primer diseño y aplazó corregir la colisión del chasis. Al finalizar la animación de desactivación de la perforadora, Brakk aparece junto a ella. **E** cerca de él reproduce su animación aprobada de rendición y registra la captura no letal. El HUD indica regresar al depósito.
+
+En S3, **E** cerca del cargamento solo lo recupera después de desactivar la máquina y capturar a Brakk; el cargamento desaparece y se marca `contract_complete`. Antes de capturarlo, E únicamente permite examinarlo. El mensaje de contrato resuelto refleja estos dos objetivos terrestres; **todavía no existe salida a la Oficina, pago, deuda ni transición de misión**.
+
+Los flags de captura, cargamento y resolución se conservan en el mismo estado temporal entre S1–S4; no se guardan al cerrar el juego ni se ha añadido un autoload. El retorno a S4 mantiene la posición/orientación de la máquina apagada y la pose de Brakk. **R en S4 reinicia el jefe y borra los tres flags**; R en S3 reinicia su encuentro conservando el estado del contrato. Salir a galería no equivale a regresar a la Oficina.
+
+`godot --headless --path animaciones --script res://tests/validar_resolucion_ferruna.gd`: **20 comprobaciones sin fallos**. El test prepara el acceso inicial en S3, y después juega con teclado combate, captura, retorno y recogida; las pruebas adicionales de propagación entre S1–S4 preparan posiciones. Regresión: S4 29, S3 23, S2 28, S1 34, combate S1 22; sync de Brakk y perforadora sin diferencias. Capturas en Godot MCP: [Brakk tras desactivación](evidencias/resolucion/brakk.png) y [captura](evidencias/resolucion/captura.png); el estado inicial de ambas se preparó para inspección visual y E se simuló realmente. Las fuentes de arte permanecen intactas.
+
+**Pendientes:** revisión humana de esta secuencia, colisión del chasis, Dorna/diálogos, hub, viaje y ciclo Oficina → Ferruna → regreso/pago. No declarar completado el vertical.

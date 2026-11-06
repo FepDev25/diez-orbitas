@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario aprobó S1, S2 con su ascensor y S3 con su autómata. S4 tiene arena y combate experimental pendiente de revisión. Dorna, diálogos, captura y final del contrato siguen pendientes. Las secciones de cierre conservan su contexto histórico.
+**Estado vigente:** el propietario aprobó S1, S2 y S3; aceptó S4 como primer diseño, con colisión del chasis pendiente. Captura y resolución terrestre implementadas, pendientes de revisión. Dorna, diálogos y retorno al hub siguen pendientes. Las secciones de cierre conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
@@ -290,8 +290,8 @@ El visor de animaciones no implementa estos sistemas. **La sala experimental S1 
 - [ ] Derrota y reintento — R y recuperación de caídas al apoyo x512 probados; derrota por salud/daño aún no existe.
 - [x] Ascensor/plataformas móviles — S2 construida, probada y aprobada por el propietario.
 - [ ] Jefe con embestida, taladro frontal y ventana de núcleo expuesto — primera versión jugable en S4; revisión humana pendiente.
-- [ ] Captura de Brakk y recuperación del cargamento.
-- [ ] Estado de contrato completado y salida del nivel.
+- [ ] Captura de Brakk y recuperación del cargamento — implementadas en S4/S3, pendientes de revisión humana.
+- [ ] Estado de contrato completado y salida del nivel — estado terrestre temporal implementado; transición de regreso a la Oficina pendiente.
 
 Priorizar una sala con Nico y un guardia antes de expandir sistemas, añadir el autómata o construir todo el recorrido. No hacen falta managers universales, cuentas, economía compleja ni arquitectura para los diez mundos.
 
@@ -444,3 +444,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - S4 construida y conectada con S3: embestida anunciada, taladro frontal, recuperación y disparos al núcleo por detrás. La desactivación es una victoria de prueba, **no** captura a Brakk ni completa el contrato.
 - 29 comprobaciones del combate, recorrido completo del enfrentamiento por teclado y regresiones de las salas anteriores; capturas e inputs MCP. Algunas posiciones de pruebas aisladas e inspección se prepararon por código. La máquina no tiene colisión corporal sólida, limitación explícita del prototipo.
 - Pendiente revisión humana del combate, captura, cargamento y resolución. Detalles en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 10.
+
+## 24. Captura y resolución terrestre
+
+- El propietario aceptó S4 como primer diseño y aplazó corregir la colisión del chasis. Tras la desactivación aparece Brakk; E ejecuta la captura no letal. E en el cargamento de S3 recupera los núcleos y marca el contrato terrestre como resuelto, solo después de capturarlo.
+- 20 pruebas de resolución y regresiones de S1–S4/combat sin fallos; capturas e inputs MCP. R en S4 reinicia jefe y resolución. No hay guardado de campaña, salida a la Oficina, pago/deuda ni vertical completo.
+- Pendiente valoración humana de la secuencia; detalles, controles y evidencias en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 11.
