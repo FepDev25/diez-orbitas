@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario aprobó S1, S2 con su ascensor y S3 con su autómata. Dorna, diálogos y S4 siguen pendientes. Las secciones de cierre conservan su contexto histórico.
+**Estado vigente:** el propietario aprobó S1, S2 con su ascensor y S3 con su autómata. S4 tiene arena y combate experimental pendiente de revisión. Dorna, diálogos, captura y final del contrato siguen pendientes. Las secciones de cierre conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
@@ -191,7 +191,7 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 - [ ] Entrada y recorrido de mina — primera sala recorrible construida y probada; guardia/combate y Dorna pendientes antes de cerrar la zona.
 - [x] Tramo de ascensor y plataformas — S2 aprobada por el propietario y conectada con S1/S3.
 - [x] Depósito ferroviario — S3 construida, probada y aprobada por el propietario.
-- [ ] Espacio legible para el enfrentamiento con la perforadora y sus dos patrones.
+- [ ] Espacio legible para el enfrentamiento con la perforadora y sus dos patrones — S4 construida; revisión del propietario pendiente.
 - [ ] Revisar continuidad visual, orientación y lectura de peligros entre zonas — S1 revisada; continuidad S2–S4 pendiente de construcción real.
 
 Una ilustración de fondo no sustituye el terreno jugable, las plataformas ni sus colisiones. No dibujar el recorrido entero antes de comprobar la primera sala.
@@ -289,7 +289,7 @@ El visor de animaciones no implementa estos sistemas. **La sala experimental S1 
 - [ ] Interacción básica y diálogos — panel/compuerta funcionales en S1; diálogos pendientes.
 - [ ] Derrota y reintento — R y recuperación de caídas al apoyo x512 probados; derrota por salud/daño aún no existe.
 - [x] Ascensor/plataformas móviles — S2 construida, probada y aprobada por el propietario.
-- [ ] Jefe con embestida y ventana de componente expuesto, sin añadir patrones innecesarios.
+- [ ] Jefe con embestida, taladro frontal y ventana de núcleo expuesto — primera versión jugable en S4; revisión humana pendiente.
 - [ ] Captura de Brakk y recuperación del cargamento.
 - [ ] Estado de contrato completado y salida del nivel.
 
@@ -438,3 +438,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - El propietario aprobó el ascensor S2. Depósito S3 construido en 640×180, conectado con S2, con terreno y raíles editables, cargamento examinable y un autómata de pinza funcional. S4 y final del contrato siguen pendientes.
 - **23 comprobaciones S3**, 28 S2, 34 S1 y 22 de combate sin fallos. Recorrido S3 mediante teclado; algunas pruebas aisladas de combate, estado entre tres salas e inspecciones usaron posiciones preparadas. Capturas y entradas simuladas MCP; detalles en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 9.
 - Pendiente revisión humana de la sala y el autómata antes de construir la arena.
+
+## 23. S4 — arena y combate de la perforadora
+
+- S4 construida y conectada con S3: embestida anunciada, taladro frontal, recuperación y disparos al núcleo por detrás. La desactivación es una victoria de prueba, **no** captura a Brakk ni completa el contrato.
+- 29 comprobaciones del combate, recorrido completo del enfrentamiento por teclado y regresiones de las salas anteriores; capturas e inputs MCP. Algunas posiciones de pruebas aisladas e inspección se prepararon por código. La máquina no tiene colisión corporal sólida, limitación explícita del prototipo.
+- Pendiente revisión humana del combate, captura, cargamento y resolución. Detalles en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 10.

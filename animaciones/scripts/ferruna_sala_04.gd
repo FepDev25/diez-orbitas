@@ -1,0 +1,124 @@
+# Arena de prueba; desactivar la perforadora todavía no cierra el contrato.
+extends Node2D
+
+const NICO = preload("res://scenes/nico_sala.tscn")
+const BOSS = preload("res://scripts/perforadora_sala.gd")
+const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
+const FLOOR_Y = 144
+var player: CharacterBody2D
+var boss: Node2D
+var camera: Camera2D
+var hud: Node2D
+var background: Node2D
+var carried_state: Dictionary = {}
+var transitioning := false
+var marker: Node2D
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	process_physics_priority = 1
+	if get_tree().has_meta("ferruna_entrada_s4"):
+		carried_state = get_tree().get_meta("ferruna_entrada_s4")
+		get_tree().remove_meta("ferruna_entrada_s4")
+	var back = CanvasLayer.new()
+	back.layer = -1
+	add_child(back)
+	background = BACKGROUND.new()
+	back.add_child(background)
+	background.set_variant(true)
+	var front = CanvasLayer.new()
+	front.layer = 1
+	add_child(front)
+	background.planes[4].reparent(front, false)
+	player = NICO.instantiate()
+	add_child(player)
+	player.reset_at(Vector2(32, FLOOR_Y))
+	player.health = carried_state.get("health", 3)
+	boss = BOSS.new()
+	boss.name = "Perforadora"
+	boss.player = player
+	add_child(boss)
+	boss.health = carried_state.get("boss_health", boss.MAX_HEALTH)
+	if boss.health <= 0: boss.restore_defeated()
+	marker = Node2D.new()
+	marker.name = "IndicadorNucleo"
+	marker.z_index = 10
+	marker.draw.connect(draw_core_marker)
+	add_child(marker)
+	camera = Camera2D.new()
+	camera.name = "Camara"
+	camera.position = Vector2(160, 90)
+	camera.limit_left = 0
+	camera.limit_right = 320
+	camera.limit_top = 0
+	camera.limit_bottom = 180
+	add_child(camera)
+	camera.make_current()
+	var ui = CanvasLayer.new()
+	ui.layer = 2
+	add_child(ui)
+	hud = Node2D.new()
+	hud.draw.connect(draw_hud)
+	ui.add_child(hud)
+
+func _physics_process(_delta: float) -> void:
+	if player.position.y > 208 and player.active:
+		var health = player.health
+		player.reset_at(Vector2(32, FLOOR_Y))
+		player.health = health
+	if player.position.x <= 12 and player.active and not transitioning:
+		transitioning = true
+		player.active = false
+		player.clear_input()
+		carried_state.merge({"health": player.health, "boss_health": boss.health}, true)
+		get_tree().set_meta("ferruna_retorno_s3", carried_state)
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_03.tscn")
+	if hud: hud.queue_redraw()
+	if marker: marker.queue_redraw()
+	queue_redraw()
+
+func fire_shot(direction: int) -> void:
+	var origin = player.position + Vector2(direction * 12, -25)
+	boss.receive_shot(origin, direction)
+
+func _draw() -> void:
+	if is_instance_valid(player) and player.shot_flash > 0:
+		var direction = -1 if player.sprite.flip_h else 1
+		var start = player.position + Vector2(direction * 12, -25)
+		draw_line(start, start + Vector2(direction * 150, 0), Color("ffe69a"), 1.0)
+
+func draw_core_marker() -> void:
+	if is_instance_valid(boss) and boss.state == "exposed":
+		var core = boss.core_position()
+		marker.draw_rect(Rect2(core - Vector2(7, 7), Vector2(14, 14)), Color("f2cd6e"), false, 1.0)
+
+func restart() -> void:
+	transitioning = false
+	player.reset_at(Vector2(32, FLOOR_Y))
+	boss.reset_boss()
+	carried_state.erase("boss_health")
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo: return
+	match event.keycode:
+		KEY_R: restart()
+		KEY_ESCAPE, KEY_G:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file("res://scenes/galeria.tscn")
+			return
+		_: return
+	get_viewport().set_input_as_handled()
+
+func draw_hud() -> void:
+	var font = ThemeDB.fallback_font
+	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20e8"))
+	var label = "BRAKK / PERFORADORA | NICO %s/3 | NUCLEO %s/5" % [player.health, boss.health]
+	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
+	elif boss.health <= 0: label = "PERFORADORA DESACTIVADA - PRUEBA DE JEFE"
+	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
+	var hint = "Esquiva y dispara al nucleo desde atras"
+	if boss.state == "anticipation": hint = "AVISO: EMBESTIDA" if boss.attack_kind == "charge" else "AVISO: TALADRO FRONTAL"
+	elif boss.state == "exposed": hint = "NUCLEO EXPUESTO: DISPARA DESDE ATRAS"
+	elif boss.state == "deactivate": hint = "Combate de prueba. Captura y contrato pendientes."
+	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
+	hud.draw_string(font, Vector2(4, 178), "J salto | K disparo | L agachar | R reiniciar", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

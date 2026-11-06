@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2/S3 aprobadas por el propietario. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2/S3 aprobadas por el propietario. S4 tiene arena y combate experimental, pendientes de revisión. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
 
 ## 1. Ruta principal corta
 
@@ -15,10 +15,10 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 |---|---|---|---|---|
 | S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
 | S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Sin enemigos | **Aprobada por el propietario**, conectada con S1 y S3 |
-| S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Aprobada por el propietario**; arena S4 no construida |
-| S4 — arena de perforadora | ~320×180, una pantalla sin scroll | Entrada por izquierda; salida/recogida tras resolución | Brakk en perforadora: 1) embestida anunciada; 2) taladro frontal corto sin desplazamiento; recuperación y núcleo expuesto | **Solo bosquejo**, sin boss, hitboxes ni captura funcional |
+| S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Aprobada por el propietario**; conectada con S4 |
+| S4 — arena de perforadora | **320×180**, una pantalla sin scroll | Entrada por izquierda; regreso a S3 | Embestida, taladro frontal, recuperación y núcleo expuesto | **Combate experimental construido**; captura y contrato pendientes, revisión del propietario pendiente |
 
-Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**. S1 y S2 están aprobadas; S3 está construida para revisar; S4 sigue siendo bosquejo.
+Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**. S1–S3 están aprobadas; la arena y combate de S4 requieren revisión.
 
 La segunda acción propuesta del jefe reutiliza taladro/funcionamiento y no autoriza animaciones nuevas automáticamente. Ambos patrones deben mantener a Nico y al componente vulnerable visibles; nada de embestidas iniciadas fuera de pantalla ni sacudidas que tapen señales. La captura sigue siendo no letal, con recuperación del cargamento según `History.md`.
 
@@ -69,7 +69,7 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 1. ~~Revisar con el propietario el primer combate y la primera sala.~~ **Aprobada S1 como base.**
 2. ~~Construir S2 con ascensor real y conexión con S1.~~ Aprobada por el propietario.
 3. ~~Construir depósito S3 y primer autómata.~~ Aprobados por el propietario.
-4. Construir arena S4 y validar jefe/captura/cargamento antes de declarar Ferruna terminado.
+4. ~~Construir arena S4 y primera versión del jefe.~~ Revisar combate con el propietario; después implementar captura y recuperación del cargamento antes de declarar Ferruna terminado.
 
 ## 5. Primer combate experimental
 
@@ -110,3 +110,14 @@ El propietario aprobó S2 y su ascensor. La salida superior de S2 carga `animaci
 - La salud, guardia y estado del autómata se conservan al ir y volver por S1–S2–S3 mediante estado temporal; no es un guardado de campaña. R reinicia la sala actual y su encuentro. S2 al regresar desde S3 coloca a Nico y el ascensor en el rellano superior; al regresar desde S1 el ascensor comienza abajo.
 - **23 comprobaciones S3**, recorrido completo de obstáculos por teclado, disparos, daño, desactivación, cargamento, límites y transiciones; **28 S2, 34 S1 y 22 combate** sin fallos. Se inyectaron posiciones para pruebas aisladas de ataque, inspección visual y el ciclo adicional de estado entre tres salas; no se presentan como recorrido completo. Capturas en Godot MCP: [entrada](evidencias/sala-03/entrada.png) y [encuentro](evidencias/sala-03/encuentro.png). Entradas K simuladas confirmaron impactos; pruebas headless verifican la desactivación completa.
 - Abrir directamente: `godot --path animaciones --scene res://scenes/ferruna_sala_03.tscn`. Prueba: `godot --headless --path animaciones --script res://tests/validar_sala_03.gd`. La receta `animaciones/tools/construir_sala_03.gd` sobrescribe solo S3; revisar antes de regenerar. La escena y el combate requieren revisión humana.
+
+## 10. S4 — arena y combate experimental
+
+`animaciones/scenes/ferruna_sala_04.tscn` es una arena de **320×180**, una pantalla sin scroll, con terreno 16×16 editable, raíles decorativos y fondo B. Se entra por la salida derecha de S3 y se puede regresar por la izquierda. El arte y las animaciones de perforadora aprobados se reutilizan sin modificaciones; anclaje `(-48,-63)`, `centered=false`.
+
+- La máquina alterna **embestida anunciada** y **taladro frontal estacionario**, con anticipación de 0,9s, recuperación de 0,5s y núcleo expuesto 2,8s después de cada ataque. Embestida 112px/s, limitada a x100–220; taladro alcanza hasta 61px delante. Los dos ataques hacen como máximo un daño por acción y pueden evitarse mediante movimiento, salto o la protección breve de L. Los tiempos son provisionales.
+- El núcleo tiene **5 puntos**. Solo recibe disparos K durante la ventana expuesta, desde el **lado trasero** y a la altura del núcleo; no atraviesan el chasis. Indicador en el HUD y recuadro amarillo sobre el núcleo. La máquina se desactiva al perderlos; aún no hay captura ni final de contrato.
+- **Limitación deliberada del prototipo:** la máquina no es un obstáculo físico sólido; Nico puede pasar a través de su chasis para llegar al lado posterior. Solo los ataques activos aplican daño. El disparo es instantáneo, como en S1/S3; no es proyectil físico. Balance, límites y lectura visual esperan revisión humana.
+- R reinicia el combate y la salud de Nico en S4. Al volver a S3 y reentrar se conserva temporalmente la salud del jugador y del jefe; un jefe desactivado permanece apagado. Los patrones se reinician al entrar: no hay persistencia de campaña.
+- **29 comprobaciones de S4**: patrones, daño único, dirección/altura/alcance del núcleo, derrota y reintento, combate completo por teclado sin teletransportar al jugador, y transiciones/estado; **23 S3, 28 S2, 34 S1, 22 combate S1** y regresión de 43 animaciones sin fallos. Algunas pruebas aisladas de daño, transición e inspección usaron posiciones preparadas. Capturas MCP: [arena](evidencias/sala-04/arena.png) y [núcleo para inspección](evidencias/sala-04/nucleo_inspeccion.png); la segunda usa ventana y posiciones forzadas. Un disparo K real simulado redujo salud del núcleo.
+- Prueba directa: `godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn`; test: `godot --headless --path animaciones --script res://tests/validar_sala_04.gd`. La receta `tools/construir_sala_04.gd` sobrescribe S4: revisar cambios manuales antes de regenerar.

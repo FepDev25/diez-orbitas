@@ -96,6 +96,7 @@ func run() -> void:
 	await frames(35)
 	var previous_jumps = room.player.jumps
 	await tap(KEY_J)
+	await frames(2)
 	check(room.player.jumps == previous_jumps + 1, "Salto desde plataforma en movimiento")
 	await frames(90)
 	check(room.player.is_on_floor() and absf(room.player.position.y - room.lift.position.y) < 1, "Aterriza de nuevo sobre ascensor móvil")

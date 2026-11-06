@@ -91,10 +91,10 @@ func run() -> void:
 	await tap(KEY_E)
 	check(room.notice_time > 0 and not room.completed, "Examinar cargamento no completa contrato")
 	await key(KEY_D, true)
-	await reach(616)
+	await reach(600)
 	await key(KEY_D, false)
 	await frames(2)
-	check(room.completed and current_scene == room, "Antesala solo marca final de S3")
+	check(not room.completed and current_scene == room, "Antesala no completa contrato antes de salida")
 	check(room.camera.position == Vector2(480, 90), "Cámara respeta límite derecho")
 	# Preparar entrada de retorno, no se presenta como recorrido completo.
 	room.player.position = Vector2(20, 144)

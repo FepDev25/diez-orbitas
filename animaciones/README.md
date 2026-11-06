@@ -74,7 +74,8 @@ godot --path animaciones
 | `scenes/terreno_ferruna.tscn` | Terreno 16×16 aprobado: composición con TileMapLayer, catálogo de 64 tiles y sonda física |
 | `scenes/ferruna_sala_01.tscn` | Primera sala de mina: 800px, plataformas, cámara, compuerta y primer combate experimental |
 | `scenes/ferruna_sala_02.tscn` | Ascensor de mina, dos rellanos y conexiones a S1 y S3 |
-| `scenes/ferruna_sala_03.tscn` | Depósito ferroviario, un autómata y cargamento examinable; arena pendiente |
+| `scenes/ferruna_sala_03.tscn` | Depósito ferroviario, un autómata y cargamento examinable; conexión con S4 |
+| `scenes/ferruna_sala_04.tscn` | Arena de prueba de Brakk: perforadora con dos ataques y núcleo vulnerable |
 | `scenes/nico_sala.tscn` | Cuerpo y controlador provisional de recorrido, reutiliza el SpriteFrames canónico |
 
 Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 191 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
@@ -246,4 +247,15 @@ godot --path animaciones --scene res://scenes/ferruna_sala_03.tscn
 godot --headless --path animaciones --script res://tests/validar_sala_03.gd
 ```
 
-23 comprobaciones de S3, 28 de S2, 34 de S1 y 22 de combate. La receta `tools/construir_sala_03.gd` sobrescribe S3 si se ejecuta; revisar cualquier edición manual antes. [Detalles y evidencias](../docs/niveles/ferruna-recorrido.md). La revisión humana de S3 sigue pendiente.
+23 comprobaciones de S3, 28 de S2, 34 de S1 y 22 de combate. La receta `tools/construir_sala_03.gd` sobrescribe S3 si se ejecuta; revisar cualquier edición manual antes. [Detalles y evidencias](../docs/niveles/ferruna-recorrido.md). S3 aprobada por el propietario.
+
+## S4 — arena y combate de Brakk
+
+La salida derecha de S3 carga S4; desde el extremo izquierdo de S4 puede regresarse. Esquivar los avisos de embestida/taladro y disparar con K al núcleo **desde detrás** durante la ventana marcada. R reinicia. El chasis todavía no bloquea físicamente a Nico y la desactivación no implementa captura ni final de contrato.
+
+```bash
+godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn
+godot --headless --path animaciones --script res://tests/validar_sala_04.gd
+```
+
+29 comprobaciones de S4 y regresiones de salas anteriores. La receta `tools/construir_sala_04.gd` sobrescribe S4. [Reglas, limitaciones y evidencias](../docs/niveles/ferruna-recorrido.md). Falta revisión humana del combate.

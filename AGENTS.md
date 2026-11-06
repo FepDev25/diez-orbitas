@@ -207,6 +207,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 
 - El propietario aprobó S3 y el encuentro con el autómata. La siguiente zona prevista es S4: arena de Brakk y su perforadora, conectada con S3. Los patrones y la resolución del contrato deben implementarse y probarse; la aprobación de S3 no completa Ferruna.
 
+### 3.23 S4 — arena y combate de perforadora
+
+- `animaciones/scenes/ferruna_sala_04.tscn`: arena de 320×180 conectada bidireccionalmente con S3. Perforadora con embestida anunciada y taladro frontal alternos, recuperación y núcleo vulnerable por detrás; 5 impactos la desactivan. La salud de Nico y el estado del jefe se conservan temporalmente al regresar. R reinicia el encuentro.
+- **29 comprobaciones de S4**, partida completa por teclado, pruebas de transiciones y regresiones de S1–S3, combate y galería; capturas e inputs MCP en Godot 4.7.2. Ciertas pruebas aisladas e inspecciones preparan posiciones. Sin cambio de recursos artísticos aprobados.
+- **Pendiente aprobación humana del combate.** El chasis no bloquea físicamente a Nico; solo los ataques activos dañan. La desactivación no implementa captura de Brakk, recuperación de núcleos ni contrato completo. Valores y hitboxes provisionales. Detalles en `docs/niveles/ferruna-recorrido.md`, sección 10; receta `tools/construir_sala_04.gd` sobrescribe la escena al regenerar.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

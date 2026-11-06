@@ -23,6 +23,10 @@ func _ready() -> void:
 	if get_tree().has_meta("ferruna_entrada_s3"):
 		carried_state = get_tree().get_meta("ferruna_entrada_s3")
 		get_tree().remove_meta("ferruna_entrada_s3")
+	var from_arena = get_tree().has_meta("ferruna_retorno_s3")
+	if from_arena:
+		carried_state = get_tree().get_meta("ferruna_retorno_s3")
+		get_tree().remove_meta("ferruna_retorno_s3")
 	var back = CanvasLayer.new()
 	back.layer = -1
 	add_child(back)
@@ -36,6 +40,7 @@ func _ready() -> void:
 	player = NICO.instantiate()
 	add_child(player)
 	player.reset_at(Vector2(48, FLOOR_Y))
+	if from_arena: player.reset_at(Vector2(600, FLOOR_Y))
 	player.health = carried_state.get("health", 3)
 	automata = AUTOMATA.new()
 	automata.name = "Automata"
@@ -84,7 +89,14 @@ func _physics_process(delta: float) -> void:
 		carried_state.merge({"health": player.health, "automata_health": automata.health, "automata_position": automata.position}, true)
 		get_tree().set_meta("ferruna_retorno_s2", carried_state)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_02.tscn")
-	if player.position.x >= 616 and player.active: completed = true
+	if player.position.x >= 616 and player.active and not transitioning:
+		completed = true
+		transitioning = true
+		player.active = false
+		player.clear_input()
+		carried_state.merge({"health": player.health, "automata_health": automata.health, "automata_position": automata.position}, true)
+		get_tree().set_meta("ferruna_entrada_s4", carried_state)
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_04.tscn")
 	update_camera()
 	if hud: hud.queue_redraw()
 	queue_redraw()
