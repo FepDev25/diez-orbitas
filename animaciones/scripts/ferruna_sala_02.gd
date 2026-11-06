@@ -1,4 +1,4 @@
-# Tramo experimental: ascensor y rellano; S3 todavía no está construido.
+# Ascensor y rellano conectados con el depósito S3.
 extends Node2D
 
 const NICO = preload("res://scenes/nico_sala.tscn")
@@ -18,6 +18,7 @@ var transitioning := false
 var notice := ""
 var notice_time := 0.0
 var falls := 0
+var from_depot := false
 
 
 func _ready() -> void:
@@ -26,6 +27,10 @@ func _ready() -> void:
 	if get_tree().has_meta("ferruna_s1_estado"):
 		state_from_s1 = get_tree().get_meta("ferruna_s1_estado")
 		get_tree().remove_meta("ferruna_s1_estado")
+	if get_tree().has_meta("ferruna_retorno_s2"):
+		state_from_s1 = get_tree().get_meta("ferruna_retorno_s2")
+		get_tree().remove_meta("ferruna_retorno_s2")
+		from_depot = true
 	var back = CanvasLayer.new()
 	back.layer = -1
 	add_child(back)
@@ -40,6 +45,11 @@ func _ready() -> void:
 	player.reset_at(Vector2(48, LOWER))
 	player.health = state_from_s1.get("health", 3)
 	lift = $Ascensor
+	if from_depot:
+		lift.position.y = UPPER
+		lift.target_y = UPPER
+		player.reset_at(Vector2(280, UPPER))
+		player.health = state_from_s1.get("health", 3)
 	camera = Camera2D.new()
 	camera.name = "Camara"
 	camera.position_smoothing_enabled = false
@@ -78,8 +88,14 @@ func _physics_process(delta: float) -> void:
 		state_from_s1["health"] = player.health
 		get_tree().set_meta("ferruna_retorno_s1", state_from_s1)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_01.tscn")
-	if player.position.x >= 300 and player.position.y <= UPPER + 4 and player.active:
+	if player.position.x >= 300 and player.position.y <= UPPER + 4 and player.active and not transitioning:
 		completed = true
+		transitioning = true
+		player.active = false
+		player.clear_input()
+		state_from_s1["health"] = player.health
+		get_tree().set_meta("ferruna_entrada_s3", state_from_s1)
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_03.tscn")
 	$PanelInferior.texture = PANEL_ON if not lift.is_moving() and is_equal_approx(lift.position.y, LOWER) else PANEL_OFF
 	$PanelSuperior.texture = PANEL_ON if not lift.is_moving() and is_equal_approx(lift.position.y, UPPER) else PANEL_OFF
 	update_camera()
@@ -144,10 +160,10 @@ func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20e8"))
 	var label = "MINA / ASCENSOR  |  SALUD: %s/3" % player.health
 	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
-	if completed: label = "RELLANO ALCANZADO - DEPOSITO PENDIENTE"
+	if completed: label = "SALIDA AL DEPOSITO"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
 	var hint = "E: usa o llama ascensor | izquierda: volver"
 	if notice_time > 0: hint = notice
-	if completed: hint = "Fin de S2; el contrato aun no esta completo."
+	if completed: hint = "Entrada al deposito."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
 	hud.draw_string(font, Vector2(4, 178), "J salto | K disparo | L agachar | E | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 aprobada; el propietario aprobó la primera escena S1 como base para continuar. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2 aprobadas por el propietario. S3 está construida y pendiente de revisión. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
 
 ## 1. Ruta principal corta
 
@@ -14,11 +14,11 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 | Zona | Tamaño de partida | Entrada / salida | Encuentros propuestos | Estado real |
 |---|---|---|---|---|
 | S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
-| S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Encuentro aislado solo después de probar la plataforma móvil; no combatir sobre un salto ciego | **Construida y probada**, sin enemigos ni escena S3; revisión del propietario pendiente |
-| S3 — depósito ferroviario | ~640×180 | Rellano → pasarela junto a vía → cargamento → antesala | Autómata, separado del guardia para presentar su telegráfico; no oleadas | **Solo bosquejo**, fondo B aprobado pero sin mapa ni IA |
+| S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Sin enemigos | **Aprobada por el propietario**, conectada con S1 y S3 |
+| S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Construida y probada**, revisión del propietario pendiente; arena S4 no construida |
 | S4 — arena de perforadora | ~320×180, una pantalla sin scroll | Entrada por izquierda; salida/recogida tras resolución | Brakk en perforadora: 1) embestida anunciada; 2) taladro frontal corto sin desplazamiento; recuperación y núcleo expuesto | **Solo bosquejo**, sin boss, hitboxes ni captura funcional |
 
-Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**: se ajustará al probar combate y ritmo. S1 está aprobada; S2 está construida para revisar. S3–S4 siguen siendo bosquejos.
+Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**. S1 y S2 están aprobadas; S3 está construida para revisar; S4 sigue siendo bosquejo.
 
 La segunda acción propuesta del jefe reutiliza taladro/funcionamiento y no autoriza animaciones nuevas automáticamente. Ambos patrones deben mantener a Nico y al componente vulnerable visibles; nada de embestidas iniciadas fuera de pantalla ni sacudidas que tapen señales. La captura sigue siendo no letal, con recuperación del cargamento según `History.md`.
 
@@ -67,8 +67,9 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 ## 4. Próximo incremento
 
 1. ~~Revisar con el propietario el primer combate y la primera sala.~~ **Aprobada S1 como base.**
-2. ~~Construir S2 con ascensor real y conexión con S1.~~ Construida y probada; revisar la sensación de plataforma con el propietario antes de introducir otro encuentro.
-3. Montar depósito y arena manteniendo orientación hacia el este, apoyos seguros y retorno sencillo ante un fallo. Validar jefe/captura/cargamento antes de declarar Ferruna terminado.
+2. ~~Construir S2 con ascensor real y conexión con S1.~~ Aprobada por el propietario.
+3. ~~Construir depósito S3 y primer autómata.~~ Construidos; revisar con el propietario.
+4. Construir arena S4 y validar jefe/captura/cargamento antes de declarar Ferruna terminado.
 
 ## 5. Primer combate experimental
 
@@ -99,3 +100,13 @@ El propietario aprobó la carrera de Nico con menor elevación de la pierna post
 - Cámara vertical limitada y redondeada; se reutiliza el fondo A en pantalla sin inventar un nuevo arte. S2 permite disparar con K aunque todavía no haya objetivos. La sensación del ascensor y su velocidad esperan revisión del propietario.
 - Pruebas Godot 4.7.2: **28 comprobaciones de S2**, incluido transporte arriba/abajo, salto, reaterrizaje, llamadas desde ambos pisos, reinicio en movimiento, caída, ida/vuelta y salud; **34 de S1**, recorrido completo por teclado hasta S2 y regreso; **22 de combate** y regresión de las 43 animaciones sin fallos. Para preparar las pruebas de llamada se posicionó el objetivo del ascensor por código; el abordaje, viaje y transición se probaron con teclado. Capturas e inputs MCP reales: [entrada](evidencias/sala-02/entrada.png) y [rellano](evidencias/sala-02/rellano.png).
 - Prueba directa: `godot --path animaciones --scene res://scenes/ferruna_sala_02.tscn`; test: `godot --headless --path animaciones --script res://tests/validar_sala_02.gd`. La receta `animaciones/tools/construir_sala_02.gd` sobrescribe solo la escena S2 al ejecutarse; revisar antes cambios manuales.
+
+## 9. S3 — depósito ferroviario construido
+
+El propietario aprobó S2 y su ascensor. La salida superior de S2 carga `animaciones/scenes/ferruna_sala_03.tscn`; caminar a la izquierda desde S3 vuelve al rellano superior, con ascensor arriba. La sala tiene **640×180**, `TileMapLayer` editable, raíles decorativos sin colisión, escalón de 16px, pasarela de 32px y fondo industrial B. Reutiliza los objetos aprobados; no hay arte nuevo.
+
+- Un **autómata de carga** patrulla x404–476, anuncia su ataque de pinza, ataca y recupera; puede recibir tres disparos y desactivarse. Celda 48×40 y offset `(-24,-39)`, sin confundir el margen con el cuerpo. Ataque experimental de alcance 34px, anticipación 0,55s y recuperación 0,55s; valores sujetos a revisión de gameplay.
+- **E** cerca del cargamento permite examinarlo; no lo recoge ni completa el contrato. El extremo derecho es una antesala de prueba: no carga una S4 inexistente ni captura a Brakk. Sin diálogos de Dorna ni jefe funcional.
+- La salud, guardia y estado del autómata se conservan al ir y volver por S1–S2–S3 mediante estado temporal; no es un guardado de campaña. R reinicia la sala actual y su encuentro. S2 al regresar desde S3 coloca a Nico y el ascensor en el rellano superior; al regresar desde S1 el ascensor comienza abajo.
+- **23 comprobaciones S3**, recorrido completo de obstáculos por teclado, disparos, daño, desactivación, cargamento, límites y transiciones; **28 S2, 34 S1 y 22 combate** sin fallos. Se inyectaron posiciones para pruebas aisladas de ataque, inspección visual y el ciclo adicional de estado entre tres salas; no se presentan como recorrido completo. Capturas en Godot MCP: [entrada](evidencias/sala-03/entrada.png) y [encuentro](evidencias/sala-03/encuentro.png). Entradas K simuladas confirmaron impactos; pruebas headless verifican la desactivación completa.
+- Abrir directamente: `godot --path animaciones --scene res://scenes/ferruna_sala_03.tscn`. Prueba: `godot --headless --path animaciones --script res://tests/validar_sala_03.gd`. La receta `animaciones/tools/construir_sala_03.gd` sobrescribe solo S3; revisar antes de regenerar. La escena y el combate requieren revisión humana.

@@ -21,6 +21,7 @@ var completed := false
 var falls := 0
 var notice := ""
 var notice_time := 0.0
+var carried_state: Dictionary = {}
 
 
 func _ready() -> void:
@@ -50,6 +51,7 @@ func _ready() -> void:
 	guard.reset_guard()
 	if get_tree().has_meta("ferruna_retorno_s1"):
 		var saved: Dictionary = get_tree().get_meta("ferruna_retorno_s1")
+		carried_state = saved.duplicate(true)
 		get_tree().remove_meta("ferruna_retorno_s1")
 		player.reset_at(Vector2(760, FLOOR_Y))
 		player.health = saved.get("health", 3)
@@ -97,7 +99,8 @@ func _physics_process(delta: float) -> void:
 		completed = true
 		player.active = false
 		player.clear_input()
-		get_tree().set_meta("ferruna_s1_estado", {"health": player.health, "guard_health": guard.health, "guard_position": guard.position})
+		carried_state.merge({"health": player.health, "guard_health": guard.health, "guard_position": guard.position}, true)
+		get_tree().set_meta("ferruna_s1_estado", carried_state)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_02.tscn")
 	# Cámara real de esta sala, redondeada, con 48px de anticipación y sin scroll vertical.
 	camera.position = Vector2(roundf(clampf(player.position.x + 48, 160, WIDTH - 160)), 90)
@@ -140,6 +143,7 @@ func restart() -> void:
 	$Panel.texture = INACTIVE_PANEL
 	player.reset_at(Vector2(80, FLOOR_Y))
 	guard.reset_guard()
+	carried_state.clear()
 	notice_time = 0
 
 

@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario aprobó S1 como primera escena y base para continuar. S2 con ascensor y conexión a S1 está construida y probada, pendiente de revisión del propietario; Dorna y diálogos siguen pendientes. Las secciones de cierre conservan su contexto histórico.
+**Estado vigente:** el propietario aprobó S1 y S2 con su ascensor. S3, depósito con un autómata, está construida y probada, pendiente de revisión; Dorna, diálogos y S4 siguen pendientes. Las secciones de cierre conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
@@ -189,8 +189,8 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 
 - [x] Bosquejar una ruta principal corta con puntos de entrada, salida y encuentros.
 - [ ] Entrada y recorrido de mina — primera sala recorrible construida y probada; guardia/combate y Dorna pendientes antes de cerrar la zona.
-- [ ] Tramo de ascensor y plataformas — S2 construida y probada con ascensor funcional; revisión humana pendiente.
-- [ ] Depósito ferroviario.
+- [x] Tramo de ascensor y plataformas — S2 aprobada por el propietario y conectada con S1/S3.
+- [ ] Depósito ferroviario — S3 construida y probada con autómata; revisión del propietario pendiente.
 - [ ] Espacio legible para el enfrentamiento con la perforadora y sus dos patrones.
 - [ ] Revisar continuidad visual, orientación y lectura de peligros entre zonas — S1 revisada; continuidad S2–S4 pendiente de construcción real.
 
@@ -284,11 +284,11 @@ El visor de animaciones no implementa estos sistemas. **La sala experimental S1 
 - [x] Colisiones de personaje y terreno en S1: cuerpo provisional 14×40, separado de arma y márgenes; sin hurtbox de combate.
 - [ ] Zonas de ataque/daño coherentes con los sprites y telegráficos.
 - [ ] Guardia funcional: primera versión en S1 con patrulla, preparación, ataque, recuperación y desarme; revisión de balance pendiente.
-- [ ] Autómata funcional, después de validar el primer enemigo.
+- [ ] Autómata funcional — primera IA y combate en S3, revisión humana de balance pendiente.
 - [x] Cámara real y límites de S1: 800×180, posición entera, sin suavizado y parallax ligado al avance; otros tramos pendientes.
 - [ ] Interacción básica y diálogos — panel/compuerta funcionales en S1; diálogos pendientes.
 - [ ] Derrota y reintento — R y recuperación de caídas al apoyo x512 probados; derrota por salud/daño aún no existe.
-- [ ] Ascensor/plataformas móviles — S2 construida, ascensor y colisiones probados; revisión humana pendiente.
+- [x] Ascensor/plataformas móviles — S2 construida, probada y aprobada por el propietario.
 - [ ] Jefe con embestida y ventana de componente expuesto, sin añadir patrones innecesarios.
 - [ ] Captura de Brakk y recuperación del cargamento.
 - [ ] Estado de contrato completado y salida del nivel.
@@ -432,3 +432,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - Sala `animaciones/scenes/ferruna_sala_02.tscn` construida: ascensor físico entre dos rellanos, E para usar o llamar, cámara vertical y conexión bidireccional con S1. No hay enemigos ni S3.
 - 28 comprobaciones de S2, 34 de S1, 22 de combate y regresión del banco sin fallos; capturas e inputs MCP reales. La salud, compuerta y estado del guardia se mantienen al volver a S1. La salida superior indica depósito pendiente, no completa el contrato.
 - Pendiente revisión del propietario. Detalles, controles, estado temporal, límites y evidencias en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 8.
+
+## 22. S3 — depósito y primer autómata
+
+- El propietario aprobó el ascensor S2. Depósito S3 construido en 640×180, conectado con S2, con terreno y raíles editables, cargamento examinable y un autómata de pinza funcional. S4 y final del contrato siguen pendientes.
+- **23 comprobaciones S3**, 28 S2, 34 S1 y 22 de combate sin fallos. Recorrido S3 mediante teclado; algunas pruebas aisladas de combate, estado entre tres salas e inspecciones usaron posiciones preparadas. Capturas y entradas simuladas MCP; detalles en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 9.
+- Pendiente revisión humana de la sala y el autómata antes de construir la arena.

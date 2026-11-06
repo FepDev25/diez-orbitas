@@ -197,6 +197,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - S1 → S2 y regreso por izquierda funcionan; se conservan salud, compuerta y estado del guardia mediante estado temporal, sin guardado de campaña. Ascensor vuelve a su posición inicial al reentrar. Caída recupera el apoyo inferior conservando salud.
 - **28 comprobaciones S2, 34 S1 y 22 de combate**, regresión del banco, capturas e inputs MCP en Godot 4.7.2. Salto y aterrizaje sobre la plataforma móvil, llamadas desde ambos pisos y reinicio en movimiento verificados. Revisión humana de sensación y velocidad pendiente. Ver `docs/niveles/ferruna-recorrido.md`, sección 8. La receta `tools/construir_sala_02.gd` sobrescribe la escena al regenerar.
 
+### 3.21 S2 aprobada y S3 construida
+
+- El propietario aprobó S2 y la sensación del ascensor. Se construyó `animaciones/scenes/ferruna_sala_03.tscn`: depósito de 640×180 con fondo B, raíles, escalón/pasarela, cargamento examinable y un autómata funcional que patrulla, anuncia ataque, usa la pinza, recibe daño y se desactiva.
+- S2 conecta con S3 y el retorno deja a Nico y al ascensor en el rellano superior. Salud y estados del guardia/autómata se mantienen durante la ida/vuelta S1–S2–S3, sin persistencia de campaña. La salida derecha de S3 es antesala de prueba; no existe S4 ni se completa el contrato.
+- **23 comprobaciones S3**, 28 S2, 34 S1 y 22 de combate; revisión visual y entradas simuladas en Godot 4.7.2. Alcances/balance provisionales y revisión humana de S3 pendiente. Ver `docs/niveles/ferruna-recorrido.md`, sección 9; la receta `tools/construir_sala_03.gd` sobrescribe la escena al regenerar.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
