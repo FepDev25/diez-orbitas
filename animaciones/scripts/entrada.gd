@@ -1,0 +1,49 @@
+extends Node2D
+
+var start_button: Button
+
+func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	start_button = _button("Comenzar", 101)
+	start_button.pressed.connect(_start)
+	var gallery = _button("Galeria de arte", 125)
+	gallery.pressed.connect(_gallery)
+	var exit = _button("Salir", 149)
+	exit.pressed.connect(func() -> void: get_tree().quit())
+	start_button.grab_focus()
+
+func _button(label: String, y: int) -> Button:
+	var button := Button.new()
+	button.text = label
+	button.position = Vector2(95, y)
+	button.size = Vector2(130, 20)
+	button.add_theme_font_size_override("font_size", 10)
+	button.add_theme_color_override("font_color", Color("e0d5b3"))
+	button.add_theme_color_override("font_focus_color", Color("fff2c1"))
+	for mode in ["normal", "hover", "pressed", "focus"]:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color("3c5552") if mode in ["hover", "focus"] else Color("223539")
+		box.border_color = Color("d8b66e") if mode in ["hover", "focus"] else Color("64786a")
+		box.set_border_width_all(1)
+		button.add_theme_stylebox_override(mode, box)
+	add_child(button)
+	return button
+
+func _start() -> void:
+	get_tree().change_scene_to_file("res://scenes/oficina.tscn")
+
+func _gallery() -> void:
+	get_tree().change_scene_to_file("res://scenes/galeria.tscn")
+
+func _draw() -> void:
+	draw_rect(Rect2(0, 0, 320, 180), Color("101e28"))
+	for i in range(60):
+		var x = float((i * 71 + 17) % 320)
+		var y = float(10 + (i * 43) % 160)
+		draw_rect(Rect2(x, y, 1, 1), Color("5d7f80"))
+	draw_rect(Rect2(24, 19, 272, 68), Color("243b40"))
+	draw_rect(Rect2(24, 19, 272, 68), Color("c4a973"), false)
+	var font := ThemeDB.fallback_font
+	draw_string(font, Vector2(0, 46), "DIEZ ORBITAS", HORIZONTAL_ALIGNMENT_CENTER, 320, 22, Color("f1d28d"))
+	draw_string(font, Vector2(0, 64), "CONTRATO 01: FERRUNA", HORIZONTAL_ALIGNMENT_CENTER, 320, 10, Color("c6d4b7"))
+	draw_string(font, Vector2(0, 78), "UN TRABAJO. UNA DEUDA. UNA NAVE.", HORIZONTAL_ALIGNMENT_CENTER, 320, 8, Color("94aaa0"))

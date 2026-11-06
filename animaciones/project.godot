@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="animaciones"
-run/main_scene="res://scenes/galeria.tscn"
+run/main_scene="res://scenes/entrada.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [display]

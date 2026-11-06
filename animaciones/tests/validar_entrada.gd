@@ -1,0 +1,31 @@
+extends SceneTree
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	change_scene_to_file("res://scenes/entrada.tscn")
+	await scene_changed
+	await process_frame
+	var menu = current_scene
+	if get_root().gui_get_focus_owner() != menu.start_button:
+		push_error("Comenzar no tiene foco inicial")
+		quit(1)
+		return
+	var key := InputEventKey.new()
+	key.keycode = KEY_ENTER
+	key.pressed = true
+	Input.parse_input_event(key)
+	await process_frame
+	key = InputEventKey.new()
+	key.keycode = KEY_ENTER
+	Input.parse_input_event(key)
+	for i in range(10):
+		await process_frame
+		if is_instance_valid(current_scene) and current_scene.scene_file_path.ends_with("oficina.tscn"): break
+	if not is_instance_valid(current_scene) or not current_scene.scene_file_path.ends_with("oficina.tscn"):
+		push_error("Enter no inicia la Oficina")
+		quit(1)
+		return
+	print("Entrada: foco inicial y comienzo con teclado verificados")
+	quit(0)
