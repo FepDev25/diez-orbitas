@@ -89,5 +89,14 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 320, 22), Color("171e20ee"))
 	var label = "REGRESO A LA OFICINA" if returning else "RUMBO A FERRUNA"
 	draw_string(ThemeDB.fallback_font, Vector2(5, 9), "%s | CASCO %d/3" % [label, health], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
-	draw_string(ThemeDB.fallback_font, Vector2(5, 18), "BIXO: Usa las flechas. No roces nada.", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
+	var radio = "BIXO: Flechas para esquivar. Sin rozar."
+	if time >= 9:
+		radio = "BIXO: Mi llave inglesa... creo."
+	elif time >= 5:
+		radio = "NICO: ¿Qué fue ese ruido?"
+	if returning and time >= 9:
+		radio = "BIXO: No le digas eso delante de ella."
+	elif returning and time >= 5:
+		radio = "NICO: La nave huele a piedra quemada."
+	draw_string(ThemeDB.fallback_font, Vector2(5, 18), radio, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
 	draw_string(ThemeDB.fallback_font, Vector2(5, 176), "R: reiniciar viaje", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
