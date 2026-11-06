@@ -9,12 +9,12 @@ func check(ok: bool, text: String) -> void:
 
 func tap() -> void:
 	var event := InputEventKey.new()
-	event.keycode = KEY_E
+	event.keycode = KEY_D
 	event.pressed = true
 	Input.parse_input_event(event)
 	await process_frame
 	event = InputEventKey.new()
-	event.keycode = KEY_E
+	event.keycode = KEY_D
 	Input.parse_input_event(event)
 	await process_frame
 

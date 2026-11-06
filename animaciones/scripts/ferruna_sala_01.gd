@@ -195,7 +195,7 @@ func restart() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	match event.keycode:
-		KEY_E: interact()
+		KEY_D: interact()
 		KEY_R: restart()
 		KEY_ESCAPE, KEY_G:
 			get_viewport().set_input_as_handled()
@@ -212,13 +212,13 @@ func draw_hud() -> void:
 	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
 	if completed: label = "SALA RECORRIDA - ASCENSOR AUN PENDIENTE"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
-	var hint = "Flechas mover | D correr | W saltar"
+	var hint = "Flechas mover/saltar | S correr"
 	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
 	elif notice_time > 0: hint = notice
-	elif absf(player.position.x - dorna.position.x) <= 30: hint = "E: hablar con Dorna"
+	elif absf(player.position.x - dorna.position.x) <= 30: hint = "D: hablar con Dorna"
 	elif carried_state.get("contract_complete", false): hint = "Vuelve a la entrada y habla con Dorna <"
-	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
+	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "D: activar panel y abrir la compuerta"
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
 	elif player.position.x >= 496: hint = "Guardia: esquiva y dispara al indicador dorado"
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "Flechas mover | A disparo | S correr | D usar | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

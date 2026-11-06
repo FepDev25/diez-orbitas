@@ -139,7 +139,7 @@ func restart() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	match event.keycode:
-		KEY_E: interact()
+		KEY_D: interact()
 		KEY_R: restart()
 		KEY_ESCAPE, KEY_G:
 			get_viewport().set_input_as_handled()
@@ -161,4 +161,4 @@ func draw_hud() -> void:
 	if notice_time > 0: hint = notice
 	elif completed: hint = "Fin de S3; el contrato aun no esta completo."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "Flechas mover | A disparo | S correr | D usar | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

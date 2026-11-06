@@ -4,6 +4,7 @@ func _initialize() -> void:
 	run.call_deferred()
 
 func tap(code: int) -> void:
+	if code == KEY_E: code = KEY_D # Interacción histórica, ahora D.
 	var e := InputEventKey.new()
 	e.keycode = code
 	e.pressed = true

@@ -25,7 +25,7 @@ func review(room: Node) -> void:
 	# Cerrar mediante el mismo evento que utiliza el jugador.
 	for i in range(dialog.lines.size()):
 		var event := InputEventKey.new()
-		event.keycode = KEY_E
+		event.keycode = KEY_D
 		event.pressed = true
 		Input.parse_input_event(event)
 		await process_frame

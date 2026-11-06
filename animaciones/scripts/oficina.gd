@@ -14,6 +14,7 @@ var state: Dictionary = {}
 var hud: Node2D
 var camera: Camera2D
 var npcs: Dictionary = {}
+var hangar_ship: AnimatedSprite2D
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -32,7 +33,10 @@ func _ready() -> void:
 	npcs["Ena"] = _add_npc(ENA, Vector2(302, 144), Vector2(-16, -48))
 	npcs["Rusk"] = _add_npc(RUSK, Vector2(395, 144), Vector2(-16, -48))
 	npcs["Bixo"] = _add_npc(BIXO, Vector2(553, 144), Vector2(-16, -40))
-	_add_npc(SHIP, Vector2(690, 112), Vector2(-40, -16), "cruise")
+	# Solo la presentación del hangar cambia de escala; el atlas se conserva.
+	hangar_ship = _add_npc(SHIP, Vector2(690, 107), Vector2(-40, -16), "cruise")
+	hangar_ship.name = "NaveHangar"
+	hangar_ship.scale = Vector2(3, 3)
 	player = NICO.instantiate()
 	add_child(player)
 	player.reset_at(Vector2(82 if state.is_empty() else 650, 144))
@@ -110,7 +114,7 @@ func interact() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
-	if event.keycode == KEY_E:
+	if event.keycode == KEY_D:
 		get_viewport().set_input_as_handled()
 		interact()
 	elif event.keycode == KEY_ESCAPE or event.keycode == KEY_G:
@@ -121,7 +125,7 @@ func _draw() -> void:
 
 func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20ef"))
-	var label := "OFICINA | Flechas mover | E interactuar"
+	var label := "OFICINA | Flechas mover | D interactuar"
 	if state.get("contract_complete", false) and not state.get("paid", false): label = "FERRUNA RESUELTO | Cobra con Mara a la izquierda"
 	elif state.get("paid", false): label = "CONTRATO COBRADO | Primera version completa"
 	elif state.get("accepted", false): label = "FERRUNA ACEPTADO | Nave a la derecha"

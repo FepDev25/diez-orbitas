@@ -21,7 +21,7 @@ func start(actor: CharacterBody2D, dialogue: Array) -> void:
 
 func _input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
-	if event.keycode != KEY_E and event.keycode != KEY_ENTER: return
+	if event.keycode != KEY_D and event.keycode != KEY_ENTER: return
 	get_viewport().set_input_as_handled()
 	index += 1
 	if index >= lines.size():
@@ -45,4 +45,4 @@ func _draw_panel() -> void:
 	for line in str(entry[1]).split("\n"):
 		panel.draw_string(font, Vector2(10, y), line, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("f5ead1"))
 		y += 11
-	panel.draw_string(font, Vector2(255, 170), "E: seguir", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
+	panel.draw_string(font, Vector2(255, 170), "D: seguir", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))

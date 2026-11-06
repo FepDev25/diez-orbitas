@@ -160,7 +160,7 @@ func restart() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	match event.keycode:
-		KEY_E: interact()
+		KEY_D: interact()
 		KEY_R: restart()
 		KEY_ESCAPE, KEY_G:
 			get_viewport().set_input_as_handled()
@@ -183,7 +183,7 @@ func draw_hud() -> void:
 	elif boss.state == "deactivate":
 		if carried_state.get("contract_complete", false): hint = "Brakk capturado y nucleos recuperados."
 		elif carried_state.get("brakk_captured", false): hint = "Brakk capturado. Regresa al cargamento."
-		elif is_instance_valid(brakk): hint = "E junto a Brakk: capturarlo sin violencia."
+		elif is_instance_valid(brakk): hint = "D junto a Brakk: capturarlo sin violencia."
 		else: hint = "La perforadora se esta desactivando..."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "Flechas mover | A disparo | S correr | D usar | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

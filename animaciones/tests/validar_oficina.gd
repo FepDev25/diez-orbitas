@@ -31,6 +31,7 @@ func run() -> void:
 	var office = current_scene
 	await frames(5)
 	check(office.WIDTH == 768 and office.player.is_on_floor(), "Oficina amplia con suelo")
+	check(office.hangar_ship.scale == Vector2(3, 3) and office.player.scale == Vector2.ONE, "Escala 3x solo en nave del hangar")
 	check(office.camera.position.x == 160, "Cámara limitada al extremo izquierdo")
 	# Desde la entrada, recorrer de verdad hacia el hangar con teclado.
 	await key(KEY_SHIFT, true)
