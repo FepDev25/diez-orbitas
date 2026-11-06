@@ -23,7 +23,10 @@ func run() -> void:
 	await scene_changed
 	var trip = current_scene
 	await frames(3)
-	check(trip.health == 3 and trip.obstacles.size() == 5, "Viaje inicial con casco y obstáculos")
+	check(trip.health == 3 and trip.obstacles.size() == 7, "Viaje inicial con casco y obstáculos")
+	var old_x: float = trip.obstacles[0].x
+	await frames(12)
+	check(old_x - trip.obstacles[0].x > 20, "Restos avanzan con velocidad elevada")
 	trip.obstacles[0] = trip.ship.position
 	await frames(2)
 	check(trip.health == 2 and trip.invulnerable > 0, "Contacto daña y activa protección")

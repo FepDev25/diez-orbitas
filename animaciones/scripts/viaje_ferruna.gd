@@ -1,6 +1,8 @@
 extends Node2D
 
 const SHIP = preload("res://assets/cuota37/cuota37.tres")
+const ASTEROIDS = preload("res://assets/espacio/restos_orbitales.png")
+const OBSTACLE_SPEED := 145.0
 var state: Dictionary = {}
 var returning := false
 var ship: AnimatedSprite2D
@@ -32,7 +34,7 @@ func reset_trip() -> void:
 	invulnerable = 0
 	ship.position = Vector2(72, 90)
 	keys.clear()
-	obstacles = [Vector2(330, 58), Vector2(450, 102), Vector2(580, 135), Vector2(700, 72), Vector2(830, 120)]
+	obstacles = [Vector2(400, 58), Vector2(620, 102), Vector2(840, 135), Vector2(1060, 72), Vector2(1280, 120), Vector2(1500, 58), Vector2(1720, 110)]
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo: return
@@ -53,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	ship.position += direction.normalized() * 90 * delta
 	ship.position = ship.position.clamp(Vector2(32, 40), Vector2(288, 150))
 	for i in range(obstacles.size()):
-		obstacles[i].x -= 65 * delta
+		obstacles[i].x -= OBSTACLE_SPEED * delta
 		if invulnerable <= 0 and absf(obstacles[i].x - ship.position.x) < 22 and absf(obstacles[i].y - ship.position.y) < 15:
 			health -= 1
 			invulnerable = 1.0
@@ -77,9 +79,9 @@ func _draw() -> void:
 		var x = fposmod(float(i * 79) - time * (5 + i % 3 * 5), 320)
 		var y = float(26 + (i * 47) % 145)
 		draw_rect(Rect2(roundf(x), y, 1 + i % 2, 1), Color("91aab0"))
-	for obstacle in obstacles:
-		draw_circle(obstacle.round(), 8, Color("786957"))
-		draw_circle((obstacle + Vector2(-2, -2)).round(), 3, Color("b49b73"))
+	for i in range(obstacles.size()):
+		var obstacle = obstacles[i].round()
+		draw_texture_rect_region(ASTEROIDS, Rect2(obstacle - Vector2(12, 12), Vector2(24, 24)), Rect2((i % 4) * 24, 0, 24, 24))
 	draw_rect(Rect2(0, 0, 320, 22), Color("171e20ee"))
 	var label = "REGRESO A LA OFICINA" if returning else "RUMBO A FERRUNA"
 	draw_string(ThemeDB.fallback_font, Vector2(5, 9), "%s | CASCO %d/3" % [label, health], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
