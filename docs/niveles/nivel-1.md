@@ -2,13 +2,31 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario aprobó S1, S2 y S3; aceptó S4 como primer diseño, con colisión del chasis pendiente. Captura y resolución terrestre implementadas, pendientes de revisión. Dorna, diálogos y retorno al hub siguen pendientes. Las secciones de cierre conservan su contexto histórico.
+**Estado vigente:** el propietario completó y validó el primer vertical de Ferruna como versión inicial, y valoró positivamente los últimos cambios de hangar, orientación y escala del autómata. Están conectados la Oficina, los viajes, las cuatro salas, la captura de Brakk, la recuperación de núcleos y el regreso con pago. La perforadora **sí tiene chasis sólido** y Dorna y los diálogos están implementados. Esto no declara terminado el juego ni su pulido final.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
 **Objetivo del contrato:** recuperar los núcleos energéticos robados y capturar a Brakk Barrena. Recorrido previsto: mina → ascensor/plataformas → depósito ferroviario → enfrentamiento con la perforadora.
 
-## Cómo usar esta lista
+## Resumen vigente y pendientes
+
+- [x] Menú, Oficina explorable, aceptación de contrato, despegue del hangar y viaje de ida con aterrizaje en Ferruna.
+- [x] Mina S1, ascensor S2, depósito S3 y arena S4 conectados; guardia, autómata y perforadora funcionales. Dorna, captura no letal de Brakk y recuperación del cargamento implementadas.
+- [x] Viaje de regreso invertido, aterrizaje en hangar, cobro y referencia a la deuda en la Oficina; estado temporal durante la sesión.
+- [x] Nico conserva su orientación al cambiar entre S1–S4. El autómata se muestra a 1,25× solo en gameplay; la nave a 3× en el hangar y 1× en vuelo.
+- [x] Última tanda registrada: pruebas de hangar, orientación, salas, combates, viajes y transiciones sin fallos; el propietario revisó y valoró positivamente esta versión. Algunas pruebas preparan posiciones o transiciones: no se presenta como partida automatizada completa sin preparación. [Detalle y alcance](ferruna-recorrido.md#18-maniobras-del-hangar-orientación-y-autómata).
+- [ ] Pulido adicional de combate, animación, ritmo, UI y arte según futuras revisiones; el tamaño fraccionario del autómata puede producir píxeles desiguales.
+- [ ] Audio y música, guardado de campaña, resolución interna definitiva y exportación/demo Linux; comprobar Windows al preparar la demo. El cuerpo físico aún no se reduce al agacharse.
+
+**Controles actuales:** flechas para moverse, arriba salta y abajo agacha; A dispara, S mantenida corre, D interactúa/avanza diálogos y R reinicia la sala. Flechas para la nave. Enter también avanza diálogos. El progreso no sobrevive al cierre; R en S4 reinicia jefe, captura y cargamento.
+
+Para jugar: `godot --path animaciones` → **Comenzar**. Las animaciones de hangar y aterrizaje son automáticas; el banco artístico sigue accesible desde el menú.
+
+## Registro histórico: checklist y cierres anteriores
+
+> **Importante:** desde aquí hasta el final se conserva el checklist de producción y los cierres tal como se registraron en su momento. Las casillas, comandos, controles, pendientes y «próxima sesión» pueden estar superados y **no representan el estado vigente**. Usar el resumen anterior y [`ferruna-recorrido.md`](ferruna-recorrido.md) para continuar.
+
+## Cómo se usó esta lista
 
 - `[x]` significa realizado y verificado, no solo diseñado o planeado.
 - Para arte nuevo: producir en Pixelorama, revisar, obtener aprobación del propietario, guardar `.pxo` + PNG y probar en Godot cuando corresponda. Las pruebas visuales de animación se añaden al proyecto único `animaciones/`.

@@ -2,7 +2,7 @@
 
 Cómo se montó el proyecto de prueba y los dos errores que costaron tiempo.
 
-> **Estado actual (2026-10-19):** `godot_test/` fue sustituido y eliminado. El único proyecto vigente es [`../animaciones/`](../animaciones/README.md), con galería y escenas individuales para Nico V2. Los ejemplos de `godot_test/` que siguen documentan la Fase 0 histórica, no una carpeta vigente.
+> **Contexto vigente:** `godot_test/` fue sustituido y eliminado; el único proyecto Godot es [`../animaciones/`](../animaciones/README.md), que contiene tanto la galería como el vertical inicial de Ferruna. Este documento conserva aprendizajes y registros **históricos**: cantidades, pendientes y ausencia de gameplay indicadas en cada etapa no describen necesariamente el estado actual. Consultar [`niveles/ferruna-recorrido.md`](niveles/ferruna-recorrido.md) para el estado reciente. Los ejemplos de `godot_test/` documentan la Fase 0, no una carpeta vigente.
 
 ---
 
@@ -122,7 +122,7 @@ Notas:
 - Los títulos del autómata usan etiquetas cortas (Marcha, Preparar, Recuperar, Daño, Apagado) para no recortarse en las vistas dobles a 320×180. No cambian los nombres de las animaciones ni el arte aprobado.
 - Una tanda de ocho teclas por MCP agotó el timeout en modo oculto, sin errores de Godot; las tandas cortas sí respondieron. Ante timeout, inspeccionar logs y página actual antes de reenviar, porque algunas entradas ya pueden haberse aplicado.
 
-## 9. Pendiente de la siguiente sesión
+## 9. Pendientes de aquella sesión — histórico
 
 - Autómata cerrado: aprobación e integración completadas; no quedan animaciones de ese paquete por incorporar.
 - Elegir la **rejilla de tiles** de Ferruna y producir el conjunto mínimo de terreno, fondo por capas y un objeto de interacción, antes de construir la primera sala jugable.

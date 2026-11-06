@@ -1,6 +1,10 @@
-# Ferruna — bosquejo del recorrido y primera sala
+# Ferruna — recorrido, estado y registro de desarrollo
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2/S3 aprobadas por el propietario. El combate S4 se aceptó como primer diseño, con colisión del chasis pendiente. La resolución terrestre está implementada y pendiente de revisión. Las secciones anteriores registran estados históricos.
+**Estado vigente:** el propietario completó y aprobó como primera versión el vertical Oficina → viaje → Ferruna → regreso y cobro; en esta sesión también valoró positivamente las maniobras de hangar, la orientación de Nico y el tamaño del autómata. La rejilla es 16×16, S1–S4 están conectadas, la perforadora tiene chasis sólido y existen Dorna, captura y recuperación del cargamento. Sigue siendo una versión inicial, no el juego terminado.
+
+**Cómo probar:** `godot --path animaciones` → **Comenzar**. Flechas para moverse, arriba salta y abajo agacha; A dispara, S mantenida corre, D interactúa/avanza diálogos y R reinicia. La nave se maneja con flechas. El progreso es temporal; R en S4 reinicia jefe, captura y cargamento.
+
+**Lectura del documento:** la tabla siguiente resume la ruta vigente. Las secciones 2–17 conservan **registros históricos**, incluidos sus controles, pruebas y pendientes de aquel momento; no son instrucciones actuales. La sección 18 describe el último incremento implementado y probado, valorado positivamente por el propietario. Fuente narrativa: contrato 1 de `History.md`.
 
 ## 1. Ruta principal corta
 
@@ -13,16 +17,16 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 
 | Zona | Tamaño de partida | Entrada / salida | Encuentros propuestos | Estado real |
 |---|---|---|---|---|
-| S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
+| S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Dorna cerca de entrada; **un guardia** después del desnivel | Conectada y jugable, con diálogo, guardia y compuerta |
 | S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Sin enemigos | **Aprobada por el propietario**, conectada con S1 y S3 |
 | S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Aprobada por el propietario**; conectada con S4 |
-| S4 — arena de perforadora | **320×180**, una pantalla sin scroll | Entrada por izquierda; regreso a S3 | Embestida, taladro frontal, recuperación, captura de Brakk | Combate aceptado como primer diseño; captura y resolución terrestre implementadas, pendientes de revisión |
+| S4 — arena de perforadora | **320×180**, una pantalla sin scroll | Entrada por izquierda; regreso a S3 | Embestida, taladro frontal, recuperación, captura de Brakk | Jefe con chasis sólido y captura no letal; regreso a S3 para recuperar núcleos |
 
-Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**. S1–S3 están aprobadas; la arena y combate de S4 requieren revisión.
+Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración.** Las salas forman el vertical inicial que el propietario completó; el equilibrio y el acabado pueden seguir iterándose.
 
 La segunda acción propuesta del jefe reutiliza taladro/funcionamiento y no autoriza animaciones nuevas automáticamente. Ambos patrones deben mantener a Nico y al componente vulnerable visibles; nada de embestidas iniciadas fuera de pantalla ni sacudidas que tapen señales. La captura sigue siendo no letal, con recuperación del cargamento según `History.md`.
 
-## 2. Sala 01 construida
+## 2. Sala 01 construida — registro histórico
 
 Escena **`animaciones/scenes/ferruna_sala_01.tscn`**, en el proyecto único. Es una escena guardada con **TileMapLayer editable**, límites físicos, objetos y compuerta; no una ilustración aplanada. Acceso **L** desde la galería. No reemplaza la galería ni la escena técnica T.
 
@@ -203,7 +207,9 @@ El propietario valoró positivamente guardia, autómata y menú, y pidió este b
 
 ## 18. Maniobras del hangar, orientación y autómata
 
+El propietario revisó estos cambios y comunicó que quedaron bien. Esto es una valoración positiva del incremento, no una declaración de acabado final.
+
 - Antes del viaje de ida se muestra un **despegue de cinco segundos** desde el hangar; al concluir el vuelo de regreso se muestra su **aterrizaje de cinco segundos**, seguido de un fundido a la Oficina. Son secuencias automáticas animadas en Godot con sprites aprobados, sin nuevos `.pxo`. La nave aparcada usa su estático sin estelas; la maniobra reutiliza vuelo y polvo. Se conservan el contrato y la resolución.
 - Cada cambio de sala entre S1–S4 conserva si Nico miraba a izquierda o derecha. La prueba cubre los seis sentidos de transición con eventos de teclado tras preparar la posición de cada salida.
-- El autómata se muestra a **1,25×** en el depósito, sobre el mismo anclaje y sin modificar sus sprites ni los alcances del combate. No cambia su escala en el banco. El tamaño fraccionario con nearest puede generar píxeles desiguales y requiere revisión del propietario.
-- Pruebas: hangar 8, orientación 12, controles 11, S1 34, S2 28, S3 25, S4 32, resolución 23, encuentros 22, vertical 13, ida 9, regreso 9, aterrizaje de Ferruna 6 y Oficina 7, cero fallos. Las dos maniobras se ejecutan completas sin adelantar reloj; la prueba vertical prepara transiciones y la de orientación prepara salidas. Capturas MCP de despegue, llegada y autómata; la posición del autómata se preparó para inspección. Pendiente revisión humana.
+- El autómata se muestra a **1,25×** en el depósito, sobre el mismo anclaje y sin modificar sus sprites ni los alcances del combate. No cambia su escala en el banco. El tamaño fraccionario con nearest puede generar píxeles desiguales.
+- Pruebas: hangar 8, orientación 12, controles 11, S1 34, S2 28, S3 25, S4 32, resolución 23, encuentros 22, vertical 13, ida 9, regreso 9, aterrizaje de Ferruna 6 y Oficina 7, cero fallos. Las dos maniobras se ejecutan completas sin adelantar reloj; la prueba vertical prepara transiciones y la de orientación prepara salidas. Capturas MCP de despegue, llegada y autómata; la posición del autómata se preparó para inspección.
