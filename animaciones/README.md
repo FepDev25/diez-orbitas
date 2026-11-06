@@ -2,8 +2,8 @@
 
 ## Controles y llegada actuales
 
-- **Flechas izquierda/derecha:** desplazamiento terrestre. **D mantenida:** correr; **W:** saltar; **S mantenida:** agacharse (protección breve al pulsar); **A:** disparar. **E:** interactuar y avanzar diálogos; **R:** reiniciar sala. Los controles antiguos J/K/L y Shift ya no se usan en gameplay.
-- En el viaje, **solo las flechas** mueven la nave; R reinicia. Al finalizar la ida se reproduce una llegada de cinco segundos a Ferruna, con descenso y fundido a la mina. El regreso conduce a la Oficina.
+- **Flechas izquierda/derecha:** desplazamiento terrestre; **arriba:** saltar; **abajo:** agacharse (protección breve al pulsar). **A:** disparar; **S mantenida:** correr; **D:** interactuar y avanzar diálogos; **R:** reiniciar sala. W, E y los controles antiguos J/K/L y Shift ya no se usan en gameplay.
+- En el viaje, **solo las flechas** mueven la nave; R reinicia. Al finalizar la ida se reproduce una llegada de cinco segundos a Ferruna, con descenso y fundido a la mina. En el regreso la nave mira a la izquierda y los obstáculos se desplazan de izquierda a derecha hasta llegar a la Oficina.
 - La escena técnica y la galería conservan sus propios controles de revisión. Los apartados históricos inferiores pueden describir versiones anteriores.
 
 ## Entrada y combates revisados
@@ -16,20 +16,20 @@ El propietario indicó que el guardia, el autómata y el menú se sienten mejor.
 
 ## Revisión de pulido de Ferruna
 
-El propietario aprobó el vertical inicial. La nueva revisión, pendiente de su valoración, amplía la Oficina a **768×180** con cámara y sectores separados; hay que acercarse a Mara, Ena, Rusk, Bixo o la nave para usar **E**. Los nuevos diseños editables de Oficina y restos orbitales están en `../art/oficina/` y `../art/espacio/`.
+El propietario aprobó el vertical inicial. La nueva revisión, pendiente de su valoración, amplía la Oficina a **768×180** con cámara y sectores separados; hay que acercarse a Mara, Ena, Rusk, Bixo o la nave para usar **D**. La nave del hangar se muestra a 3× sin cambiar el archivo artístico ni su escala en vuelo. Los diseños editables de Oficina y restos orbitales están en `../art/oficina/` y `../art/espacio/`.
 
-El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En tierra, los disparos ya no atraviesan paredes ni compuertas y el jefe muestra un destello al ser alcanzado. Tras pulsar E junto a Brakk, avanza su diálogo con E para ver la rendición y el campo visual de contención. El agachado todavía no reduce el cuerpo físico. La ruta y controles generales no cambiaron.
+El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En tierra, los disparos ya no atraviesan paredes ni compuertas y el jefe muestra un destello al ser alcanzado. Tras pulsar D junto a Brakk, avanza su diálogo con D para ver la rendición y el campo visual de contención. El agachado todavía no reduce el cuerpo físico.
 
 ## Vertical inicial de Ferruna — revisión integral
 
 Desde la raíz: `godot --path animaciones`. Elige **Comenzar** para ir a la Oficina; desde la galería también puedes pulsar **H**. Para entrar directamente: `godot --path animaciones --scene res://scenes/oficina.tscn`.
 
-1. **E** junto a Mara acepta el contrato. Recorre la Oficina y usa **E** junto a la nave, a la derecha.
+1. **D** junto a Mara acepta el contrato. Recorre la Oficina y usa **D** junto a la nave, a la derecha.
 2. En el viaje, **las flechas** mueven la nave; evita los restos. Tres golpes reinician el viaje; **R** también lo reinicia. Tras la ida se reproduce el aterrizaje.
-3. En Ferruna habla con Dorna mediante **E**, cruza mina, ascensor y depósito, desactiva la perforadora, captura a Brakk con **E** y recoge el cargamento con **E**. El chasis ahora es sólido: salta para alcanzar el núcleo por detrás.
+3. En Ferruna habla con Dorna mediante **D**, cruza mina, ascensor y depósito, desactiva la perforadora, captura a Brakk con **D** y recoge el cargamento con **D**. El chasis ahora es sólido: salta para alcanzar el núcleo por detrás.
 4. Regresa por el ascensor, habla con Dorna y completa el viaje de regreso. Habla con Mara para ver el pago y el cargo del banco.
 
-Controles terrestres: flechas, D para correr, W para saltar, A para disparar, S para agacharse, E para interactuar y R para reiniciar; E o Enter avanzan diálogos. Esc/G vuelve a galería desde las salas terrestres y la Oficina. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El nuevo arte de Oficina y espacio permanece pendiente de valoración como definitivo.
+Controles terrestres: flechas para moverse/saltar/agacharse, S para correr, A para disparar, D para interactuar y R para reiniciar; D o Enter avanzan diálogos. Esc/G vuelve a galería desde las salas terrestres y la Oficina. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El nuevo arte de Oficina y espacio permanece pendiente de valoración como definitivo.
 
 Pruebas adicionales: `res://tests/validar_dorna.gd`, `validar_viaje_ferruna.gd` y `validar_vertical_ferruna.gd` (este último prepara posiciones y tiempos de transición). Detalles y limitaciones en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md#13-vertical-inicial-para-revisión-integral).
 
@@ -47,7 +47,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**; el men�
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 - Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
 - **T:** abrir la prueba técnica de terreno Ferruna 16×16; **G** regresa a la galería. Es una escena adicional, no una página nueva ni el controlador jugable de Nico.
-- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. En la sala: flechas, D correr, W saltar, A disparar, mantener S para agacharse, E panel, R reiniciar. S con dirección desplaza agachado; sin dirección permanece quieto.
+- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. En la sala: flechas para moverse/saltar/agacharse, S correr, A disparar, D panel, R reiniciar. Abajo con dirección desplaza agachado; sin dirección permanece quieto.
 
 Desde la raíz del repositorio:
 
