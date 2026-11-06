@@ -35,17 +35,17 @@ func run() -> void:
 	await frames(3)
 	var room = current_scene
 	# La nave no debe salir antes de aceptar el contrato.
-	room.player.position.x = 265
+	room.player.position.x = 680
 	await tap(KEY_E)
 	check(current_scene == room and not room.state.get("accepted", false), "Nave bloqueada antes del contrato")
 	await tap(KEY_E)
-	room.player.position.x = 68
+	room.player.position.x = 155
 	await tap(KEY_E)
 	check(room.state.get("accepted", false), "Mara ofrece contrato")
 	await tap(KEY_E)
 	await tap(KEY_E)
 	await tap(KEY_E)
-	room.player.position.x = 265
+	room.player.position.x = 680
 	await tap(KEY_E)
 	await frames(3)
 	check(current_scene.scene_file_path.ends_with("viaje_ferruna.tscn"), "Nave inicia viaje de ida")
@@ -79,7 +79,7 @@ func run() -> void:
 	await frames(8)
 	room = current_scene
 	check(room.scene_file_path.ends_with("oficina.tscn") and room.state.get("contract_complete", false), "Regreso conserva resolución")
-	room.player.position.x = 68
+	room.player.position.x = 155
 	await tap(KEY_E)
 	check(room.state.get("paid", false), "Mara registra pago")
 	await tap(KEY_E)
