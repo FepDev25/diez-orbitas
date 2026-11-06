@@ -1,12 +1,18 @@
 # animaciones — banco único de revisión en Godot
 
+## Controles y llegada actuales
+
+- **Flechas izquierda/derecha:** desplazamiento terrestre. **D mantenida:** correr; **W:** saltar; **S mantenida:** agacharse (protección breve al pulsar); **A:** disparar. **E:** interactuar y avanzar diálogos; **R:** reiniciar sala. Los controles antiguos J/K/L y Shift ya no se usan en gameplay.
+- En el viaje, **solo las flechas** mueven la nave; R reinicia. Al finalizar la ida se reproduce una llegada de cinco segundos a Ferruna, con descenso y fundido a la mina. El regreso conduce a la Oficina.
+- La escena técnica y la galería conservan sus propios controles de revisión. Los apartados históricos inferiores pueden describir versiones anteriores.
+
 ## Entrada y combates revisados
 
 `godot --path animaciones` abre ahora el menú **Comenzar / Galería de arte / Salir**, con flechas y Enter o ratón. Comenzar lleva a la Oficina; Galería abre el banco de revisión. No hay introducción narrativa todavía.
 
 En la mina y el depósito, el guardia y el autómata persiguen dentro de su zona y se protegen hasta terminar su ataque. **Barra azul: protegidos; dorada: dispara durante la recuperación.** Esquiva o salta, espera la apertura y repite: cada uno resiste tres impactos. La perforadora admite dos impactos por apertura; después debes esquivar otro ataque y volver al núcleo posterior. Los personajes con diálogo giran hacia Nico al hablarles, usando reflejo horizontal de los sprites existentes.
 
-Estas nuevas reglas esperan revisión humana. `tests/validar_encuentros.gd` comprueba los dos encuentros con teclado desde posiciones preparadas; `validar_sala_04.gd` y `validar_resolucion_ferruna.gd` prueban el jefe por teclado a través de varias aperturas.
+El propietario indicó que el guardia, el autómata y el menú se sienten mejor. `tests/validar_encuentros.gd` comprueba los dos encuentros con teclado desde posiciones preparadas; `validar_sala_04.gd` y `validar_resolucion_ferruna.gd` prueban el jefe por teclado a través de varias aperturas.
 
 ## Revisión de pulido de Ferruna
 
@@ -19,15 +25,15 @@ El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En t
 Desde la raíz: `godot --path animaciones`. Elige **Comenzar** para ir a la Oficina; desde la galería también puedes pulsar **H**. Para entrar directamente: `godot --path animaciones --scene res://scenes/oficina.tscn`.
 
 1. **E** junto a Mara acepta el contrato. Recorre la Oficina y usa **E** junto a la nave, a la derecha.
-2. En el viaje, **WASD o flechas** mueven la nave; evita los restos. Tres golpes reinician el viaje; **R** también lo reinicia.
+2. En el viaje, **las flechas** mueven la nave; evita los restos. Tres golpes reinician el viaje; **R** también lo reinicia. Tras la ida se reproduce el aterrizaje.
 3. En Ferruna habla con Dorna mediante **E**, cruza mina, ascensor y depósito, desactiva la perforadora, captura a Brakk con **E** y recoge el cargamento con **E**. El chasis ahora es sólido: salta para alcanzar el núcleo por detrás.
 4. Regresa por el ascensor, habla con Dorna y completa el viaje de regreso. Habla con Mara para ver el pago y el cargo del banco.
 
-Controles terrestres: A/D o flechas, Shift para correr, J para saltar, K para disparar, L para agacharse, E para interactuar, R para reiniciar la sala; E o Enter avanzan diálogos. Esc/G vuelve a galería desde las salas terrestres y la Oficina. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El escenario de Oficina y los obstáculos espaciales son geometría provisional, no arte final aprobado.
+Controles terrestres: flechas, D para correr, W para saltar, A para disparar, S para agacharse, E para interactuar y R para reiniciar; E o Enter avanzan diálogos. Esc/G vuelve a galería desde las salas terrestres y la Oficina. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El nuevo arte de Oficina y espacio permanece pendiente de valoración como definitivo.
 
 Pruebas adicionales: `res://tests/validar_dorna.gd`, `validar_viaje_ferruna.gd` y `validar_vertical_ferruna.gd` (este último prepara posiciones y tiempos de transición). Detalles y limitaciones en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md#13-vertical-inicial-para-revisión-integral).
 
-Único proyecto Godot del repositorio. Sustituye al antiguo `godot_test/`, eliminado por petición del propietario. Conserva el banco de arte y contiene ahora **una primera sala experimental de recorrido con Nico**, no un nivel completo ni el vertical de Ferruna.
+Único proyecto Godot del repositorio. Sustituye al antiguo `godot_test/`, eliminado por petición del propietario. Conserva el banco de arte y el primer vertical de Ferruna; sus apartados de implementación inicial son históricos.
 
 ## Abrir y reproducir
 
@@ -41,7 +47,7 @@ Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**; el men�
 - La perforadora comienza a **1×** para que el sprite de 96×64 no tape los títulos. A 2× se ocultan los rótulos de detalle para evitar solaparlos; sigue visible el número de página y de frame.
 - Las páginas de objetos son estáticas: se navegan con flechas, pero **Espacio, Z y R no tienen función** en ellas. Las escalas de presentación no fijan medidas de gameplay.
 - **T:** abrir la prueba técnica de terreno Ferruna 16×16; **G** regresa a la galería. Es una escena adicional, no una página nueva ni el controlador jugable de Nico.
-- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. En la sala: A/D o flechas, Shift correr, J saltar, K disparar, mantener L para agacharse, E panel, R reiniciar. L con dirección desplaza agachado; sin dirección permanece quieto.
+- **L:** abrir la primera sala de recorrido con Nico; **Esc/G** regresa. En la sala: flechas, D correr, W saltar, A disparar, mantener S para agacharse, E panel, R reiniciar. S con dirección desplaza agachado; sin dirección permanece quieto.
 
 Desde la raíz del repositorio:
 
