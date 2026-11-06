@@ -3,8 +3,10 @@
 ## Controles y llegada actuales
 
 - **Flechas izquierda/derecha:** desplazamiento terrestre; **arriba:** saltar; **abajo:** agacharse (protección breve al pulsar). **A:** disparar; **S mantenida:** correr; **D:** interactuar y avanzar diálogos; **R:** reiniciar sala. W, E y los controles antiguos J/K/L y Shift ya no se usan en gameplay.
-- En el viaje, **solo las flechas** mueven la nave; R reinicia. Al finalizar la ida se reproduce una llegada de cinco segundos a Ferruna, con descenso y fundido a la mina. En el regreso la nave mira a la izquierda y los obstáculos se desplazan de izquierda a derecha hasta llegar a la Oficina.
+- En el viaje, **solo las flechas** mueven la nave; R reinicia. La salida de la Oficina incluye un despegue de cinco segundos; al finalizar la ida se reproduce la llegada a Ferruna. En el regreso la nave mira a la izquierda, los obstáculos avanzan de izquierda a derecha y se reproduce el aterrizaje en el hangar antes de volver a la Oficina. Las maniobras son automáticas.
 - La escena técnica y la galería conservan sus propios controles de revisión. Los apartados históricos inferiores pueden describir versiones anteriores.
+
+Nico conserva la orientación al cambiar de sala. El autómata del depósito se muestra a **1,25×** solo en gameplay; la galería y los archivos artísticos no cambian. La ampliación es visual, por lo que su alcance y reglas de combate siguen iguales. La escala fraccionaria se muestra con filtro nearest y queda pendiente de revisión visual del propietario.
 
 ## Entrada y combates revisados
 
