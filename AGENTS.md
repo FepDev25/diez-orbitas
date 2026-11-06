@@ -235,6 +235,16 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Tests: Dorna, viaje (5), transiciones del vertical (10, con posiciones y tiempos preparados), S1 (34), S2 (28), S3 (23), combate S1 (22), S4 (30), resolución (20) y banco (43 animaciones). Vuelo completo probado sin adelantar reloj; la prueba de resolución prueba combate/captura/recogida con teclado después de preparar acceso a S3. No afirmar una partida completa sin preparación de principio a fin. MCP: capturas de Oficina/viaje y controles simulados; sin errores en la última ejecución.
 - Pendientes: revisión integral humana, pulir combate y animación/presentación de Brakk capturado, arte de hub/viaje, sonido, persistencia y exportación. Valores/controles y resolución interna siguen provisionales. La versión no implementa los otros nueve contratos.
 
+### 3.27 Primera revisión de pulido — pendiente de evaluación
+
+- El propietario completó y **aprobó el vertical inicial** de §3.26 y pidió pulir combate, captura, Oficina y viaje. Las mejoras de esta sección están implementadas y probadas, **pero aún no han sido evaluadas por él**.
+- Oficina expandida a 768×180, con cámara y tres sectores (contratos, comunicaciones y hangar), interacciones por proximidad y NPC separados. `art/oficina/oficina_ogrc.pxo` contiene tres capas editables; PNG en esa carpeta y copia idéntica en `animaciones/assets/oficina/`. Es una propuesta de arte de producción, no declarada aprobada. Banco y acceso H preservados.
+- `art/espacio/restos_orbitales.pxo` y PNG: atlas de cuatro minerales 24×24, tres capas editables; copia idéntica en `animaciones/assets/espacio/`. Siete obstáculos de viaje avanzan a **145px/s**, antes 65; mantienen 14s, tres impactos y reinicio. Es posible pasar por la ruta superior. Arte pendiente de revisión humana.
+- Los disparos instantáneos usan raycast contra el terreno/compuertas y el trazo se corta en el mismo punto; no se han convertido en proyectiles. El jefe muestra destello al recibir impacto; recuperación 0,65s (antes 0,5), exposición conservada en 2,8s. Las hitboxes y el equilibrio siguen sujetos a sensación humana; el agachado aún no reduce la colisión física.
+- Brakk y Nico intercambian dos frases tras interactuar; la animación de rendición aprobada se reproduce **después** del diálogo para que no quede oculta. Un indicador de detenido persiste al regresar. No se redibujó el personaje ni se agregó custodia o escolta jugable.
+- Pixelorama reabrió ambos `.pxo` con tres capas, reexportó PNG idénticos y coinciden con los assets Godot. Godot 4.7.2: S1 34, S2 28, S3 23, S4 30, combate S1 23, resolución 23, Oficina 5, viaje 6, transiciones vertical 10; sin fallos. Prueba de Oficina recorre con teclado; viaje completo sin adelantar tiempo con posición segura preparada; transiciones preparadas, no una partida completa de principio a fin. MCP: capturas de Oficina, viaje y diálogo de captura (posiciones de captura preparadas); sin errores finales.
+- Siguen pendientes revisión humana de este bloque, audio, persistencia y exportación. No declarar calidad final hasta su valoración.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
