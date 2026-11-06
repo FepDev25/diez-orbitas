@@ -78,27 +78,27 @@ func interact() -> void:
 		npc = npcs["Mara"]
 		if state.get("contract_complete", false) and not state.get("paid", false):
 			state["paid"] = true
-			lines = [["MARA", "Brakk detenido y nucleos recuperados.\nContrato cerrado: 1.000 creditos."], ["BANCO TERRESTRE", "Interes retroactivo de hipoteca\nbisabuela: 970 creditos."], ["NICO", "Treinta creditos. Mi deuda acaba\nde conocer a mis nietos."], ["MARA", "Buen trabajo, Nico. La Oficina\nte avisara del siguiente contrato."]]
+			lines = [["MARA", "Brakk detenido y la carga intacta.\nAhí tienes: mil créditos."], ["BANCO TERRESTRE", "Cargo: interés retroactivo de la\nhipoteca bisabuela. Total: 970."], ["NICO", "Treinta créditos. Voy a pedirle\nal banco una foto de la casa."], ["MARA", "Pídela por escrito. En dos siglos\nquizá te contesten. Buen trabajo."]]
 		elif state.get("paid", false):
-			lines = [["MARA", "El contrato de Ferruna esta cerrado.\nConserva el recibo, por si acaso."]]
+			lines = [["MARA", "Guarda el recibo de Ferruna.\nEl banco no guarda rencor; facturas, sí."]]
 		else:
 			state["accepted"] = true
-			lines = [["MARA", "Contrato: Ferruna. Brakk robo\nnucleos vitales para la mina."], ["MARA", "Capturalo y recupera el cargamento.\nBixo te espera junto a la nave."], ["NICO", "Con una oportunidad me vale,\nsi paga."]]
+			lines = [["MARA", "Ferruna. Brakk se llevó los núcleos.\nLa mina se está quedando sin aire."], ["MARA", "Tráelo vivo y recupera la carga.\nDel papeleo me encargo yo."], ["NICO", "¿Tú haces el papeleo?\nEmpieza a gustarme este trabajo."]]
 	elif absf(x - 302) <= 30:
 		npc = npcs["Ena"]
-		lines = [["ENA", "Las comunicaciones con Ferruna\nestan abiertas. Buena suerte."]]
+		lines = [["ENA", "La señal de Ferruna tiene ruido.\nSi se corta, espera. Te encontraré."]]
 	elif absf(x - 395) <= 30:
 		npc = npcs["Rusk"]
-		lines = [["RUSK", "La Oficina ofrece segundas\noportunidades, Nico."]]
+		lines = [["RUSK", "Aquí damos segundas oportunidades.\nProcura no necesitar la tercera."]]
 	elif absf(x - 553) <= 30:
 		npc = npcs["Bixo"]
-		lines = [["BIXO", "La Cuota 37 esta lista. Esquiva\nlos restos minerales al acercarte."], ["NICO", "La cinta estructural tambien\ncuenta como reparacion, supongo."]]
+		lines = [["BIXO", "Ajusté los motores. Si oyes algo\nsuelto, seguramente es decorativo."], ["NICO", "¿Seguramente?\nBixo, me llenas de confianza."]]
 	elif absf(x - 690) <= 45:
 		if state.get("accepted", false) and not state.get("contract_complete", false):
 			get_tree().set_meta("viaje_estado", state)
 			get_tree().change_scene_to_file("res://scenes/viaje_ferruna.tscn")
 			return
-		lines = [["NICO", "Primero necesito un contrato.\nMara esta en el mostrador."]] if not state.get("paid", false) else [["NICO", "La Cuota 37 merece un descanso."]]
+		lines = [["NICO", "Primero, un contrato.\nLuego ya veremos si esto despega."]] if not state.get("paid", false) else [["NICO", "Descansa, Cuota. Hoy nos lo ganamos."]]
 	else:
 		return
 	if is_instance_valid(npc):

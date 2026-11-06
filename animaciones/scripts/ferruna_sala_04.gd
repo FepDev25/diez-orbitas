@@ -144,7 +144,7 @@ func interact() -> bool:
 	dialogue.finished.connect(func() -> void:
 		if is_instance_valid(brakk): brakk.play("capture")
 	)
-	dialogue.start(player, [["BRAKK", "Me rindo! Los nucleos estan en el\ndeposito. No dañe mi perforadora."], ["NICO", "Ya esta desactivada. Manos arriba;\nla carga vuelve con Dorna."]])
+	dialogue.start(player, [["BRAKK", "¡Me rindo! Los núcleos están en el\ndepósito. No le hagas más a mi niña."], ["NICO", "Tu niña intentó atropellarme.\nManos arriba, Brakk."]])
 	return true
 
 func restart() -> void:
@@ -186,4 +186,4 @@ func draw_hud() -> void:
 		elif is_instance_valid(brakk): hint = "E junto a Brakk: capturarlo sin violencia."
 		else: hint = "La perforadora se esta desactivando..."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

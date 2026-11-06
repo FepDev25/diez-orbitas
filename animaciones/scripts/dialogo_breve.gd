@@ -35,6 +35,7 @@ func _input(event: InputEvent) -> void:
 		panel.queue_redraw()
 
 func _draw_panel() -> void:
+	if index >= lines.size(): return
 	panel.draw_rect(Rect2(4, 119, 312, 56), Color("171e20f2"))
 	panel.draw_rect(Rect2(4, 119, 312, 56), Color("d5a353"), false)
 	var font = ThemeDB.fallback_font
