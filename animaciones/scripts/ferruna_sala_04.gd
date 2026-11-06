@@ -5,6 +5,7 @@ const NICO = preload("res://scenes/nico_sala.tscn")
 const BOSS = preload("res://scripts/perforadora_sala.gd")
 const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
 const BRAKK_FRAMES = preload("res://assets/brakk/brakk.tres")
+const CAPTURE_FIELD = preload("res://assets/brakk/baliza_captura.png")
 const DIALOGUE = preload("res://scripts/dialogo_breve.gd")
 const FLOOR_Y = 144
 var player: CharacterBody2D
@@ -104,7 +105,9 @@ func draw_core_marker() -> void:
 		marker.draw_rect(Rect2(core - Vector2(7, 7), Vector2(14, 14)), Color("f2cd6e"), false, 1.0)
 	if is_instance_valid(brakk) and carried_state.get("brakk_captured", false):
 		# Señal persistente fuera del sprite aprobado: se conserva al volver a S4.
-		var at: Vector2 = brakk.position + Vector2(-22, -45)
+		if brakk.animation == &"capture" and not brakk.is_playing():
+			marker.draw_texture(CAPTURE_FIELD, brakk.position + Vector2(-18, -36))
+		var at: Vector2 = brakk.position + Vector2(-22, -50)
 		marker.draw_rect(Rect2(at, Vector2(44, 11)), Color("172b2be8"))
 		marker.draw_rect(Rect2(at, Vector2(44, 11)), Color("d9c58e"), false)
 		marker.draw_string(ThemeDB.fallback_font, at + Vector2(3, 8), "DETENIDO", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("f2cd6e"))

@@ -4,7 +4,7 @@
 
 El propietario aprobó el vertical inicial. La nueva revisión, pendiente de su valoración, amplía la Oficina a **768×180** con cámara y sectores separados; hay que acercarse a Mara, Ena, Rusk, Bixo o la nave para usar **E**. Los nuevos diseños editables de Oficina y restos orbitales están en `../art/oficina/` y `../art/espacio/`.
 
-El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En tierra, los disparos ya no atraviesan paredes ni compuertas y el jefe muestra un destello al ser alcanzado. Tras pulsar E junto a Brakk, avanza su diálogo con E para ver la rendición y el indicador de detenido. El agachado todavía no reduce el cuerpo físico. La ruta y controles generales no cambiaron.
+El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En tierra, los disparos ya no atraviesan paredes ni compuertas y el jefe muestra un destello al ser alcanzado. Tras pulsar E junto a Brakk, avanza su diálogo con E para ver la rendición y el campo visual de contención. El agachado todavía no reduce el cuerpo físico. La ruta y controles generales no cambiaron.
 
 ## Vertical inicial de Ferruna — revisión integral
 
