@@ -166,4 +166,4 @@ func draw_hud() -> void:
 	if notice_time > 0: hint = notice
 	if completed: hint = "Entrada al deposito."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "Flechas mover | A disparo | S correr | D usar | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "Arriba salto | Abajo agacha | A tiro | S corre | D | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

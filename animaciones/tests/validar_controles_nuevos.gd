@@ -29,6 +29,7 @@ func run() -> void:
 	await scene_changed
 	var p = current_scene.player
 	await frames(5)
+	check(ThemeDB.fallback_font.get_string_size("Arriba salto | Abajo agacha | A tiro | S corre | D | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x <= 312, "Ayuda de controles cabe en pantalla")
 	var x: float = p.position.x
 	await key(KEY_S, true)
 	await frames(8)

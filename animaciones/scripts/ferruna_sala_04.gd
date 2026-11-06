@@ -186,4 +186,4 @@ func draw_hud() -> void:
 		elif is_instance_valid(brakk): hint = "D junto a Brakk: capturarlo sin violencia."
 		else: hint = "La perforadora se esta desactivando..."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "Flechas mover | A disparo | S correr | D usar | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "Arriba salto | Abajo agacha | A tiro | S corre | D | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
