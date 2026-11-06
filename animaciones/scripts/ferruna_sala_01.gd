@@ -6,6 +6,8 @@ const FLOOR_Y = 144
 const NICO = preload("res://scenes/nico_sala.tscn")
 const GUARD = preload("res://scripts/guardia_sala.gd")
 const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
+const DORNA_FRAMES = preload("res://assets/dorna/dorna.tres")
+const DIALOGUE = preload("res://scripts/dialogo_breve.gd")
 const OPEN_GATE = preload("res://assets/ferruna_objetos/ferruna_compuerta_activo.png")
 const CLOSED_GATE = preload("res://assets/ferruna_objetos/ferruna_compuerta_inactivo.png")
 const ACTIVE_PANEL = preload("res://assets/ferruna_objetos/ferruna_panel_activo.png")
@@ -22,6 +24,7 @@ var falls := 0
 var notice := ""
 var notice_time := 0.0
 var carried_state: Dictionary = {}
+var dorna: AnimatedSprite2D
 
 
 func _ready() -> void:
@@ -49,6 +52,14 @@ func _ready() -> void:
 	guard.player = player
 	add_child(guard)
 	guard.reset_guard()
+	dorna = AnimatedSprite2D.new()
+	dorna.name = "Dorna"
+	dorna.sprite_frames = DORNA_FRAMES
+	dorna.centered = false
+	dorna.offset = Vector2(-14, -32)
+	dorna.position = Vector2(128, FLOOR_Y)
+	add_child(dorna)
+	dorna.play("idle")
 	if get_tree().has_meta("ferruna_retorno_s1"):
 		var saved: Dictionary = get_tree().get_meta("ferruna_retorno_s1")
 		carried_state = saved.duplicate(true)
@@ -123,6 +134,14 @@ func _draw() -> void:
 
 
 func interact() -> bool:
+	if player.active and absf(player.position.x - dorna.position.x) <= 30 and absf(player.position.y - FLOOR_Y) <= 12:
+		var dialog = DIALOGUE.new()
+		add_child(dialog)
+		if carried_state.get("contract_complete", false):
+			dialog.start(player, [["DORNA", "Los nucleos estan a salvo.\nLa mina vuelve a respirar."], ["NICO", "Y yo vuelvo a por mi recompensa."]])
+		else:
+			dialog.start(player, [["DORNA", "Brakk robo los nucleos de la mina.\nSin ellos fallan los ascensores."], ["DORNA", "El panel abre el acceso. Tras el\nascensor esta el deposito."], ["NICO", "Capturo a Brakk y recupero la carga.\nLo de siempre: papeleo con disparos."]])
+		return true
 	if completed or gate_open or absf(player.position.x - 680) > 32 or absf(player.position.y - FLOOR_Y) > 12:
 		return false
 	gate_open = true
@@ -170,6 +189,7 @@ func draw_hud() -> void:
 	var hint = "A/D mover | SHIFT correr | J saltar"
 	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
 	elif notice_time > 0: hint = notice
+	elif absf(player.position.x - dorna.position.x) <= 30: hint = "E: hablar con Dorna"
 	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
 	elif player.position.x >= 496: hint = "K disparar | L agacharse | Panel al este >"
