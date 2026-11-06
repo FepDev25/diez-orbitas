@@ -203,6 +203,10 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - S2 conecta con S3 y el retorno deja a Nico y al ascensor en el rellano superior. Salud y estados del guardia/autómata se mantienen durante la ida/vuelta S1–S2–S3, sin persistencia de campaña. La salida derecha de S3 es antesala de prueba; no existe S4 ni se completa el contrato.
 - **23 comprobaciones S3**, 28 S2, 34 S1 y 22 de combate; revisión visual y entradas simuladas en Godot 4.7.2. Alcances/balance provisionales y revisión humana de S3 pendiente. Ver `docs/niveles/ferruna-recorrido.md`, sección 9; la receta `tools/construir_sala_03.gd` sobrescribe la escena al regenerar.
 
+### 3.22 S3 aprobada
+
+- El propietario aprobó S3 y el encuentro con el autómata. La siguiente zona prevista es S4: arena de Brakk y su perforadora, conectada con S3. Los patrones y la resolución del contrato deben implementarse y probarse; la aprobación de S3 no completa Ferruna.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

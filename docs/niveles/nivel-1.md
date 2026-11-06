@@ -2,7 +2,7 @@
 
 Checklist de preparación, arte e implementación del primer nivel y del vertical al que pertenece.
 
-**Estado vigente:** el propietario aprobó S1 y S2 con su ascensor. S3, depósito con un autómata, está construida y probada, pendiente de revisión; Dorna, diálogos y S4 siguen pendientes. Las secciones de cierre conservan su contexto histórico.
+**Estado vigente:** el propietario aprobó S1, S2 con su ascensor y S3 con su autómata. Dorna, diálogos y S4 siguen pendientes. Las secciones de cierre conservan su contexto histórico.
 
 **Fuentes:** [History.md](../../History.md), especialmente el contrato 1; [AGENTS.md](../../AGENTS.md); [roadmap de personajes](../../roadmap-personajes.md).
 
@@ -190,7 +190,7 @@ No son necesarios ciclos de caminar para NPC que permanezcan en sus puestos. El 
 - [x] Bosquejar una ruta principal corta con puntos de entrada, salida y encuentros.
 - [ ] Entrada y recorrido de mina — primera sala recorrible construida y probada; guardia/combate y Dorna pendientes antes de cerrar la zona.
 - [x] Tramo de ascensor y plataformas — S2 aprobada por el propietario y conectada con S1/S3.
-- [ ] Depósito ferroviario — S3 construida y probada con autómata; revisión del propietario pendiente.
+- [x] Depósito ferroviario — S3 construida, probada y aprobada por el propietario.
 - [ ] Espacio legible para el enfrentamiento con la perforadora y sus dos patrones.
 - [ ] Revisar continuidad visual, orientación y lectura de peligros entre zonas — S1 revisada; continuidad S2–S4 pendiente de construcción real.
 
@@ -284,7 +284,7 @@ El visor de animaciones no implementa estos sistemas. **La sala experimental S1 
 - [x] Colisiones de personaje y terreno en S1: cuerpo provisional 14×40, separado de arma y márgenes; sin hurtbox de combate.
 - [ ] Zonas de ataque/daño coherentes con los sprites y telegráficos.
 - [ ] Guardia funcional: primera versión en S1 con patrulla, preparación, ataque, recuperación y desarme; revisión de balance pendiente.
-- [ ] Autómata funcional — primera IA y combate en S3, revisión humana de balance pendiente.
+- [x] Autómata funcional — primera IA y combate en S3 aprobados por el propietario.
 - [x] Cámara real y límites de S1: 800×180, posición entera, sin suavizado y parallax ligado al avance; otros tramos pendientes.
 - [ ] Interacción básica y diálogos — panel/compuerta funcionales en S1; diálogos pendientes.
 - [ ] Derrota y reintento — R y recuperación de caídas al apoyo x512 probados; derrota por salud/daño aún no existe.

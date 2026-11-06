@@ -1,6 +1,6 @@
 # Ferruna — bosquejo del recorrido y primera sala
 
-**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2 aprobadas por el propietario. S3 está construida y pendiente de revisión. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
+**Trazado provisional, no nivel completo.** Fuente narrativa: contrato 1 de `History.md`. Rejilla 16×16 y salas S1/S2/S3 aprobadas por el propietario. Los controles actuales están en la sección 7; las secciones anteriores registran estados históricos.
 
 ## 1. Ruta principal corta
 
@@ -15,7 +15,7 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 |---|---|---|---|---|
 | S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
 | S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Sin enemigos | **Aprobada por el propietario**, conectada con S1 y S3 |
-| S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Construida y probada**, revisión del propietario pendiente; arena S4 no construida |
+| S3 — depósito ferroviario | **640×180** | Rellano → pasarela junto a vía → cargamento → antesala | Un autómata, separado del guardia; no oleadas | **Aprobada por el propietario**; arena S4 no construida |
 | S4 — arena de perforadora | ~320×180, una pantalla sin scroll | Entrada por izquierda; salida/recogida tras resolución | Brakk en perforadora: 1) embestida anunciada; 2) taladro frontal corto sin desplazamiento; recuperación y núcleo expuesto | **Solo bosquejo**, sin boss, hitboxes ni captura funcional |
 
 Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**. S1 y S2 están aprobadas; S3 está construida para revisar; S4 sigue siendo bosquejo.
@@ -68,7 +68,7 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 
 1. ~~Revisar con el propietario el primer combate y la primera sala.~~ **Aprobada S1 como base.**
 2. ~~Construir S2 con ascensor real y conexión con S1.~~ Aprobada por el propietario.
-3. ~~Construir depósito S3 y primer autómata.~~ Construidos; revisar con el propietario.
+3. ~~Construir depósito S3 y primer autómata.~~ Aprobados por el propietario.
 4. Construir arena S4 y validar jefe/captura/cargamento antes de declarar Ferruna terminado.
 
 ## 5. Primer combate experimental
