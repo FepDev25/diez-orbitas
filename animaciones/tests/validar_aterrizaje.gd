@@ -25,6 +25,7 @@ func run() -> void:
 	await frames(8)
 	var initial: Vector2 = landing.ship.position
 	check(landing.ship.is_playing() and initial.x < 10, "Nave animada entra desde fuera de pantalla")
+	check(landing.ship.scale == Vector2.ONE, "Aterrizaje conserva escala de viaje")
 	await frames(120)
 	check(landing.ship.position.x > initial.x + 100 and landing.ship.position.y > initial.y, "Nave avanza y desciende")
 	await frames(100)

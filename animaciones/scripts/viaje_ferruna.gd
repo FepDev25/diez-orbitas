@@ -23,8 +23,10 @@ func _ready() -> void:
 	ship = AnimatedSprite2D.new()
 	ship.sprite_frames = SHIP
 	ship.centered = false
-	ship.offset = Vector2(-40, -16)
-	ship.position = Vector2(72, 90)
+	# Al espejar la celda, el casco queda en x=0..48 en vez de x=16..64.
+	ship.offset = Vector2(-24, -16) if returning else Vector2(-40, -16)
+	ship.flip_h = returning
+	ship.position = Vector2(248 if returning else 72, 90)
 	ship.play("cruise")
 	add_child(ship)
 	reset_trip()
@@ -33,9 +35,12 @@ func reset_trip() -> void:
 	time = 0
 	health = 3
 	invulnerable = 0
-	ship.position = Vector2(72, 90)
+	ship.position = Vector2(248 if returning else 72, 90)
 	keys.clear()
 	obstacles = [Vector2(400, 58), Vector2(620, 102), Vector2(840, 135), Vector2(1060, 72), Vector2(1280, 120), Vector2(1500, 58), Vector2(1720, 110)]
+	if returning:
+		for i in range(obstacles.size()):
+			obstacles[i].x = 320.0 - obstacles[i].x
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo: return
@@ -56,7 +61,7 @@ func _physics_process(delta: float) -> void:
 	ship.position += direction.normalized() * 90 * delta
 	ship.position = ship.position.clamp(Vector2(32, 40), Vector2(288, 150))
 	for i in range(obstacles.size()):
-		obstacles[i].x -= OBSTACLE_SPEED * delta
+		obstacles[i].x += OBSTACLE_SPEED * delta * (1.0 if returning else -1.0)
 		if invulnerable <= 0 and absf(obstacles[i].x - ship.position.x) < 22 and absf(obstacles[i].y - ship.position.y) < 15:
 			health -= 1
 			invulnerable = 1.0
@@ -78,7 +83,7 @@ func _draw() -> void:
 	var scroll = clampf(280.0 - time * 20.0 if returning else time * 20.0, 0.0, 280.0)
 	draw_texture(SPACE_BG, Vector2(-roundf(scroll), 0))
 	for i in range(45):
-		var x = fposmod(float(i * 79) - time * (5 + i % 3 * 5), 320)
+		var x = fposmod(float(i * 79) + time * (5 + i % 3 * 5) * (1.0 if returning else -1.0), 320)
 		var y = float(26 + (i * 47) % 145)
 		# Las estrellas cercanas nunca se dibujan encima del disco planetario.
 		if Vector2(x, y).distance_to(Vector2(540 - scroll, 88)) < 55: continue

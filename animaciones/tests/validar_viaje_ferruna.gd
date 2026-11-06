@@ -24,6 +24,7 @@ func run() -> void:
 	var trip = current_scene
 	await frames(3)
 	check(trip.health == 3 and trip.obstacles.size() == 7, "Viaje inicial con casco y obstáculos")
+	check(trip.ship.scale == Vector2.ONE and not trip.ship.flip_h, "Nave de ida conserva escala y orientación")
 	var old_x: float = trip.obstacles[0].x
 	await frames(12)
 	check(old_x - trip.obstacles[0].x > 20, "Restos avanzan con velocidad elevada")
