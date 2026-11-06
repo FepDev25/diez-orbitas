@@ -37,7 +37,9 @@ func fight(enemy: Node2D) -> void:
 	# Solo se prepara el punto de entrada: ataques y esquivas usan teclado.
 	room.player.position = enemy.position + Vector2(-42, 0)
 	await frames(3)
-	await tap(KEY_D)
+	await key(KEY_D, true)
+	await frames(3)
+	await key(KEY_D, false)
 	await tap(KEY_K)
 	check(enemy.health == 3, "Blindaje evita matar de lejos")
 	for cycle in range(3):
@@ -57,7 +59,9 @@ func fight(enemy: Node2D) -> void:
 			await key(KEY_A, true)
 			await frames(16)
 			await key(KEY_A, false)
-			await tap(KEY_D)
+			await key(KEY_D, true)
+			await frames(3)
+			await key(KEY_D, false)
 	check(room.player.health > 0, "Nico sobrevive al encuentro")
 
 func _initialize() -> void:
