@@ -135,6 +135,8 @@ func show_brakk() -> void:
 func interact() -> bool:
 	if not player.active or not is_instance_valid(brakk) or carried_state.get("brakk_captured", false): return false
 	if absf(player.position.x - brakk.position.x) > 32 or absf(player.position.y - FLOOR_Y) > 12: return false
+	brakk.flip_h = player.position.x < brakk.position.x
+	player.sprite.flip_h = player.position.x > brakk.position.x
 	carried_state["brakk_captured"] = true
 	var dialogue = DIALOGUE.new()
 	add_child(dialogue)

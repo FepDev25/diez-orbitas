@@ -138,6 +138,8 @@ func _draw() -> void:
 
 func interact() -> bool:
 	if player.active and absf(player.position.x - dorna.position.x) <= 30 and absf(player.position.y - FLOOR_Y) <= 12:
+		dorna.flip_h = player.position.x < dorna.position.x
+		player.sprite.flip_h = player.position.x > dorna.position.x
 		var dialog = DIALOGUE.new()
 		add_child(dialog)
 		if carried_state.get("contract_complete", false):

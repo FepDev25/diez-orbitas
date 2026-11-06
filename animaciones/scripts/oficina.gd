@@ -13,6 +13,7 @@ var player: CharacterBody2D
 var state: Dictionary = {}
 var hud: Node2D
 var camera: Camera2D
+var npcs: Dictionary = {}
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -27,10 +28,10 @@ func _ready() -> void:
 	shape.position = Vector2(WIDTH / 2, 154)
 	floor_body.add_child(shape)
 	add_child(floor_body)
-	_add_npc(MARA, Vector2(155, 144), Vector2(-16, -48))
-	_add_npc(ENA, Vector2(302, 144), Vector2(-16, -48))
-	_add_npc(RUSK, Vector2(395, 144), Vector2(-16, -48))
-	_add_npc(BIXO, Vector2(553, 144), Vector2(-16, -40))
+	npcs["Mara"] = _add_npc(MARA, Vector2(155, 144), Vector2(-16, -48))
+	npcs["Ena"] = _add_npc(ENA, Vector2(302, 144), Vector2(-16, -48))
+	npcs["Rusk"] = _add_npc(RUSK, Vector2(395, 144), Vector2(-16, -48))
+	npcs["Bixo"] = _add_npc(BIXO, Vector2(553, 144), Vector2(-16, -40))
 	_add_npc(SHIP, Vector2(690, 112), Vector2(-40, -16), "cruise")
 	player = NICO.instantiate()
 	add_child(player)
@@ -50,7 +51,7 @@ func _ready() -> void:
 	hud.draw.connect(draw_hud)
 	ui.add_child(hud)
 
-func _add_npc(frames: SpriteFrames, pos: Vector2, offset: Vector2, animation: String = "idle") -> void:
+func _add_npc(frames: SpriteFrames, pos: Vector2, offset: Vector2, animation: String = "idle") -> AnimatedSprite2D:
 	var sprite := AnimatedSprite2D.new()
 	sprite.sprite_frames = frames
 	sprite.centered = false
@@ -58,6 +59,7 @@ func _add_npc(frames: SpriteFrames, pos: Vector2, offset: Vector2, animation: St
 	sprite.position = pos
 	add_child(sprite)
 	sprite.play(animation)
+	return sprite
 
 func _physics_process(_delta: float) -> void:
 	player.position.x = clampf(player.position.x, 12, WIDTH - 12)
@@ -70,8 +72,10 @@ func fire_shot(_direction: int) -> void:
 func interact() -> void:
 	var x: float = player.position.x
 	var lines: Array = []
+	var npc: AnimatedSprite2D
 	if absf(player.position.y - 144) > 12: return
 	if absf(x - 155) <= 36:
+		npc = npcs["Mara"]
 		if state.get("contract_complete", false) and not state.get("paid", false):
 			state["paid"] = true
 			lines = [["MARA", "Brakk detenido y nucleos recuperados.\nContrato cerrado: 1.000 creditos."], ["BANCO TERRESTRE", "Interes retroactivo de hipoteca\nbisabuela: 970 creditos."], ["NICO", "Treinta creditos. Mi deuda acaba\nde conocer a mis nietos."], ["MARA", "Buen trabajo, Nico. La Oficina\nte avisara del siguiente contrato."]]
@@ -81,10 +85,13 @@ func interact() -> void:
 			state["accepted"] = true
 			lines = [["MARA", "Contrato: Ferruna. Brakk robo\nnucleos vitales para la mina."], ["MARA", "Capturalo y recupera el cargamento.\nBixo te espera junto a la nave."], ["NICO", "Con una oportunidad me vale,\nsi paga."]]
 	elif absf(x - 302) <= 30:
+		npc = npcs["Ena"]
 		lines = [["ENA", "Las comunicaciones con Ferruna\nestan abiertas. Buena suerte."]]
 	elif absf(x - 395) <= 30:
+		npc = npcs["Rusk"]
 		lines = [["RUSK", "La Oficina ofrece segundas\noportunidades, Nico."]]
 	elif absf(x - 553) <= 30:
+		npc = npcs["Bixo"]
 		lines = [["BIXO", "La Cuota 37 esta lista. Esquiva\nlos restos minerales al acercarte."], ["NICO", "La cinta estructural tambien\ncuenta como reparacion, supongo."]]
 	elif absf(x - 690) <= 45:
 		if state.get("accepted", false) and not state.get("contract_complete", false):
@@ -94,6 +101,9 @@ func interact() -> void:
 		lines = [["NICO", "Primero necesito un contrato.\nMara esta en el mostrador."]] if not state.get("paid", false) else [["NICO", "La Cuota 37 merece un descanso."]]
 	else:
 		return
+	if is_instance_valid(npc):
+		npc.flip_h = player.position.x < npc.position.x
+		player.sprite.flip_h = player.position.x > npc.position.x
 	var dialogue = DIALOGUE.new()
 	add_child(dialogue)
 	dialogue.start(player, lines)
