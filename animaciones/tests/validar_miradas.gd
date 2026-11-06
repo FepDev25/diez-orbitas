@@ -36,6 +36,12 @@ func run() -> void:
 	await tap()
 	check(not office.npcs["Mara"].flip_h and office.player.sprite.flip_h, "Mara mira a la derecha")
 	for i in range(3): await tap()
+	for data in [["Ena", 302, 1], ["Rusk", 395, 1], ["Bixo", 553, 2]]:
+		for side in [-1, 1]:
+			office.player.position = Vector2(data[1] + side * 20, 144)
+			await tap()
+			check(office.npcs[data[0]].flip_h == (side < 0), "%s mira a Nico" % data[0])
+			for i in range(data[2]): await tap()
 	change_scene_to_file("res://scenes/ferruna_sala_01.tscn")
 	await scene_changed
 	var room = current_scene
@@ -47,5 +53,5 @@ func run() -> void:
 	room.player.position = Vector2(150, 144)
 	await tap()
 	check(not room.dorna.flip_h, "Dorna mira a la derecha")
-	print("Miradas: 4 comprobaciones, %d fallos" % failures)
+	print("Miradas: 10 comprobaciones, %d fallos" % failures)
 	quit(0 if failures == 0 else 1)
