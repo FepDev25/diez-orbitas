@@ -38,6 +38,7 @@ func _ready() -> void:
 	add_child(player)
 	player.reset_at(Vector2(32, FLOOR_Y))
 	player.health = carried_state.get("health", 3)
+	player.sprite.flip_h = carried_state.get("player_facing_left", false)
 	boss = BOSS.new()
 	boss.name = "Perforadora"
 	boss.player = player
@@ -80,7 +81,7 @@ func _physics_process(_delta: float) -> void:
 		transitioning = true
 		player.active = false
 		player.clear_input()
-		carried_state.merge({"health": player.health, "boss_health": boss.health, "boss_position": boss.position, "boss_facing": boss.facing}, true)
+		carried_state.merge({"health": player.health, "boss_health": boss.health, "boss_position": boss.position, "boss_facing": boss.facing, "player_facing_left": player.sprite.flip_h}, true)
 		get_tree().set_meta("ferruna_retorno_s3", carried_state)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_03.tscn")
 	if hud: hud.queue_redraw()

@@ -42,6 +42,7 @@ func _ready() -> void:
 	player.reset_at(Vector2(48, FLOOR_Y))
 	if from_arena: player.reset_at(Vector2(600, FLOOR_Y))
 	player.health = carried_state.get("health", 3)
+	player.sprite.flip_h = carried_state.get("player_facing_left", from_arena)
 	automata = AUTOMATA.new()
 	automata.name = "Automata"
 	automata.player = player
@@ -87,7 +88,7 @@ func _physics_process(delta: float) -> void:
 		transitioning = true
 		player.active = false
 		player.clear_input()
-		carried_state.merge({"health": player.health, "automata_health": automata.health, "automata_position": automata.position}, true)
+		carried_state.merge({"health": player.health, "automata_health": automata.health, "automata_position": automata.position, "player_facing_left": player.sprite.flip_h}, true)
 		get_tree().set_meta("ferruna_retorno_s2", carried_state)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_02.tscn")
 	if player.position.x >= 616 and player.active and not transitioning:
@@ -95,7 +96,7 @@ func _physics_process(delta: float) -> void:
 		transitioning = true
 		player.active = false
 		player.clear_input()
-		carried_state.merge({"health": player.health, "automata_health": automata.health, "automata_position": automata.position}, true)
+		carried_state.merge({"health": player.health, "automata_health": automata.health, "automata_position": automata.position, "player_facing_left": player.sprite.flip_h}, true)
 		get_tree().set_meta("ferruna_entrada_s4", carried_state)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_04.tscn")
 	update_camera()

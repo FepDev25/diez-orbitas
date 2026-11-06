@@ -69,6 +69,7 @@ func _ready() -> void:
 		get_tree().remove_meta("ferruna_retorno_s1")
 		player.reset_at(Vector2(760, FLOOR_Y))
 		player.health = saved.get("health", 3)
+		player.sprite.flip_h = saved.get("player_facing_left", true)
 		checkpoint_x = 512.0
 		gate_open = true
 		$Compuerta/Colision.set_deferred("disabled", true)
@@ -126,7 +127,7 @@ func _physics_process(delta: float) -> void:
 		completed = true
 		player.active = false
 		player.clear_input()
-		carried_state.merge({"health": player.health, "guard_health": guard.health, "guard_position": guard.position}, true)
+		carried_state.merge({"health": player.health, "guard_health": guard.health, "guard_position": guard.position, "player_facing_left": player.sprite.flip_h}, true)
 		get_tree().set_meta("ferruna_s1_estado", carried_state)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_02.tscn")
 	# Cámara real de esta sala, redondeada, con 48px de anticipación y sin scroll vertical.

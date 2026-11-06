@@ -50,6 +50,7 @@ func _ready() -> void:
 		lift.target_y = UPPER
 		player.reset_at(Vector2(280, UPPER))
 		player.health = state_from_s1.get("health", 3)
+	player.sprite.flip_h = state_from_s1.get("player_facing_left", from_depot)
 	camera = Camera2D.new()
 	camera.name = "Camara"
 	camera.position_smoothing_enabled = false
@@ -86,6 +87,7 @@ func _physics_process(delta: float) -> void:
 		player.active = false
 		player.clear_input()
 		state_from_s1["health"] = player.health
+		state_from_s1["player_facing_left"] = player.sprite.flip_h
 		get_tree().set_meta("ferruna_retorno_s1", state_from_s1)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_01.tscn")
 	if player.position.x >= 300 and player.position.y <= UPPER + 4 and player.active and not transitioning:
@@ -94,6 +96,7 @@ func _physics_process(delta: float) -> void:
 		player.active = false
 		player.clear_input()
 		state_from_s1["health"] = player.health
+		state_from_s1["player_facing_left"] = player.sprite.flip_h
 		get_tree().set_meta("ferruna_entrada_s3", state_from_s1)
 		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_03.tscn")
 	$PanelInferior.texture = PANEL_ON if not lift.is_moving() and is_equal_approx(lift.position.y, LOWER) else PANEL_OFF
