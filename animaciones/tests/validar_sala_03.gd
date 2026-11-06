@@ -47,6 +47,7 @@ func run() -> void:
 	check(not room.get_node("Rieles").collision_enabled and room.background.depot, "Raíles sin colisión y fondo B")
 	check(room.player.is_on_floor() and absf(room.player.position.y - 144) < 0.2, "Entrada segura")
 	check(room.automata.sprite.offset == Vector2(-24, -39) and room.automata.health == 3, "Escala y anclaje del autómata")
+	check(room.automata.sprite.scale == Vector2(1.25, 1.25) and room.automata.scale == Vector2.ONE, "Autómata ampliado visualmente sin escalar lógica")
 	check(not room.interact(), "Cargamento no interactuable a distancia")
 	await tap(KEY_K)
 	check(room.automata.health == 3, "Disparo fuera de alcance no causa daño")

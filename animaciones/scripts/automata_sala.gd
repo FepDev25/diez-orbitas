@@ -1,6 +1,7 @@
 extends Node2D
 
 const FRAMES = preload("res://assets/automata/automata.tres")
+const DISPLAY_SCALE := 1.25
 var player: CharacterBody2D
 var sprite: AnimatedSprite2D
 var state := "patrol"
@@ -15,6 +16,8 @@ func _ready() -> void:
 	sprite.sprite_frames = FRAMES
 	sprite.centered = false
 	sprite.offset = Vector2(-24, -39)
+	# Escala solo visual, manteniendo fijo el anclaje real de las orugas.
+	sprite.scale = Vector2.ONE * DISPLAY_SCALE
 	add_child(sprite)
 	set_state("patrol")
 
@@ -79,5 +82,5 @@ func _physics_process(delta: float) -> void:
 func _draw() -> void:
 	if state == "deactivate": return
 	var open := state == "recovery"
-	draw_rect(Rect2(-13, -44, 26, 4), Color("162a2a"))
-	draw_rect(Rect2(-12, -43, 24, 2), Color("f2cd6e") if open else Color("719a9b"))
+	draw_rect(Rect2(-13, -52, 26, 4), Color("162a2a"))
+	draw_rect(Rect2(-12, -51, 24, 2), Color("f2cd6e") if open else Color("719a9b"))
