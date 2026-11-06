@@ -49,7 +49,10 @@ func run() -> void:
 	room.player.position.x = 680
 	await tap(KEY_E)
 	await frames(3)
-	check(current_scene.scene_file_path.ends_with("viaje_ferruna.tscn"), "Nave inicia viaje de ida")
+	check(current_scene.scene_file_path.ends_with("hangar_transicion.tscn") and not current_scene.returning, "Nave inicia despegue")
+	current_scene.elapsed = 4.95
+	await frames(8)
+	check(current_scene.scene_file_path.ends_with("viaje_ferruna.tscn"), "Despegue conecta con viaje de ida")
 	room = current_scene
 	check(room.state.get("accepted", false) and not room.returning, "Contrato pasa al viaje")
 	var y: float = room.ship.position.y
@@ -81,6 +84,10 @@ func run() -> void:
 	room = current_scene
 	check(room.scene_file_path.ends_with("viaje_ferruna.tscn") and room.returning, "Dorna inicia viaje de regreso")
 	room.time = 13.95
+	await frames(8)
+	room = current_scene
+	check(room.scene_file_path.ends_with("hangar_transicion.tscn") and room.returning, "El regreso inicia aterrizaje en el hangar")
+	room.elapsed = 4.95
 	await frames(8)
 	room = current_scene
 	check(room.scene_file_path.ends_with("oficina.tscn") and room.state.get("contract_complete", false), "Regreso conserva resolución")

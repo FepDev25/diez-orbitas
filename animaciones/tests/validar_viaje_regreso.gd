@@ -37,6 +37,8 @@ func run() -> void:
 	# Sin adelantar reloj; se prepara una ruta segura para verificar la transición.
 	trip.ship.position.y = 40
 	await frames(870)
+	check(current_scene.scene_file_path.ends_with("hangar_transicion.tscn") and current_scene.returning, "Regreso completo inicia aterrizaje en hangar")
+	await frames(310)
 	check(current_scene.scene_file_path.ends_with("oficina.tscn"), "Regreso completo llega a Oficina")
 	check(current_scene.state.get("contract_complete", false) and current_scene.state.get("test_marker") == 37, "Estado del contrato llega intacto")
 	print("Viaje de regreso: %d comprobaciones, %d fallos" % [checks, failures])

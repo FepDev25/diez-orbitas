@@ -72,8 +72,9 @@ func _physics_process(delta: float) -> void:
 	if time >= 14:
 		transitioning = true
 		if returning:
-			get_tree().set_meta("oficina_retorno", state)
-			get_tree().call_deferred("change_scene_to_file", "res://scenes/oficina.tscn")
+			get_tree().set_meta("hangar_estado", state)
+			get_tree().set_meta("hangar_regreso", true)
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/hangar_transicion.tscn")
 		else:
 			get_tree().set_meta("aterrizaje_estado", state)
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/aterrizaje_ferruna.tscn")

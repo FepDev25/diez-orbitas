@@ -6,7 +6,7 @@ const MARA = preload("res://assets/mara/mara.tres")
 const BIXO = preload("res://assets/bixo/bixo.tres")
 const ENA = preload("res://assets/ena/ena.tres")
 const RUSK = preload("res://assets/veyr_rusk/veyr_rusk.tres")
-const SHIP = preload("res://assets/cuota37/cuota37.tres")
+const SHIP_STATIC = preload("res://assets/cuota37/cuota37_static.png")
 const OFFICE_ART = preload("res://assets/oficina/oficina_ogrc.png")
 const WIDTH = 768
 var player: CharacterBody2D
@@ -14,7 +14,7 @@ var state: Dictionary = {}
 var hud: Node2D
 var camera: Camera2D
 var npcs: Dictionary = {}
-var hangar_ship: AnimatedSprite2D
+var hangar_ship: Sprite2D
 
 func _ready() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -33,10 +33,15 @@ func _ready() -> void:
 	npcs["Ena"] = _add_npc(ENA, Vector2(302, 144), Vector2(-16, -48))
 	npcs["Rusk"] = _add_npc(RUSK, Vector2(395, 144), Vector2(-16, -48))
 	npcs["Bixo"] = _add_npc(BIXO, Vector2(553, 144), Vector2(-16, -40))
-	# Solo la presentación del hangar cambia de escala; el atlas se conserva.
-	hangar_ship = _add_npc(SHIP, Vector2(690, 107), Vector2(-40, -16), "cruise")
+	# En reposo usa el casco aprobado sin estelas; el vuelo conserva su atlas.
+	hangar_ship = Sprite2D.new()
 	hangar_ship.name = "NaveHangar"
+	hangar_ship.texture = SHIP_STATIC
+	hangar_ship.centered = false
+	hangar_ship.offset = Vector2(-24, -16)
+	hangar_ship.position = Vector2(690, 107)
 	hangar_ship.scale = Vector2(3, 3)
+	add_child(hangar_ship)
 	player = NICO.instantiate()
 	add_child(player)
 	player.reset_at(Vector2(82 if state.is_empty() else 650, 144))
@@ -54,6 +59,19 @@ func _ready() -> void:
 	hud = Node2D.new()
 	hud.draw.connect(draw_hud)
 	ui.add_child(hud)
+	if get_tree().has_meta("oficina_fade_in"):
+		get_tree().remove_meta("oficina_fade_in")
+		var overlay := CanvasLayer.new()
+		overlay.layer = 10
+		add_child(overlay)
+		var fade := ColorRect.new()
+		fade.size = Vector2(320, 180)
+		fade.color = Color.BLACK
+		fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(fade)
+		var tween := create_tween()
+		tween.tween_property(fade, "color:a", 0.0, 0.6)
+		tween.tween_callback(overlay.queue_free)
 
 func _add_npc(frames: SpriteFrames, pos: Vector2, offset: Vector2, animation: String = "idle") -> AnimatedSprite2D:
 	var sprite := AnimatedSprite2D.new()
@@ -99,8 +117,9 @@ func interact() -> void:
 		lines = [["BIXO", "Ajusté los motores. Si oyes algo\nsuelto, seguramente es decorativo."], ["NICO", "¿Seguramente?\nBixo, me llenas de confianza."]]
 	elif absf(x - 690) <= 45:
 		if state.get("accepted", false) and not state.get("contract_complete", false):
-			get_tree().set_meta("viaje_estado", state)
-			get_tree().change_scene_to_file("res://scenes/viaje_ferruna.tscn")
+			get_tree().set_meta("hangar_estado", state)
+			get_tree().set_meta("hangar_regreso", false)
+			get_tree().change_scene_to_file("res://scenes/hangar_transicion.tscn")
 			return
 		lines = [["NICO", "Primero, un contrato.\nLuego ya veremos si esto despega."]] if not state.get("paid", false) else [["NICO", "Descansa, Cuota. Hoy nos lo ganamos."]]
 	else:
