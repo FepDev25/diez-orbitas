@@ -27,7 +27,7 @@ func _ready() -> void:
 	landed_ship.texture = LANDED_TEXTURE
 	landed_ship.centered = false
 	landed_ship.offset = Vector2(-24, -16)
-	landed_ship.position = Vector2(145, 119)
+	landed_ship.position = Vector2(145, 124)
 	landed_ship.visible = false
 	add_child(landed_ship)
 	var overlay := CanvasLayer.new()
@@ -49,9 +49,9 @@ func _physics_process(delta: float) -> void:
 		ship.position = Vector2(lerpf(-25, 145, eased), lerpf(44, 103, eased)).round()
 	elif elapsed < 3.5:
 		var t = clampf((elapsed - 2.4) / 1.1, 0.0, 1.0)
-		ship.position = Vector2(145, roundf(lerpf(103, 119, t)))
+		ship.position = Vector2(145, roundf(lerpf(103, 124, t)))
 	else:
-		ship.position = Vector2(145, 119)
+		ship.position = Vector2(145, 124)
 		ship.pause()
 		ship.visible = false
 		landed_ship.visible = true

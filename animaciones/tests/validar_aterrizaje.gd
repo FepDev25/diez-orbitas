@@ -28,7 +28,7 @@ func run() -> void:
 	await frames(120)
 	check(landing.ship.position.x > initial.x + 100 and landing.ship.position.y > initial.y, "Nave avanza y desciende")
 	await frames(100)
-	check(landing.ship.position == Vector2(145, 119) and not landing.ship.is_playing() and landing.landed_ship.visible and not landing.ship.visible, "Nave aterriza sin estelas de motor")
+	check(landing.ship.position == Vector2(145, 124) and not landing.ship.is_playing() and landing.landed_ship.visible and not landing.ship.visible, "Nave aterriza sin estelas de motor")
 	await frames(100)
 	check(current_scene.scene_file_path.ends_with("ferruna_sala_01.tscn"), "Aterrizaje completo conecta con mina")
 	check(current_scene.carried_state.get("accepted", false) and current_scene.carried_state.get("test_marker") == 37, "Estado del contrato llega intacto")
