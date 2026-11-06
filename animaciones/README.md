@@ -1,5 +1,18 @@
 # animaciones — banco único de revisión en Godot
 
+## Vertical inicial de Ferruna — revisión integral
+
+Desde la raíz: `godot --path animaciones`. En la galería pulsa **H** para ir a la Oficina; también puedes entrar directamente con `godot --path animaciones --scene res://scenes/oficina.tscn`.
+
+1. **E** junto a Mara acepta el contrato. Recorre la Oficina y usa **E** junto a la nave, a la derecha.
+2. En el viaje, **WASD o flechas** mueven la nave; evita los restos. Tres golpes reinician el viaje; **R** también lo reinicia.
+3. En Ferruna habla con Dorna mediante **E**, cruza mina, ascensor y depósito, desactiva la perforadora, captura a Brakk con **E** y recoge el cargamento con **E**. El chasis ahora es sólido: salta para alcanzar el núcleo por detrás.
+4. Regresa por el ascensor, habla con Dorna y completa el viaje de regreso. Habla con Mara para ver el pago y el cargo del banco.
+
+Controles terrestres: A/D o flechas, Shift para correr, J para saltar, K para disparar, L para agacharse, E para interactuar, R para reiniciar la sala; E o Enter avanzan diálogos. Esc/G vuelve a galería desde las salas terrestres y la Oficina. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El escenario de Oficina y los obstáculos espaciales son geometría provisional, no arte final aprobado.
+
+Pruebas adicionales: `res://tests/validar_dorna.gd`, `validar_viaje_ferruna.gd` y `validar_vertical_ferruna.gd` (este último prepara posiciones y tiempos de transición). Detalles y limitaciones en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md#13-vertical-inicial-para-revisión-integral).
+
 Único proyecto Godot del repositorio. Sustituye al antiguo `godot_test/`, eliminado por petición del propietario. Conserva el banco de arte y contiene ahora **una primera sala experimental de recorrido con Nico**, no un nivel completo ni el vertical de Ferruna.
 
 ## Abrir y reproducir

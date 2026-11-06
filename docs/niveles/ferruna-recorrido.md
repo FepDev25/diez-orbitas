@@ -151,3 +151,15 @@ godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn
 4. Revisar claridad y ritmo de la secuencia, animación, interacción y conservación del estado. Para revisar el recorrido completo, abrir `godot --path animaciones`, entrar a S1 con **L** desde la galería y avanzar hasta S4.
 
 **Limitaciones conocidas:** la perforadora no bloquea físicamente a Nico; el propietario pidió dejar esa corrección para después. R en S4 reinicia el jefe y borra la captura y resolución. El progreso no se guarda al cerrar el juego. El retorno a la Oficina, pago/deuda, Dorna, diálogos, hub y viaje aún no existen.
+
+## 13. Vertical inicial para revisión integral
+
+El propietario aceptó la resolución terrestre como primera versión y autorizó completar los siguientes incrementos sin revisiones intermedias. **La nueva versión está pendiente de su revisión integral.** Las secciones anteriores describen estados históricos.
+
+- Chasis de perforadora sólido de 48×24, separado del margen del atlas; Nico debe saltarlo para disparar al núcleo posterior. La colisión no inflige daño por contacto pasivo. S4: **30 comprobaciones**, combate completo por teclado con salto; resolución terrestre: **20**, incluyendo captura y recogida después de preparar el acceso inicial a S3.
+- Dorna espera en la entrada de S1. E abre el diálogo y E/Enter avanza; bloquea el movimiento hasta cerrar. Después de capturar a Brakk y recuperar los núcleos, regresar mediante el ascensor a S1 y hablar con ella inicia el retorno. Dorna explica el panel y el objetivo, pero no bloquea el acceso.
+- Oficina mínima: Mara acepta el contrato y paga al regreso; Bixo, Ena y el director tienen líneas de presentación. El escenario es geometría provisional, no un fondo de arte aprobado. Se utilizan sprites aprobados sin modificarlos. Pago narrativo: 1.000 créditos, cargo bancario de 970; sin sistema económico ni persistencia.
+- Viaje de 14 segundos, casco de tres puntos y cinco obstáculos; flechas/WASD mueven, R reinicia, agotamiento del casco reinicia automáticamente. Mismo tramo de regreso. Estrellas y restos son formas provisionales; no se generó animación de daño de la nave. La prueba de viaje (5 comprobaciones) reproduce los 14 segundos sin adelantar el reloj, con posición inicial preparada en la ruta segura.
+- **H desde la galería** o `godot --path animaciones --scene res://scenes/oficina.tscn`. El contrato aceptado y resuelto pasa por el estado temporal ya usado entre salas; no sobrevive al cierre. Tras completar, hablar con Mara registra el pago una sola vez.
+- `validar_vertical_ferruna.gd`: **10 comprobaciones**, prepara posiciones y adelanta el reloj de viaje para probar transiciones, aceptación, regreso y pago; no equivale a una partida íntegra sin preparación. S1 34, S2 28, S3 23, combate S1 22, S4 30, resolución 20 y banco completos sin fallos. Revisión MCP: capturas de Oficina/viaje y entradas simuladas; última ejecución sin errores.
+- Pendiente: valoración integral del propietario, pulido de combate y presentación de Brakk capturado, arte de entorno del hub y viaje, audio, persistencia y exportación. El vertical es una primera versión, no un producto terminado.

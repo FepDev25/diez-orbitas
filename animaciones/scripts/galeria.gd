@@ -58,6 +58,10 @@ func show_page(index: int) -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_H:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file("res://scenes/oficina.tscn")
+			return
 		if event.keycode == KEY_L:
 			get_viewport().set_input_as_handled()
 			get_tree().change_scene_to_file("res://scenes/ferruna_sala_01.tscn")
@@ -75,8 +79,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func help_text() -> String:
 	if page >= 27:
-		return "<-/-> pagina | T terreno | L sala jugable"
-	return "<-/-> pagina | ESP pausa Z escala R repetir | T arte L sala"
+		return "<-/-> pagina | T terreno | L sala | H Oficina"
+	return "<-/-> pagina | ESP pausa Z escala R repetir | H Oficina"
 
 
 func _draw() -> void:

@@ -115,7 +115,7 @@ func interact() -> bool:
 		carried_state["cargo_recovered"] = true
 		carried_state["contract_complete"] = true
 		$Cargamento.visible = false
-		notice = "Nucleos recuperados. Contrato resuelto."
+		notice = "Nucleos recuperados. Vuelve con Dorna."
 	else:
 		notice = "Nucleos localizados. Brakk sigue adelante."
 	notice_time = 3.5
@@ -157,7 +157,7 @@ func draw_hud() -> void:
 	elif completed: label = "ANTESALA - BRAKK Y ARENA PENDIENTES"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
 	var hint = "Autómata de carga | E: examinar cargamento"
-	if carried_state.get("contract_complete", false): hint = "Brakk capturado. Nucleos recuperados."
+	if carried_state.get("contract_complete", false): hint = "Vuelve por el ascensor y habla con Dorna."
 	if notice_time > 0: hint = notice
 	elif completed: hint = "Fin de S3; el contrato aun no esta completo."
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))

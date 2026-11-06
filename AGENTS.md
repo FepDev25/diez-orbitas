@@ -226,6 +226,15 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Para revisar: ejecutar `godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn`, desactivar la perforadora, pulsar E junto a Brakk, volver a S3 por la izquierda y pulsar E junto al cargamento. También puede iniciar en la galería y recorrer S1–S4. Confirmar sensación, claridad de instrucciones, captura y mensaje de resolución.
 - El combate se aceptó solo como primer diseño; la **colisión sólida del chasis sigue pendiente**. No hay todavía retorno a la Oficina, pago/deuda, Dorna, hub ni viaje; `contract_complete` es temporal, no guardado de campaña. Esperar el resultado de la revisión antes de elegir el siguiente incremento.
 
+### 3.26 Vertical inicial de Ferruna — revisión integral pendiente
+
+- El propietario aceptó captura y cargamento como primera versión inicial y autorizó implementar sin revisiones intermedias: chasis sólido, Dorna/diálogos, Oficina, viaje y cobro. **La nueva versión completa aún no tiene su aprobación visual ni de jugabilidad.**
+- El chasis usa colisión 48×24, saltarlo permite alcanzar el núcleo; los ataques siguen siendo los que causan daño. Test S4: 30 comprobaciones, incluida victoria con teclado. La resolución terrestre conserva sus 20 comprobaciones, ahora saltando la máquina.
+- Dorna está en S1 y ofrece diálogo con E. Al recuperar cargamento y capturar a Brakk, regresar por S2 a S1 y hablar con ella inicia el viaje de vuelta. El estado es temporal; R en S4 continúa reiniciando la resolución.
+- **H desde la galería** abre `scenes/oficina.tscn`: Mara entrega el contrato; Ena, Rusk y Bixo tienen líneas breves; la nave sale tras aceptarlo. Viaje arcade de 14s con WASD/flechas, obstáculos, 3 impactos y reintento automático. En el regreso Mara muestra pago de 1.000 créditos y cargo de 970. El diseño de Oficina, estrellas y obstáculos es **geométrico provisional**, no arte aprobado; usa sprites existentes y no modifica fuentes artísticas. El pago es presentación narrativa, no economía persistente.
+- Tests: Dorna, viaje (5), transiciones del vertical (10, con posiciones y tiempos preparados), S1 (34), S2 (28), S3 (23), combate S1 (22), S4 (30), resolución (20) y banco (43 animaciones). Vuelo completo probado sin adelantar reloj; la prueba de resolución prueba combate/captura/recogida con teclado después de preparar acceso a S3. No afirmar una partida completa sin preparación de principio a fin. MCP: capturas de Oficina/viaje y controles simulados; sin errores en la última ejecución.
+- Pendientes: revisión integral humana, pulir combate y animación/presentación de Brakk capturado, arte de hub/viaje, sonido, persistencia y exportación. Valores/controles y resolución interna siguen provisionales. La versión no implementa los otros nueve contratos.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

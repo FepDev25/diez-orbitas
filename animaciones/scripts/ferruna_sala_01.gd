@@ -60,6 +60,9 @@ func _ready() -> void:
 	dorna.position = Vector2(128, FLOOR_Y)
 	add_child(dorna)
 	dorna.play("idle")
+	if get_tree().has_meta("ferruna_desde_viaje"):
+		carried_state = get_tree().get_meta("ferruna_desde_viaje")
+		get_tree().remove_meta("ferruna_desde_viaje")
 	if get_tree().has_meta("ferruna_retorno_s1"):
 		var saved: Dictionary = get_tree().get_meta("ferruna_retorno_s1")
 		carried_state = saved.duplicate(true)
@@ -138,7 +141,8 @@ func interact() -> bool:
 		var dialog = DIALOGUE.new()
 		add_child(dialog)
 		if carried_state.get("contract_complete", false):
-			dialog.start(player, [["DORNA", "Los nucleos estan a salvo.\nLa mina vuelve a respirar."], ["NICO", "Y yo vuelvo a por mi recompensa."]])
+			dialog.finished.connect(return_to_office)
+			dialog.start(player, [["DORNA", "Los nucleos estan a salvo.\nLa mina vuelve a respirar."], ["NICO", "Y yo vuelvo a por mi recompensa.\nLa Cuota 37 me espera."]])
 		else:
 			dialog.start(player, [["DORNA", "Brakk robo los nucleos de la mina.\nSin ellos fallan los ascensores."], ["DORNA", "El panel abre el acceso. Tras el\nascensor esta el deposito."], ["NICO", "Capturo a Brakk y recupero la carga.\nLo de siempre: papeleo con disparos."]])
 		return true
@@ -153,6 +157,11 @@ func interact() -> bool:
 	return true
 
 
+func return_to_office() -> void:
+	get_tree().set_meta("viaje_estado", carried_state)
+	get_tree().call_deferred("change_scene_to_file", "res://scenes/viaje_ferruna.tscn")
+
+
 func restart() -> void:
 	gate_open = false
 	completed = false
@@ -162,7 +171,9 @@ func restart() -> void:
 	$Panel.texture = INACTIVE_PANEL
 	player.reset_at(Vector2(80, FLOOR_Y))
 	guard.reset_guard()
+	var accepted = carried_state.get("accepted", false)
 	carried_state.clear()
+	if accepted: carried_state["accepted"] = true
 	notice_time = 0
 
 
@@ -190,6 +201,7 @@ func draw_hud() -> void:
 	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
 	elif notice_time > 0: hint = notice
 	elif absf(player.position.x - dorna.position.x) <= 30: hint = "E: hablar con Dorna"
+	elif carried_state.get("contract_complete", false): hint = "Vuelve a la entrada y habla con Dorna <"
 	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
 	elif player.position.x >= 496: hint = "K disparar | L agacharse | Panel al este >"
