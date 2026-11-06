@@ -14,11 +14,11 @@ apoyo -> panel/puerta   plataformas         autómata               captura y n�
 | Zona | Tamaño de partida | Entrada / salida | Encuentros propuestos | Estado real |
 |---|---|---|---|---|
 | S1 — entrada/mina | **800×180**, 2,5 viewports de ancho | x80 → compuerta x704 → salida x776 | Ayuda breve de Dorna cerca de entrada; **un guardia** en el tramo seguro después del desnivel | Sala recorrible y primer combate experimental; Dorna pendiente |
-| S2 — ascensor/plataformas | ~320×360, dos alturas de pantalla | Desde S1 → panel de ascensor → rellano hacia depósito | Encuentro aislado solo después de probar la plataforma móvil; no combatir sobre un salto ciego | **Solo bosquejo**, sin escena, ascensor ni transición |
+| S2 — ascensor/plataformas | **320×352**, dos alturas de pantalla | Desde S1 → ascensor → rellano hacia depósito | Encuentro aislado solo después de probar la plataforma móvil; no combatir sobre un salto ciego | **Construida y probada**, sin enemigos ni escena S3; revisión del propietario pendiente |
 | S3 — depósito ferroviario | ~640×180 | Rellano → pasarela junto a vía → cargamento → antesala | Autómata, separado del guardia para presentar su telegráfico; no oleadas | **Solo bosquejo**, fondo B aprobado pero sin mapa ni IA |
 | S4 — arena de perforadora | ~320×180, una pantalla sin scroll | Entrada por izquierda; salida/recogida tras resolución | Brakk en perforadora: 1) embestida anunciada; 2) taladro frontal corto sin desplazamiento; recuperación y núcleo expuesto | **Solo bosquejo**, sin boss, hitboxes ni captura funcional |
 
-Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**: se ajustará al probar combate y ritmo. No construir S2–S4 todavía para llenar casillas. Antes de extender, validar el control con el propietario e incorporar el primer guardia en S1.
+Longitud horizontal indicativa de ~2.080px más la subida del ascensor. **No es un compromiso de tamaño o duración**: se ajustará al probar combate y ritmo. S1 está aprobada; S2 está construida para revisar. S3–S4 siguen siendo bosquejos.
 
 La segunda acción propuesta del jefe reutiliza taladro/funcionamiento y no autoriza animaciones nuevas automáticamente. Ambos patrones deben mantener a Nico y al componente vulnerable visibles; nada de embestidas iniciadas fuera de pantalla ni sacudidas que tapen señales. La captura sigue siendo no letal, con recuperación del cargamento según `History.md`.
 
@@ -67,7 +67,7 @@ La receta `animaciones/tools/construir_sala_01.gd` genera la escena nativa inici
 ## 4. Próximo incremento
 
 1. ~~Revisar con el propietario el primer combate y la primera sala.~~ **Aprobada S1 como base.**
-2. Construir S2: ascensor real, conexión con S1 y salida hacia el depósito; probar primero la plataforma móvil antes de introducir otro encuentro.
+2. ~~Construir S2 con ascensor real y conexión con S1.~~ Construida y probada; revisar la sensación de plataforma con el propietario antes de introducir otro encuentro.
 3. Montar depósito y arena manteniendo orientación hacia el este, apoyos seguros y retorno sencillo ante un fallo. Validar jefe/captura/cargamento antes de declarar Ferruna terminado.
 
 ## 5. Primer combate experimental
@@ -88,3 +88,14 @@ El propietario aprobó la carrera de Nico con menor elevación de la pierna post
 - Sin dirección, L mantiene a Nico inmóvil en la pose baja; con izquierda/derecha se desplaza a **48px/s** y puede cambiar de orientación. Al soltar L se levanta. La pose se utiliza en suelo, no en el aire. No se dispara ni se inicia salto mientras L está mantenida.
 - Se conserva la protección inicial existente de **0,32s** al pulsar L en el suelo, con 0,65s entre activaciones; sostener L no la prolonga. El cuerpo físico sigue siendo 14×40: la pose baja aún no reduce colisiones ni hurtbox. Parámetros provisionales para revisar jugando.
 - Pruebas de combate ampliadas (22) y recorrido completo (33) sin fallos; entradas reales simuladas y captura en Godot MCP verifican L inmóvil, L+D, J y K. La galería y el visor técnico conservan sus controles originales.
+
+## 8. S2 — ascensor construido
+
+`animaciones/scenes/ferruna_sala_02.tscn` contiene un TileMapLayer 16×16 editable y un ascensor físico `AnimatableBody2D` con deck visual aprobado de 64×20 y colisión 64×10. Rellano inferior en y320, superior en y144; la plataforma recorre 176px a 48px/s. Son medidas provisionales de esta sala, no reglas globales del nivel.
+
+- S1 conduce automáticamente a S2 al cruzar su salida abierta. Desde la entrada inferior de S2, caminar a la izquierda vuelve a S1; se conservan salud, compuerta y salud/posición del guardia (si estaba desarmado permanece en pose final). Es estado temporal entre salas, **sin guardado de campaña**. Al regresar a S2 se reinicia la posición del ascensor.
+- Subirse a la plataforma y pulsar **E** la mueve hacia el otro piso. Si está en el otro piso, **E** cerca del panel de ese rellano la llama; ignora órdenes mientras se mueve. Los paneles encendidos indican el piso donde está parada.
+- Nico puede caminar y saltar sobre la plataforma en movimiento. Una caída fuera de la vista vuelve al apoyo inferior conservando salud; **R** reinicia S2 con salud completa. El rellano superior termina en una salida de prueba: S3 no existe ni se completa el contrato. No hay enemigos en esta sala.
+- Cámara vertical limitada y redondeada; se reutiliza el fondo A en pantalla sin inventar un nuevo arte. S2 permite disparar con K aunque todavía no haya objetivos. La sensación del ascensor y su velocidad esperan revisión del propietario.
+- Pruebas Godot 4.7.2: **28 comprobaciones de S2**, incluido transporte arriba/abajo, salto, reaterrizaje, llamadas desde ambos pisos, reinicio en movimiento, caída, ida/vuelta y salud; **34 de S1**, recorrido completo por teclado hasta S2 y regreso; **22 de combate** y regresión de las 43 animaciones sin fallos. Para preparar las pruebas de llamada se posicionó el objetivo del ascensor por código; el abordaje, viaje y transición se probaron con teclado. Capturas e inputs MCP reales: [entrada](evidencias/sala-02/entrada.png) y [rellano](evidencias/sala-02/rellano.png).
+- Prueba directa: `godot --path animaciones --scene res://scenes/ferruna_sala_02.tscn`; test: `godot --headless --path animaciones --script res://tests/validar_sala_02.gd`. La receta `animaciones/tools/construir_sala_02.gd` sobrescribe solo la escena S2 al ejecutarse; revisar antes cambios manuales.

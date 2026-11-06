@@ -191,6 +191,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - El propietario aprobó la primera escena S1 como base suficientemente sólida para continuar, tras revisar movimiento, combate, animaciones y controles. La aprobación no declara terminado Ferruna ni implica que Dorna, los diálogos o las reglas pendientes estén implementados.
 - Siguiente incremento según `docs/niveles/ferruna-recorrido.md`: S2 con conexión desde S1, ascensor/plataformas funcionales y salida hacia el depósito; probar primero la plataforma móvil antes de añadir encuentros. S3 y S4 siguen siendo bosquejos.
 
+### 3.20 S2 — ascensor construido y conectado
+
+- `animaciones/scenes/ferruna_sala_02.tscn`: sala 320×352 con dos rellanos y plataforma física móvil de 64px; E a bordo mueve, E en el rellano llama, R reinicia. Cámara vertical; sin enemigos ni escena S3. Salida superior de prueba no completa el contrato.
+- S1 → S2 y regreso por izquierda funcionan; se conservan salud, compuerta y estado del guardia mediante estado temporal, sin guardado de campaña. Ascensor vuelve a su posición inicial al reentrar. Caída recupera el apoyo inferior conservando salud.
+- **28 comprobaciones S2, 34 S1 y 22 de combate**, regresión del banco, capturas e inputs MCP en Godot 4.7.2. Salto y aterrizaje sobre la plataforma móvil, llamadas desde ambos pisos y reinicio en movimiento verificados. Revisión humana de sensación y velocidad pendiente. Ver `docs/niveles/ferruna-recorrido.md`, sección 8. La receta `tools/construir_sala_02.gd` sobrescribe la escena al regenerar.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

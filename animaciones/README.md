@@ -73,6 +73,7 @@ godot --path animaciones
 | `scenes/objetos_ferruna_5.tscn` | Tubería, codo, unión y ejemplo de empalme; muestra estática |
 | `scenes/terreno_ferruna.tscn` | Terreno 16×16 aprobado: composición con TileMapLayer, catálogo de 64 tiles y sonda física |
 | `scenes/ferruna_sala_01.tscn` | Primera sala de mina: 800px, plataformas, cámara, compuerta y primer combate experimental |
+| `scenes/ferruna_sala_02.tscn` | Ascensor de mina, dos rellanos y conexión a S1; salida al depósito todavía de prueba |
 | `scenes/nico_sala.tscn` | Cuerpo y controlador provisional de recorrido, reutiliza el SpriteFrames canónico |
 
 Cada personaje comparte su `SpriteFrames` entre sus escenas. **43 animaciones y 191 frames** mediante `AtlasTexture`, sin redibujar ni reescalar los PNG:
@@ -223,3 +224,14 @@ godot --headless --path animaciones --script res://tests/validar_sala_01.gd
 **33 comprobaciones sin fallos**, con recorrido completo por teclado (único teletransporte: inyección explícita de caída para probar recuperación). Incluye reflejo, carrera, salto sin doble salto, plataformas, desnivel, cámara/parallax, colisión de compuerta, E, salida y reinicio. Regresiones del banco, terreno y fondos intactas. Capturas e inputs MCP reales revisados en Godot 4.7.2, logs finales sin errores. [Evidencias](../docs/niveles/evidencias/sala-01/) y [bosquejo de las cuatro zonas](../docs/niveles/ferruna-recorrido.md).
 
 `tools/construir_sala_01.gd` es la receta del trazado inicial; **no se ejecuta durante juego/tests** y regenerarla sobrescribe únicamente esa escena. Revisar cualquier edición manual del mapa antes de usarla. Fuentes artísticas sin cambios. No hay aún guardia funcional, combate, Dorna/diálogos, ascensor, depósito ni arena construidos. Antes de ampliar el recorrido: revisión humana del control y primer guardia en esta sala.
+
+## S2 — ascensor de Ferruna
+
+Desde la compuerta abierta de S1, avanzar a la derecha carga S2; desde la entrada inferior de S2, ir a la izquierda vuelve a S1. Salud, compuerta y estado del guardia se conservan entre salas durante la prueba. **E** sobre el ascensor lo mueve al otro rellano; E junto a un panel llama la plataforma si está en el otro piso. **R** reinicia S2; Esc/G vuelve a la galería. Al llegar al extremo superior se indica que el depósito está pendiente, sin completar el contrato.
+
+```bash
+godot --path animaciones --scene res://scenes/ferruna_sala_02.tscn
+godot --headless --path animaciones --script res://tests/validar_sala_02.gd
+```
+
+**28 comprobaciones de S2, 34 de S1 y 22 de combate sin fallos**, más regresión de la galería. Ver [recorrido, detalles y evidencias](../docs/niveles/ferruna-recorrido.md). La receta `tools/construir_sala_02.gd` sobrescribe la escena S2 si se ejecuta; no regenerar sin revisar ediciones manuales. Falta revisión humana y no existen S3 ni el jefe funcional.

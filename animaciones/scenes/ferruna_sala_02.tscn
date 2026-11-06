@@ -1,0 +1,83 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scripts/ferruna_sala_02.gd" id="1_hsqow"]
+[ext_resource type="TileSet" path="res://assets/ferruna_terreno/ferruna_16.tres" id="2_ggi2f"]
+[ext_resource type="Script" path="res://scripts/ferruna_ascensor.gd" id="3_whvkk"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_ascensor.png" id="4_em51e"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_panel_inactivo.png" id="5_54rqa"]
+[ext_resource type="Texture2D" path="res://assets/ferruna_objetos/ferruna_lampara.png" id="6_07qfu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_06dxk"]
+size = Vector2(64, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6hnm"]
+size = Vector2(16, 352)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j78e8"]
+size = Vector2(16, 352)
+
+[node name="FerrunaSala02" type="Node2D" unique_id=1364798595]
+script = ExtResource("1_hsqow")
+
+[node name="Terreno" type="TileMapLayer" parent="." unique_id=88380415]
+tile_map_data = PackedByteArray("AAAAABQAAAABAAAAAAAAABUAAAAEAAAAAAABABQAAAABAAAAAAABABUAAAAEAAAAAAACABQAAAABAAAAAAACABUAAAAEAAAAAAADABQAAAABAAAAAAADABUAAAAEAAAAAAAEABQAAAABAAAAAAAEABUAAAAEAAAAAAAFABQAAAABAAAAAAAFABUAAAAEAAAAAAAGABQAAAABAAAAAAAGABUAAAAEAAAAAAAHABQAAAACAAAAAAAHABUAAAAEAAAAAAAMABQAAAAAAAAAAAAMABUAAAAEAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAEAAAAAAANABQAAAABAAAAAAANABUAAAAEAAAAAAANAAkAAAABAAAAAAANAAoAAAAEAAAAAAAOABQAAAABAAAAAAAOABUAAAAEAAAAAAAOAAkAAAABAAAAAAAOAAoAAAAEAAAAAAAPABQAAAABAAAAAAAPABUAAAAEAAAAAAAPAAkAAAABAAAAAAAPAAoAAAAEAAAAAAAQABQAAAABAAAAAAAQABUAAAAEAAAAAAAQAAkAAAABAAAAAAAQAAoAAAAEAAAAAAARABQAAAABAAAAAAARABUAAAAEAAAAAAARAAkAAAABAAAAAAARAAoAAAAEAAAAAAASABQAAAABAAAAAAASABUAAAAEAAAAAAASAAkAAAABAAAAAAASAAoAAAAEAAAAAAATABQAAAABAAAAAAATABUAAAAEAAAAAAATAAkAAAABAAAAAAATAAoAAAAEAAAAAAA=")
+tile_set = ExtResource("2_ggi2f")
+
+[node name="Guia128" type="Line2D" parent="." unique_id=1524051784]
+z_index = -1
+points = PackedVector2Array(128, 96, 128, 320)
+width = 2.0
+default_color = Color(0.4509804, 0.34509805, 0.23137255, 1)
+
+[node name="Guia184" type="Line2D" parent="." unique_id=1611631657]
+z_index = -1
+points = PackedVector2Array(184, 96, 184, 320)
+width = 2.0
+default_color = Color(0.4509804, 0.34509805, 0.23137255, 1)
+
+[node name="Ascensor" type="AnimatableBody2D" parent="." unique_id=1384334943]
+position = Vector2(128, 320)
+collision_mask = 2
+script = ExtResource("3_whvkk")
+
+[node name="Colision" type="CollisionShape2D" parent="Ascensor" unique_id=184681059]
+position = Vector2(32, 5)
+shape = SubResource("RectangleShape2D_06dxk")
+
+[node name="Imagen" type="Sprite2D" parent="Ascensor" unique_id=1906969377]
+texture = ExtResource("4_em51e")
+centered = false
+
+[node name="PanelInferior" type="Sprite2D" parent="." unique_id=109268301]
+position = Vector2(104, 296)
+texture = ExtResource("5_54rqa")
+centered = false
+
+[node name="PanelSuperior" type="Sprite2D" parent="." unique_id=214014635]
+position = Vector2(200, 120)
+texture = ExtResource("5_54rqa")
+centered = false
+
+[node name="LamparaInferior" type="Sprite2D" parent="." unique_id=2117828342]
+position = Vector2(40, 296)
+texture = ExtResource("6_07qfu")
+centered = false
+
+[node name="LamparaSuperior" type="Sprite2D" parent="." unique_id=1442387027]
+position = Vector2(264, 120)
+texture = ExtResource("6_07qfu")
+centered = false
+
+[node name="LimiteIzquierdo" type="StaticBody2D" parent="." unique_id=422692404]
+position = Vector2(-8, 176)
+collision_mask = 2
+
+[node name="@CollisionShape2D@2" type="CollisionShape2D" parent="LimiteIzquierdo" unique_id=844471013]
+shape = SubResource("RectangleShape2D_n6hnm")
+
+[node name="LimiteDerecho" type="StaticBody2D" parent="." unique_id=1336025308]
+position = Vector2(328, 176)
+collision_mask = 2
+
+[node name="@CollisionShape2D@3" type="CollisionShape2D" parent="LimiteDerecho" unique_id=1223961784]
+shape = SubResource("RectangleShape2D_j78e8")

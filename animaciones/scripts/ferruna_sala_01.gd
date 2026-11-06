@@ -48,6 +48,22 @@ func _ready() -> void:
 	guard.player = player
 	add_child(guard)
 	guard.reset_guard()
+	if get_tree().has_meta("ferruna_retorno_s1"):
+		var saved: Dictionary = get_tree().get_meta("ferruna_retorno_s1")
+		get_tree().remove_meta("ferruna_retorno_s1")
+		player.reset_at(Vector2(760, FLOOR_Y))
+		player.health = saved.get("health", 3)
+		checkpoint_x = 512.0
+		gate_open = true
+		$Compuerta/Colision.set_deferred("disabled", true)
+		$Compuerta/Imagen.texture = OPEN_GATE
+		$Panel.texture = ACTIVE_PANEL
+		guard.position = saved.get("guard_position", Vector2(620, FLOOR_Y))
+		guard.health = saved.get("guard_health", 3)
+		if guard.health <= 0:
+			guard.set_state("defeat")
+			guard.sprite.stop()
+			guard.sprite.frame = guard.sprite.sprite_frames.get_frame_count("defeat") - 1
 	camera = Camera2D.new()
 	camera.name = "Camara"
 	camera.position_smoothing_enabled = false
@@ -81,6 +97,8 @@ func _physics_process(delta: float) -> void:
 		completed = true
 		player.active = false
 		player.clear_input()
+		get_tree().set_meta("ferruna_s1_estado", {"health": player.health, "guard_health": guard.health, "guard_position": guard.position})
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_02.tscn")
 	# Cámara real de esta sala, redondeada, con 48px de anticipación y sin scroll vertical.
 	camera.position = Vector2(roundf(clampf(player.position.x + 48, 160, WIDTH - 160)), 90)
 	background.apply_offset(camera.position.x - 160)

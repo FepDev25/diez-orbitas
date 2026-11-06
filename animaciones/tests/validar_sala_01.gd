@@ -131,12 +131,22 @@ func run() -> void:
 	await frames(3)
 	check(room.gate_open and room.get_node("Compuerta/Colision").disabled, "E abre y retira colisión")
 	check(room.get_node("Panel").texture == room.ACTIVE_PANEL, "Panel muestra estado activo")
-	await reach(776)
-	await frames(4)
-	check(room.completed and not room.player.active, "Salida de sala, no contrato")
+	await reach(755)
 	check(room.camera.position == Vector2(640, 90), "Cámara respeta final de 800px")
+	for i in range(60):
+		if is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/ferruna_sala_02.tscn": break
+		await frames(1)
 	await key(KEY_RIGHT, false)
 	await key(KEY_SHIFT, false)
+	check(current_scene.scene_file_path == "res://scenes/ferruna_sala_02.tscn", "Recorrido completo conecta con S2")
+	await key(KEY_A, true)
+	for i in range(60):
+		if is_instance_valid(current_scene) and current_scene.scene_file_path == "res://scenes/ferruna_sala_01.tscn": break
+		await frames(1)
+	await key(KEY_A, false)
+	check(current_scene.scene_file_path == "res://scenes/ferruna_sala_01.tscn", "Regresa desde S2 a S1")
+	room = current_scene
+	await frames(3)
 	await tap(KEY_R)
 	await frames(3)
 	check(not room.completed and not room.gate_open and not room.get_node("Compuerta/Colision").disabled, "R restaura compuerta y estado")
