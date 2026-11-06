@@ -17,6 +17,8 @@ var health := MAX_HEALTH
 var facing := -1
 var attack_hit := false
 var hit_flash := 0.0
+var hits_this_window := 0
+const HITS_PER_WINDOW := 2
 
 func _ready() -> void:
 	# El margen del atlas no es una hitbox: solo el bloque central es sólido.
@@ -59,7 +61,9 @@ func set_state(next: String) -> void:
 			timer = 0.8
 			attack_hit = false
 		"recovery": timer = 0.65
-		"exposed": timer = 2.8
+		"exposed":
+			timer = 2.8
+			hits_this_window = 0
 		"deactivate": timer = 0.0
 	var animation = "running" if state == "drill" else state
 	sprite.play(animation)
@@ -69,13 +73,14 @@ func core_position() -> Vector2:
 	return position + Vector2(-32 * facing, -25)
 
 func receive_shot(origin: Vector2, direction: int) -> bool:
-	if state != "exposed": return false
+	if state != "exposed" or hits_this_window >= HITS_PER_WINDOW: return false
 	var core = core_position()
 	var distance = (core.x - origin.x) * direction
 	# Se dispara desde el lado del núcleo, no a través del chasis.
 	if (origin.x - position.x) * facing >= -32 or distance < 0 or distance > 150 or absf(origin.y - core.y) > 10:
 		return false
 	health -= 1
+	hits_this_window += 1
 	hit_flash = 0.15
 	sprite.modulate = Color(1.0, 0.55, 0.35)
 	if health <= 0: set_state("deactivate")

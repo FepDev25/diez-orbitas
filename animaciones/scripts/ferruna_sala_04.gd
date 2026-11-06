@@ -102,7 +102,8 @@ func _draw() -> void:
 func draw_core_marker() -> void:
 	if is_instance_valid(boss) and boss.state == "exposed":
 		var core = boss.core_position()
-		marker.draw_rect(Rect2(core - Vector2(7, 7), Vector2(14, 14)), Color("f2cd6e"), false, 1.0)
+		var color = Color("f2cd6e") if boss.hits_this_window < boss.HITS_PER_WINDOW else Color("719a9b")
+		marker.draw_rect(Rect2(core - Vector2(7, 7), Vector2(14, 14)), color, false, 1.0)
 	if is_instance_valid(brakk) and carried_state.get("brakk_captured", false):
 		# Señal persistente fuera del sprite aprobado: se conserva al volver a S4.
 		if brakk.animation == &"capture" and not brakk.is_playing():
@@ -178,7 +179,7 @@ func draw_hud() -> void:
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
 	var hint = "Salta el chasis y dispara desde atras"
 	if boss.state == "anticipation": hint = "AVISO: EMBESTIDA" if boss.attack_kind == "charge" else "AVISO: TALADRO FRONTAL"
-	elif boss.state == "exposed": hint = "NUCLEO EXPUESTO: DISPARA DESDE ATRAS"
+	elif boss.state == "exposed": hint = "NUCLEO EXPUESTO: DISPARA DESDE ATRAS" if boss.hits_this_window < boss.HITS_PER_WINDOW else "BLINDAJE CERRADO: ESPERA NUEVO ATAQUE"
 	elif boss.state == "deactivate":
 		if carried_state.get("contract_complete", false): hint = "Brakk capturado y nucleos recuperados."
 		elif carried_state.get("brakk_captured", false): hint = "Brakk capturado. Regresa al cargamento."

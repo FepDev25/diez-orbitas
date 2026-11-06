@@ -3,6 +3,7 @@ extends SceneTree
 var failures: Array[String] = []
 var checks := 0
 var room: Node2D
+const FIGHT = preload("res://tests/ayudante_jefe.gd")
 
 func check(ok: bool, message: String) -> void:
 	checks += 1
@@ -60,6 +61,8 @@ func run() -> void:
 	check(not room.boss.receive_shot(Vector2(x + 60, 119), 1), "Disparo en dirección opuesta falla")
 	check(not room.boss.receive_shot(Vector2(x + 200, 119), -1), "Disparo fuera de alcance falla")
 	check(room.boss.receive_shot(Vector2(x + 60, 119), -1) and room.boss.health == 4, "Impacto desde atrás daña el núcleo expuesto")
+	check(room.boss.receive_shot(Vector2(x + 60, 119), -1) and room.boss.health == 3, "Segundo impacto cabe en ventana")
+	check(not room.boss.receive_shot(Vector2(x + 60, 119), -1) and room.boss.health == 3, "Blindaje bloquea tercer impacto hasta próximo ciclo")
 	await wait_state("anticipation")
 	check(room.boss.attack_kind == "drill", "Segundo patrón anunciado: taladro frontal")
 	# Posición preparada para comprobar daño y ventana; no es partida completa.
@@ -85,22 +88,8 @@ func run() -> void:
 	await tap(KEY_R)
 	await frames(4)
 	# Combate completo con teclado: esperar la embestida, rodear y disparar.
-	await wait_state("recovery")
-	await key(KEY_SHIFT, true)
-	await key(KEY_D, true)
-	await tap(KEY_J)
-	for i in range(100):
-		if room.player.position.x >= room.boss.position.x + 55: break
-		await frames(1)
-	await key(KEY_D, false)
-	await key(KEY_SHIFT, false)
-	await key(KEY_A, true)
-	await frames(3)
-	await key(KEY_A, false)
-	await wait_state("exposed")
-	for i in range(5):
-		await tap(KEY_K)
-		await frames(27)
+	var fighter = FIGHT.new(self, room)
+	await fighter.fight()
 	check(room.boss.health == 0 and room.boss.state == "deactivate", "Partida con teclado desactiva al jefe desde atrás: vida %s estado %s Nico %s jefe %s orientación %s" % [room.boss.health, room.boss.state, room.player.position, room.boss.position, room.player.sprite.flip_h])
 	check(room.player.health > 0 and room.player.active, "Nico sobrevive al combate completo")
 	await frames(50)

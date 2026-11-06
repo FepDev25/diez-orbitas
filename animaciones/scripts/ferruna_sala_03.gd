@@ -156,7 +156,7 @@ func draw_hud() -> void:
 	elif carried_state.get("contract_complete", false): label = "CONTRATO RESUELTO - REGRESO PENDIENTE"
 	elif completed: label = "ANTESALA - BRAKK Y ARENA PENDIENTES"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
-	var hint = "Autómata de carga | E: examinar cargamento"
+	var hint = "Automata: esquiva y dispara cuando abra"
 	if carried_state.get("contract_complete", false): hint = "Vuelve por el ascensor y habla con Dorna."
 	if notice_time > 0: hint = notice
 	elif completed: hint = "Fin de S3; el contrato aun no esta completo."

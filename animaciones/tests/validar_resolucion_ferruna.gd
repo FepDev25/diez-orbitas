@@ -1,5 +1,7 @@
 extends SceneTree
 
+const FIGHT = preload("res://tests/ayudante_jefe.gd")
+
 var failures: Array[String] = []
 var checks := 0
 var room: Node2D
@@ -67,22 +69,8 @@ func run() -> void:
 	await frames(4)
 	check(not room.interact() and not room.carried_state.get("brakk_captured", false), "No capturar antes de desactivar")
 	# Enfrentamiento completo mediante teclado, sin inyectar posiciones en S4.
-	await boss_state("recovery")
-	await key(KEY_SHIFT, true)
-	await key(KEY_D, true)
-	await tap(KEY_J)
-	for i in range(100):
-		if room.player.position.x >= room.boss.position.x + 55: break
-		await frames(1)
-	await key(KEY_D, false)
-	await key(KEY_SHIFT, false)
-	await key(KEY_A, true)
-	await frames(3)
-	await key(KEY_A, false)
-	await boss_state("exposed")
-	for i in range(5):
-		await tap(KEY_K)
-		await frames(27)
+	var fighter = FIGHT.new(self, room)
+	await fighter.fight()
 	check(room.boss.health == 0 and room.boss.state == "deactivate", "Combate completo por teclado desactiva máquina")
 	check(not room.carried_state.get("brakk_captured", false) and not room.carried_state.get("contract_complete", false), "Derrotar máquina no captura ni termina contrato automáticamente")
 	await frames(70)

@@ -206,6 +206,6 @@ func draw_hud() -> void:
 	elif carried_state.get("contract_complete", false): hint = "Vuelve a la entrada y habla con Dorna <"
 	elif not gate_open and absf(player.position.x - 680) <= 32: hint = "E: activar panel y abrir la compuerta"
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
-	elif player.position.x >= 496: hint = "K disparar | L agacharse | Panel al este >"
+	elif player.position.x >= 496: hint = "Guardia: esquiva y dispara al indicador dorado"
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
 	hud.draw_string(font, Vector2(4, 178), "J salto | K disparo | L agachar | E panel | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
