@@ -261,3 +261,5 @@ godot --headless --path animaciones --script res://tests/validar_sala_04.gd
 29 comprobaciones de S4 y regresiones de salas anteriores. La receta `tools/construir_sala_04.gd` sobrescribe S4. [Reglas, limitaciones y evidencias](../docs/niveles/ferruna-recorrido.md). Falta revisión humana del combate.
 
 Resolución terrestre: `godot --headless --path animaciones --script res://tests/validar_resolucion_ferruna.gd` — 20 comprobaciones. [Detalles y evidencias](../docs/niveles/ferruna-recorrido.md#11-captura-y-resolución-terrestre).
+
+**Próxima sesión:** el propietario revisará y validará primero esta versión, desde el combate de S4 hasta la captura y recuperación del cargamento en S3. Ver [guía de revisión](../docs/niveles/ferruna-recorrido.md#12-cierre-de-sesión--próxima-revisión-del-propietario). La colisión del chasis sigue pendiente; no hay retorno a la Oficina ni pago implementados.

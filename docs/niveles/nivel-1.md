@@ -450,3 +450,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - El propietario aceptó S4 como primer diseño y aplazó corregir la colisión del chasis. Tras la desactivación aparece Brakk; E ejecuta la captura no letal. E en el cargamento de S3 recupera los núcleos y marca el contrato terrestre como resuelto, solo después de capturarlo.
 - 20 pruebas de resolución y regresiones de S1–S4/combat sin fallos; capturas e inputs MCP. R en S4 reinicia jefe y resolución. No hay guardado de campaña, salida a la Oficina, pago/deuda ni vertical completo.
 - Pendiente valoración humana de la secuencia; detalles, controles y evidencias en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 11.
+
+## 25. Cierre de sesión
+
+Por indicación del propietario, **iniciar la próxima sesión con su revisión y validación de la versión actual**, especialmente combate S4 → captura de Brakk → regreso a S3 → recuperación de núcleos. Guía de prueba y comandos en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 12. No marcar esta secuencia como aprobada ni comenzar nuevas funcionalidades antes de recibir sus comentarios.
+
+Sigue pendiente corregir la colisión sólida del chasis; el combate se aceptó solo como primer diseño. El contrato terrestre tiene estado temporal, pero aún faltan Oficina, viaje, retorno, pago/deuda y Dorna/diálogos para cerrar el vertical.

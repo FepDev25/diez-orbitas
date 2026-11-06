@@ -134,3 +134,20 @@ Los flags de captura, cargamento y resolución se conservan en el mismo estado t
 `godot --headless --path animaciones --script res://tests/validar_resolucion_ferruna.gd`: **20 comprobaciones sin fallos**. El test prepara el acceso inicial en S3, y después juega con teclado combate, captura, retorno y recogida; las pruebas adicionales de propagación entre S1–S4 preparan posiciones. Regresión: S4 29, S3 23, S2 28, S1 34, combate S1 22; sync de Brakk y perforadora sin diferencias. Capturas en Godot MCP: [Brakk tras desactivación](evidencias/resolucion/brakk.png) y [captura](evidencias/resolucion/captura.png); el estado inicial de ambas se preparó para inspección visual y E se simuló realmente. Las fuentes de arte permanecen intactas.
 
 **Pendientes:** revisión humana de esta secuencia, colisión del chasis, Dorna/diálogos, hub, viaje y ciclo Oficina → Ferruna → regreso/pago. No declarar completado el vertical.
+
+## 12. Cierre de sesión — próxima revisión del propietario
+
+La próxima sesión **empieza con el propietario jugando y validando esta versión**, en particular la captura de Brakk y la recuperación de los núcleos. No se consideran aprobadas solo por las pruebas automatizadas. Esperar sus comentarios antes de continuar con sistemas nuevos.
+
+Para una revisión directa:
+
+```bash
+godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn
+```
+
+1. Esquivar los patrones y disparar con K al núcleo expuesto desde atrás hasta desactivar la máquina.
+2. Esperar a que aparezca Brakk y pulsar **E** cerca para capturarlo.
+3. Regresar por la izquierda a S3 y pulsar **E** junto al cargamento para recuperar los núcleos y ver el mensaje de contrato terrestre resuelto.
+4. Revisar claridad y ritmo de la secuencia, animación, interacción y conservación del estado. Para revisar el recorrido completo, abrir `godot --path animaciones`, entrar a S1 con **L** desde la galería y avanzar hasta S4.
+
+**Limitaciones conocidas:** la perforadora no bloquea físicamente a Nico; el propietario pidió dejar esa corrección para después. R en S4 reinicia el jefe y borra la captura y resolución. El progreso no se guarda al cerrar el juego. El retorno a la Oficina, pago/deuda, Dorna, diálogos, hub y viaje aún no existen.

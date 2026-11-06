@@ -220,6 +220,12 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - **20 comprobaciones de resolución**, combate S4 (29), S3 (23), S2 (28), S1 (34), combate S1 (22), sync de arte, capturas e inputs MCP en Godot 4.7.2. La prueba de combate/captura/recogida usa teclado tras preparar el acceso inicial a S3; algunas comprobaciones de propagación preparan posiciones. **R en S4 reinicia al jefe y borra captura/cargamento/resolución.**
 - **No se implementaron salida a la Oficina, pago/deuda, Dorna ni hub/viaje.** La resolución terrestre no equivale al vertical completo; falta valoración humana y corregir la colisión del jefe. Ver `docs/niveles/ferruna-recorrido.md`, sección 11.
 
+### 3.25 Cierre de sesión — próxima sesión
+
+- El propietario indicó que **la próxima sesión comenzará revisando y validando personalmente la versión actual**, antes de iniciar nuevas funcionalidades. La captura de Brakk y la recuperación de núcleos de §3.24 aún no tienen su aprobación.
+- Para revisar: ejecutar `godot --path animaciones --scene res://scenes/ferruna_sala_04.tscn`, desactivar la perforadora, pulsar E junto a Brakk, volver a S3 por la izquierda y pulsar E junto al cargamento. También puede iniciar en la galería y recorrer S1–S4. Confirmar sensación, claridad de instrucciones, captura y mensaje de resolución.
+- El combate se aceptó solo como primer diseño; la **colisión sólida del chasis sigue pendiente**. No hay todavía retorno a la Oficina, pago/deuda, Dorna, hub ni viaje; `contract_complete` es temporal, no guardado de campaña. Esperar el resultado de la revisión antes de elegir el siguiente incremento.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.
