@@ -97,6 +97,19 @@ func _ready() -> void:
 	hud = Node2D.new()
 	hud.draw.connect(draw_hud)
 	ui.add_child(hud)
+	if get_tree().has_meta("ferruna_fade_in"):
+		get_tree().remove_meta("ferruna_fade_in")
+		var overlay := CanvasLayer.new()
+		overlay.layer = 10
+		add_child(overlay)
+		var fade := ColorRect.new()
+		fade.size = Vector2(320, 180)
+		fade.color = Color.BLACK
+		fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		overlay.add_child(fade)
+		var tween := create_tween()
+		tween.tween_property(fade, "color:a", 0.0, 0.6)
+		tween.tween_callback(overlay.queue_free)
 
 
 func _physics_process(delta: float) -> void:
@@ -144,9 +157,9 @@ func interact() -> bool:
 		add_child(dialog)
 		if carried_state.get("contract_complete", false):
 			dialog.finished.connect(return_to_office)
-			dialog.start(player, [["DORNA", "Los nucleos estan a salvo.\nLa mina vuelve a respirar."], ["NICO", "Y yo vuelvo a por mi recompensa.\nLa Cuota 37 me espera."]])
+			dialog.start(player, [["DORNA", "Los núcleos han vuelto. Ahí abajo\nya se oye otra vez el ventilador."], ["NICO", "Me alegro. Mi banco no va a cobrar\nsolo; será mejor que regrese."]])
 		else:
-			dialog.start(player, [["DORNA", "Brakk robo los nucleos de la mina.\nSin ellos fallan los ascensores."], ["DORNA", "El panel abre el acceso. Tras el\nascensor esta el deposito."], ["NICO", "Capturo a Brakk y recupero la carga.\nLo de siempre: papeleo con disparos."]])
+			dialog.start(player, [["DORNA", "Brakk nos dejó sin núcleos.\nEl aire de abajo no durará mucho."], ["DORNA", "Abre la compuerta con el panel.\nEl ascensor te lleva al depósito."], ["NICO", "Traigo de vuelta a Brakk y la carga.\nSi veo aire por el camino, también."]])
 		return true
 	if completed or gate_open or absf(player.position.x - 680) > 32 or absf(player.position.y - FLOOR_Y) > 12:
 		return false
@@ -208,4 +221,4 @@ func draw_hud() -> void:
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
 	elif player.position.x >= 496: hint = "Guardia: esquiva y dispara al indicador dorado"
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))

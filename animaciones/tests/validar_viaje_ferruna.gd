@@ -27,6 +27,26 @@ func run() -> void:
 	var old_x: float = trip.obstacles[0].x
 	await frames(12)
 	check(old_x - trip.obstacles[0].x > 20, "Restos avanzan con velocidad elevada")
+	var y: float = trip.ship.position.y
+	var event := InputEventKey.new()
+	event.keycode = KEY_W
+	event.pressed = true
+	Input.parse_input_event(event)
+	await frames(5)
+	check(is_equal_approx(trip.ship.position.y, y), "W no desplaza nave")
+	event = InputEventKey.new()
+	event.keycode = KEY_W
+	Input.parse_input_event(event)
+	event = InputEventKey.new()
+	event.keycode = KEY_UP
+	event.pressed = true
+	Input.parse_input_event(event)
+	await frames(5)
+	check(trip.ship.position.y < y, "Flecha arriba mueve nave")
+	event = InputEventKey.new()
+	event.keycode = KEY_UP
+	Input.parse_input_event(event)
+	await frames(1)
 	trip.obstacles[0] = trip.ship.position
 	await frames(2)
 	check(trip.health == 2 and trip.invulnerable > 0, "Contacto daña y activa protección")
@@ -40,6 +60,6 @@ func run() -> void:
 	# Vuelo completo sin manipular el reloj: la ruta superior evita los restos.
 	trip.ship.position.y = 40
 	await frames(870)
-	check(current_scene.scene_file_path.ends_with("ferruna_sala_01.tscn"), "Viaje completo llega a Ferruna")
+	check(current_scene.scene_file_path.ends_with("aterrizaje_ferruna.tscn"), "Viaje completo inicia aterrizaje")
 	print("Viaje Ferruna: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(0 if failures == 0 else 1)

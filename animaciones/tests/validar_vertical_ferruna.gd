@@ -65,6 +65,10 @@ func run() -> void:
 	room.time = 13.95 # Preparación de transición; las colisiones se comprueban aparte.
 	await frames(8)
 	room = current_scene
+	check(room.scene_file_path.ends_with("aterrizaje_ferruna.tscn") and room.state.get("accepted", false), "Viaje conecta con aterrizaje y conserva contrato")
+	room.elapsed = 4.95 # La secuencia completa tiene prueba independiente.
+	await frames(8)
+	room = current_scene
 	check(room.scene_file_path.ends_with("ferruna_sala_01.tscn") and room.carried_state.get("accepted", false), "Viaje llega a mina con contrato")
 	# Preparar resolución ya verificada en validar_resolucion_ferruna.gd.
 	room.carried_state.merge({"boss_health": 0, "brakk_captured": true, "cargo_recovered": true, "contract_complete": true}, true)

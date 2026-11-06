@@ -2,6 +2,7 @@ extends Node2D
 
 const SHIP = preload("res://assets/cuota37/cuota37.tres")
 const ASTEROIDS = preload("res://assets/espacio/restos_orbitales.png")
+const SPACE_BG = preload("res://assets/espacio/orbita_ferruna.png")
 const OBSTACLE_SPEED := 145.0
 var state: Dictionary = {}
 var returning := false
@@ -69,15 +70,18 @@ func _physics_process(delta: float) -> void:
 			get_tree().set_meta("oficina_retorno", state)
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/oficina.tscn")
 		else:
-			get_tree().set_meta("ferruna_desde_viaje", state)
-			get_tree().call_deferred("change_scene_to_file", "res://scenes/ferruna_sala_01.tscn")
+			get_tree().set_meta("aterrizaje_estado", state)
+			get_tree().call_deferred("change_scene_to_file", "res://scenes/aterrizaje_ferruna.tscn")
 	queue_redraw()
 
 func _draw() -> void:
-	draw_rect(Rect2(0, 0, 320, 180), Color("101b2b"))
+	var scroll = clampf(280.0 - time * 20.0 if returning else time * 20.0, 0.0, 280.0)
+	draw_texture(SPACE_BG, Vector2(-roundf(scroll), 0))
 	for i in range(45):
 		var x = fposmod(float(i * 79) - time * (5 + i % 3 * 5), 320)
 		var y = float(26 + (i * 47) % 145)
+		# Las estrellas cercanas nunca se dibujan encima del disco planetario.
+		if Vector2(x, y).distance_to(Vector2(540 - scroll, 88)) < 55: continue
 		draw_rect(Rect2(roundf(x), y, 1 + i % 2, 1), Color("91aab0"))
 	for i in range(obstacles.size()):
 		var obstacle = obstacles[i].round()
