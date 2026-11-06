@@ -12,6 +12,21 @@ func run() -> void:
 		push_error("Comenzar no tiene foco inicial")
 		quit(1)
 		return
+	var down := InputEventKey.new()
+	down.keycode = KEY_DOWN
+	down.pressed = true
+	Input.parse_input_event(down)
+	await process_frame
+	down = InputEventKey.new()
+	down.keycode = KEY_DOWN
+	Input.parse_input_event(down)
+	await process_frame
+	var gallery: Control = get_root().gui_get_focus_owner()
+	if gallery == menu.start_button or menu.start_button.get_rect().intersects(gallery.get_rect()):
+		push_error("Foco o disposición del menú incorrectos")
+		quit(1)
+		return
+	menu.start_button.grab_focus()
 	var key := InputEventKey.new()
 	key.keycode = KEY_ENTER
 	key.pressed = true
