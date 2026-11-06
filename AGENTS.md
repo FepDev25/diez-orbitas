@@ -245,6 +245,15 @@ Si Pixelorama-MCP resulta inestable o insuficiente, seguir este orden sin conver
 - Pixelorama reabrió ambos `.pxo` con tres capas, reexportó PNG idénticos y coinciden con los assets Godot. Godot 4.7.2: S1 34, S2 28, S3 23, S4 30, combate S1 23, resolución 23, Oficina 5, viaje 6, transiciones vertical 10; sin fallos. Prueba de Oficina recorre con teclado; viaje completo sin adelantar tiempo con posición segura preparada; transiciones preparadas, no una partida completa de principio a fin. MCP: capturas de Oficina, viaje y diálogo de captura (posiciones de captura preparadas); sin errores finales.
 - Siguen pendientes revisión humana de este bloque, audio, persistencia y exportación. No declarar calidad final hasta su valoración.
 
+### 3.28 Miradas, encuentros y entrada inicial
+
+- Tras probar la revisión anterior, el propietario pidió personajes que miren a Nico, encuentros más exigentes y una pantalla inicial simple, sin intro narrativa. Este bloque está implementado y **pendiente de su valoración**.
+- Mara, Ena, Rusk, Bixo, Dorna y Brakk miran hacia el lado donde está Nico al interactuar; Nico también se orienta hacia el interlocutor. Se usa el reflejo horizontal del sprite aprobado, **sin crear ni modificar archivos de arte**; Brakk conserva la pose de rendición.
+- Guardia y autómata detectan y persiguen dentro de una zona acotada, anuncian ataque y solo reciben daño en recuperación. Al impactar vuelven a cubrirse: hay que provocar otra apertura. Barra azul = protegido; dorada = vulnerable. La estocada/pinza avanzan durante el ataque, pero su ventana de daño es acotada para permitir esquivar. Ambos siguen con tres impactos y derrota no letal. El HUD explica la regla; valores sujetos a revisión de gameplay.
+- Perforadora conserva dos patrones y cinco impactos, pero acepta **máximo dos impactos por exposición**; tras ellos el indicador vuelve a azul y hay que esquivar de nuevo. La victoria requiere al menos tres aperturas, disparando siempre al núcleo posterior. Se preservan colisión, captura y estado temporal.
+- `scenes/entrada.tscn` es ahora escena principal: Comenzar abre Oficina; Galería conserva el banco; Salir cierra. Botones accesibles por flechas/Enter y ratón; no hay intro. Abrir `godot --path animaciones`; acceso directo a las escenas anteriores intacto.
+- Godot 4.7.2: S1 34, S2 28, S3 24, S4 32, combate S1 24, resolución 23, encuentros 22, transiciones vertical 10, miradas 10 y entrada sin fallos; banco de 43 animaciones/191 frames sin cambios. Combates de guardia/autómata probados con teclado después de preparar posiciones iniciales; jefe completo con teclado sin recolocar en S4; resolución prepara entrada inicial S3. Transiciones del vertical preparadas, no afirmar partida completa sin preparación. Revisión MCP de menú y guardia; posiciones de guardia preparadas para inspección. Audio, guardado y exportación siguen pendientes.
+
 ## 4. Dirección artística si fase 0 pasa
 
 - Dirección: retro 2D panorámico, sprites nítidos, siluetas claras, animaciones pequeñas pero cuidadas y sensación ágil. No replicar restricciones técnicas de teléfonos Java antiguos.

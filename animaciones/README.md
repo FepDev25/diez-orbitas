@@ -1,5 +1,13 @@
 # animaciones — banco único de revisión en Godot
 
+## Entrada y combates revisados
+
+`godot --path animaciones` abre ahora el menú **Comenzar / Galería de arte / Salir**, con flechas y Enter o ratón. Comenzar lleva a la Oficina; Galería abre el banco de revisión. No hay introducción narrativa todavía.
+
+En la mina y el depósito, el guardia y el autómata persiguen dentro de su zona y se protegen hasta terminar su ataque. **Barra azul: protegidos; dorada: dispara durante la recuperación.** Esquiva o salta, espera la apertura y repite: cada uno resiste tres impactos. La perforadora admite dos impactos por apertura; después debes esquivar otro ataque y volver al núcleo posterior. Los personajes con diálogo giran hacia Nico al hablarles, usando reflejo horizontal de los sprites existentes.
+
+Estas nuevas reglas esperan revisión humana. `tests/validar_encuentros.gd` comprueba los dos encuentros con teclado desde posiciones preparadas; `validar_sala_04.gd` y `validar_resolucion_ferruna.gd` prueban el jefe por teclado a través de varias aperturas.
+
 ## Revisión de pulido de Ferruna
 
 El propietario aprobó el vertical inicial. La nueva revisión, pendiente de su valoración, amplía la Oficina a **768×180** con cámara y sectores separados; hay que acercarse a Mara, Ena, Rusk, Bixo o la nave para usar **E**. Los nuevos diseños editables de Oficina y restos orbitales están en `../art/oficina/` y `../art/espacio/`.
@@ -8,7 +16,7 @@ El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En t
 
 ## Vertical inicial de Ferruna — revisión integral
 
-Desde la raíz: `godot --path animaciones`. En la galería pulsa **H** para ir a la Oficina; también puedes entrar directamente con `godot --path animaciones --scene res://scenes/oficina.tscn`.
+Desde la raíz: `godot --path animaciones`. Elige **Comenzar** para ir a la Oficina; desde la galería también puedes pulsar **H**. Para entrar directamente: `godot --path animaciones --scene res://scenes/oficina.tscn`.
 
 1. **E** junto a Mara acepta el contrato. Recorre la Oficina y usa **E** junto a la nave, a la derecha.
 2. En el viaje, **WASD o flechas** mueven la nave; evita los restos. Tres golpes reinician el viaje; **R** también lo reinicia.
@@ -23,7 +31,7 @@ Pruebas adicionales: `res://tests/validar_dorna.gd`, `validar_viaje_ferruna.gd` 
 
 ## Abrir y reproducir
 
-Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**. La galería contiene **43 animaciones y 16 diseños estáticos aprobados**, repartidos en 32 páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
+Importar `animaciones/project.godot` en **Godot 4.7.2** y pulsar **F5**; el menú permite abrir la galería. Esta contiene **43 animaciones y 16 diseños estáticos aprobados**, repartidos en 32 páginas. Seleccionar una escena individual y pulsar **F6** para verla sola.
 
 - **Espacio:** pausar/reanudar sin reiniciar el frame.
 - **Z:** alternar sprites a 1×/2×, manteniendo su apoyo en el suelo.
