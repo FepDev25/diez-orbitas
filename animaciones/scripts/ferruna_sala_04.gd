@@ -157,7 +157,7 @@ func draw_hud() -> void:
 	elif boss.health <= 0: label = "PERFORADORA DESACTIVADA"
 	if carried_state.get("contract_complete", false): label = "CONTRATO RESUELTO - REGRESO PENDIENTE"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
-	var hint = "Esquiva y dispara al nucleo desde atras"
+	var hint = "Salta el chasis y dispara desde atras"
 	if boss.state == "anticipation": hint = "AVISO: EMBESTIDA" if boss.attack_kind == "charge" else "AVISO: TALADRO FRONTAL"
 	elif boss.state == "exposed": hint = "NUCLEO EXPUESTO: DISPARA DESDE ATRAS"
 	elif boss.state == "deactivate":

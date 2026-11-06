@@ -70,6 +70,7 @@ func run() -> void:
 	await boss_state("recovery")
 	await key(KEY_SHIFT, true)
 	await key(KEY_D, true)
+	await tap(KEY_J)
 	for i in range(100):
 		if room.player.position.x >= room.boss.position.x + 55: break
 		await frames(1)
@@ -94,6 +95,7 @@ func run() -> void:
 	await frames(50)
 	check(room.brakk.frame == 3 and not room.brakk.is_playing(), "Rendición termina y conserva pose")
 	await key(KEY_A, true)
+	await tap(KEY_J)
 	await scene_path("res://scenes/ferruna_sala_03.tscn", 250)
 	await key(KEY_A, false)
 	room = current_scene

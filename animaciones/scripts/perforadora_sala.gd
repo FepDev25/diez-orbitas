@@ -8,6 +8,7 @@ const MAX_X = 220.0
 const CHARGE_SPEED = 112.0
 var player: CharacterBody2D
 var sprite: AnimatedSprite2D
+var chassis: AnimatableBody2D
 var state := "idle"
 var attack_kind := "charge"
 var next_attack := "charge"
@@ -17,6 +18,18 @@ var facing := -1
 var attack_hit := false
 
 func _ready() -> void:
+	# El margen del atlas no es una hitbox: solo el bloque central es sólido.
+	# La altura permite saltar por encima con el salto existente de Nico.
+	chassis = AnimatableBody2D.new()
+	chassis.name = "Chasis"
+	chassis.sync_to_physics = false
+	var shape := CollisionShape2D.new()
+	var rectangle := RectangleShape2D.new()
+	rectangle.size = Vector2(48, 24)
+	shape.shape = rectangle
+	shape.position = Vector2(0, -12)
+	chassis.add_child(shape)
+	add_child(chassis)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = FRAMES
 	sprite.centered = false

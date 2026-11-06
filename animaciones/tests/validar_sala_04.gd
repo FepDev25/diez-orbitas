@@ -75,10 +75,20 @@ func run() -> void:
 	await tap(KEY_R)
 	await frames(4)
 	check(room.boss.health == 5 and room.player.health == 3 and room.boss.state == "idle", "R reinicia combate")
+	# Acercamiento en suelo: el cuerpo bloquea sin usar el margen del atlas.
+	room.boss.timer = 10.0
+	room.player.position = Vector2(150, 144)
+	await key(KEY_D, true)
+	await frames(45)
+	await key(KEY_D, false)
+	check(room.player.position.x < room.boss.position.x - 29, "Chasis impide atravesar caminando")
+	await tap(KEY_R)
+	await frames(4)
 	# Combate completo con teclado: esperar la embestida, rodear y disparar.
 	await wait_state("recovery")
 	await key(KEY_SHIFT, true)
 	await key(KEY_D, true)
+	await tap(KEY_J)
 	for i in range(100):
 		if room.player.position.x >= room.boss.position.x + 55: break
 		await frames(1)
