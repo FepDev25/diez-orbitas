@@ -38,7 +38,7 @@ func reset_trip() -> void:
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo: return
-	if event.keycode in [KEY_A, KEY_D, KEY_W, KEY_S, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
+	if event.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN]:
 		keys[event.keycode] = event.pressed
 	elif event.keycode == KEY_R and event.pressed:
 		reset_trip()
@@ -51,7 +51,7 @@ func _physics_process(delta: float) -> void:
 	if transitioning: return
 	time += delta
 	invulnerable = maxf(0, invulnerable - delta)
-	var direction := Vector2(int(keys.get(KEY_D, false) or keys.get(KEY_RIGHT, false)) - int(keys.get(KEY_A, false) or keys.get(KEY_LEFT, false)), int(keys.get(KEY_S, false) or keys.get(KEY_DOWN, false)) - int(keys.get(KEY_W, false) or keys.get(KEY_UP, false)))
+	var direction := Vector2(int(keys.get(KEY_RIGHT, false)) - int(keys.get(KEY_LEFT, false)), int(keys.get(KEY_DOWN, false)) - int(keys.get(KEY_UP, false)))
 	ship.position += direction.normalized() * 90 * delta
 	ship.position = ship.position.clamp(Vector2(32, 40), Vector2(288, 150))
 	for i in range(obstacles.size()):
@@ -85,5 +85,5 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 320, 22), Color("171e20ee"))
 	var label = "REGRESO A LA OFICINA" if returning else "RUMBO A FERRUNA"
 	draw_string(ThemeDB.fallback_font, Vector2(5, 9), "%s | CASCO %d/3" % [label, health], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
-	draw_string(ThemeDB.fallback_font, Vector2(5, 18), "BIXO: Esquiva los restos. Flechas o WASD.", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
+	draw_string(ThemeDB.fallback_font, Vector2(5, 18), "BIXO: Usa las flechas. No roces nada.", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
 	draw_string(ThemeDB.fallback_font, Vector2(5, 176), "R: reiniciar viaje", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))

@@ -28,11 +28,11 @@ var crouching := false
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or event.echo: return
-	if event.keycode not in [KEY_A, KEY_D, KEY_LEFT, KEY_RIGHT, KEY_SHIFT, KEY_J, KEY_K, KEY_L]: return
+	if event.keycode not in [KEY_LEFT, KEY_RIGHT, KEY_W, KEY_A, KEY_S, KEY_D]: return
 	pressed_keys[event.keycode] = event.pressed
-	if event.keycode == KEY_J and event.pressed and active and not pressed_keys.get(KEY_L, false): jump_buffer = BUFFER_TIME
-	if event.pressed and active and event.keycode == KEY_K: shoot()
-	if event.pressed and active and event.keycode == KEY_L: dodge()
+	if event.keycode == KEY_W and event.pressed and active and not pressed_keys.get(KEY_S, false): jump_buffer = BUFFER_TIME
+	if event.pressed and active and event.keycode == KEY_A: shoot()
+	if event.pressed and active and event.keycode == KEY_S: dodge()
 	get_viewport().set_input_as_handled()
 
 
@@ -66,7 +66,7 @@ func reset_at(pos: Vector2) -> void:
 
 
 func shoot() -> void:
-	if shot_cooldown > 0 or dodge_time > 0 or pressed_keys.get(KEY_L, false): return
+	if shot_cooldown > 0 or dodge_time > 0 or pressed_keys.get(KEY_S, false): return
 	shot_cooldown = 0.42
 	attack_time = 0.30
 	shot_flash = 0.10
@@ -111,9 +111,9 @@ func _physics_process(delta: float) -> void:
 	else: coyote = maxf(0.0, coyote - delta)
 	jump_buffer = maxf(0.0, jump_buffer - delta)
 	landing = maxf(0.0, landing - delta)
-	var direction = int(pressed_keys.get(KEY_D, false) or pressed_keys.get(KEY_RIGHT, false)) - int(pressed_keys.get(KEY_A, false) or pressed_keys.get(KEY_LEFT, false))
-	var running: bool = pressed_keys.get(KEY_SHIFT, false)
-	crouching = active and was_on_floor and pressed_keys.get(KEY_L, false)
+	var direction = int(pressed_keys.get(KEY_RIGHT, false)) - int(pressed_keys.get(KEY_LEFT, false))
+	var running: bool = pressed_keys.get(KEY_D, false)
+	crouching = active and was_on_floor and pressed_keys.get(KEY_S, false)
 	velocity.x = direction * (CROUCH_SPEED if crouching else RUN_SPEED if running else WALK_SPEED) if active else 0.0
 	velocity.y = minf(velocity.y + GRAVITY * delta, 300.0)
 	if active and not crouching and jump_buffer > 0 and coyote > 0:

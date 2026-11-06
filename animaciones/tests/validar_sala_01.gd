@@ -17,6 +17,7 @@ func check(ok: bool, message: String) -> void:
 
 
 func key(code: int, pressed: bool) -> void:
+	code = preload("res://tests/controles_prueba.gd").actual(code, is_instance_valid(current_scene) and current_scene.scene_file_path.ends_with("galeria.tscn"))
 	var event = InputEventKey.new()
 	event.keycode = code
 	event.physical_keycode = code

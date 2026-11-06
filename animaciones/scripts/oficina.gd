@@ -121,7 +121,7 @@ func _draw() -> void:
 
 func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20ef"))
-	var label := "OFICINA | A/D caminar | E hablar / interactuar"
+	var label := "OFICINA | Flechas mover | E interactuar"
 	if state.get("contract_complete", false) and not state.get("paid", false): label = "FERRUNA RESUELTO | Cobra con Mara a la izquierda"
 	elif state.get("paid", false): label = "CONTRATO COBRADO | Primera version completa"
 	elif state.get("accepted", false): label = "FERRUNA ACEPTADO | Nave a la derecha"

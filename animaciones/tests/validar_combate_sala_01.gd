@@ -20,6 +20,7 @@ func tap(code: int) -> void:
 	await key(code, false)
 
 func key(code: int, pressed: bool) -> void:
+	code = preload("res://tests/controles_prueba.gd").actual(code)
 	var event = InputEventKey.new()
 	event.keycode = code
 	event.pressed = pressed

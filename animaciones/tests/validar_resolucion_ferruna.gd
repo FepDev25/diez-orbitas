@@ -18,6 +18,7 @@ func frames(count: int) -> void:
 		await process_frame
 
 func key(code: int, pressed: bool) -> void:
+	code = preload("res://tests/controles_prueba.gd").actual(code)
 	var event = InputEventKey.new()
 	event.keycode = code
 	event.physical_keycode = code

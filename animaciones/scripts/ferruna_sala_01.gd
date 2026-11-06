@@ -199,7 +199,7 @@ func draw_hud() -> void:
 	if player.health <= 0: label = "NICO DERROTADO - R PARA REINTENTAR"
 	if completed: label = "SALA RECORRIDA - ASCENSOR AUN PENDIENTE"
 	hud.draw_string(font, Vector2(4, 9), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5a353"))
-	var hint = "A/D mover | SHIFT correr | J saltar"
+	var hint = "Flechas mover | D correr | W saltar"
 	if completed: hint = "No es contrato completado. R reinicia / ESC galeria"
 	elif notice_time > 0: hint = notice
 	elif absf(player.position.x - dorna.position.x) <= 30: hint = "E: hablar con Dorna"
@@ -208,4 +208,4 @@ func draw_hud() -> void:
 	elif player.position.x >= 384 and player.position.x < 488: hint = "Desnivel seguro: salta para volver a subir"
 	elif player.position.x >= 496: hint = "Guardia: esquiva y dispara al indicador dorado"
 	hud.draw_string(font, Vector2(4, 18), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("aeb3a1"))
-	hud.draw_string(font, Vector2(4, 178), "J salto | K disparo | L agachar | E panel | R", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
+	hud.draw_string(font, Vector2(4, 178), "W salto | A disparo | S agachar | D correr | E", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d6c39a"))
