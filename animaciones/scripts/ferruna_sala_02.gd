@@ -130,7 +130,7 @@ func _draw() -> void:
 	if is_instance_valid(player) and player.shot_flash > 0:
 		var direction = -1 if player.sprite.flip_h else 1
 		var start = player.position + Vector2(direction * 12, -25)
-		draw_line(start, start + Vector2(direction * 150, 0), Color("ffe69a"), 1.0)
+		draw_line(start, start + Vector2(direction * player.shot_length, 0), Color("ffe69a"), 1.0)
 
 
 func restart() -> void:

@@ -16,6 +16,7 @@ var timer := 0.0
 var health := MAX_HEALTH
 var facing := -1
 var attack_hit := false
+var hit_flash := 0.0
 
 func _ready() -> void:
 	# El margen del atlas no es una hitbox: solo el bloque central es sólido.
@@ -40,6 +41,8 @@ func _ready() -> void:
 func reset_boss() -> void:
 	position = Vector2(220, 144)
 	health = MAX_HEALTH
+	hit_flash = 0.0
+	sprite.modulate = Color.WHITE
 	facing = -1
 	next_attack = "charge"
 	set_state("idle")
@@ -55,7 +58,7 @@ func set_state(next: String) -> void:
 		"drill":
 			timer = 0.8
 			attack_hit = false
-		"recovery": timer = 0.5
+		"recovery": timer = 0.65
 		"exposed": timer = 2.8
 		"deactivate": timer = 0.0
 	var animation = "running" if state == "drill" else state
@@ -73,6 +76,8 @@ func receive_shot(origin: Vector2, direction: int) -> bool:
 	if (origin.x - position.x) * facing >= -32 or distance < 0 or distance > 150 or absf(origin.y - core.y) > 10:
 		return false
 	health -= 1
+	hit_flash = 0.15
+	sprite.modulate = Color(1.0, 0.55, 0.35)
 	if health <= 0: set_state("deactivate")
 	return true
 
@@ -83,6 +88,8 @@ func restore_defeated() -> void:
 	sprite.frame = sprite.sprite_frames.get_frame_count("deactivate") - 1
 
 func _physics_process(delta: float) -> void:
+	hit_flash = maxf(0.0, hit_flash - delta)
+	if hit_flash <= 0.0: sprite.modulate = Color.WHITE
 	if not is_instance_valid(player) or not player.active or state == "deactivate": return
 	timer = maxf(0.0, timer - delta)
 	match state:

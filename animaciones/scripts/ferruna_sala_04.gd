@@ -5,6 +5,7 @@ const NICO = preload("res://scenes/nico_sala.tscn")
 const BOSS = preload("res://scripts/perforadora_sala.gd")
 const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
 const BRAKK_FRAMES = preload("res://assets/brakk/brakk.tres")
+const DIALOGUE = preload("res://scripts/dialogo_breve.gd")
 const FLOOR_Y = 144
 var player: CharacterBody2D
 var boss: Node2D
@@ -87,18 +88,26 @@ func _physics_process(_delta: float) -> void:
 
 func fire_shot(direction: int) -> void:
 	var origin = player.position + Vector2(direction * 12, -25)
-	boss.receive_shot(origin, direction)
+	var core_distance = (boss.core_position().x - origin.x) * direction
+	if core_distance <= player.shot_length:
+		boss.receive_shot(origin, direction)
 
 func _draw() -> void:
 	if is_instance_valid(player) and player.shot_flash > 0:
 		var direction = -1 if player.sprite.flip_h else 1
 		var start = player.position + Vector2(direction * 12, -25)
-		draw_line(start, start + Vector2(direction * 150, 0), Color("ffe69a"), 1.0)
+		draw_line(start, start + Vector2(direction * player.shot_length, 0), Color("ffe69a"), 1.0)
 
 func draw_core_marker() -> void:
 	if is_instance_valid(boss) and boss.state == "exposed":
 		var core = boss.core_position()
 		marker.draw_rect(Rect2(core - Vector2(7, 7), Vector2(14, 14)), Color("f2cd6e"), false, 1.0)
+	if is_instance_valid(brakk) and carried_state.get("brakk_captured", false):
+		# Señal persistente fuera del sprite aprobado: se conserva al volver a S4.
+		var at: Vector2 = brakk.position + Vector2(-22, -45)
+		marker.draw_rect(Rect2(at, Vector2(44, 11)), Color("172b2be8"))
+		marker.draw_rect(Rect2(at, Vector2(44, 11)), Color("d9c58e"), false)
+		marker.draw_string(ThemeDB.fallback_font, at + Vector2(3, 8), "DETENIDO", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("f2cd6e"))
 
 func _on_boss_animation_finished() -> void:
 	if boss.state == "deactivate" and boss.sprite.animation == &"deactivate": show_brakk()
@@ -124,7 +133,12 @@ func interact() -> bool:
 	if not player.active or not is_instance_valid(brakk) or carried_state.get("brakk_captured", false): return false
 	if absf(player.position.x - brakk.position.x) > 32 or absf(player.position.y - FLOOR_Y) > 12: return false
 	carried_state["brakk_captured"] = true
-	brakk.play("capture")
+	var dialogue = DIALOGUE.new()
+	add_child(dialogue)
+	dialogue.finished.connect(func() -> void:
+		if is_instance_valid(brakk): brakk.play("capture")
+	)
+	dialogue.start(player, [["BRAKK", "Me rindo! Los nucleos estan en el\ndeposito. No dañe mi perforadora."], ["NICO", "Ya esta desactivada. Manos arriba;\nla carga vuelve con Dorna."]])
 	return true
 
 func restart() -> void:

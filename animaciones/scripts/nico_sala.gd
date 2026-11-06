@@ -21,6 +21,7 @@ var dodge_time := 0.0
 var shot_cooldown := 0.0
 var dodge_cooldown := 0.0
 var shot_flash := 0.0
+var shot_length := 150.0
 var crouching := false
 @onready var sprite: AnimatedSprite2D = $Sprite
 
@@ -59,6 +60,7 @@ func reset_at(pos: Vector2) -> void:
 	shot_cooldown = 0.0
 	dodge_cooldown = 0.0
 	shot_flash = 0.0
+	shot_length = 150.0
 	sprite.modulate = Color.WHITE
 	clear_input()
 
@@ -68,7 +70,14 @@ func shoot() -> void:
 	shot_cooldown = 0.42
 	attack_time = 0.30
 	shot_flash = 0.10
-	get_parent().fire_shot(-1 if sprite.flip_h else 1)
+	var direction := -1 if sprite.flip_h else 1
+	# El disparo es instantáneo, pero terreno y compuertas sí lo bloquean.
+	var origin := global_position + Vector2(direction * 12, -25)
+	var query := PhysicsRayQueryParameters2D.create(origin, origin + Vector2(direction * 150, 0), 1)
+	query.hit_from_inside = true
+	var hit := get_world_2d().direct_space_state.intersect_ray(query)
+	shot_length = minf(150.0, origin.distance_to(hit.position)) if not hit.is_empty() else 150.0
+	get_parent().fire_shot(direction)
 
 
 func dodge() -> void:

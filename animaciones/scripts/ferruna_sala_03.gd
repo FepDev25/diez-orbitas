@@ -104,7 +104,7 @@ func _physics_process(delta: float) -> void:
 
 func fire_shot(direction: int) -> void:
 	var dx = (automata.position.x - player.position.x) * direction
-	if dx >= 0 and dx <= 150 and absf(automata.position.y - player.position.y) < 24:
+	if dx >= 0 and maxf(0, dx - 12) <= player.shot_length and absf(automata.position.y - player.position.y) < 24:
 		automata.receive_shot()
 
 func interact() -> bool:
@@ -125,7 +125,7 @@ func _draw() -> void:
 	if is_instance_valid(player) and player.shot_flash > 0:
 		var direction = -1 if player.sprite.flip_h else 1
 		var start = player.position + Vector2(direction * 12, -25)
-		draw_line(start, start + Vector2(direction * 150, 0), Color("ffe69a"), 1.0)
+		draw_line(start, start + Vector2(direction * player.shot_length, 0), Color("ffe69a"), 1.0)
 
 func restart() -> void:
 	transitioning = false
