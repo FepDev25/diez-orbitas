@@ -66,3 +66,7 @@ La palanca señalizada entre las dos zonas de guardianes desactiva con D las lan
 ## Consola de luz de calle
 
 En Nocturna, D junto a la consola opcional prolonga durante cinco segundos la lámpara de la calle situada junto al primer esbirro. La luz mantiene sus efectos existentes: detiene y expone al enemigo, protege a Nico y disipa proyectiles. El letrero muestra el tiempo; al agotarse, la lámpara vuelve a su ciclo normal y R reinicia la consola. No bloquea el camino ni cambia el foco del jefe. `prueba_consola_luz.gd` comprueba activación, altura, luz vecina, efecto y caducidad con estados preparados; `recorrido_teclado.gd` activa la consola desde la entrada. `captura_consola_luz.gd` prepara posición y reloj para inspección visual.
+
+## Planos atmosféricos de Helíade y Nocturna
+
+`dibujar_planos.py` genera dos atlas transparentes 640×100 por mundo: bandas de cielo e islas distantes para Helíade, y nubes y torres para Nocturna. Los planos se superponen al fondo conservado sin añadir colisiones, y se desplazan al 15 % y 35 % del movimiento visual de cámara, con posiciones enteras. No alteran reglas ni geometría. `prueba_planos.py` y `prueba_planos.gd` verifican reproducción, alfa y desplazamientos; `captura_planos.gd` prepara posiciones para inspección. Son propuestas de código sin fuente Pixelorama ni aprobación artística.

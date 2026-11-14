@@ -8,6 +8,8 @@ const HELIADE_BG = preload("res://modulos_orbitas/fondo_heliade.png")
 const HELIADE_STELE = preload("res://modulos_orbitas/estela_solar_v1.png")
 const NOCTURNA_LANTERN = preload("res://modulos_orbitas/farol_apagado_v1.png")
 const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
+const PLANO_LEJOS = preload("res://modulos_orbitas/plano_lejos_v1.png")
+const PLANO_MEDIO = preload("res://modulos_orbitas/plano_medio_v1.png")
 const NEREA_IDLE = preload("res://modulos_orbitas/nerea_idle_v1.png")
 const RHEL_IDLE = preload("res://modulos_orbitas/rhel_idle_v1.png")
 const AUTOMATA_IDLE = preload("res://modulos_orbitas/automata_idle_v1.png")
@@ -244,8 +246,16 @@ func _physics_process(delta: float) -> void:
 	dialog.text = message if message_time > 0 else ""
 	queue_redraw()
 
+func desplazamiento_planos() -> Vector2i:
+	var izquierda := clampf(player.position.x - 160.0, 0.0, 960.0)
+	return Vector2i(roundi(izquierda * 0.85), roundi(izquierda * 0.65))
+
 func _draw() -> void:
 	draw_texture(HELIADE_BG if mundo == 0 else NOCTURNA_BG, Vector2.ZERO)
+	var planos := desplazamiento_planos()
+	for tile in range(-2, 5):
+		draw_texture_rect_region(PLANO_LEJOS, Rect2(tile * 640 + planos.x, 0, 640, 100), Rect2(0, mundo * 100, 640, 100))
+		draw_texture_rect_region(PLANO_MEDIO, Rect2(tile * 640 + planos.y, 0, 640, 100), Rect2(0, mundo * 100, 640, 100))
 	if mundo == 0:
 		for x in [155, 870]:
 			draw_texture(HELIADE_STELE, Vector2(x, 120))
