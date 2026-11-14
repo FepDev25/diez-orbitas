@@ -42,3 +42,7 @@ Godot 4.7.2: `prueba.gd` hace 23 comprobaciones con posiciones y fases preparada
 ## Revisión visual de fondos
 
 La receta `arte.py` genera fondos de 1280×180 con siluetas y alturas variadas: puerto y arquitectura solar para Helíade; cubiertas, chimeneas y ciudad nocturna para Nocturna. El suelo conserva sus dimensiones y el HUD tiene contorno oscuro para mantener contraste con el cielo claro. Son propuestas editables mediante código, sin aprobación artística. `godot --path animaciones --fixed-fps 60 --script res://modulos_orbitas/captura_arte.gd` guarda capturas de las entradas y de las arenas en `/tmp/opencode/`; las arenas preparan la posición de Nico solo para inspección visual.
+
+## Revisión de personajes
+
+La receta reconstruye Nerea, Rhel, Talos, Véspera, esbirro y autómata con rostros más pequeños, brazos separados, prendas con pliegues y botas ancladas; conserva lienzos 48×56 y pies en y=55. Son sprites estáticos generados por código, no fuentes Pixelorama ni diseños aprobados; siluetas, estilo y legibilidad siguen pendientes de valoración humana. No se cambió el comportamiento ni el coloso.
