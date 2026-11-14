@@ -4,6 +4,15 @@ signal contract_resolved(world: String, result: Dictionary)
 
 @export_enum("Helíade", "Nocturna") var mundo := 0
 const NICO = preload("res://scenes/nico_sala.tscn")
+const HELIADE_BG = preload("res://modulos_orbitas/fondo_heliade.png")
+const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
+const NEREA = preload("res://modulos_orbitas/nerea.png")
+const RHEL = preload("res://modulos_orbitas/rhel.png")
+const AUTOMATA = preload("res://modulos_orbitas/automata.png")
+const VESPERA = preload("res://modulos_orbitas/vespera.png")
+const ESBIRRO = preload("res://modulos_orbitas/esbirro.png")
+const TALOS = preload("res://modulos_orbitas/talos.png")
+const COLOSO = preload("res://modulos_orbitas/coloso.png")
 var player: CharacterBody2D
 var hud: Label
 var dialog: Label
@@ -20,9 +29,10 @@ var captured := false
 var lines: Array[String] = []
 var message := ""
 var message_time := 0.0
-var projectiles: Array[Vector2] = []
-var projectile_clock := 0.0
+var projectiles: Array[Dictionary] = []
+var projectile_clock := 1.2
 var hazard_cooldown := 0.0
+var platforms: Array = []
 
 func _ready() -> void:
 	var ground := StaticBody2D.new()
@@ -33,6 +43,16 @@ func _ready() -> void:
 	shape.position = Vector2(640, 176)
 	ground.add_child(shape)
 	add_child(ground)
+	platforms = [Rect2(235, 142, 64, 8), Rect2(518, 142, 64, 8)] if mundo == 0 else [Rect2(245, 142, 64, 8), Rect2(530, 140, 64, 8)]
+	for area in platforms:
+		var ledge := StaticBody2D.new()
+		var collision := CollisionShape2D.new()
+		var platform_shape := RectangleShape2D.new()
+		platform_shape.size = area.size
+		collision.shape = platform_shape
+		collision.position = area.position + area.size / 2
+		ledge.add_child(collision)
+		add_child(ledge)
 	player = NICO.instantiate()
 	player.position = Vector2(45, 160)
 	add_child(player)
@@ -58,7 +78,7 @@ func _ready() -> void:
 	dialog.add_theme_color_override("font_outline_color", Color.BLACK)
 	dialog.add_theme_constant_override("outline_size", 3)
 	layer.add_child(dialog)
-	guards = [{"x": 420.0, "hp": 2, "phase": 0.0}, {"x": 670.0, "hp": 2, "phase": 1.0}]
+	guards = [{"x": 420.0, "home": 420.0, "hp": 2, "phase": 0.0}, {"x": 670.0, "home": 670.0, "hp": 2, "phase": 1.0}]
 	show_message("D: hablar / activar   A: disparar\nFlechas: mover y saltar   S: correr", 8)
 
 func show_message(text: String, seconds := 4.0) -> void:
@@ -76,13 +96,13 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func reset_level() -> void:
 	player.reset_at(Vector2(45, 160))
 	switches = [false, false]
-	guards = [{"x": 420.0, "hp": 2, "phase": 0.0}, {"x": 670.0, "hp": 2, "phase": 1.0}]
+	guards = [{"x": 420.0, "home": 420.0, "hp": 2, "phase": 0.0}, {"x": 670.0, "home": 670.0, "hp": 2, "phase": 1.0}]
 	boss_health = 5
 	boss_phase = 0.0
 	boss_x = 1110.0
 	focus_time = 0.0
 	elapsed = 0.0
-	projectile_clock = 0.0
+	projectile_clock = 1.2
 	hazard_cooldown = 0.0
 	projectiles.clear()
 	lines.clear()
@@ -99,10 +119,10 @@ func interact() -> void:
 		return
 	if absf(x - 100) < 40:
 		if mundo == 0:
-			lines.assign(["Nico: Que el destino me haga factura.", "Nerea: Dos interruptores abren el templo. Las lanzas siguen un ritmo."])
-			show_message("Nerea: Talos roba tributos y encierra comerciantes.", 8)
+			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Activa los dos interruptores y salta cuando asomen las lanzas."])
+			show_message("Nerea: Talos roba tributos a nuestras caravanas.", 8)
 		else:
-			lines.assign(["Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor."])
+			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: La luz protege de sus matones. El foco dejará expuesta a Véspera."])
 			show_message("Dr. Rhel: No juzgues a un planeta por sus colmillos.", 8)
 	elif mundo == 0 and absf(x - 280) < 35:
 		switches[0] = true
@@ -118,7 +138,7 @@ func interact() -> void:
 		show_message("Talos detenido. Recupera las pruebas en el terminal." if mundo == 0 else "Véspera detenida. Libera los suministros médicos.", 7)
 	elif captured and x > 1190 and not finished:
 		finished = true
-		show_message("Fraude expuesto. Contrato resuelto." if mundo == 0 else "Suministros liberados. Contrato resuelto.", 10)
+		show_message("Fraude expuesto. Talos detenido.\nRusk: Eficiente. Pase al siguiente expediente." if mundo == 0 else "Véspera detenida. Suministros médicos liberados.", 10)
 		contract_resolved.emit("heliade" if mundo == 0 else "nocturna", {"captured": true, "evidence_recovered": true})
 	else:
 		show_message("No hay nada que activar aquí.", 2)
@@ -137,12 +157,14 @@ func fire_shot(direction: int) -> void:
 	if boss_health > 0 and bd > 0 and bd < 150 and bd < target and px > 850:
 		if (mundo == 0 and boss_phase >= 2.0) or (mundo == 1 and focus_time > 0):
 			boss_health -= 1
+			if boss_health == 0:
+				projectiles.clear()
 			show_message("Articulación dañada." if mundo == 0 else "Véspera alcanzada.", 1)
 		else:
 			show_message("Espera a la apertura." if mundo == 0 else "Activa el foco con D.", 2)
 	elif selected >= 0:
 		var g: Dictionary = guards[selected]
-		if g.phase > 1.4:
+		if g.phase > 1.4 or (mundo == 1 and lit_zone(g.x)):
 			g.hp -= 1
 			g.phase = 0.0
 		else:
@@ -164,29 +186,34 @@ func _physics_process(delta: float) -> void:
 	player.position.x = clampf(player.position.x, 8, 1265)
 	for g in guards:
 		g.phase = fmod(g.phase + delta, 2.5)
-		if g.hp > 0 and absf(player.position.x - g.x) < 24 and g.phase > 0.8 and g.phase < 1.4:
+		if g.hp > 0 and absf(player.position.x - g.x) < 100 and absf(player.position.x - g.x) > 28:
+			g.x = clampf(g.x + signf(player.position.x - g.x) * (25 if mundo == 0 else 42) * delta, g.home - 35, g.home + 35)
+		if g.hp > 0 and absf(player.position.x - g.x) < 24 and player.position.y > 137 and g.phase > 0.8 and g.phase < 1.4 and not (mundo == 1 and lit_zone(player.position.x)):
 			player.receive_hit()
-	if mundo == 0 and player.position.x > 315 and player.position.x < 345 and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
+	if mundo == 0 and ((player.position.x > 315 and player.position.x < 345) or (player.position.x > 735 and player.position.x < 765)) and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
 		if player.receive_hit(): hazard_cooldown = 1.0
 	if player.position.x > 850 and boss_health > 0:
 		boss_phase = fmod(boss_phase + delta, 3.5)
 		if mundo == 0:
-			if boss_phase > 1.2 and boss_phase < 1.7 and absf(player.position.x - boss_x) < 70:
+			if boss_phase > 1.2 and boss_phase < 1.7 and absf(player.position.x - boss_x) <= 155 and player.position.y > 151:
 				player.receive_hit()
 		else:
 			boss_x = 1100 + 35 * sin(elapsed * 1.8)
 			projectile_clock -= delta
 			if projectile_clock <= 0:
-				projectiles.append(Vector2(boss_x - 15, 135))
+				var direction := signf(player.position.x - boss_x)
+				if direction == 0: direction = -1.0
+				projectiles.append({"position": Vector2(boss_x + direction * 15, 135), "direction": direction})
 				projectile_clock = 1.5
 	for i in range(projectiles.size() - 1, -1, -1):
-		projectiles[i].x -= 80 * delta
-		if lit_zone(projectiles[i].x):
+		var projectile: Dictionary = projectiles[i]
+		projectile.position.x += projectile.direction * 80 * delta
+		if lit_zone(projectile.position.x):
 			projectiles.remove_at(i)
-		elif absf(projectiles[i].x - player.position.x) < 10 and player.position.y > 135:
+		elif absf(projectile.position.x - player.position.x) < 10 and player.position.y > 135:
 			player.receive_hit()
 			projectiles.remove_at(i)
-		elif projectiles[i].x < 800:
+		elif projectile.position.x < 0 or projectile.position.x > 1280:
 			projectiles.remove_at(i)
 	var objective := "Interruptores %d/2" % (int(switches[0]) + int(switches[1])) if mundo == 0 else "Foco: D junto a la consola"
 	if boss_health <= 0: objective = "D: detener objetivo" if not captured else "D: recuperar pruebas" if mundo == 0 else "D: liberar suministros"
@@ -197,41 +224,60 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	var sky := Color("d2a77d") if mundo == 0 else Color("17172c")
-	var far := Color("ae795f") if mundo == 0 else Color("34304b")
-	var stone := Color("d9cfb3") if mundo == 0 else Color("575469")
-	var dark := Color("865c50") if mundo == 0 else Color("27283d")
-	draw_rect(Rect2(0, 0, 1280, 180), sky)
-	for x in range(0, 1280, 100):
-		draw_rect(Rect2(x + 10, 65 - (x % 3) * 8, 65, 95), far)
-		if mundo == 0:
-			draw_rect(Rect2(x + 30, 30, 12, 130), stone)
-			draw_rect(Rect2(x + 24, 25, 24, 7), stone)
-		else:
-			draw_rect(Rect2(x + 25, 85, 10, 30), Color("c9a169"))
-			draw_rect(Rect2(x + 20, 68, 20, 10), dark)
-	draw_rect(Rect2(0, 160, 1280, 20), stone)
-	for x in range(0, 1280, 32): draw_rect(Rect2(x, 164, 30, 2), dark)
-	# Civil de referencia, mecanismos, guardianes y adversarios son figuras provisionales.
-	draw_rect(Rect2(93, 121, 14, 39), Color("57a9a2"))
+	draw_texture(HELIADE_BG if mundo == 0 else NOCTURNA_BG, Vector2.ZERO)
+	var dark := Color("3a394a") if mundo == 1 else Color("80594d")
+	var stone := Color("a9a1a8") if mundo == 1 else Color("e9d4b1")
+	for area in platforms:
+		draw_rect(area, dark)
+		draw_rect(Rect2(area.position, Vector2(area.size.x, 3)), stone)
+		for x in range(int(area.position.x) + 8, int(area.end.x), 16):
+			draw_line(Vector2(x, area.position.y + 3), Vector2(x, area.end.y - 1), stone)
+	draw_texture(NEREA if mundo == 0 else RHEL, Vector2(76, 104))
 	if mundo == 0:
 		for i in range(2):
-			draw_rect(Rect2([280, 570][i] - 6, 142, 12, 18), Color("e1c66f") if switches[i] else dark)
-		if not (switches[0] and switches[1]): draw_rect(Rect2(782, 75, 10, 85), dark)
-		if fmod(elapsed, 3.0) > 2.0: draw_rect(Rect2(315, 152, 30, 8), Color("c25e49"))
+			var x: int = [280, 570][i]
+			draw_rect(Rect2(x - 7, 127, 14, 15), dark)
+			draw_rect(Rect2(x - 5, 129, 10, 9), Color("e5c574") if switches[i] else Color("559c9d"))
+			draw_line(Vector2(x - 3, 136), Vector2(x + (3 if switches[i] else -3), 130), Color.WHITE, 1)
+		if not (switches[0] and switches[1]):
+			draw_rect(Rect2(782, 75, 10, 85), dark)
+			for y in range(80, 160, 12): draw_rect(Rect2(784, y, 6, 3), stone)
+		var phase := fmod(elapsed, 3.0)
+		for x in [315, 735]:
+			draw_rect(Rect2(x, 156, 30, 4), dark)
+			if phase > 2.0:
+				for spike in range(x, x + 30, 6):
+					draw_colored_polygon(PackedVector2Array([Vector2(spike, 156), Vector2(spike + 3, 144), Vector2(spike + 6, 156)]), Color("e9d5b6"))
+			elif phase > 1.5:
+				draw_rect(Rect2(x, 155, 30, 2), Color("edbd64"))
 	else:
 		for x in range(200, 900, 200):
-			if fmod(elapsed + x / 200.0, 4.0) < 2.0: draw_rect(Rect2(x, 90, 30, 70), Color(0.85, 0.78, 0.48, 0.22))
-		draw_rect(Rect2(943, 137, 14, 23), Color("e8d580") if focus_time > 0 else dark)
+			draw_rect(Rect2(x + 10, 65, 10, 8), Color("c5ab7b"))
+			if lit_zone(x + 1): draw_rect(Rect2(x, 73, 30, 87), Color(0.85, 0.78, 0.48, 0.18))
+		draw_rect(Rect2(943, 137, 14, 23), dark)
+		draw_rect(Rect2(945, 139, 10, 8), Color("e8d580") if focus_time > 0 else Color("6e87a4"))
 	for g in guards:
 		if g.hp > 0:
-			draw_rect(Rect2(g.x - 9, 127, 18, 33), dark)
-			draw_rect(Rect2(g.x - 9, 122, 18, 4), Color("e6c56d") if g.phase > 1.4 else Color("6f9fc1"))
+			draw_texture(AUTOMATA if mundo == 0 else ESBIRRO, Vector2(g.x - 24, 104))
+			draw_rect(Rect2(g.x - 10, 100, 20, 3), Color("e6c56d") if g.phase > 1.4 or (mundo == 1 and lit_zone(g.x)) else Color("6f9fc1"))
 	if boss_health > 0:
-		draw_rect(Rect2(boss_x - 20, 105, 40, 55), dark)
-		draw_rect(Rect2(boss_x - 15, 112, 30, 10), Color("ebc96d") if (boss_phase >= 2.0 if mundo == 0 else focus_time > 0) else Color("7097b3"))
-		draw_rect(Rect2(boss_x - 20, 99, 8 * boss_health, 3), Color("d46161"))
+		draw_texture(COLOSO if mundo == 0 else VESPERA, Vector2(boss_x - (48 if mundo == 0 else 24), 88 if mundo == 0 else 104))
+		if mundo == 0 and boss_phase > 0.65 and boss_phase < 1.7:
+			draw_rect(Rect2(boss_x - 155, 156, 310, 4), Color("e4bd65") if boss_phase < 1.2 else Color("e57162"))
+		elif mundo == 1 and projectile_clock < 0.55:
+			draw_rect(Rect2(boss_x - 4, 115, 8, 4), Color("efb5ce"))
+			if is_instance_valid(player):
+				var aim := signf(player.position.x - boss_x)
+				draw_line(Vector2(boss_x, 132), Vector2(boss_x + 25 * aim, 132), Color("efb5ce"), 1)
+		draw_rect(Rect2(boss_x - 20, 84, 40, 3), Color("202637"))
+		draw_rect(Rect2(boss_x - 20, 84, 8 * boss_health, 3), Color("d46161"))
+		draw_rect(Rect2(boss_x - 12, 90, 24, 3), Color("ebc96d") if (boss_phase >= 2.0 if mundo == 0 else focus_time > 0) else Color("7097b3"))
 	else:
-		draw_rect(Rect2(boss_x - 8, 135, 16, 25), Color("b68883"))
-	for p in projectiles: draw_rect(Rect2(p.x, p.y, 5, 5), Color("e792c0"))
-	draw_rect(Rect2(1220, 140, 18, 20), Color("85cbb4") if not finished else Color("e9db89"))
+		draw_texture(TALOS if mundo == 0 else VESPERA, Vector2(boss_x - 24, 104))
+	for p in projectiles: draw_rect(Rect2(p.position.x, p.position.y, 5, 5), Color("e792c0"))
+	draw_rect(Rect2(1217, 138, 22, 22), dark)
+	draw_rect(Rect2(1219, 140, 18, 12), Color("85cbb4") if not finished else Color("e9db89"))
+	if is_instance_valid(player) and player.shot_flash > 0:
+		var direction := -1 if player.sprite.flip_h else 1
+		var start: Vector2 = player.position + Vector2(direction * 12, -25)
+		draw_line(start, start + Vector2(direction * player.shot_length, 0), Color("f8e19a"), 1)
