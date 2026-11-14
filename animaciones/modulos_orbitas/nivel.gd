@@ -273,6 +273,9 @@ func _physics_process(delta: float) -> void:
 	dialog.text = message if message_time > 0 else ""
 	queue_redraw()
 
+func ala_bloqueada() -> bool:
+	return mundo == 0 and not captured
+
 func desplazamiento_planos() -> Vector2i:
 	var izquierda := clampf(player.position.x - 160.0, 0.0, 1280.0 if mundo == 0 else 960.0)
 	return Vector2i(roundi(izquierda * 0.85), roundi(izquierda * 0.65))
@@ -328,6 +331,13 @@ func _draw() -> void:
 		elif rayo_t < 1.1:
 			draw_rect(Rect2(610, 146, 40, 8), Color("ec795b"))
 			draw_line(Vector2(610, 150), Vector2(650, 150), Color("fff1bd"), 2)
+		if ala_bloqueada():
+			# Señaliza el límite existente; no añade colisión ni altera el recorrido.
+			draw_rect(Rect2(1273, 94, 10, 66), dark)
+			for y in range(98, 158, 12): draw_rect(Rect2(1275, y, 6, 3), stone)
+			var aviso_ala := "ALA: CAPTURA A TALOS"
+			draw_string_outline(ThemeDB.fallback_font, Vector2(1220, 86), aviso_ala, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("263037"))
+			draw_string(ThemeDB.fallback_font, Vector2(1220, 86), aviso_ala, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
 		if captured:
 			for x in [1315, 1360]:
 				draw_rect(Rect2(x, 143, 5, 17), dark)

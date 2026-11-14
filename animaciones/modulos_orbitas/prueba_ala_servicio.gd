@@ -18,12 +18,12 @@ func run() -> void:
 	level.switches = [true, true]
 	level.player.position = Vector2(1450, 160)
 	level._physics_process(0.0)
-	check(level.player.position.x <= 1265, "ala inaccesible antes de captura")
+	check(level.player.position.x <= 1265 and level.ala_bloqueada(), "ala señalizada e inaccesible antes de captura")
 	level.boss_health = 0
 	level.captured = true
 	level.player.position = Vector2(1450, 160)
 	level._physics_process(0.0)
-	check(level.player.position.x > 1400, "ala accesible tras captura")
+	check(level.player.position.x > 1400 and not level.ala_bloqueada(), "ala accesible y sin señal de bloqueo tras captura")
 	level.player.health = 3
 	level.interact()
 	check(level.get("ala_suministro") == false, "salud completa no consume suministro")
