@@ -25,6 +25,14 @@ var colapso := -1.0
 var jefe_reloj := 0.0
 var patron := 0
 var jefe_golpe := false
+var ataque_contacto := false
+var jefe_activo := false
+var jefe_x := 852.0
+var impacto_apertura := false
+var aperturas := 0
+var ataques_evitados := 0
+var jefe_brillo := 0.0
+const CARGAMENTO_X := 920.0
 var aviso_zona := -1
 var cartel_tiempo := 0.0
 
@@ -46,7 +54,7 @@ func _ready() -> void:
 	puente = solido(Rect2(344, 160, 48, 8))
 	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
 		solido(r)
-	enemigos = [{"x": 455.0, "base": 455.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false}, {"x": 680.0, "base": 680.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false}]
+	enemigos = [{"x": 455.0, "base": 455.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false, "dir": 1.0}, {"x": 680.0, "base": 680.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false, "dir": -1.0}]
 	nico = NICO.instantiate()
 	nico.position = Vector2(36, 160)
 	add_child(nico)
@@ -69,7 +77,7 @@ func _ready() -> void:
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texto.add_theme_font_size_override("font_size", 10)
 	capa.add_child(texto)
-	mostrar(["TIERRA SILENTE: Vorrek saquea los refugios de esta Tierra ocupada." if mundo == 0 else "ÚLTIMA BRASA: Krann intercepta aire y alimentos de los supervivientes.", "Flechas: mover/saltar/agachar. A: disparar; S: correr; D: hablar; R: reiniciar.", "Las piezas doradas son vulnerables. Salta las coberturas; bloquean disparos."])
+	mostrar(["TIERRA SILENTE: Vorrek saquea los refugios de esta Tierra ocupada." if mundo == 0 else "ÚLTIMA BRASA: Krann intercepta aire y alimentos de los supervivientes.", "Flechas: mover/saltar/agachar. A: disparar; S: correr; D: hablar; R: reiniciar.", "Jefe: evita el ataque para exponer las piezas. Un impacto por apertura dorada."])
 
 func mostrar(lineas: Array[String]) -> void:
 	dialogo_restante = lineas.duplicate()
@@ -102,10 +110,10 @@ func interactuar() -> void:
 			mostrar(["Ada: Esta foto muestra la ciudad antes de la conquista. Vorrek robó filtros y generadores.", "Ada: ¿De qué Tierra vienes? Nico: De la que aún cobra impuestos por los cráteres.", "Ada: El suelo marcado del túnel cede. Su vehículo protege dos anclajes: espera a que se expongan."])
 		else:
 			mostrar(["Tera: Krann roba el aire y la comida de las caravanas. La tormenta empuja hacia atrás.", "Tera: Aquí un depósito de aire vale más que una corona. Nico: Mi banco discreparía.", "Tera: Su recolector barre el suelo. Salta el barrido y dispara a las dos piezas durante la pausa."])
-	elif x > 775 and not piezas.has(true) and not capturado:
+	elif absf(x - jefe_x) < 30 and absf(nico.position.y - 160) < 24 and not piezas.has(true) and not capturado:
 		capturado = true
 		mostrar(["Vorrek: ¡Los filtros eran mercancía! Nico: Para el refugio son agua. Quedas detenido." if mundo == 0 else "Krann: Nadie sobrevive aquí sin negociar. Nico: La justicia local decidirá si eso es negociar.", "D junto al cargamento para recuperar los suministros."])
-	elif x > 775 and capturado and not terminado:
+	elif absf(x - CARGAMENTO_X) < 26 and absf(nico.position.y - 160) < 24 and capturado and not terminado:
 		terminado = true
 		var resultado := {"mission": 8 if mundo == 0 else 9, "complete": true, "criminal_captured": true, "supplies_restored": true, "mimesis_chart": mundo == 1}
 		if mundo == 0:
@@ -117,6 +125,12 @@ func interactuar() -> void:
 func fire_shot(direction: int) -> void:
 	var inicio := nico.global_position + Vector2(direction * 12, -25)
 	var alcance: float = nico.shot_length
+	# No confiar solo en el llamador: el rayo también limita impactos desde
+	# esta interfaz, incluso si el controlador no calculó shot_length.
+	var consulta := PhysicsRayQueryParameters2D.create(inicio, inicio + Vector2(direction * alcance, 0), 1)
+	consulta.hit_from_inside = true
+	var obstaculo := get_world_2d().direct_space_state.intersect_ray(consulta)
+	if not obstaculo.is_empty(): alcance = minf(alcance, inicio.distance_to(obstaculo.position))
 	last_shot = inicio
 	last_end = inicio + Vector2(direction * alcance, 0)
 	flash = 0.1
@@ -130,14 +144,19 @@ func fire_shot(direction: int) -> void:
 			objetivo = i
 	if objetivo >= 0:
 		enemigos[objetivo].vida -= 1
+		enemigos[objetivo].estado = 4
+		enemigos[objetivo].reloj = 0.0
 		last_end.x = enemigos[objetivo].x
 		return
-	if reloj_phase() == 2 and not enemigos_vivos():
+	if jefe_activo and reloj_phase() == 2 and not ataque_contacto and not impacto_apertura and not enemigos_vivos():
 		for i in 2:
-			var px: float = 820.0 + i * 42.0
+			if i != patron: continue
+			var px: float = jefe_x - 20.0 + i * 42.0
 			var dx: float = (px - inicio.x) * direction
 			if piezas[i] and absf(inicio.y - 135.0) < 22 and dx > 0 and dx <= alcance:
 				piezas[i] = false
+				impacto_apertura = true
+				jefe_brillo = 0.2
 				last_end.x = px
 				break
 
@@ -147,8 +166,8 @@ func enemigos_vivos() -> bool:
 	return false
 
 func reloj_phase() -> int:
-	if jefe_reloj < 1.5: return 0
-	if jefe_reloj < 2.5: return 1
+	if jefe_reloj < 1.2: return 0
+	if jefe_reloj < 1.9: return 1
 	return 2
 
 func _physics_process(delta: float) -> void:
@@ -176,15 +195,21 @@ func _physics_process(delta: float) -> void:
 			var distancia: float = nico.position.x - e.x
 			if e.estado == 0:
 				if absf(distancia) < 100:
+					e.dir = signf(distancia)
 					e.x = clampf(e.x + signf(distancia) * 25.0 * delta, e.base - 40, e.base + 40)
+				else:
+					e.x += e.dir * 12.0 * delta
+					if absf(e.x - e.base) >= 38: e.dir = -e.dir
 				if absf(distancia) < 32:
 					e.estado = 1
 					e.reloj = 0.0
+					e.dir = signf(distancia)
 			elif e.estado == 1 and e.reloj > 0.7:
 				e.estado = 2
 				e.reloj = 0.0
 				e.golpe = false
 			elif e.estado == 2:
+				e.x = clampf(e.x + e.dir * 32.0 * delta, e.base - 40, e.base + 40)
 				if absf(distancia) < 33 and absf(nico.position.y - 160) < 24 and not e.golpe:
 					e.golpe = nico.receive_hit()
 				if e.reloj > 0.45:
@@ -192,25 +217,40 @@ func _physics_process(delta: float) -> void:
 					e.reloj = 0.0
 			elif e.estado == 3 and e.reloj > 0.7:
 				e.estado = 0
-		if nico.position.x > 735 and not enemigos_vivos() and piezas.has(true):
+			elif e.estado == 4 and e.reloj > 0.25:
+				e.estado = 3
+				e.reloj = 0.0
+		if nico.position.x > 735 and not enemigos_vivos() and piezas.has(true): jefe_activo = true
+		if jefe_activo and piezas.has(true):
+			nico.position.x = maxf(735.0, nico.position.x)
 			jefe_reloj += delta
-			if jefe_reloj >= 4.2:
+			if jefe_reloj >= 3.7:
 				jefe_reloj = 0
 				patron = 1 - patron
+				if not ataque_contacto: ataques_evitados += 1
 				jefe_golpe = false
-			if reloj_phase() == 1 and not jefe_golpe:
-				var en_rango: bool = nico.position.x > (760 if patron == 0 else 800) and nico.position.x < (850 if patron == 0 else 930)
-				if en_rango and nico.position.y > (140 if patron == 0 else 125):
-					jefe_golpe = nico.receive_hit()
+				ataque_contacto = false
+				impacto_apertura = false
+				aperturas += 1
+			if reloj_phase() == 1 and patron == 0:
+				jefe_x = lerpf(852.0, 760.0, clampf((jefe_reloj - 1.2) / 0.7, 0.0, 1.0))
+			elif reloj_phase() != 1:
+				jefe_x = move_toward(jefe_x, 852.0, 110.0 * delta)
+			if reloj_phase() == 1:
+				var en_rango: bool = absf(nico.position.x - jefe_x) < 32 if patron == 0 else jefe_reloj < 1.48
+				if en_rango and nico.position.y > 140:
+					ataque_contacto = true
+					if not jefe_golpe: jefe_golpe = nico.receive_hit()
 	nico.position.x = clampf(nico.position.x, 8, 948)
 	flash = maxf(0, flash - delta)
+	jefe_brillo = maxf(0, jefe_brillo - delta)
 	cartel_tiempo = maxf(0, cartel_tiempo - delta)
 	var zona := mini(2, int(nico.position.x / 320))
 	if zona != aviso_zona:
 		aviso_zona = zona
 		cartel_tiempo = 3.0
 	var zonas := ["SUBURBIO / REFUGIO", "TÚNEL DE METRO", "TORRE DE ALMACÉN"] if mundo == 0 else ["ESTACIÓN EN RUINAS", "DESIERTO DE VIDRIO", "DEPÓSITO DE EMERGENCIA"]
-	var jefe := "derrotado" if not piezas.has(true) else ("DORADO: DISPARA" if reloj_phase() == 2 else ("ATAQUE: SALTA" if reloj_phase() == 1 else "PREPARA"))
+	var jefe := "derrotado" if not piezas.has(true) else ("DORADO: DISPARA" if reloj_phase() == 2 and piezas[patron] and not impacto_apertura and not ataque_contacto else ("BLINDADO" if reloj_phase() == 2 else ("ATAQUE: SALTA" if reloj_phase() == 1 else ("AVISO: EMBESTIDA" if patron == 0 else "AVISO: BARRIDO"))))
 	hud.text = "%s   VIDA %d\n%s" % [zonas[zona], nico.health, "R: reintentar" if nico.health <= 0 else ("JEFE: " + jefe if nico.position.x > 735 and not enemigos_vivos() else "D: hablar   A: disparar")]
 	queue_redraw()
 
@@ -232,15 +272,36 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(85, 116), "ADA [D]" if mundo == 0 else "TERA [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 	for e in enemigos:
 		if e.vida > 0:
-			dibujar_sprite(Rect2(48 if mundo == 0 else 72, 0, 24, 32), Rect2(e.x - 12, 128, 24, 32))
+			var vaiven: float = -2.0 if e.estado == 0 and int(reloj * 5) % 2 == 0 else 0.0
+			var sacudida: float = 2.0 if e.estado == 4 and int(e.reloj * 20) % 2 == 0 else 0.0
+			dibujar_sprite(Rect2(48 if mundo == 0 else 72, 0, 24, 32), Rect2(e.x - 12 + sacudida, 128 + vaiven, 24, 32))
 			if e.estado == 1: draw_string(ThemeDB.fallback_font, Vector2(e.x - 3, 124), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("ffce7a"))
-	dibujar_sprite(Rect2(96 if mundo == 0 else 160, 0, 64, 40), Rect2(804, 120, 64, 40))
+	if jefe_activo and piezas.has(true) and reloj_phase() < 2:
+		var color := Color("ff654f") if reloj_phase() == 1 else Color("f0ca67")
+		if patron == 1:
+			draw_rect(Rect2(735, 155, 225, 3), color)
+			for x in range(740, 960, 12): draw_line(Vector2(x, 153), Vector2(x + 4, 149), color)
+		else:
+			draw_rect(Rect2(735, 155, 150, 3), color)
+			for x in range(750, 850, 20): draw_line(Vector2(x, 151), Vector2(x - 6, 151), color, 2)
+	if jefe_activo and piezas.has(true):
+		for y in range(110, 158, 8): draw_line(Vector2(735, y), Vector2(735, y + 4), Color("8cb9be"))
+	var vibracion := -1.0 if jefe_activo and reloj_phase() == 0 and int(jefe_reloj * 12) % 2 == 0 else 0.0
+	dibujar_sprite(Rect2(96 if mundo == 0 else 160, 0, 64, 40), Rect2(jefe_x - 32 + vibracion, 120, 64, 40))
+	if jefe_brillo > 0: draw_rect(Rect2(jefe_x - 27, 124, 54, 24), Color(1, 1, 1, 0.45))
+	if jefe_activo and piezas.has(true) and reloj_phase() == 1 and patron == 1:
+		draw_line(Vector2(jefe_x - 24, 142), Vector2(jefe_x - 55, 150), Color("e9b66f"), 4)
+	if jefe_activo and piezas.has(true) and reloj_phase() == 1 and patron == 0:
+		for i in 3: draw_line(Vector2(jefe_x + 33 + i * 5, 148 - i * 4), Vector2(jefe_x + 38 + i * 5, 148 - i * 4), Color("e9b66f"))
 	for i in 2:
-		if piezas[i]: draw_rect(Rect2(816 + i * 42, 130, 7, 8), Color("f5ca71") if reloj_phase() == 2 and not enemigos_vivos() else Color("6b9ab7"))
-	if nico.position.x > 735 and not enemigos_vivos() and piezas.has(true) and reloj_phase() < 2:
-		var inicio := 760 if patron == 0 else 800
-		var ancho := 90 if patron == 0 else 130
-		draw_rect(Rect2(inicio, 154, ancho, 3), Color("ff654f") if reloj_phase() == 1 else Color("f0ca67"))
+		if piezas[i]: draw_rect(Rect2(jefe_x - 24 + i * 42, 130, 7, 8), Color("f5ca71") if jefe_activo and i == patron and reloj_phase() == 2 and not impacto_apertura and not ataque_contacto else Color("6b9ab7"))
+	if not piezas.has(true) and not capturado:
+		draw_string(ThemeDB.fallback_font, Vector2(jefe_x - 24, 113), "CAPTURAR [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+	elif capturado:
+		draw_string(ThemeDB.fallback_font, Vector2(jefe_x - 20, 113), "DETENIDO", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+	if not terminado:
+		dibujar_sprite(Rect2(32 if mundo == 0 else 48, 48, 16, 16), Rect2(CARGAMENTO_X - 8, 144, 16, 16))
+		if capturado: draw_string(ThemeDB.fallback_font, Vector2(CARGAMENTO_X - 23, 138), "SUMINISTROS [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 	if mundo == 1 and fmod(reloj, 7.0) < 2.0:
 		for i in 12:
 			var x := fmod(i * 87.0 - reloj * 55.0 + 1400, 960)

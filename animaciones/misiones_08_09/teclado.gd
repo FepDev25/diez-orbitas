@@ -27,6 +27,7 @@ func ejecutar() -> void:
 		var charla := 0.0
 		var ultimo_x := 0.0
 		var quieto := 0.0
+		var saltos_jefe := 0
 		while tiempo < 120.0 and not escena.terminado and escena.nico.health > 0:
 			await physics_frame
 			var dt := 1.0 / 60.0
@@ -47,17 +48,21 @@ func ejecutar() -> void:
 					tecla(KEY_D, true)
 					charla = 0.3
 				continue
-			if not escena.piezas.has(true) and x > 776:
-				tecla(KEY_RIGHT, false)
-				if charla <= 0:
+			if not escena.piezas.has(true):
+				var destino: float = escena.CARGAMENTO_X if escena.capturado else escena.jefe_x
+				tecla(KEY_LEFT, x > destino + 15)
+				tecla(KEY_RIGHT, x < destino - 15)
+				if absf(x - destino) < 20 and charla <= 0:
 					tecla(KEY_D, true)
 					charla = 0.3
 				continue
 			var esperando_jefe: bool = not escena.enemigos_vivos() and escena.piezas.has(true) and x >= 740
 			var enemigo_cerca := false
 			var direccion := 1
+			var regresar := false
 			for enemigo in escena.enemigos:
 				var distancia: float = enemigo.x - x
+				if enemigo.vida > 0 and distancia < -110: regresar = true
 				var tapa: bool = minf(x, enemigo.x) < 648 and maxf(x, enemigo.x) > 600
 				if enemigo.vida > 0 and absf(distancia) < 110 and not tapa:
 					enemigo_cerca = true
@@ -69,6 +74,9 @@ func ejecutar() -> void:
 			elif esperando_jefe:
 				tecla(KEY_LEFT, x > 752)
 				tecla(KEY_RIGHT, x <= 752 and escena.nico.sprite.flip_h)
+			elif regresar:
+				tecla(KEY_LEFT, true)
+				tecla(KEY_RIGHT, false)
 			else:
 				tecla(KEY_LEFT, false)
 				tecla(KEY_RIGHT, not esperando_jefe)
@@ -79,9 +87,13 @@ func ejecutar() -> void:
 			if not esperando_jefe and escena.nico.is_on_floor() and salto <= 0 and (quieto > 0.25 or (x > 315 and x < 350)):
 				tecla(KEY_UP, true)
 				salto = 1.0
+			elif esperando_jefe and escena.nico.is_on_floor() and salto <= 0 and ((escena.patron == 0 and escena.jefe_reloj > 1.35 and escena.jefe_reloj < 1.65) or (escena.patron == 1 and escena.jefe_reloj > 1.0 and escena.jefe_reloj < 1.2)):
+				tecla(KEY_UP, true)
+				salto = 1.0
+				saltos_jefe += 1
 		for key in mantenidas.keys(): tecla(key, false)
-		print(nombre, ": x=", escena.nico.position.x, " vida=", escena.nico.health, " enemigos=", escena.enemigos, " piezas=", escena.piezas, " final=", escena.terminado, " tiempo=", tiempo)
-		if not escena.terminado or not salida.get("complete", false): fallos += 1
+		print(nombre, ": x=", escena.nico.position.x, " vida=", escena.nico.health, " enemigos=", escena.enemigos, " piezas=", escena.piezas, " saltos jefe=", saltos_jefe, " ataques evitados=", escena.ataques_evitados, " aperturas=", escena.aperturas, " final=", escena.terminado, " tiempo=", tiempo)
+		if not escena.terminado or not salida.get("complete", false) or saltos_jefe < 2 or escena.ataques_evitados < 1 or escena.aperturas < 1: fallos += 1
 		escena.queue_free()
 		await process_frame
 	quit(1 if fallos else 0)
