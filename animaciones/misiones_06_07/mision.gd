@@ -45,7 +45,7 @@ const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 1
 
 func _ready() -> void:
 	characters = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/personajes_v2.png")))
-	var scenery_name := "paisaje_brevia.png" if mission == 0 else "paisaje_dominio.png"
+	var scenery_name := "paisaje_brevia_v2.png" if mission == 0 else "paisaje_dominio_v2.png"
 	scenery = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/" + scenery_name)))
 	body = CharacterBody2D.new()
 	body.position = Vector2(x, y)

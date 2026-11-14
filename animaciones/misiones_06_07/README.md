@@ -39,3 +39,7 @@ La prueba gráfica `prueba_teclado.gd` inyecta eventos de teclado desde el inici
 `crear_personajes_v2.py` produce exactamente `personajes_v2.png` (siete celdas RGBA de 32×48), usado ahora en ambas escenas. El atlas original y su `.pxo` se conservan sin alterar; **el V2 no tiene fuente Pixelorama**, su fuente editable y reproducible es el script. Contornos escalonados, sombra e iluminación superior izquierda, rostro lateral, botas y accesorios acercan los diseños al lenguaje de Nico. Siguen siendo sprites estáticos, con menos detalle y animación que Nico, pendientes de aprobación del propietario. No cambian colisiones, posiciones, escala ni reglas.
 
 Capturas revisadas directamente en Godot: Brevía con Sela, Nico y Miro y Dominio con Nico y Hadrik; posiciones de inspección preparadas, no partida completa. `prueba.gd` y `prueba_mecanismos.gd` pasan con el atlas nuevo.
+
+## Fondos V2 propuestos
+
+`crear_paisajes_v2.py` toma los PNG originales y añade detalles de iluminación en el reloj, puestos y archivo de Brevía, y guías, conductos y cajones en Dominio. Los originales y `.pxo` permanecen intactos; los V2 son PNG generados por script, sin nueva fuente Pixelorama. Mantienen 960×180 y la transparencia de origen; el script y los PNG originales son necesarios para reproducirlos. `validar_paisajes_v2.py` comprueba reproducción exacta, dimensiones y alfa. Capturas de ambas escenas inspeccionadas en Godot con posiciones preparadas; los fondos y el acabado siguen pendientes de aprobación humana. Sin cambios de geometría ni mecánicas.
