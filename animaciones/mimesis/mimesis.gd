@@ -104,7 +104,7 @@ func _frames_centinela(atlas: Texture2D, row: int) -> SpriteFrames:
  for nombre in ["idle", "walk", "move", "anticipation", "attack", "recovery"]:
   frames.add_animation(nombre)
   frames.set_animation_speed(nombre, 6.0)
-  var indices: Array = [0, 1] if nombre in ["walk", "move"] else [2] if nombre == "anticipation" else [3] if nombre == "attack" else [4] if nombre == "recovery" else [0, 1]
+  var indices: Array = [5, 6, 7, 8] if nombre in ["walk", "move"] else [2] if nombre == "anticipation" else [3] if nombre == "attack" else [4] if nombre == "recovery" else [0, 1]
   for i in indices:
    var region := AtlasTexture.new()
    region.atlas = atlas

@@ -15,6 +15,10 @@ func run() -> void:
    push_error('Falta pose: ' + name)
    quit(1)
    return
+ if frames.get_frame_count('walk') < 4:
+  push_error('La patrulla necesita un ciclo de caminar')
+  quit(1)
+  return
  if scene.enemigo.sprite_frames != frames or scene.enemigo.offset != Vector2(-24, -48):
   push_error('El encuentro no usa el centinela original anclado')
   quit(1)
