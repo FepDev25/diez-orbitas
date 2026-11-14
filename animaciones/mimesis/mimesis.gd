@@ -14,6 +14,7 @@ const FONDOS = {
 }
 const IRIL_IDLE = preload("res://mimesis/iril_idle.png")
 const VEYR_IDLE = preload("res://mimesis/veyr_idle.png")
+const MEMORIA = preload("res://mimesis/memoria_v1.png")
 const OFICINA = preload("res://assets/oficina/oficina_ogrc.png")
 
 var fase := "sendero"
@@ -306,6 +307,8 @@ func _draw() -> void:
   draw_texture_rect_region(OFICINA, Rect2(0, 0, 320, 180), Rect2(0, 0, 320, 180))
  else:
   draw_texture(FONDOS[zona], Vector2.ZERO)
+ if fase in ["antes_jefe", "jefe", "ir_il", "registro"]:
+  draw_texture(MEMORIA, Vector2(120, 104))
  if fase in ["sendero", "ruinas"]:
   draw_rect(Rect2(92, 128, 24, 16), Color("415e68"))
   draw_rect(Rect2(92, 128, 24, 16), Color("a1bfaf"), false)
