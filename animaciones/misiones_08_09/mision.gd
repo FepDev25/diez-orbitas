@@ -11,6 +11,7 @@ const ENEMIGOS_V2 = preload("res://misiones_08_09/enemigos_v2.png")
 const TESTIGOS_IDLE = preload("res://misiones_08_09/testigos_idle.png")
 const JEFES_V2 = preload("res://misiones_08_09/jefes_v2.png")
 const FILTRO_REFUGIO = preload("res://misiones_08_09/filtro_refugio_v1.png")
+const OXIGENO_REFUGIO = preload("res://misiones_08_09/oxigeno_v1.png")
 const LARGO := 960.0
 var nico: CharacterBody2D
 var dialogo := ""
@@ -297,6 +298,8 @@ func _draw() -> void:
 		draw_texture_rect_region(PARALLAX_MEDIO, Rect2(tile * 640 + desplazamientos.y, 0, 640, 110), Rect2(0, mundo * 110, 640, 110))
 	if mundo == 0:
 		draw_texture(FILTRO_REFUGIO, Vector2(145, 120))
+	else:
+		draw_texture(OXIGENO_REFUGIO, Vector2(145, 120))
 	for x in range(0, 960, 16):
 		if x >= 344 and x < 392 and colapso == 0: continue
 		dibujar_sprite(Rect2(0 if mundo == 0 else 16, 48, 16, 16), Rect2(x, 160, 16, 16))
