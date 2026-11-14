@@ -28,6 +28,10 @@ var hud: Label
 var dialog: Label
 var body: CharacterBody2D
 var characters: ImageTexture
+var scenery: ImageTexture
+var enemy_flash := 0.0
+var boss_flash := 0.0
+var blocked_flash := 0.0
 var guard_x := 540.0
 var guard2_x := 650.0
 var guard2_health := 2
@@ -38,6 +42,8 @@ const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 1
 
 func _ready() -> void:
 	characters = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/personajes.png")))
+	var scenery_name := "paisaje_brevia.png" if mission == 0 else "paisaje_dominio.png"
+	scenery = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/" + scenery_name)))
 	body = CharacterBody2D.new()
 	body.position = Vector2(x, y)
 	var collision := CollisionShape2D.new()
@@ -63,11 +69,17 @@ func _ready() -> void:
 	hud = Label.new()
 	hud.position = Vector2(5, 3)
 	hud.add_theme_font_size_override("font_size", 8)
+	hud.add_theme_color_override("font_shadow_color", Color.BLACK)
+	hud.add_theme_constant_override("shadow_offset_x", 1)
+	hud.add_theme_constant_override("shadow_offset_y", 1)
 	layer.add_child(hud)
 	dialog = Label.new()
 	dialog.position = Vector2(5, 150)
 	dialog.size = Vector2(310, 28)
 	dialog.add_theme_font_size_override("font_size", 8)
+	dialog.add_theme_color_override("font_shadow_color", Color.BLACK)
+	dialog.add_theme_constant_override("shadow_offset_x", 1)
+	dialog.add_theme_constant_override("shadow_offset_y", 1)
 	dialog.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(dialog)
 	if mission == 0:
@@ -110,7 +122,7 @@ func interact() -> void:
 		talk.pop_front()
 		update_view()
 		return
-	if phase == 2 and x > 800:
+	if phase == 2 and absf(x - 875.0) <= 32.0:
 		finish_mission()
 	elif phase == 0 and x < 95:
 		if mission == 0: say(["Sela: Un año robado no es una cifra; es una familia sin raciones."])
@@ -122,11 +134,13 @@ func shoot() -> void:
 	flash = 0.12
 	if phase == 0 and not enemy_dead and absf(x - guard_x) < 145 and signf(guard_x - x) == facing:
 		enemy_health -= 1
+		enemy_flash = 0.18
 		if enemy_health <= 0: enemy_dead = true
 	elif phase == 0 and mission == 1 and guard2_health > 0 and absf(x - guard2_x) < 145 and signf(guard2_x - x) == facing:
 		guard2_health -= 1
 	if phase == 1 and absf(x - boss_x) < 145 and signf(boss_x - x) == facing and boss_clock >= 2.0:
 		boss_health -= 1
+		boss_flash = 0.18
 		boss_clock = 0.0
 		next_bolt = 0
 		if boss_health <= 0:
@@ -134,6 +148,8 @@ func shoot() -> void:
 			bolts.clear()
 			if mission == 0: say(["Miro: ¡Los registros son míos!", "Nico: Robaste herencias y raciones. Miro, quedas detenido.", "D junto al archivo para devolver los expedientes."])
 			else: say(["Lía: El expediente es falso. Copié pruebas, no destruí archivos.", "Lía: Tres cortes; un identificador, varias personas. Debo salir de aquí.", "D junto a Lía para proteger su huida."])
+	elif phase == 1 and absf(x - boss_x) < 145 and signf(boss_x - x) == facing:
+		blocked_flash = 0.15
 
 func finish_mission() -> void:
 	phase = 3
@@ -150,6 +166,9 @@ func _physics_process(delta: float) -> void:
 	immunity = maxf(0.0, immunity - delta)
 	shot_delay = maxf(0.0, shot_delay - delta)
 	flash = maxf(0.0, flash - delta)
+	enemy_flash = maxf(0.0, enemy_flash - delta)
+	boss_flash = maxf(0.0, boss_flash - delta)
+	blocked_flash = maxf(0.0, blocked_flash - delta)
 	if talk.is_empty() and phase != 3:
 		var move := int(Input.is_key_pressed(KEY_RIGHT)) - int(Input.is_key_pressed(KEY_LEFT))
 		if move != 0: facing = move
@@ -218,29 +237,20 @@ func update_view() -> void:
 	if not is_instance_valid(sprite): return
 	sprite.position = Vector2(round(x), round(y))
 	sprite.flip_h = facing < 0
+	sprite.modulate = Color(1, 0.45, 0.45) if immunity > 0.0 and int(immunity * 10) % 2 == 0 else Color.WHITE
 	var moving := Input.is_key_pressed(KEY_LEFT) or Input.is_key_pressed(KEY_RIGHT)
-	var animation := "jump" if y < 148 else ("walk" if moving and talk.is_empty() else "idle")
+	var animation := "attack" if flash > 0 else ("jump" if not body.is_on_floor() and y < 147 else ("run" if moving and Input.is_key_pressed(KEY_S) and talk.is_empty() else "walk" if moving and talk.is_empty() else "idle"))
 	if sprite.animation != animation: sprite.play(animation)
 	camera.position = Vector2(clampf(round(x), 160, LENGTH - 160), 90)
-	var objective := "D: hablar · llegar al archivo" if phase == 0 else ("jefe: %d · dorado = vulnerable" % boss_health if phase == 1 else "D: resolver junto al archivo" if phase == 2 else "misión resuelta")
+	var boss_name := "Custodio" if mission == 0 else "Hadrik"
+	var objective := "D: hablar · llegar al archivo" if phase == 0 else ("%s: %d · dorado = vulnerable" % [boss_name, boss_health] if phase == 1 else "D: resolver junto al archivo" if phase == 2 else "misión resuelta")
 	hud.text = "%s  ♥%d\n←→ mover  ↑ salto  S correr  A disparar  D hablar  R reiniciar\n%s" % ["BREVÍA" if mission == 0 else "DOMINIO ÁUREO", health, objective]
 	dialog.text = (talk[0] + "  [D]") if not talk.is_empty() else ("Alarma activada" if alarm and phase == 0 else "")
 
 func _draw() -> void:
 	var bg := Color("28354a") if mission == 0 else Color("292c33")
 	var accent := Color("e9ae62") if mission == 0 else Color("d8b85f")
-	draw_rect(Rect2(0, 0, LENGTH, 180), bg)
-	for i in range(0, 16):
-		var bx := i * 64.0
-		draw_rect(Rect2(bx + 8, 35 + (i % 3) * 12, 43, 113), Color("3a4856") if mission == 0 else Color("45434a"))
-		if mission == 0:
-			draw_circle(Vector2(bx + 28, 65), 13, accent)
-			draw_line(Vector2(bx + 28, 65), Vector2(bx + 28, 55), bg, 2)
-			draw_line(Vector2(bx + 28, 65), Vector2(bx + 35, 68), bg, 2)
-		else:
-			draw_rect(Rect2(bx + 18, 48, 20, 35), accent)
-			draw_line(Vector2(bx + 21, 58), Vector2(bx + 35, 58), bg, 2)
-	draw_rect(Rect2(0, 148, LENGTH, 32), Color("695449") if mission == 0 else Color("55525a"))
+	if scenery: draw_texture(scenery, Vector2.ZERO)
 	for platform in PLATFORMS:
 		draw_rect(platform, accent)
 		draw_line(platform.position + Vector2(0, 2), platform.position + Vector2(platform.size.x, 2), bg, 1)
@@ -258,19 +268,20 @@ func _draw() -> void:
 	else:
 		draw_character(6, 75)
 	if not enemy_dead and phase == 0:
-		draw_character(2 if mission == 0 else 3, guard_x)
+		draw_character(2 if mission == 0 else 3, guard_x, enemy_flash > 0)
 	if mission == 1 and guard2_health > 0 and phase == 0: draw_character(3, guard2_x)
 	if phase == 1:
-		draw_character(2 if mission == 0 else 4, boss_x)
+		draw_character(2 if mission == 0 else 4, boss_x, boss_flash > 0)
 		if mission == 1 and boss_clock < 2.0:
 			var shield_x := boss_x - 18 - 4 * sin(clock * 3.0)
-			draw_rect(Rect2(shield_x, 112, 5, 31), Color("83a8b7"))
+			draw_rect(Rect2(shield_x, 112, 5, 31), Color.WHITE if blocked_flash > 0 else Color("83a8b7"))
 		draw_rect(Rect2(boss_x - 15, 104, 30, 3), accent if boss_clock >= 2.0 else Color("61b5db"))
 	for bolt in bolts: draw_rect(Rect2(bolt.x - 3, bolt.y - 2, 6, 4), Color("f16b52"))
 	if phase >= 2:
 		draw_character(1 if mission == 0 else 5, 875)
 	if flash > 0: draw_line(Vector2(x + facing * 10, y - 25), Vector2(x + facing * 130, y - 25), Color("fff6b2"), 2)
 
-func draw_character(index: int, at_x: float) -> void:
+func draw_character(index: int, at_x: float, hit := false) -> void:
 	if characters:
-		draw_texture_rect_region(characters, Rect2(round(at_x) - 16, 100, 32, 48), Rect2(index * 32, 0, 32, 48))
+		var bob := -1 if (index == 1 and phase == 0 and int(clock * 6) % 2 == 0) else 0
+		draw_texture_rect_region(characters, Rect2(round(at_x) - 16, 100 + bob, 32, 48), Rect2(index * 32, 0, 32, 48), Color(2, 2, 2) if hit else Color.WHITE)

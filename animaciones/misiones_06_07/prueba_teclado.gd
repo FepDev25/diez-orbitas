@@ -22,6 +22,7 @@ func run() -> void:
 		key(KEY_S, true)
 		var n := 0
 		var saved := false
+		var boss_saved := false
 		var jumped := false
 		var landed := false
 		while scene.phase != 3 and n < 400:
@@ -41,11 +42,15 @@ func run() -> void:
 				var image := root.get_texture().get_image()
 				if image and not image.is_empty(): image.save_png("/tmp/opencode/mision_%d.png" % scene.mission)
 				saved = true
+			if not boss_saved and scene.phase == 1 and scene.x > 770 and scene.talk.is_empty():
+				var image := root.get_texture().get_image()
+				if image and not image.is_empty(): image.save_png("/tmp/opencode/jefe_%d.png" % scene.mission)
+				boss_saved = true
 			n += 1
 		key(KEY_RIGHT, false)
 		key(KEY_S, false)
 		print("RECORRIDO ", path, " phase=", scene.phase, " x=", scene.x, " salud=", scene.health, " plataforma=", landed, " pasos=", n)
-		if scene.phase != 3 or not landed:
+		if scene.phase != 3 or not landed or not boss_saved:
 			quit(1)
 			return
 		scene.queue_free()
