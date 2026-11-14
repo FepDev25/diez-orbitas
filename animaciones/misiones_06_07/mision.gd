@@ -26,8 +26,29 @@ var sprite: AnimatedSprite2D
 var camera: Camera2D
 var hud: Label
 var dialog: Label
+var body: CharacterBody2D
+var characters: ImageTexture
+var guard_x := 540.0
+var guard2_x := 650.0
+var guard2_health := 2
+var miro_x := 270.0
+var bolts: Array[Vector2] = []
+var next_bolt := 0
+const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 120, 65, 8)]
 
 func _ready() -> void:
+	characters = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/personajes.png")))
+	body = CharacterBody2D.new()
+	body.position = Vector2(x, y)
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = Vector2(14, 38)
+	collision.shape = shape
+	collision.position.y = -19
+	body.add_child(collision)
+	add_child(body)
+	add_platform(Rect2(0, 148, LENGTH, 32), false)
+	for platform in PLATFORMS: add_platform(platform, true)
 	sprite = AnimatedSprite2D.new()
 	sprite.sprite_frames = FRAMES
 	sprite.centered = false
@@ -55,6 +76,17 @@ func _ready() -> void:
 		say(["DOMINIO ÁUREO · Orden: captura a Lía Orsen. No preguntes la fuente.", "Radio clandestina: Las cámaras alertan a la guardia. Los archivos cuentan otra historia."])
 	update_view()
 
+func add_platform(rect: Rect2, one_way: bool) -> void:
+	var platform := StaticBody2D.new()
+	platform.position = rect.position + rect.size / 2
+	var collision := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = rect.size
+	collision.shape = shape
+	collision.one_way_collision = one_way
+	platform.add_child(collision)
+	add_child(platform)
+
 func say(lines: Array[String]) -> void:
 	talk = lines.duplicate()
 	update_view()
@@ -68,7 +100,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		interact()
 		return
 	if not talk.is_empty() or phase == 3: return
-	if event.keycode == KEY_UP and y >= 148.0:
+	if event.keycode == KEY_UP and (body.is_on_floor() or y >= 147.9):
 		vy = -200.0
 	if event.keycode == KEY_A:
 		shoot()
@@ -88,14 +120,18 @@ func shoot() -> void:
 	if shot_delay > 0.0: return
 	shot_delay = 0.42
 	flash = 0.12
-	if phase == 0 and not enemy_dead and absf(x - 540) < 145 and signf(540 - x) == facing:
+	if phase == 0 and not enemy_dead and absf(x - guard_x) < 145 and signf(guard_x - x) == facing:
 		enemy_health -= 1
 		if enemy_health <= 0: enemy_dead = true
+	elif phase == 0 and mission == 1 and guard2_health > 0 and absf(x - guard2_x) < 145 and signf(guard2_x - x) == facing:
+		guard2_health -= 1
 	if phase == 1 and absf(x - boss_x) < 145 and signf(boss_x - x) == facing and boss_clock >= 2.0:
 		boss_health -= 1
 		boss_clock = 0.0
+		next_bolt = 0
 		if boss_health <= 0:
 			phase = 2
+			bolts.clear()
 			if mission == 0: say(["Miro: ¡Los registros son míos!", "Nico: Robaste herencias y raciones. Miro, quedas detenido.", "D junto al archivo para devolver los expedientes."])
 			else: say(["Lía: El expediente es falso. Copié pruebas, no destruí archivos.", "Lía: Tres cortes; un identificador, varias personas. Debo salir de aquí.", "D junto a Lía para proteger su huida."])
 
@@ -123,13 +159,23 @@ func _physics_process(delta: float) -> void:
 			for gate in [300.0, 410.0]:
 				if fmod(clock + gate / 100.0, 4.0) < 1.8 and (x - gate) * (next_x - gate) <= 0.0:
 					next_x = x
-		x = next_x
-		vy += 500.0 * delta
-		y = minf(148.0, y + vy * delta)
-		if y >= 148.0: vy = 0.0
-		if mission == 1 and x > 285 and x < 410 and fmod(clock, 4.0) < 2.0:
+		body.position = Vector2(x, y)
+		body.velocity = Vector2((next_x - x) / delta, vy + 500.0 * delta)
+		body.move_and_slide()
+		x = body.position.x
+		y = body.position.y
+		vy = body.velocity.y
+		if mission == 1 and ((x > 285 and x < 410) or (x > 575 and x < 690)) and fmod(clock, 4.0) < 2.0:
 			alarm = true
-		if phase == 0 and not enemy_dead and absf(x - 540) < 19 and (mission == 0 or alarm):
+		if mission == 0 and phase == 0 and x > 150:
+			miro_x = move_toward(miro_x, minf(770.0, maxf(miro_x, x + 95.0)), 130.0 * delta)
+		if phase == 0 and mission == 1 and alarm and not enemy_dead:
+			guard_x = move_toward(guard_x, clampf(x, 430.0, 650.0), 27.0 * delta)
+		if phase == 0 and mission == 1 and alarm and guard2_health > 0:
+			guard2_x = move_toward(guard2_x, clampf(x, 570.0, 720.0), 23.0 * delta)
+		if phase == 0 and not enemy_dead and absf(x - guard_x) < 19 and y > 120 and (mission == 0 or alarm):
+			damage()
+		if phase == 0 and mission == 1 and guard2_health > 0 and alarm and absf(x - guard2_x) < 19 and y > 120:
 			damage()
 		if phase == 0 and x >= 740:
 			phase = 1
@@ -138,8 +184,19 @@ func _physics_process(delta: float) -> void:
 			else: say(["Hadrik: La voz del Líder es la única permitida.", "Esquiva su ráfaga; dispara cuando baje el escudo dorado."])
 		if phase == 1:
 			boss_clock += delta
-			if boss_clock >= 1.0 and boss_clock < 1.35 and absf(x - boss_x) < 100 and y > 125: damage()
-			if boss_clock >= 3.5: boss_clock = 0.0
+			if boss_clock >= 0.9 + next_bolt * 0.23 and next_bolt < (3 if mission == 1 else 1):
+				bolts.append(Vector2(boss_x - 20, 135))
+				next_bolt += 1
+			if boss_clock >= 3.5:
+				boss_clock = 0.0
+				next_bolt = 0
+		for i in range(bolts.size() - 1, -1, -1):
+			bolts[i].x -= 115.0 * delta
+			if absf(bolts[i].x - x) < 9 and absf(bolts[i].y - (y - 15)) < 14:
+				bolts.remove_at(i)
+				damage()
+				break # damage() puede vaciar el resto al reiniciar.
+			elif bolts[i].x < 0: bolts.remove_at(i)
 	update_view()
 	queue_redraw()
 
@@ -153,6 +210,8 @@ func damage() -> void:
 		y = 148.0
 		vy = 0.0
 		boss_health = 3
+		bolts.clear()
+		next_bolt = 0
 		say(["Nico: Necesito otra oportunidad. Punto de control restaurado."])
 
 func update_view() -> void:
@@ -182,19 +241,36 @@ func _draw() -> void:
 			draw_rect(Rect2(bx + 18, 48, 20, 35), accent)
 			draw_line(Vector2(bx + 21, 58), Vector2(bx + 35, 58), bg, 2)
 	draw_rect(Rect2(0, 148, LENGTH, 32), Color("695449") if mission == 0 else Color("55525a"))
+	for platform in PLATFORMS:
+		draw_rect(platform, accent)
+		draw_line(platform.position + Vector2(0, 2), platform.position + Vector2(platform.size.x, 2), bg, 1)
 	if mission == 0 and phase == 0:
 		for gate in [300.0, 410.0]:
 			var closed := fmod(clock + gate / 100.0, 4.0) < 1.8
 			draw_rect(Rect2(gate - 3, 88 if closed else 132, 6, 60 if closed else 16), accent)
 	if mission == 1:
-		draw_rect(Rect2(340, 70, 16, 8), accent)
-		if fmod(clock, 4.0) < 2.0: draw_colored_polygon(PackedVector2Array([Vector2(348,78), Vector2(285,148), Vector2(410,148)]), Color(1, 0.6, 0.2, 0.18))
+		for camera_x in [348.0, 632.0]:
+			draw_rect(Rect2(camera_x - 8, 70, 16, 8), accent)
+			if fmod(clock, 4.0) < 2.0: draw_colored_polygon(PackedVector2Array([Vector2(camera_x,78), Vector2(camera_x - 63,148), Vector2(camera_x + 62,148)]), Color(1, 0.6, 0.2, 0.18))
+	if mission == 0:
+		draw_character(0, 75)
+		if phase == 0: draw_character(1, miro_x)
+	else:
+		draw_character(6, 75)
 	if not enemy_dead and phase == 0:
-		draw_rect(Rect2(532, 119, 16, 29), Color("c75f52") if mission == 0 or alarm else Color("777777"))
+		draw_character(2 if mission == 0 else 3, guard_x)
+	if mission == 1 and guard2_health > 0 and phase == 0: draw_character(3, guard2_x)
 	if phase == 1:
-		draw_rect(Rect2(boss_x - 14, 110, 28, 38), Color("a85048"))
+		draw_character(2 if mission == 0 else 4, boss_x)
+		if mission == 1 and boss_clock < 2.0:
+			var shield_x := boss_x - 18 - 4 * sin(clock * 3.0)
+			draw_rect(Rect2(shield_x, 112, 5, 31), Color("83a8b7"))
 		draw_rect(Rect2(boss_x - 15, 104, 30, 3), accent if boss_clock >= 2.0 else Color("61b5db"))
-		if boss_clock >= 1.0 and boss_clock < 1.35: draw_rect(Rect2(boss_x - 100, 132, 100, 6), Color("f16b52"))
+	for bolt in bolts: draw_rect(Rect2(bolt.x - 3, bolt.y - 2, 6, 4), Color("f16b52"))
 	if phase >= 2:
-		draw_rect(Rect2(865, 116, 20, 32), accent)
+		draw_character(1 if mission == 0 else 5, 875)
 	if flash > 0: draw_line(Vector2(x + facing * 10, y - 25), Vector2(x + facing * 130, y - 25), Color("fff6b2"), 2)
+
+func draw_character(index: int, at_x: float) -> void:
+	if characters:
+		draw_texture_rect_region(characters, Rect2(round(at_x) - 16, 100, 32, 48), Rect2(index * 32, 0, 32, 48))
