@@ -33,3 +33,7 @@ La misma prueba se ejecutó también con render OpenGL y completó ambas misione
 ### Propuesta visual de Vox
 
 El exoesqueleto propuesto conserva la cara, el anclaje y el tamaño de 32×48 del sprite previo; añade blindaje lateral y un núcleo con pulso de cuatro cuadros a 6 FPS. `art/cineria_neotera/propuestas/crear_vox.py` reproduce el atlas desde el PNG previo sin modificarlo. No hay cambios de colisiones, patrones ni controles. [Captura Godot](evidencias/cineria-neotera/vox_exoesqueleto.png) con posición preparada; propuesta pendiente de valoración artística del propietario, sin fuente Pixelorama nueva.
+
+### Propuesta de entornos
+
+Los fondos integrados son propuestas originales reproducibles con `art/cineria_neotera/propuestas/crear_entornos.py`: ceniza, ruinas y montañas para Cineria; ciudad industrial, tuberías y pasarela lejana para Neotera. Cada PNG opaco mide 320×180 y se repite como los anteriores; no altera plataformas ni colisiones. Los PNG y proyectos Pixelorama anteriores se conservan. [Cineria](evidencias/cineria-neotera/cineria_entorno_v1.png) y [Neotera](evidencias/cineria-neotera/neotera_entorno_v1.png) son capturas Godot con posición preparada, pendientes de valoración artística del propietario.

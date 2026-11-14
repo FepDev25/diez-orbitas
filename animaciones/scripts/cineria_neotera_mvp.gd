@@ -5,8 +5,8 @@ signal completed(result: Dictionary)
 @export_enum("cineria", "neotera") var world := "cineria"
 const NICO = preload("res://scenes/nico_sala.tscn")
 const LENGTH := 960.0
-const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_fondo.png")
-const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_fondo.png")
+const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_entorno_v1.png")
+const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_entorno_v1.png")
 const PEOPLE = preload("res://assets/cineria_neotera/personajes_v0.png")
 const VOX_EXOSKELETON = preload("res://assets/cineria_neotera/vox_exoesqueleto.png")
 var player: CharacterBody2D
