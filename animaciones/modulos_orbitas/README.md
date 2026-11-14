@@ -46,3 +46,7 @@ La receta `arte.py` genera fondos de 1280×180 con siluetas y alturas variadas: 
 ## Revisión de personajes
 
 La receta reconstruye Nerea, Rhel, Talos, Véspera, esbirro y autómata con rostros más pequeños, brazos separados, prendas con pliegues y botas ancladas; conserva lienzos 48×56 y pies en y=55. Son sprites estáticos generados por código, no fuentes Pixelorama ni diseños aprobados; siluetas, estilo y legibilidad siguen pendientes de valoración humana. No se cambió el comportamiento ni el coloso.
+
+## Alcance de mecanismos y lectura del foco
+
+Los interruptores requieren proximidad también en altura (incluida la plataforma), y el foco requiere estar cerca de su consola: no se activan desde un salto muy por encima. El foco de Nocturna conserva su ventana de cinco segundos y su reactivación; el HUD cuenta los segundos restantes y un haz acompaña a Véspera mientras está expuesta. Las lanzas y las luces intermitentes conservan sus ritmos. `prueba_mecanismos.gd` verifica altura, activación, daño y caducidad; `captura_foco.gd` prepara la posición y pulsa D para inspección visual. Revisión humana del ritmo y legibilidad pendiente.

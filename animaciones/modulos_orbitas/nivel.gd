@@ -126,13 +126,13 @@ func interact() -> void:
 		else:
 			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: La luz protege de sus matones. El foco dejará expuesta a Véspera."])
 			show_message("Dr. Rhel: No juzgues a un planeta por sus colmillos.", 8)
-	elif mundo == 0 and absf(x - 280) < 35:
+	elif mundo == 0 and absf(x - 280) < 35 and absf(player.position.y - 142) < 24:
 		switches[0] = true
 		show_message("Primer mecanismo activado.")
-	elif mundo == 0 and absf(x - 570) < 35:
+	elif mundo == 0 and absf(x - 570) < 35 and absf(player.position.y - 142) < 24:
 		switches[1] = true
 		show_message("Segundo mecanismo activado. Puerta abierta.")
-	elif mundo == 1 and absf(x - 950) < 40 and boss_health > 0:
+	elif mundo == 1 and absf(x - 950) < 40 and absf(player.position.y - 160) < 24 and boss_health > 0:
 		focus_time = 5.0
 		show_message("Foco activo: Véspera vulnerable durante cinco segundos.")
 	elif boss_health <= 0 and absf(x - boss_x) < 55 and absf(player.position.y - 160) < 24 and not captured:
@@ -218,6 +218,8 @@ func _physics_process(delta: float) -> void:
 		elif projectile.position.x < 0 or projectile.position.x > 1280:
 			projectiles.remove_at(i)
 	var objective := "Interruptores %d/2" % (int(switches[0]) + int(switches[1])) if mundo == 0 else "Foco: D junto a la consola"
+	if mundo == 1 and focus_time > 0 and boss_health > 0:
+		objective = "Foco activo: %ds" % ceili(focus_time)
 	if boss_health <= 0: objective = "D: detener objetivo" if not captured else "D: recuperar pruebas" if mundo == 0 else "D: liberar suministros"
 	if finished: objective = "CONTRATO RESUELTO"
 	hud.text = "%s  VIDA %d   %s\nA disparar  D interactuar  R reiniciar" % ["HELIADE" if mundo == 0 else "NOCTURNA", player.health, objective]
@@ -266,7 +268,9 @@ func _draw() -> void:
 		draw_texture(COLOSO if mundo == 0 else VESPERA, Vector2(boss_x - (48 if mundo == 0 else 24), 88 if mundo == 0 else 104))
 		if mundo == 0 and boss_phase > 0.65 and boss_phase < 1.7:
 			draw_rect(Rect2(boss_x - 155, 156, 310, 4), Color("e4bd65") if boss_phase < 1.2 else Color("e57162"))
-		elif mundo == 1 and projectile_clock < 0.55:
+		elif mundo == 1 and focus_time > 0:
+			draw_colored_polygon(PackedVector2Array([Vector2(boss_x - 5, 65), Vector2(boss_x + 5, 65), Vector2(boss_x + 26, 160), Vector2(boss_x - 26, 160)]), Color(0.95, 0.85, 0.53, 0.16))
+		if mundo == 1 and projectile_clock < 0.55:
 			draw_rect(Rect2(boss_x - 4, 115, 8, 4), Color("efb5ce"))
 			if is_instance_valid(player):
 				var aim := signf(player.position.x - boss_x)
