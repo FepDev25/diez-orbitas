@@ -1,0 +1,114 @@
+extends SceneTree
+## Recorrido real: solo se leen estados; todas las acciones son eventos de teclado.
+var juego: Node2D
+var errores := 0
+func evento(tecla: Key, pulsada: bool) -> void:
+ var e := InputEventKey.new()
+ e.keycode = tecla
+ e.physical_keycode = tecla
+ e.pressed = pulsada
+ Input.parse_input_event(e)
+func pulsar(tecla: Key) -> void:
+ evento(tecla, true)
+ await create_timer(0.05).timeout
+ evento(tecla, false)
+ await create_timer(0.05).timeout
+func hablar() -> void:
+ var limite := 40
+ while not juego.dialogos.is_empty() and limite > 0:
+  await pulsar(KEY_D)
+  limite -= 1
+ if limite == 0:
+  errores += 1
+func captura(nombre: String) -> void:
+ await RenderingServer.frame_post_draw
+ root.get_texture().get_image().save_png("/tmp/opencode/mimesis_" + nombre + ".png")
+func andar(tecla: Key, condicion: Callable, tiempo_max: float) -> void:
+ evento(tecla, true)
+ var hasta := Time.get_ticks_msec() + int(tiempo_max * 1000)
+ while not condicion.call() and Time.get_ticks_msec() < hasta:
+  await create_timer(0.05).timeout
+ evento(tecla, false)
+ if not condicion.call():
+  errores += 1
+func _initialize() -> void:
+ call_deferred("ejecutar")
+func ejecutar() -> void:
+ juego = load("res://mimesis/mimesis.tscn").instantiate()
+ root.add_child(juego)
+ await process_frame
+ if DisplayServer.get_name() != "headless":
+  await captura("inicio")
+ await hablar()
+ for zona in ["sendero", "ruinas"]:
+  if juego.fase != zona:
+   errores += 1
+  # El bloque es sólido: saltar desde su lado izquierdo, sin teletransportes.
+  await andar(KEY_RIGHT, func(): return juego.x >= 72, 5.0)
+  evento(KEY_RIGHT, true)
+  await pulsar(KEY_UP)
+  var limite_salto := Time.get_ticks_msec() + 4000
+  while juego.x < 125 and Time.get_ticks_msec() < limite_salto:
+   await create_timer(0.05).timeout
+  evento(KEY_RIGHT, false)
+  if juego.x < 125:
+   errores += 1
+  await andar(KEY_RIGHT, func(): return juego.x >= juego.objetivo_x - 43, 5.0)
+  var limite := 180
+  var salto_ciclo := false
+  while juego.enemigo.visible and limite > 0:
+   if juego.enemigo_reloj < 1.3:
+    salto_ciclo = false
+   if juego.enemigo_reloj > 1.9 and juego.enemigo_reloj < 2.1 and not salto_ciclo:
+    await pulsar(KEY_UP)
+    salto_ciclo = true
+   if juego.enemigo_reloj >= 2.5:
+    await pulsar(KEY_A)
+   await create_timer(0.05).timeout
+   limite -= 1
+  if juego.enemigo.visible:
+   errores += 1
+  await andar(KEY_RIGHT, func(): return juego.fase != zona, 6.0)
+ await hablar()
+ if juego.fase != "jefe":
+  errores += 1
+ if DisplayServer.get_name() != "headless":
+  await captura("santuario")
+ await andar(KEY_RIGHT, func(): return juego.x >= 203, 7.0)
+ var limite := 300
+ var salto_ciclo := false
+ while juego.fase == "jefe" and limite > 0:
+  if not juego.dialogos.is_empty():
+   await hablar()
+  elif juego.jefe_vida <= 3 and not juego.lector:
+   await pulsar(KEY_D)
+  else:
+   if juego.reloj < 0.5:
+    salto_ciclo = false
+   if juego.reloj >= 0.65 and juego.reloj < 0.8 and not salto_ciclo:
+    await pulsar(KEY_UP)
+    salto_ciclo = true
+   if juego.reloj >= 1.5:
+    await pulsar(KEY_A)
+   await create_timer(0.05).timeout
+  limite -= 1
+ if juego.fase != "ir_il":
+  errores += 1
+ await hablar()
+ await andar(KEY_RIGHT, func(): return juego.x > 180, 3.0)
+ if DisplayServer.get_name() != "headless":
+  await captura("iril")
+ await pulsar(KEY_D)
+ await hablar()
+ await andar(KEY_LEFT, func(): return juego.x < 100, 5.0)
+ await pulsar(KEY_D)
+ await hablar()
+ if juego.fase != "embarque":
+  errores += 1
+ await andar(KEY_RIGHT, func(): return juego.x >= 238, 7.0)
+ await pulsar(KEY_D)
+ await hablar()
+ if juego.fase != "fin" or not juego.pruebas:
+  errores += 1
+ print("Partida con teclado: fase=%s, errores=%d" % [juego.fase, errores])
+ quit(1 if errores else 0)
