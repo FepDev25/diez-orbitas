@@ -43,6 +43,9 @@ var guard2_health := 2
 var miro_x := 270.0
 var miro_huyendo := false
 var miro_esperando := false
+var credencial := false
+var acceso_archivo := false
+var archivo_tiempo := 0.0
 var bolts: Array[Vector2] = []
 var next_bolt := 0
 const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 120, 65, 8)]
@@ -91,7 +94,7 @@ func _ready() -> void:
 	layer.add_child(dialog)
 	var intro: Array[String]
 	if mission == 0:
-		intro = ["BREVÍA · Sela: Tengo nueve años. Fui aprendiz durante mi juventud.", "Sela: Miro robó raciones y alteró herencias. Síguelo al archivo.", "Sela: Su custodio protege los expedientes; tráelos de vuelta."]
+		intro = ["BREVÍA · Sela: Tengo nueve años. Fui aprendiz durante mi juventud.", "Sela: Miro huye con una credencial. Acércate y usa D; abre el archivo.", "Sela: Su custodio protege los expedientes; tráelos de vuelta."]
 		if travel_context.get("incidente_resultado", "") == "aviso_enviado":
 			intro.append("Sela: Recibimos el aviso de Bixo. Ya esperábamos tu llegada.")
 	else:
@@ -135,7 +138,15 @@ func interact() -> void:
 		talk.pop_front()
 		update_view()
 		return
-	if phase == 2 and absf(x - 875.0) <= 32.0 and absf(y - 148.0) < 24.0:
+	if mission == 0 and phase == 0 and miro_huyendo and not credencial and miro_x < 730 and absf(x - miro_x) < 30 and absf(y - 148.0) < 24:
+		credencial = true
+		acceso_archivo = true
+		say(["Nico: Recuperé su credencial. El acceso al archivo está abierto."])
+	elif mission == 0 and phase == 0 and not acceso_archivo and x >= 680 and absf(y - 148.0) < 24:
+		if archivo_tiempo <= 0:
+			archivo_tiempo = 2.5
+			say(["Nico: Sin credencial, abriré el panel. Tarda unos segundos."])
+	elif phase == 2 and absf(x - 875.0) <= 32.0 and absf(y - 148.0) < 24.0:
 		finish_mission()
 	elif phase == 0 and x < 95:
 		if mission == 0: say(["Sela: Un año robado no es una cifra; es una familia sin raciones."])
@@ -211,6 +222,10 @@ func _physics_process(delta: float) -> void:
 		if mission == 0 and phase == 0:
 			for gate in [300.0, 410.0]:
 				next_x = gate_limit(x, next_x, gate)
+			if not acceso_archivo: next_x = minf(next_x, 728.0)
+			if archivo_tiempo > 0:
+				archivo_tiempo = maxf(0.0, archivo_tiempo - delta)
+				if archivo_tiempo == 0: acceso_archivo = true
 		body.position = Vector2(x, y)
 		body.velocity = Vector2((next_x - x) / delta, vy + 500.0 * delta)
 		body.move_and_slide()
@@ -282,6 +297,10 @@ func update_view() -> void:
 	camera.position = Vector2(clampf(round(x), 160, LENGTH - 160), 90)
 	var boss_name := "Custodio" if mission == 0 else "Hadrik"
 	var objective := "D: hablar · llegar al archivo" if phase == 0 else ("%s: %d · dorado = vulnerable" % [boss_name, boss_health] if phase == 1 else "D: resolver junto al archivo" if phase == 2 else "misión resuelta")
+	if mission == 0 and phase == 0 and not acceso_archivo:
+		if archivo_tiempo > 0: objective = "ABRIENDO ACCESO: %.1f s" % archivo_tiempo
+		elif x >= 680: objective = "D: abrir panel del archivo"
+		elif miro_huyendo and absf(x - miro_x) < 45: objective = "D cerca de Miro: credencial"
 	hud.text = "%s  ♥%d\n←→ mover  ↑ salto  S correr  A disparar  D hablar  R reiniciar\n%s" % ["BREVÍA" if mission == 0 else "DOMINIO ÁUREO", health, objective]
 	dialog.text = (talk[0] + "  [D]") if not talk.is_empty() else ("Alarma activada" if alarm and phase == 0 else "")
 
@@ -293,6 +312,10 @@ func _draw() -> void:
 		draw_rect(platform, accent)
 		draw_line(platform.position + Vector2(0, 2), platform.position + Vector2(platform.size.x, 2), bg, 1)
 	if mission == 0 and phase == 0:
+		if not acceso_archivo:
+			draw_rect(Rect2(734, 90, 6, 58), Color("b87966"))
+			draw_rect(Rect2(706, 122, 12, 18), Color("263e4a"))
+			draw_rect(Rect2(708, 124, 8, 6), Color("e9ae62"))
 		for gate in [300.0, 410.0]:
 			var closed := gate_is_closed(gate)
 			draw_rect(Rect2(gate - 3, 88 if closed else 132, 6, 60 if closed else 16), accent)

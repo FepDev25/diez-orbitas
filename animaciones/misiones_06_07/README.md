@@ -46,4 +46,8 @@ Capturas revisadas directamente en Godot: Brevía con Sela, Nico y Miro y Domini
 
 ## Persecución de Miro revisada
 
-Al acercarse Nico, Miro huye de forma independiente hacia el archivo. Respeta las dos puertas temporizadas y muestra «ESPERA» mientras una le bloquea; cuando se abre prosigue aunque Nico se detenga. La secuencia no tiene cronómetro ni fallo por perderlo: la confrontación y el resultado conservan sus reglas. Es una huida sencilla en línea recta, sin rutas alternativas ni colisión corporal con Miro, pendiente de evaluación humana. `prueba_mecanismos.gd` comprueba activación, espera y reanudación con tiempo y posiciones preparados.
+Al acercarse Nico, Miro huye de forma independiente hacia el archivo. Respeta las dos puertas temporizadas y muestra «ESPERA» mientras una le bloquea; cuando se abre prosigue aunque Nico se detenga. No hay fallo por perderlo: sin credencial se abre el acceso mediante un panel, y la confrontación y el resultado conservan sus reglas. Es una huida sencilla en línea recta, sin rutas alternativas ni colisión corporal con Miro, pendiente de evaluación humana. `prueba_mecanismos.gd` comprueba activación, espera y reanudación con tiempo y posiciones preparados.
+
+## Credencial y acceso al archivo
+
+Durante la huida, Nico puede acercarse a Miro y pulsar D para recuperar su credencial. Con ella el acceso al archivo queda abierto. Si Miro se aleja, la misión sigue siendo resoluble: el panel junto al acceso se activa con D y tarda 2,5 s en abrirlo. El HUD anuncia la opción cercana y la espera; no hay cronómetro de fracaso ni pérdida de progreso. El custodio y la captura final conservan sus reglas. `prueba_credencial_teclado.gd` obtiene la credencial desde el inicio con teclado; `prueba_persecucion.gd` prepara posiciones para comprobar también el panel. `prueba_teclado.gd` completa ambas misiones usando la alternativa del panel. El equilibrio y la claridad necesitan valoración humana.

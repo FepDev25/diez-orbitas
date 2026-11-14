@@ -46,6 +46,7 @@ func run() -> void:
 				if not jumped and scene.x > 145 and scene.x < 175:
 					tap(KEY_UP)
 					jumped = true
+				if scene.mission == 0 and scene.phase == 0 and scene.x >= 680 and not scene.acceso_archivo and scene.archivo_tiempo <= 0: tap(KEY_D)
 				if scene.phase == 2 and scene.x > 800: tap(KEY_D)
 				if scene.phase != 2 and n % 4 == 0: tap(KEY_A)
 				if scene.phase == 1 and n % 12 == 0: tap(KEY_UP)

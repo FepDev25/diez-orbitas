@@ -24,6 +24,7 @@ func run() -> void:
 		right.pressed = false
 		Input.parse_input_event(right)
 		assert(scene.x > start_x)
+		if scene.mission == 0: scene.acceso_archivo = true # Arena preparada.
 		scene.x = 740
 		scene._physics_process(0.01)
 		assert(scene.phase == 1)
