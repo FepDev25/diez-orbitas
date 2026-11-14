@@ -50,3 +50,7 @@ La receta reconstruye Nerea, Rhel, Talos, Véspera, esbirro y autómata con rost
 ## Alcance de mecanismos y lectura del foco
 
 Los interruptores requieren proximidad también en altura (incluida la plataforma), y el foco requiere estar cerca de su consola: no se activan desde un salto muy por encima. El foco de Nocturna conserva su ventana de cinco segundos y su reactivación; el HUD cuenta los segundos restantes y un haz acompaña a Véspera mientras está expuesta. Las lanzas y las luces intermitentes conservan sus ritmos. `prueba_mecanismos.gd` verifica altura, activación, daño y caducidad; `captura_foco.gd` prepara la posición y pulsa D para inspección visual. Revisión humana del ritmo y legibilidad pendiente.
+
+## Luz y sombra de Nocturna
+
+Los esbirros bajo una lámpara activa se detienen, no atacan y quedan expuestos; vuelven a perseguir y atacar cuando se apaga. `LUZ` y el indicador dorado muestran el estado, y Rhel lo explica. La inmunidad de Nico bajo luz y la disipación de proyectiles mantienen sus reglas anteriores; el foco de Véspera no cambia. `prueba_luz.gd` prepara posiciones y tiempos para comprobar inmovilización, exposición y retorno a sombra; `captura_luz.gd` prepara ambos estados para revisión visual. Sensación y balance requieren valoración humana.

@@ -5,6 +5,7 @@ signal contract_resolved(world: String, result: Dictionary)
 @export_enum("Helíade", "Nocturna") var mundo := 0
 const NICO = preload("res://scenes/nico_sala.tscn")
 const HELIADE_BG = preload("res://modulos_orbitas/fondo_heliade.png")
+const HELIADE_STELE = preload("res://modulos_orbitas/estela_solar_v1.png")
 const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
 const NEREA = preload("res://modulos_orbitas/nerea.png")
 const RHEL = preload("res://modulos_orbitas/rhel.png")
@@ -124,7 +125,7 @@ func interact() -> void:
 			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Activa los dos interruptores y salta cuando asomen las lanzas."])
 			show_message("Nerea: Talos roba tributos a nuestras caravanas.", 8)
 		else:
-			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: La luz protege de sus matones. El foco dejará expuesta a Véspera."])
+			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: La luz detiene y expone a sus matones. El foco expondrá a Véspera."])
 			show_message("Dr. Rhel: No juzgues a un planeta por sus colmillos.", 8)
 	elif mundo == 0 and absf(x - 280) < 35 and absf(player.position.y - 142) < 24:
 		switches[0] = true
@@ -188,9 +189,10 @@ func _physics_process(delta: float) -> void:
 	player.position.x = clampf(player.position.x, 8, 1265)
 	for g in guards:
 		g.phase = fmod(g.phase + delta, 2.5)
-		if g.hp > 0 and absf(player.position.x - g.x) < 100 and absf(player.position.x - g.x) > 28:
+		var inmovilizado: bool = mundo == 1 and lit_zone(g.x)
+		if g.hp > 0 and not inmovilizado and absf(player.position.x - g.x) < 100 and absf(player.position.x - g.x) > 28:
 			g.x = clampf(g.x + signf(player.position.x - g.x) * (25 if mundo == 0 else 42) * delta, g.home - 35, g.home + 35)
-		if g.hp > 0 and absf(player.position.x - g.x) < 24 and player.position.y > 137 and g.phase > 0.8 and g.phase < 1.4 and not (mundo == 1 and lit_zone(player.position.x)):
+		if g.hp > 0 and not inmovilizado and absf(player.position.x - g.x) < 24 and player.position.y > 137 and g.phase > 0.8 and g.phase < 1.4 and not (mundo == 1 and lit_zone(player.position.x)):
 			player.receive_hit()
 	if mundo == 0 and ((player.position.x > 315 and player.position.x < 345) or (player.position.x > 735 and player.position.x < 765)) and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
 		if player.receive_hit(): hazard_cooldown = 1.0
@@ -229,6 +231,9 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_texture(HELIADE_BG if mundo == 0 else NOCTURNA_BG, Vector2.ZERO)
+	if mundo == 0:
+		for x in [155, 870]:
+			draw_texture(HELIADE_STELE, Vector2(x, 120))
 	var dark := Color("3a394a") if mundo == 1 else Color("80594d")
 	var stone := Color("a9a1a8") if mundo == 1 else Color("e9d4b1")
 	for area in platforms:
@@ -264,6 +269,8 @@ func _draw() -> void:
 		if g.hp > 0:
 			draw_texture(AUTOMATA if mundo == 0 else ESBIRRO, Vector2(g.x - 24, 104))
 			draw_rect(Rect2(g.x - 10, 100, 20, 3), Color("e6c56d") if g.phase > 1.4 or (mundo == 1 and lit_zone(g.x)) else Color("6f9fc1"))
+			if mundo == 1 and lit_zone(g.x):
+				draw_string(ThemeDB.fallback_font, Vector2(g.x - 8, 96), "LUZ", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("ffecab"))
 	if boss_health > 0:
 		draw_texture(COLOSO if mundo == 0 else VESPERA, Vector2(boss_x - (48 if mundo == 0 else 24), 88 if mundo == 0 else 104))
 		if mundo == 0 and boss_phase > 0.65 and boss_phase < 1.7:
