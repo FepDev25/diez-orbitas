@@ -41,7 +41,7 @@ func _button(label: String, y: int) -> Button:
 	return button
 
 func _start() -> void:
-	get_tree().change_scene_to_file("res://scenes/oficina.tscn")
+	get_tree().change_scene_to_file("res://scenes/apertura_tierra.tscn")
 
 func _gallery() -> void:
 	get_tree().change_scene_to_file("res://scenes/galeria.tscn")

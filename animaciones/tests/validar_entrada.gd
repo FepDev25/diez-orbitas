@@ -37,9 +37,9 @@ func run() -> void:
 	Input.parse_input_event(key)
 	for i in range(10):
 		await process_frame
-		if is_instance_valid(current_scene) and current_scene.scene_file_path.ends_with("oficina.tscn"): break
-	if not is_instance_valid(current_scene) or not current_scene.scene_file_path.ends_with("oficina.tscn"):
-		push_error("Enter no inicia la Oficina")
+		if is_instance_valid(current_scene) and current_scene.scene_file_path.ends_with("apertura_tierra.tscn"): break
+	if not is_instance_valid(current_scene) or not current_scene.scene_file_path.ends_with("apertura_tierra.tscn"):
+		push_error("Enter no inicia la apertura")
 		quit(1)
 		return
 	print("Entrada: foco inicial y comienzo con teclado verificados")
