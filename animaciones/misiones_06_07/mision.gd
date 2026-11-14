@@ -55,7 +55,7 @@ var next_bolt := 0
 const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 120, 65, 8)]
 
 func _ready() -> void:
-	characters = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/personajes_v2.png")))
+	characters = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/personajes_idle_v1.png")))
 	var scenery_name := "plaza_brevia_v1.png" if mission == 0 else "distrito_dominio_v1.png"
 	scenery = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/" + scenery_name)))
 	body = CharacterBody2D.new()
@@ -383,5 +383,5 @@ func _draw() -> void:
 
 func draw_character(index: int, at_x: float, hit := false) -> void:
 	if characters:
-		var bob := -1 if (index == 1 and phase == 0 and int(clock * 6) % 2 == 0) else 0
-		draw_texture_rect_region(characters, Rect2(round(at_x) - 16, 100 + bob, 32, 48), Rect2(index * 32, 0, 32, 48), Color(2, 2, 2) if hit else Color.WHITE)
+		var frame := int(clock * 4) % 4
+		draw_texture_rect_region(characters, Rect2(round(at_x) - 16, 100, 32, 48), Rect2((index * 4 + frame) * 32, 0, 32, 48), Color(2, 2, 2) if hit else Color.WHITE)

@@ -36,6 +36,12 @@ La prueba gráfica `prueba_teclado.gd` inyecta eventos de teclado desde el inici
 
 ## Personajes V2 propuestos
 
+La galería de personajes usa además `personajes_idle_v1.png`: cuatro cuadros
+de reposo a 4 FPS generados desde el atlas V2 por `crear_idle_v1.py`. El torso
+se desplaza un píxel y los pies permanecen fijos; es una animación sutil, no
+un ciclo de andar o ataque. `validar_idle_v1.py` comprueba las dimensiones, la
+variación y el anclaje. La fuente es programática y requiere valoración humana.
+
 `crear_personajes_v2.py` produce exactamente `personajes_v2.png` (siete celdas RGBA de 32×48), usado ahora en ambas escenas. El atlas original y su `.pxo` se conservan sin alterar; **el V2 no tiene fuente Pixelorama**, su fuente editable y reproducible es el script. Contornos escalonados, sombra e iluminación superior izquierda, rostro lateral, botas y accesorios acercan los diseños al lenguaje de Nico. Siguen siendo sprites estáticos, con menos detalle y animación que Nico, pendientes de aprobación del propietario. No cambian colisiones, posiciones, escala ni reglas.
 
 Capturas revisadas directamente en Godot: Brevía con Sela, Nico y Miro y Dominio con Nico y Hadrik; posiciones de inspección preparadas, no partida completa. `prueba.gd` y `prueba_mecanismos.gd` pasan con el atlas nuevo.
