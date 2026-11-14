@@ -9,6 +9,7 @@ const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_entorno_v1.png"
 const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_entorno_v1.png")
 const PEOPLE = preload("res://assets/cineria_neotera/personajes_v0.png")
 const CINERIA_CAST = preload("res://assets/cineria_neotera/elenco_cineria_v1.png")
+const CINERIA_BRAZIER = preload("res://assets/cineria_neotera/brasero_v1.png")
 const VOX_EXOSKELETON = preload("res://assets/cineria_neotera/vox_exoesqueleto.png")
 var player: CharacterBody2D
 var camera: Camera2D
@@ -273,6 +274,8 @@ func _draw() -> void:
 	if ash:
 		draw_rect(Rect2(0, 160, 300, 20), Color("635055"))
 		draw_rect(Rect2(420, 160, LENGTH - 420, 20), Color("635055"))
+		for x in [480, 780]:
+			draw_texture(CINERIA_BRAZIER, Vector2(x, 120))
 	else:
 		draw_rect(Rect2(0, 160, LENGTH, 20), Color("355b68"))
 	for platform in platforms:

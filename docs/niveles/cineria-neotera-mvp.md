@@ -47,3 +47,7 @@ La mensajera, los mercenarios y Caldor cuentan con siluetas originales de 32×48
 Tras el dron hay una consola y una compuerta física que bloquea el acceso al control central. Omi-4 explica la secuencia; el HUD indica si falta desactivar el dron o pulsar D, y la consola cambia de color al liberarse. La interacción exige proximidad horizontal y vertical. R reinicia la estación, conservando el viaje y las pistas anteriores cuando la escena se juega desde el anfitrión; no hay guardado de campaña. La [captura de la consola](evidencias/cineria-neotera/neotera_consola.png) usa posición y dron preparados.
 
 `validar_consola_neotera.gd` verifica bloqueo y proximidad; `validar_reinicio_neotera.gd` comprueba el reinicio en anfitrión con estado preparado. `recorrido_cineria_neotera.gd` supera la estación y termina ambos mundos con teclado sin preparar posiciones ni adelantar relojes. La estación y su señalización esperan revisión humana.
+
+### Brasero de Cineria en Pixelorama
+
+Se añadió un brasero decorativo de 32×40 en dos lugares de Cineria, detrás de los actores y sin colisión. La fuente `art/cineria_neotera/objetos/brasero_v1.pxo` contiene tres capas editables (pedestal, llama y herrajes); se reabrió en Pixelorama y su PNG reexportado coincidió píxel a píxel con el integrado. Alfa limpio, sin píxeles aislados ni huecos según Pixelorama. [Captura Godot](evidencias/cineria-neotera/cineria_brasero_v1.png) con posición preparada; la calidad artística queda pendiente de aprobación del propietario.
