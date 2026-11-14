@@ -33,6 +33,10 @@ func run() -> void:
 		assert(level.player.jumps > 0)
 		if world == "cineria":
 			assert(level.platforms.size() == 3)
+			level.clock = 0.0
+			var patrol_start: float = level.merc_x()
+			level.clock = 1.0
+			assert(level.merc_x() != patrol_start)
 			level.player.position.x = 130
 			level.interact()
 			assert(level.messenger_spoken)
@@ -59,6 +63,11 @@ func run() -> void:
 		assert(level.enemy_hp == 0)
 		level.player.position.x = 780
 		level.phase = 1
+		if world == "neotera":
+			level.clock = 0.0
+			var ground_y: float = level.vox_y()
+			level.clock = 1.0
+			assert(level.vox_y() < ground_y - 30)
 		level.clock = 0.5
 		level.fire_shot(1)
 		assert(level.boss_hp == 3)

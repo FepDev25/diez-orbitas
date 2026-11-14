@@ -71,10 +71,6 @@ func probar() -> void:
  escena.x = 210
  tecla(KEY_D)
  cerrar()
- comprobar(escena.fase == "registro" and not escena.pruebas, "Iril indica el archivo sin publicar automáticamente")
- escena.x = 76
- tecla(KEY_D)
- cerrar()
  comprobar(escena.pruebas, "Iril entrega pruebas")
  comprobar(escena.fase == "fin", "epílogo terminado")
  comprobar(resultado.get("rusk_rescued", false) and resultado.get("contract_complete", false), "señal de salida")

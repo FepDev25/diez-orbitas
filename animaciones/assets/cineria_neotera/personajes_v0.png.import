@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btxnj7dbppu8u"
-path="res://.godot/imported/santuario.png-5090f19ac424dd9853003591f78d73e5.ctex"
+uid="uid://cfuotkshsuv3r"
+path="res://.godot/imported/personajes_v0.png-a3f56b20ed03328218d6b856ff002ca2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://mimesis/santuario.png"
-dest_files=["res://.godot/imported/santuario.png-5090f19ac424dd9853003591f78d73e5.ctex"]
+source_file="res://assets/cineria_neotera/personajes_v0.png"
+dest_files=["res://.godot/imported/personajes_v0.png-a3f56b20ed03328218d6b856ff002ca2.ctex"]
 
 [params]
 
