@@ -55,3 +55,9 @@ Durante la huida, Nico puede acercarse a Miro y pulsar D para recuperar su crede
 ## Disparos contra guardias de Dominio
 
 Las cámaras siguen activando la alarma y la persecución; Hadrik conserva sus ventanas de escudo y ráfaga. Los disparos contra ambos guardias solo impactan si el trazo cruza su altura y queda dentro de los 130 px visibles: antes podían hacer daño desde plataformas muy por encima o más allá del rayo. `prueba_guardias_dominio.gd` verifica ambos guardias, altura y alcance con posiciones preparadas. La sensación del encuentro sigue pendiente de valoración humana.
+
+## Infiltración de Dominio
+
+Los dos conos de cámara se encienden y apagan por ciclos. Si Nico cruza ambos durante sus pausas, llega al archivo sin bloqueo adicional. Si lo detectan, la alarma activa a los guardias y cierra el acceso: D junto a la consola inicia una apertura de 2,5 s. La apertura no desactiva la persecución y no hay fracaso ni pérdida de campaña. Hadrik, Lía y la resolución conservan sus reglas.
+
+`prueba_infiltracion_teclado.gd` parte de la entrada y cruza ambos conos sin preparar tiempos ni posiciones, esperando las pausas. `prueba_alarma_acceso.gd` prepara posiciones y alarma para comprobar la consola y que la guardia siga alertada. `prueba_teclado.gd` recorre ambas misiones y usa la consola cuando se activa la alarma. La claridad, el ritmo y el balance siguen pendientes de valoración humana.

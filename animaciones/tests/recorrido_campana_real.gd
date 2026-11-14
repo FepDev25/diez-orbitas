@@ -630,6 +630,7 @@ func run() -> void:
 					await tap(KEY_UP)
 					jumped = true
 				if number == 6 and level.phase == 0 and level.x >= 680 and not level.acceso_archivo and level.archivo_tiempo <= 0: await tap(KEY_D)
+				if number == 7 and level.phase == 0 and level.x >= 680 and level.alarm and not level.alarma_acceso_abierto and level.alarma_panel_tiempo <= 0: await tap(KEY_D)
 				if level.phase == 2 and level.x > 800: await tap(KEY_D)
 				if level.phase != 2 and n % 4 == 0: await tap(KEY_A)
 				if level.phase == 1 and n % 12 == 0: await tap(KEY_UP)

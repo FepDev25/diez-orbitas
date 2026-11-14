@@ -47,6 +47,7 @@ func run() -> void:
 					tap(KEY_UP)
 					jumped = true
 				if scene.mission == 0 and scene.phase == 0 and scene.x >= 680 and not scene.acceso_archivo and scene.archivo_tiempo <= 0: tap(KEY_D)
+				if scene.mission == 1 and scene.phase == 0 and scene.x >= 680 and scene.alarm and not scene.alarma_acceso_abierto and scene.alarma_panel_tiempo <= 0: tap(KEY_D)
 				if scene.phase == 2 and scene.x > 800: tap(KEY_D)
 				if scene.phase != 2 and n % 4 == 0: tap(KEY_A)
 				if scene.phase == 1 and n % 12 == 0: tap(KEY_UP)
@@ -68,6 +69,10 @@ func run() -> void:
 		key(KEY_RIGHT, false)
 		key(KEY_S, false)
 		print("RECORRIDO ", path, " phase=", scene.phase, " x=", scene.x, " salud=", scene.health, " plataforma=", landed, " impactos_jefe=", boss_hits, " pasos=", n)
+		if scene.mission == 1 and scene.alarm and not scene.alarma_acceso_abierto:
+			push_error("La alarma no se resolvió con la consola")
+			await finish_test(1)
+			return
 		if scene.phase != 3 or not landed or not boss_saved or boss_hits < 3:
 			await finish_test(1)
 			return

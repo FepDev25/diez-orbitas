@@ -23,6 +23,8 @@ var boss_health := 3
 var boss_clock := 0.0
 var boss_x := 870.0
 var alarm := false
+var alarma_acceso_abierto := false
+var alarma_panel_tiempo := 0.0
 var enemy_health := 2
 var enemy_dead := false
 var talk: Array[String] = []
@@ -100,7 +102,7 @@ func _ready() -> void:
 		if travel_context.get("incidente_resultado", "") == "aviso_enviado":
 			intro.append("Sela: Recibimos el aviso de Bixo. Ya esperábamos tu llegada.")
 	else:
-		intro = ["DOMINIO ÁUREO · Orden: captura a Lía Orsen. No preguntes la fuente.", "Radio clandestina: Las cámaras alertan a la guardia. Los archivos cuentan otra historia."]
+		intro = ["DOMINIO ÁUREO · Orden: captura a Lía Orsen. No preguntes la fuente.", "Radio clandestina: Las cámaras alertan a la guardia y cierran el archivo. D en la consola lo reabre."]
 		if travel_context.get("incidente_resultado", "") == "senal_registrada":
 			intro.append("Ena: Guardé la señal del viaje. Su origen sigue oculto.")
 	say(intro)
@@ -148,6 +150,10 @@ func interact() -> void:
 		if archivo_tiempo <= 0:
 			archivo_tiempo = 2.5
 			say(["Nico: Sin credencial, abriré el panel. Tarda unos segundos."])
+	elif mission == 1 and phase == 0 and alarm and not alarma_acceso_abierto and x >= 680 and absf(y - 148.0) < 24:
+		if alarma_panel_tiempo <= 0:
+			alarma_panel_tiempo = 2.5
+			say(["Nico: La alarma cerró el archivo. La consola abrirá el acceso."])
 	elif phase == 2 and absf(x - 875.0) <= 32.0 and absf(y - 148.0) < 24.0:
 		finish_mission()
 	elif phase == 0 and x < 95:
@@ -231,13 +237,18 @@ func _physics_process(delta: float) -> void:
 			if archivo_tiempo > 0:
 				archivo_tiempo = maxf(0.0, archivo_tiempo - delta)
 				if archivo_tiempo == 0: acceso_archivo = true
+		if mission == 1 and phase == 0 and alarm and not alarma_acceso_abierto:
+			next_x = minf(next_x, 728.0)
+			if alarma_panel_tiempo > 0:
+				alarma_panel_tiempo = maxf(0.0, alarma_panel_tiempo - delta)
+				if alarma_panel_tiempo == 0: alarma_acceso_abierto = true
 		body.position = Vector2(x, y)
 		body.velocity = Vector2((next_x - x) / delta, vy + 500.0 * delta)
 		body.move_and_slide()
 		x = body.position.x
 		y = body.position.y
 		vy = body.velocity.y
-		if mission == 1 and (camera_detects(348.0) or camera_detects(632.0)):
+		if mission == 1 and phase == 0 and (camera_detects(348.0) or camera_detects(632.0)):
 			alarm = true
 		if mission == 0 and phase == 0:
 			if x > 150: miro_huyendo = true
@@ -306,6 +317,10 @@ func update_view() -> void:
 		if archivo_tiempo > 0: objective = "ABRIENDO ACCESO: %.1f s" % archivo_tiempo
 		elif x >= 680: objective = "D: abrir panel del archivo"
 		elif miro_huyendo and absf(x - miro_x) < 45: objective = "D cerca de Miro: credencial"
+	if mission == 1 and phase == 0 and alarm and not alarma_acceso_abierto:
+		if alarma_panel_tiempo > 0: objective = "ABRIENDO ACCESO: %.1f s" % alarma_panel_tiempo
+		elif x >= 650: objective = "ALARMA: D en consola del archivo"
+		else: objective = "ALARMA: acceso bloqueado"
 	hud.text = "%s  ♥%d\n←→ mover  ↑ salto  S correr  A disparar  D hablar  R reiniciar\n%s" % ["BREVÍA" if mission == 0 else "DOMINIO ÁUREO", health, objective]
 	dialog.text = (talk[0] + "  [D]") if not talk.is_empty() else ("Alarma activada" if alarm and phase == 0 else "")
 
@@ -331,6 +346,10 @@ func _draw() -> void:
 			var closed := gate_is_closed(gate)
 			draw_rect(Rect2(gate - 3, 88 if closed else 132, 6, 60 if closed else 16), accent)
 	if mission == 1:
+		if phase == 0 and alarm and not alarma_acceso_abierto:
+			draw_rect(Rect2(734, 90, 6, 58), Color("c77c5b"))
+			draw_rect(Rect2(675, 122, 12, 18), Color("263e4a"))
+			draw_rect(Rect2(677, 124, 8, 6), Color("e9ae62"))
 		for camera_x in [348.0, 632.0]:
 			draw_rect(Rect2(camera_x - 8, 70, 16, 8), accent)
 			if fmod(clock, 4.0) < 2.0: draw_colored_polygon(PackedVector2Array([Vector2(camera_x,78), Vector2(camera_x - 63,148), Vector2(camera_x + 62,148)]), Color(1, 0.6, 0.2, 0.18))
