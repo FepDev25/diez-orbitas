@@ -2,6 +2,7 @@ extends Node2D
 
 const NICO = preload("res://scenes/nico_sala.tscn")
 const DIALOGUE = preload("res://scripts/dialogo_breve.gd")
+const CAMPAIGN = preload("res://scripts/campana.gd")
 const MARA = preload("res://assets/mara/mara.tres")
 const BIXO = preload("res://assets/bixo/bixo.tres")
 const ENA = preload("res://assets/ena/ena.tres")
@@ -99,13 +100,25 @@ func interact() -> void:
 	if absf(x - 155) <= 36:
 		npc = npcs["Mara"]
 		if state.get("contract_complete", false) and not state.get("paid", false):
-			state["paid"] = true
-			lines = [["MARA", "Brakk detenido y la carga intacta.\nAhí tienes: mil créditos."], ["BANCO TERRESTRE", "Cargo: interés retroactivo de la\nhipoteca bisabuela. Total: 970."], ["NICO", "Treinta créditos. Voy a pedirle\nal banco una foto de la casa."], ["MARA", "Pídela por escrito. En dos siglos\nquizá te contesten. Buen trabajo."]]
+			CAMPAIGN.settle(state)
+			if CAMPAIGN.current(state) == 1:
+				lines = [["MARA", "Brakk detenido y la carga intacta.\nAhí tienes: mil créditos."], ["BANCO TERRESTRE", "Cargo: interés retroactivo de la\nhipoteca bisabuela. Total: 970."], ["NICO", "Treinta créditos. Voy a pedirle\nal banco una foto de la casa."], ["MARA", "Pídela por escrito. En dos siglos\nquizá te contesten. Buen trabajo."]]
+			else:
+				lines = [["MARA", "Informe recibido. Contrato cerrado."], ["BANCO TERRESTRE", "La recompensa está sujeta a cargos\nde amortización histórica."], ["NICO", "El banco siempre llega primero."]]
 		elif state.get("paid", false):
-			lines = [["MARA", "Guarda el recibo de Ferruna.\nEl banco no guarda rencor; facturas, sí."]]
-		else:
+			if CAMPAIGN.next_contract(state):
+				var contract: Dictionary = CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1]
+				state["accepted"] = true
+				lines = [["MARA", "Siguiente contrato: %s.\nObjetivo: %s." % [contract.world, contract.target]], ["NICO", "Otro expediente. Espero que el\nbanco no haya llegado ya."]]
+			else:
+				lines = [["MARA", "Diez contratos cerrados.\nGuarda todos los recibos."]]
+		elif CAMPAIGN.current(state) == 1:
 			state["accepted"] = true
 			lines = [["MARA", "Ferruna. Brakk se llevó los núcleos.\nLa mina se está quedando sin aire."], ["MARA", "Tráelo vivo y recupera la carga.\nDel papeleo me encargo yo."], ["NICO", "¿Tú haces el papeleo?\nEmpieza a gustarme este trabajo."]]
+		else:
+			var contract: Dictionary = CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1]
+			state["accepted"] = true
+			lines = [["MARA", "Contrato: %s.\nObjetivo: %s." % [contract.world, contract.target]]]
 	elif absf(x - 302) <= 30:
 		npc = npcs["Ena"]
 		lines = [["ENA", "La señal de Ferruna tiene ruido.\nSi se corta, espera. Te encontraré."]]
@@ -116,12 +129,15 @@ func interact() -> void:
 		npc = npcs["Bixo"]
 		lines = [["BIXO", "Ajusté los motores. Si oyes algo\nsuelto, seguramente es decorativo."], ["NICO", "¿Seguramente?\nBixo, me llenas de confianza."]]
 	elif absf(x - 690) <= 45:
-		if state.get("accepted", false) and not state.get("contract_complete", false):
+		if state.get("accepted", false) and not state.get("contract_complete", false) and CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available:
 			get_tree().set_meta("hangar_estado", state)
 			get_tree().set_meta("hangar_regreso", false)
 			get_tree().change_scene_to_file("res://scenes/hangar_transicion.tscn")
 			return
-		lines = [["NICO", "Primero, un contrato.\nLuego ya veremos si esto despega."]] if not state.get("paid", false) else [["NICO", "Descansa, Cuota. Hoy nos lo ganamos."]]
+		if state.get("accepted", false) and not CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available:
+			lines = [["NICO", "Destino aún no disponible.\nLa ruta necesita preparación."]]
+		else:
+			lines = [["NICO", "Primero, un contrato.\nLuego ya veremos si esto despega."]] if not state.get("paid", false) else [["NICO", "Descansa, Cuota. Hoy nos lo ganamos."]]
 	else:
 		return
 	if is_instance_valid(npc):
@@ -145,7 +161,8 @@ func _draw() -> void:
 func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20ef"))
 	var label := "OFICINA | Flechas mover | D interactuar"
-	if state.get("contract_complete", false) and not state.get("paid", false): label = "FERRUNA RESUELTO | Cobra con Mara a la izquierda"
-	elif state.get("paid", false): label = "CONTRATO COBRADO | Primera version completa"
-	elif state.get("accepted", false): label = "FERRUNA ACEPTADO | Nave a la derecha"
+	if state.get("contract_complete", false) and not state.get("paid", false): label = "CONTRATO RESUELTO | Cobra con Mara"
+	elif CAMPAIGN.finished(state): label = "DIEZ CONTRATOS CERRADOS"
+	elif state.get("paid", false): label = "CONTRATO CERRADO | Habla con Mara"
+	elif state.get("accepted", false): label = "%s | %s" % [CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].world.to_upper(), "Nave a la derecha" if CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available else "Ruta no disponible"]
 	hud.draw_string(ThemeDB.fallback_font, Vector2(4, 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
