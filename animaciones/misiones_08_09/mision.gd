@@ -29,6 +29,9 @@ var hud: Label
 var texto: Label
 var puente: StaticBody2D
 var colapso := -1.0
+var puente_sec: StaticBody2D
+var colapso_sec := -1.0
+var puente_rearmado := false
 var jefe_reloj := 0.0
 var patron := 0
 var jefe_golpe := false
@@ -59,7 +62,12 @@ func solido(rect: Rect2) -> StaticBody2D:
 func _ready() -> void:
 	# Foso bajo el tramo frágil: una caída devuelve al último apoyo.
 	solido(Rect2(0, 160, 344, 40))
-	solido(Rect2(392, 160, 568, 40))
+	if mundo == 0:
+		solido(Rect2(392, 160, 168, 40))
+		solido(Rect2(592, 160, 368, 40))
+		puente_sec = solido(Rect2(560, 160, 32, 8))
+	else:
+		solido(Rect2(392, 160, 568, 40))
 	puente = solido(Rect2(344, 160, 48, 8))
 	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
 		solido(r)
@@ -119,6 +127,11 @@ func interactuar() -> void:
 			mostrar(["Ada: Esta foto muestra la ciudad antes de la conquista. Vorrek robó filtros y generadores.", "Ada: ¿De qué Tierra vienes? Nico: De la que aún cobra impuestos por los cráteres.", "Ada: El suelo marcado del túnel cede. Su vehículo protege dos anclajes: espera a que se expongan."])
 		else:
 			mostrar(["Tera: Krann roba suministros. La tormenta empuja; agáchate para resistir.", "Tera: Aquí un depósito de aire vale más que una corona. Nico: Mi banco discreparía.", "Tera: Su recolector barre el suelo. Salta el barrido y dispara a las dos piezas durante la pausa."])
+	elif mundo == 0 and colapso_sec == 0 and (absf(x - 540) < 20 or absf(x - 610) < 20) and absf(nico.position.y - 160) < 24:
+		puente_sec = solido(Rect2(560, 160, 32, 8))
+		colapso_sec = -1
+		puente_rearmado = true
+		mostrar(["Nico: Puente de mantenimiento estabilizado."])
 	elif absf(x - jefe_x) < 30 and absf(nico.position.y - 160) < 24 and not piezas.has(true) and not capturado:
 		capturado = true
 		mostrar(["Vorrek: ¡Los filtros eran mercancía! Nico: Para el refugio son agua. Quedas detenido." if mundo == 0 else "Krann: Nadie sobrevive aquí sin negociar. Nico: La justicia local decidirá si eso es negociar.", "D junto al cargamento para recuperar los suministros."])
@@ -126,6 +139,7 @@ func interactuar() -> void:
 		terminado = true
 		var resultado := {"mission": 8 if mundo == 0 else 9, "complete": true, "criminal_captured": true, "supplies_restored": true, "mimesis_chart": mundo == 1}
 		if mundo == 0:
+			resultado["puente_rearmado"] = puente_rearmado
 			mostrar(["Ada: Los filtros y generadores volverán a los refugios. Gracias, Nico.", "Nico: Mi Tierra está endeudada, pero aún es libre. No debería darlo por sentado.", "Contrato resuelto. La Oficina podrá tramitar el cobro."])
 		else:
 			mostrar(["Tera: Aire y alimentos para las estaciones. Krann será entregado a la justicia local.", "Tera: Encontré esta carta estelar en una nave abandonada. Señala Mímesis, casi borrado de los mapas.", "Ena: La ruta coincide con los registros de Lía y la insignia de Caldor. Hablaré por un canal seguro.", "Mara: Tramitaré la recompensa cuando regreses. Nico: El banco ya estará esperando.", "Ena: El director vigila nuestras comunicaciones. No transmitas la ruta en abierto."])
@@ -202,13 +216,24 @@ func _physics_process(delta: float) -> void:
 			if colapso <= 0:
 				puente.queue_free()
 				colapso = 0
+		if mundo == 0 and colapso_sec < 0 and nico.position.x > 560 and nico.position.x < 592 and nico.is_on_floor():
+			colapso_sec = 0.75
+		if colapso_sec > 0:
+			colapso_sec -= delta
+			if colapso_sec <= 0:
+				puente_sec.queue_free()
+				colapso_sec = 0
 		if nico.position.y > 210:
-			nico.position = Vector2(320, 150)
+			var caida_sec := mundo == 0 and nico.position.x > 512 and nico.position.x < 610
+			nico.position = Vector2(536 if caida_sec else 320, 150)
 			nico.velocity = Vector2.ZERO
 			nico.receive_hit()
 			if colapso == 0:
 				puente = solido(Rect2(344, 160, 48, 8))
 				colapso = -1
+			if colapso_sec == 0:
+				puente_sec = solido(Rect2(560, 160, 32, 8))
+				colapso_sec = -1
 		for e in enemigos:
 			if e.vida <= 0: continue
 			e.reloj += delta
@@ -302,11 +327,21 @@ func _draw() -> void:
 		draw_texture(OXIGENO_REFUGIO, Vector2(145, 120))
 	for x in range(0, 960, 16):
 		if x >= 344 and x < 392 and colapso == 0: continue
+		if mundo == 0 and x >= 560 and x < 592 and colapso_sec == 0: continue
 		dibujar_sprite(Rect2(0 if mundo == 0 else 16, 48, 16, 16), Rect2(x, 160, 16, 16))
 	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
 		dibujar_sprite(Rect2(32 if mundo == 0 else 48, 48, 16, 16), r)
 	if mundo == 0 and colapso != 0:
 		for x in range(344, 392, 8): draw_line(Vector2(x, 160), Vector2(x + 4, 165), Color("f3c77a"), 1)
+	if mundo == 0:
+		if colapso_sec != 0:
+			for x in range(560, 592, 8): draw_line(Vector2(x, 160), Vector2(x + 4, 165), Color("f3c77a"), 1)
+		for x in [540, 610]:
+			draw_rect(Rect2(x - 4, 148, 8, 12), Color("334b51"))
+			draw_rect(Rect2(x - 2, 150, 4, 4), Color("f2ca78") if colapso_sec == 0 else Color("81b5a7"))
+			if colapso_sec == 0:
+				draw_string_outline(ThemeDB.fallback_font, Vector2(x - 23, 110), "D: REARMAR", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("1d2930"))
+				draw_string(ThemeDB.fallback_font, Vector2(x - 23, 110), "D: REARMAR", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
 	draw_texture_rect_region(TESTIGOS_IDLE, Rect2(88, 120, 24, 40), Rect2((int(reloj * 4) % 4) * 24, mundo * 40, 24, 40))
 	draw_string(ThemeDB.fallback_font, Vector2(85, 116), "ADA [D]" if mundo == 0 else "TERA [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 	for e in enemigos:
