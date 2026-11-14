@@ -36,6 +36,8 @@ var boss_hit_this_cycle := false
 var platforms: Array[Rect2] = []
 var access_gate: StaticBody2D
 var timed_gate: StaticBody2D
+var security_gate: StaticBody2D
+var security_released := false
 
 func _ready() -> void:
 	if world == "cineria":
@@ -45,6 +47,7 @@ func _ready() -> void:
 		add_ground(0, LENGTH)
 		access_gate = add_gate(Rect2(417, 90, 10, 70))
 		timed_gate = add_gate(Rect2(550, 90, 6, 70))
+		security_gate = add_gate(Rect2(735, 90, 8, 70))
 	if world == "cineria":
 		for rectangle in [Rect2(175, 126, 72, 5), Rect2(275, 110, 60, 5), Rect2(365, 126, 70, 5)]:
 			add_platform(rectangle)
@@ -153,7 +156,14 @@ func interact() -> void:
 	elif world == "neotera" and absf(player.position.x - 340) < 32 and not gate_open:
 		gate_open = true
 		access_gate.collision_layer = 0
-		show_lines(["OMI-4: Compuerta abierta. La fábrica funciona sola.", "NICO: Entonces, ¿quién cobra las horas extra?"])
+		show_lines(["OMI-4: Compuerta abierta. Tras el dron, usa D en la consola de seguridad.", "NICO: Entonces, ¿quién cobra las horas extra?"])
+	elif world == "neotera" and absf(player.position.x - 700) < 28 and absf(player.position.y - 160) < 24 and not security_released:
+		if drone_hp > 0:
+			show_lines(["OMI-4: El dron bloquea la consola. Desactívalo primero."])
+		else:
+			security_released = true
+			security_gate.collision_layer = 0
+			show_lines(["OMI-4: Seguridad liberada. El acceso al control central está abierto."])
 	elif phase == 2 and absf(player.position.x - 850) < 65 and absf(player.position.y - 160) < 24:
 		finish_contract()
 
@@ -211,7 +221,7 @@ func _physics_process(delta: float) -> void:
 		var in_doorway := absf(player.position.x - 553.0) < 12.0 and player.position.y > 90
 		var closed := gate_open and fmod(clock, 4.0) < 2.0 and not in_doorway
 		timed_gate.collision_layer = 1 if closed else 0
-	if player.position.x > 730 and enemy_hp <= 0 and (world != "cineria" or mercenary_hp <= 0) and phase == 0:
+	if player.position.x > 730 and enemy_hp <= 0 and (world != "cineria" or mercenary_hp <= 0) and (world != "neotera" or security_released) and phase == 0:
 		phase = 1
 		show_lines(["CALDOR: No pienso volver a esa guarnición." if world == "cineria" else "VOX: Prueba mi exoesqueleto."])
 	if lines.is_empty() and not finished and hit_cooldown <= 0:
@@ -250,6 +260,8 @@ func _physics_process(delta: float) -> void:
 	if world == "neotera" and player.is_on_floor() and player.position.x > 440 and player.position.x < 530:
 		player.position.x += 20 * delta
 	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, "DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else boss_vulnerable()) else "AVISO / ATAQUE"]
+	if world == "neotera" and player.position.x > 600 and not security_released:
+		hud.text += "\nCONSOLA: %s" % ("DESACTIVA EL DRON" if drone_hp > 0 else "D PARA ABRIR ACCESO")
 	if player.health <= 0: hud.text += "\nDERROTA: pulsa R"
 	queue_redraw()
 
@@ -277,6 +289,11 @@ func _draw() -> void:
 		if not gate_open: draw_rect(Rect2(417, 90, 10, 70), Color("cf7259"))
 		draw_rect(Rect2(440, 155, 90, 5), Color("f4bb51"))
 		if gate_open and timed_gate.collision_layer != 0: draw_rect(Rect2(550, 90, 6, 70), Color("cf7259"))
+		draw_rect(Rect2(691, 135, 18, 25), Color("284f5b"))
+		draw_rect(Rect2(694, 138, 12, 8), Color("7bc6ad") if security_released else Color("e8bf60") if drone_hp <= 0 else Color("cf7259"))
+		if not security_released:
+			draw_rect(Rect2(735, 90, 8, 70), Color("cf7259"))
+			draw_string(ThemeDB.fallback_font, Vector2(685, 131), "D", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 		if drone_hp > 0:
 			draw_texture_rect_region(PEOPLE, Rect2(drone_x() - 16, 93, 32, 48), Rect2(128, 0, 32, 48))
 			draw_rect(Rect2(drone_x() - 10, 103, 20, 2), Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))

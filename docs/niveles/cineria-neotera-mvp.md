@@ -41,3 +41,9 @@ Los fondos integrados son propuestas originales reproducibles con `art/cineria_n
 ### Propuesta de elenco de Cineria
 
 La mensajera, los mercenarios y Caldor cuentan con siluetas originales de 32×48 y un gesto de reposo de cuatro cuadros a 6 FPS. El atlas `elenco_cineria_v1.png` se reproduce con `art/cineria_neotera/propuestas/crear_elenco_cineria.py`; conserva pies y anclaje entre cuadros. Es arte generado por código, no fuente Pixelorama; el atlas y proyectos anteriores permanecen intactos. Las [capturas de mensajera y mercenario](evidencias/cineria-neotera/cineria_elenco_v1.png) y [Caldor](evidencias/cineria-neotera/cineria_caldor_v1.png) usan posiciones preparadas. Diseño y movimiento pendientes de aprobación artística; no hay animaciones específicas de ataque ni cambios de combate.
+
+### Estación de seguridad de Neotera
+
+Tras el dron hay una consola y una compuerta física que bloquea el acceso al control central. Omi-4 explica la secuencia; el HUD indica si falta desactivar el dron o pulsar D, y la consola cambia de color al liberarse. La interacción exige proximidad horizontal y vertical. R reinicia la estación, conservando el viaje y las pistas anteriores cuando la escena se juega desde el anfitrión; no hay guardado de campaña. La [captura de la consola](evidencias/cineria-neotera/neotera_consola.png) usa posición y dron preparados.
+
+`validar_consola_neotera.gd` verifica bloqueo y proximidad; `validar_reinicio_neotera.gd` comprueba el reinicio en anfitrión con estado preparado. `recorrido_cineria_neotera.gd` supera la estación y termina ambos mundos con teclado sin preparar posiciones ni adelantar relojes. La estación y su señalización esperan revisión humana.

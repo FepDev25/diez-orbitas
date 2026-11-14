@@ -129,6 +129,10 @@ func run_world(world: String) -> bool:
 	if world == "neotera":
 		if not await go_to(600): return false
 		if not await shoot_until("drone_hp"): return false
+		if not await go_to(700): return false
+		await tap(KEY_D)
+		await close_dialog()
+		if not level.security_released: return fail("No se liberó la consola de seguridad")
 	if not await go_to(745): return false
 	await close_dialog()
 	if level.phase != 1: return fail("No comenzó el combate final en %s" % world)

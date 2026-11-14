@@ -570,6 +570,10 @@ func run() -> void:
 		if not await go_to(500) or not await shoot_until("enemy_hp"): return fail(world + " enemigo")
 		if number == 5:
 			if not await go_to(600) or not await shoot_until("drone_hp"): return fail("Neotera dron")
+			if not await go_to(700): return fail("Neotera consola")
+			await tap(KEY_D)
+			await close_dialog()
+			if not level.security_released: return fail("Neotera acceso central")
 		if not await go_to(745): return fail(world + " arena")
 		await close_dialog()
 		if not await fight_boss(world): return fail(world + " jefe")
