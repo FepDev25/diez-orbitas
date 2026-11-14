@@ -35,6 +35,8 @@ var impacto_apertura := false
 var aperturas := 0
 var ataques_evitados := 0
 var jefe_brillo := 0.0
+var cobertura_tiempo := 0.0
+var cobertura_posicion := Vector2.ZERO
 const CARGAMENTO_X := 920.0
 var aviso_zona := -1
 var cartel_tiempo := 0.0
@@ -163,6 +165,16 @@ func fire_shot(direction: int) -> void:
 				last_end.x = px
 				break
 
+func contacto_sin_cobertura(enemigo_x: float) -> bool:
+	# El centro del ataque cruza el torso bajo y solo consulta sólidos del mapa.
+	var origen := Vector2(enemigo_x, nico.position.y - 10)
+	var destino := Vector2(nico.position.x, nico.position.y - 10)
+	var consulta := PhysicsRayQueryParameters2D.create(origen, destino, 1, [nico.get_rid()])
+	consulta.hit_from_inside = true
+	var impacto := get_world_2d().direct_space_state.intersect_ray(consulta)
+	if not impacto.is_empty(): cobertura_posicion = impacto.position
+	return impacto.is_empty()
+
 func enemigos_vivos() -> bool:
 	for e in enemigos:
 		if e.vida > 0: return true
@@ -214,7 +226,10 @@ func _physics_process(delta: float) -> void:
 			elif e.estado == 2:
 				e.x = clampf(e.x + e.dir * 32.0 * delta, e.base - 40, e.base + 40)
 				if absf(distancia) < 33 and absf(nico.position.y - 160) < 24 and not e.golpe:
-					e.golpe = nico.receive_hit()
+					if contacto_sin_cobertura(e.x):
+						e.golpe = nico.receive_hit()
+					else:
+						cobertura_tiempo = 0.2
 				if e.reloj > 0.45:
 					e.estado = 3
 					e.reloj = 0.0
@@ -245,6 +260,7 @@ func _physics_process(delta: float) -> void:
 					ataque_contacto = true
 					if not jefe_golpe: jefe_golpe = nico.receive_hit()
 	nico.position.x = clampf(nico.position.x, 8, 948)
+	cobertura_tiempo = maxf(0, cobertura_tiempo - delta)
 	flash = maxf(0, flash - delta)
 	jefe_brillo = maxf(0, jefe_brillo - delta)
 	cartel_tiempo = maxf(0, cartel_tiempo - delta)
@@ -315,4 +331,8 @@ func _draw() -> void:
 		for i in 12:
 			var x := fmod(i * 87.0 - reloj * 55.0 + 1400, 960)
 			draw_line(Vector2(x, 55 + i * 7), Vector2(x + 9, 53 + i * 7), Color("d7ad8d"), 1)
+	if cobertura_tiempo > 0:
+		draw_line(cobertura_posicion + Vector2(-3, -5), cobertura_posicion + Vector2(3, 1), Color("ffe6a2"), 1)
+		draw_line(cobertura_posicion + Vector2(3, -5), cobertura_posicion + Vector2(-3, 1), Color("ffe6a2"), 1)
+		draw_string(ThemeDB.fallback_font, nico.position + Vector2(-22, -48), "CUBIERTO", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("ffe6a2"))
 	if flash > 0: draw_line(last_shot, last_end, Color("fff09c"), 2)
