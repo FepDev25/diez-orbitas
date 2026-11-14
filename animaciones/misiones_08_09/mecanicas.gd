@@ -29,6 +29,11 @@ func probar() -> void:
 	var x: float = brasa.nico.position.x
 	await esperar(30)
 	verificar(brasa.nico.position.x < x - 5, "Brasa: ráfaga desplaza a Nico")
+	brasa.nico.position = Vector2(518, 160)
+	brasa.nico.velocity = Vector2.ZERO
+	brasa.reloj = 0
+	await esperar(30)
+	verificar(brasa.nico.position.x >= 515.5, "Brasa: el viento no atraviesa cobertura sólida")
 	brasa.nico.position = Vector2(400, 160)
 	var ex: float = brasa.enemigos[0].x
 	await esperar(30)
