@@ -16,7 +16,7 @@ Checklist de preparación, arte e implementación del primer nivel y del vertica
 - [x] Nico conserva su orientación al cambiar entre S1–S4. El autómata se muestra a 1,25× solo en gameplay; la nave a 3× en el hangar y 1× en vuelo.
 - [x] Última tanda registrada: pruebas de hangar, orientación, salas, combates, viajes y transiciones sin fallos; el propietario revisó y valoró positivamente esta versión. Algunas pruebas preparan posiciones o transiciones: no se presenta como partida automatizada completa sin preparación. [Detalle y alcance](ferruna-recorrido.md#18-maniobras-del-hangar-orientación-y-autómata).
 - [ ] Pulido adicional de combate, animación, ritmo, UI y arte según futuras revisiones; el tamaño fraccionario del autómata puede producir píxeles desiguales.
-- [ ] Audio y música, guardado de campaña, resolución interna definitiva y exportación/demo Linux; comprobar Windows al preparar la demo. El cuerpo físico aún no se reduce al agacharse.
+- [ ] Valorar y pulir el audio provisional, añadir guardado de campaña y cerrar resolución interna y exportación/demo Linux; comprobar Windows al preparar la demo. El cuerpo físico aún no se reduce al agacharse.
 
 **Controles actuales:** flechas para moverse, arriba salta y abajo agacha; A dispara, S mantenida corre, D interactúa/avanza diálogos y R reinicia la sala. Flechas para la nave. Enter también avanza diálogos. El progreso no sobrevive al cierre; R en S4 reinicia jefe, captura y cargamento.
 

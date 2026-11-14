@@ -4,9 +4,9 @@ Documentación técnica acumulada del proyecto. Recoge **qué se probó, qué fu
 
 ## Estado actual
 
-El primer vertical de Ferruna está construido y fue completado y validado como versión inicial por el propietario. En esta sesión también valoró positivamente las últimas maniobras del hangar, la conservación de orientación y el tamaño del autómata. No implica que el juego o el acabado final estén terminados: audio, guardado de campaña y exportación siguen pendientes.
+El primer vertical de Ferruna está construido y fue completado y validado como versión inicial por el propietario. En esta sesión también valoró positivamente las últimas maniobras del hangar, la conservación de orientación y el tamaño del autómata. La campaña enlaza diez contratos en prototipo y dispone de música y efectos provisionales; el juego y el acabado final no están terminados. El audio requiere valoración de escucha, y guardado de campaña y exportación siguen pendientes.
 
-Ejecutar `godot --path animaciones` y elegir **Comenzar**. En juego: **flechas** para moverse, arriba para saltar y abajo para agacharse; **A** dispara, **S** mantenida corre, **D** interactúa/avanza diálogos y **R** reinicia la sala. La nave se controla con flechas. El estado del contrato solo dura la sesión; **R en S4 reinicia también la captura y el cargamento**.
+Ejecutar `godot --path animaciones` y elegir **Comenzar**. En juego: **flechas** para moverse, arriba para saltar y abajo para agacharse; **A** dispara, **S** mantenida corre, **D** interactúa/avanza diálogos y **R** reinicia la sala. La nave se controla con flechas y M silencia o reactiva el audio. El estado del contrato solo dura la sesión; **R en S4 reinicia también la captura y el cargamento**.
 
 Los documentos de evolución conservan decisiones y pruebas de distintas etapas. Sus cifras, controles y pendientes antiguos son **históricos**; para el estado vigente consultar los resúmenes iniciales, la última sección de [`niveles/ferruna-recorrido.md`](niveles/ferruna-recorrido.md) y [`../AGENTS.md`](../AGENTS.md).
 

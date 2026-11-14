@@ -243,6 +243,8 @@ Se revisaron catorce capturas, siete poses representativas de Nico/guardia/autó
 
 ## Primera sala de recorrido — L desde la galería
 
+> **Registro histórico de la primera versión:** los controles, alcances y pendientes de esta sección fueron superados; consulta los controles actuales al principio.
+
 **Actualización:** combate experimental con un guardia, descrito en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md). J salta, K dispara y mantener L agacha; con dirección se desplaza agachado. Tres puntos de salud y R reintenta. Las notas de implementación inicial que siguen son históricas en lo referente a controles y ausencia de combate.
 
 **Excepción al banco visual anterior:** `scenes/ferruna_sala_01.tscn` sí tiene movimiento de Nico y una interacción funcional. La escena técnica T sigue siendo independiente y conserva su sonda. La galería mantiene sus 32 páginas.
@@ -262,6 +264,10 @@ godot --headless --path animaciones --script res://tests/validar_sala_01.gd
 **33 comprobaciones sin fallos**, con recorrido completo por teclado (único teletransporte: inyección explícita de caída para probar recuperación). Incluye reflejo, carrera, salto sin doble salto, plataformas, desnivel, cámara/parallax, colisión de compuerta, E, salida y reinicio. Regresiones del banco, terreno y fondos intactas. Capturas e inputs MCP reales revisados en Godot 4.7.2, logs finales sin errores. [Evidencias](../docs/niveles/evidencias/sala-01/) y [bosquejo de las cuatro zonas](../docs/niveles/ferruna-recorrido.md).
 
 `tools/construir_sala_01.gd` es la receta del trazado inicial; **no se ejecuta durante juego/tests** y regenerarla sobrescribe únicamente esa escena. Revisar cualquier edición manual del mapa antes de usarla. Fuentes artísticas sin cambios. No hay aún guardia funcional, combate, Dorna/diálogos, ascensor, depósito ni arena construidos. Antes de ampliar el recorrido: revisión humana del control y primer guardia en esta sala.
+
+## Registro histórico de las salas S2–S4
+
+> Los apartados siguientes conservan el estado y los controles registrados en cada etapa; están superados. Para jugar, usa «Controles y llegada actuales» y «Vertical inicial de Ferruna» al principio de este documento.
 
 ## S2 — ascensor de Ferruna
 

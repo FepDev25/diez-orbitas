@@ -51,6 +51,9 @@ preparada para Cineria: camina al hangar, completa el despegue y un viaje de
 nueve niveles con estado preparado y emite artificialmente sus señales, para
 verificar conexión, diálogos, resultado y regreso; **no juega sus combates**.
 `tests/validar_campana.gd` prueba la secuencia de cierre de diez expedientes.
-No se ha probado una partida completa desde la apertura hasta el final, ni hay
-guardado de campaña. El test del vertical de Ferruna prepara transiciones.
-Los destinos, arte y balance continúan pendientes de revisión humana.
+`tests/recorrido_campana_real.gd` también completó apertura, diez contratos,
+epílogo y vuelta al menú con entradas simuladas sin preparar posiciones ni
+emitir señales; usa lectura de estado para decidir las acciones y se ejecutó
+con `--fixed-fps 240`. No sustituye una partida humana. El test aislado del
+vertical de Ferruna prepara transiciones. No hay guardado de campaña; destinos,
+arte y balance de los prototipos siguen pendientes de revisión humana.
