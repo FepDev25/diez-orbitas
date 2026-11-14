@@ -49,6 +49,18 @@ func probar() -> void:
   escena.x = 301
   escena._physics_process(0.01)
  cerrar()
+ comprobar(escena.fase == "reflejos", "entrada a reflejos")
+ escena.x = 70
+ escena.y = 144
+ tecla(KEY_D)
+ cerrar()
+ escena.x = 235
+ tecla(KEY_D)
+ cerrar()
+ comprobar(escena.fragmentos.all(func(v): return v), "ecos activados")
+ escena.x = 301
+ escena._physics_process(0.01)
+ cerrar()
  comprobar(escena.fase == "jefe", "confrontación")
  escena.x = 170
  escena.reloj = 2

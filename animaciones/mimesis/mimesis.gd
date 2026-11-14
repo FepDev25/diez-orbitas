@@ -30,6 +30,8 @@ var invulnerable := 0.0
 var disparo := 0.0
 var lector := false
 var pruebas := false
+var fragmentos := [false, false]
+var haz_reloj := 0.0
 var dialogos: Array[String] = []
 var al_cerrar := ""
 var actor: AnimatedSprite2D
@@ -202,6 +204,14 @@ func _interactuar() -> void:
   enemigo.offset = Vector2(-16, -48)
   enemigo.play("idle")
   _dialogo(["LECTOR: Identidad incompatible. Veyr, suplantación confirmada.", "NICO: Una cara distinta, el mismo patrón. Ahora te veo."], "")
+ elif fase == "reflejos":
+  for i in 2:
+   var px: float = [70.0, 235.0][i]
+   if absf(x - px) < 24 and absf(y - 144.0) < 24:
+    if not fragmentos[i]:
+     fragmentos[i] = true
+     _dialogo(["ECO: Un mismo identificador figura bajo varios rostros." if i == 0 else "ECO: El custodio conserva el registro en el santuario."], "")
+    return
  elif fase == "ir_il" and x > 175:
   fase = "registro"
   _dialogo(["IRIL: Soy Iril, no un fugitivo. El expediente era una trampa.", "IRIL: Veyr manipuló los contratos de Caldor, Lía y el mío.", "IRIL: Rusk sigue vivo, retenido en una instalación de la agencia.", "IRIL: Activa el archivo a la izquierda. Ena podrá divulgarlo."], "")
@@ -291,9 +301,26 @@ func _physics_process(delta: float) -> void:
     fase = "ruinas"
     _enemigo(AUTOMATA, Vector2(-24, -39))
    else:
-    fase = "antes_jefe"
-    _enemigo(ROSTROS[0], Vector2(-16, -48))
-    _dialogo(["IRIL: El director viene detrás de ti. Quiere borrar el registro.", "RUSK: Buen trabajo, Nico. Ahora apártate del Archivista.", "NICO: Caldor y Lía también estaban en tus expedientes.", "VEYR: No debieron sobrevivir. Y tú tampoco."], "combate")
+    fase = "reflejos"
+    haz_reloj = 0.0
+    _dialogo(["NICO: Dos ecos de memoria bloquean el santuario.", "Activa ambos con D. El haz anuncia su descarga: espera o salta."], "")
+ elif fase == "reflejos":
+  x = clampf(x, 12, 308 if fragmentos.all(func(v): return v) else 290)
+  haz_reloj = fmod(haz_reloj + delta, 4.0)
+  if haz_reloj >= 1.3 and haz_reloj < 1.9 and x > 130 and x < 190 and y > 118 and invulnerable <= 0:
+   salud -= 1
+   invulnerable = 1.2
+   if salud <= 0:
+    salud = 3
+    x = 35
+    y = 144
+    vy = 0
+    _dialogo(["NICO: Otra vez. Los ecos activados siguen intactos."], "")
+  if x >= 300 and fragmentos.all(func(v): return v):
+   x = 20
+   fase = "antes_jefe"
+   _enemigo(ROSTROS[0], Vector2(-16, -48))
+   _dialogo(["IRIL: El director viene detrás de ti. Quiere borrar el registro.", "RUSK: Buen trabajo, Nico. Ahora apártate del Archivista.", "NICO: Caldor y Lía también estaban en tus expedientes.", "VEYR: No debieron sobrevivir. Y tú tampoco."], "combate")
  var anim := "jump" if not cuerpo.is_on_floor() else ("walk" if movimiento != 0 else "idle")
  if actor.sprite_frames.has_animation(anim) and actor.animation != anim:
   actor.play(anim)
@@ -302,7 +329,7 @@ func _physics_process(delta: float) -> void:
   interfaz.queue_redraw()
 
 func _draw() -> void:
- var zona := fase if fase in ["sendero", "ruinas"] else "santuario"
+ var zona := fase if fase in ["sendero", "ruinas"] else "ruinas" if fase == "reflejos" else "santuario"
  if fase in ["epilogo", "embarque"]:
   draw_texture_rect_region(OFICINA, Rect2(0, 0, 320, 180), Rect2(0, 0, 320, 180))
  else:
@@ -317,6 +344,20 @@ func _draw() -> void:
  if fase in ["ir_il", "registro"]:
   draw_rect(Rect2(64, 113, 24, 31), Color("679b9b"))
   draw_rect(Rect2(68, 116, 16, 14), Color("b8dfce") if not registro_abierto else Color("f6d382"))
+ if fase == "reflejos":
+  # Espejos erosionados de fondo; no alteran colisiones.
+  for px in [70.0, 235.0]:
+   draw_colored_polygon(PackedVector2Array([Vector2(px - 18, 103), Vector2(px - 14, 61), Vector2(px, 48), Vector2(px + 15, 61), Vector2(px + 18, 103)]), Color("345d68"))
+   draw_line(Vector2(px - 14, 99), Vector2(px - 10, 65), Color("7faeaa"))
+   draw_line(Vector2(px + 3, 54), Vector2(px + 12, 64), Color("b3d6c6"))
+  for i in 2:
+   var px: float = [70.0, 235.0][i]
+   draw_rect(Rect2(px - 8, 110, 16, 34), Color("294a53"))
+   draw_rect(Rect2(px - 6, 112, 12, 15), Color("9fd2bd") if fragmentos[i] else Color("d0a766"))
+   draw_string(ThemeDB.fallback_font, Vector2(px - 3, 105), "D", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+  if not fragmentos.all(func(v): return v): draw_rect(Rect2(301, 90, 5, 54), Color("d0a766"))
+  var haz_color := Color("e65e54") if haz_reloj >= 1.3 and haz_reloj < 1.9 else Color("e2bf6e") if haz_reloj >= 0.8 and haz_reloj < 1.3 else Color("567c7d")
+  draw_rect(Rect2(130, 140, 60, 4), haz_color)
  if fase == "jefe":
   if reloj < 0.8:
    draw_line(Vector2(objetivo_x - 60, 142), Vector2(objetivo_x + 60, 142), Color("f3c476"), 2)
@@ -333,13 +374,17 @@ func _draw() -> void:
 
 func draw_overlay(canvas: Node2D) -> void:
  var font := ThemeDB.fallback_font
- var titulo := "MÍMESIS / " + ("SENDERO" if fase == "sendero" else "RUINAS" if fase == "ruinas" else "OFICINA" if fase in ["epilogo", "embarque"] else "SANTUARIO")
+ var titulo := "MÍMESIS / " + ("SENDERO" if fase == "sendero" else "RUINAS" if fase == "ruinas" else "REFLEJOS" if fase == "reflejos" else "OFICINA" if fase in ["epilogo", "embarque"] else "SANTUARIO")
  canvas.draw_string(font, Vector2(6,12), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
  if fase == "jefe":
   var estado := "PELIGRO: SALTA" if reloj >= 0.8 and reloj < 1.15 else "DISPARA" if reloj >= 1.15 else "PREPARA ATAQUE"
   if jefe_vida <= 3 and not lector:
    estado = "RECUPERACIÓN: D AL MIRARLO" if reloj >= 1.15 else "ESQUIVA Y USA EL LECTOR"
   canvas.draw_string(font, Vector2(6,25), "VEYR %d | %s" % [jefe_vida, estado], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
+ elif fase == "reflejos":
+  var count := int(fragmentos[0]) + int(fragmentos[1])
+  var prompt := "SALTA EL HAZ" if haz_reloj >= 0.8 and haz_reloj < 1.9 else "D EN AMBOS ECOS"
+  canvas.draw_string(font, Vector2(6,25), "ECOS %d/2 | %s" % [count, prompt], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
  elif fase == "embarque":
   canvas.draw_string(font, Vector2(6,25), "Acércate a la nave y pulsa D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
  elif fase == "registro":

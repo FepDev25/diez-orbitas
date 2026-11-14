@@ -75,6 +75,21 @@ func ejecutar() -> void:
    errores += 1
   await andar(KEY_RIGHT, func(): return juego.fase != zona, 6.0)
  await hablar()
+ if juego.fase != "reflejos": errores += 1
+ if DisplayServer.get_name() != "headless": await captura("reflejos")
+ await andar(KEY_RIGHT, func(): return juego.x >= 65, 4.0)
+ await pulsar(KEY_D)
+ if not juego.fragmentos[0]: errores += 1
+ await hablar()
+ await andar(KEY_RIGHT, func(): return juego.x >= 110, 4.0)
+ while juego.haz_reloj < 2.0 or juego.haz_reloj > 2.2:
+  await create_timer(0.03).timeout
+ await andar(KEY_RIGHT, func(): return juego.x >= 230, 5.0)
+ await pulsar(KEY_D)
+ if not juego.fragmentos[1]: errores += 1
+ await hablar()
+ await andar(KEY_RIGHT, func(): return juego.fase != "reflejos", 4.0)
+ await hablar()
  if juego.fase != "jefe":
   errores += 1
  if DisplayServer.get_name() != "headless":
@@ -130,5 +145,10 @@ func ejecutar() -> void:
  await pulsar(KEY_D)
  if not juego.final_emitido:
   errores += 1
+ var audio = root.get_node_or_null("AudioJuego")
+ if audio:
+  audio.set_muted(true)
+  audio.music.stop()
+  await create_timer(0.3).timeout
  print("Partida con teclado: fase=%s, errores=%d" % [juego.fase, errores])
  quit(1 if errores else 0)

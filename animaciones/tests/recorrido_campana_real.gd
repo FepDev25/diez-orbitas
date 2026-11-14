@@ -306,6 +306,21 @@ func mimesis_level(juego: Node) -> bool:
 		if juego.enemigo.visible: return false
 		if not await mimesis_walk(juego, KEY_RIGHT, func(): return juego.fase != zona, 360): return false
 	await mimesis_talk(juego)
+	if juego.fase != "reflejos": return false
+	if not await mimesis_walk(juego, KEY_RIGHT, func(): return juego.x >= 65, 300): return false
+	await tap(KEY_D)
+	if not juego.fragmentos[0]: return false
+	await mimesis_talk(juego)
+	if not await mimesis_walk(juego, KEY_RIGHT, func(): return juego.x >= 110, 300): return false
+	for i in 600:
+		if juego.haz_reloj >= 2.0 and juego.haz_reloj < 2.2: break
+		await physics_frame
+	if not await mimesis_walk(juego, KEY_RIGHT, func(): return juego.x >= 230, 420): return false
+	await tap(KEY_D)
+	if not juego.fragmentos[1]: return false
+	await mimesis_talk(juego)
+	if not await mimesis_walk(juego, KEY_RIGHT, func(): return juego.fase != "reflejos", 300): return false
+	await mimesis_talk(juego)
 	if juego.fase != "jefe": return false
 	if not await mimesis_walk(juego, KEY_RIGHT, func(): return juego.x >= 180, 420): return false
 	for i in 300:
