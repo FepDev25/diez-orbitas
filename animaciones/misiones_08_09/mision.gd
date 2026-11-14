@@ -5,6 +5,8 @@ signal mission_completed(result: Dictionary)
 const NICO = preload("res://scenes/nico_sala.tscn")
 const ARTE = preload("res://misiones_08_09/atlas.png")
 const FONDOS = preload("res://misiones_08_09/fondos_v2.png")
+const PARALLAX_LEJOS = preload("res://misiones_08_09/parallax_lejos_v1.png")
+const PARALLAX_MEDIO = preload("res://misiones_08_09/parallax_medio_v1.png")
 const ENEMIGOS_V2 = preload("res://misiones_08_09/enemigos_v2.png")
 const TESTIGOS_IDLE = preload("res://misiones_08_09/testigos_idle.png")
 const JEFES_V2 = preload("res://misiones_08_09/jefes_v2.png")
@@ -279,10 +281,19 @@ func _physics_process(delta: float) -> void:
 func dibujar_sprite(origen: Rect2, destino: Rect2) -> void:
 	draw_texture_rect_region(ARTE, destino, origen)
 
+func parallax_desplazamientos() -> Vector2i:
+	# Cámara sin suavizado, redondeada a píxeles enteros como los planos.
+	var izquierda := clampf(nico.position.x - 160.0, 0.0, 640.0)
+	return Vector2i(roundi(izquierda * 0.85), roundi(izquierda * 0.65))
+
 func _draw() -> void:
 	# Fondos a resolución nativa: no agrandar el tamaño de sus píxeles.
 	for zona in 3:
 		draw_texture_rect_region(FONDOS, Rect2(zona * 320, 0, 320, 160), Rect2(zona * 320, mundo * 160, 320, 160))
+	var desplazamientos := parallax_desplazamientos()
+	for tile in range(-2, 4):
+		draw_texture_rect_region(PARALLAX_LEJOS, Rect2(tile * 640 + desplazamientos.x, 0, 640, 110), Rect2(0, mundo * 110, 640, 110))
+		draw_texture_rect_region(PARALLAX_MEDIO, Rect2(tile * 640 + desplazamientos.y, 0, 640, 110), Rect2(0, mundo * 110, 640, 110))
 	for x in range(0, 960, 16):
 		if x >= 344 and x < 392 and colapso == 0: continue
 		dibujar_sprite(Rect2(0 if mundo == 0 else 16, 48, 16, 16), Rect2(x, 160, 16, 16))

@@ -46,3 +46,7 @@ Los ataques próximos de dron y saqueador comprueban los sólidos entre el enemi
 ### Resistencia a la ráfaga
 
 Durante el viento de Última Brasa, mantener abajo con Nico apoyado reduce el desplazamiento ambiental de 25 a 5 px/s; en el aire sigue siendo de 25 px/s. Tera lo explica y el HUD lo recuerda durante la ráfaga. No hay medidor de supervivencia ni cambios al resultado narrativo. `prueba_viento.gd` prepara posición y reloj y usa entradas reales para contrastar estar de pie, agachado y en el aire; `captura_viento.gd` prepara posición y reloj para inspección visual. El recorrido autónomo de ambos mundos también pasa sin preparar posiciones.
+
+### Planos atmosféricos V1
+
+Dos atlas originales transparentes (`parallax_lejos_v1.png`, `parallax_medio_v1.png`) añaden bandas de atmósfera y siluetas lejanas diferenciadas para cada mundo. `dibujar_parallax.py` los genera con Pillow; se dibujan sin colisión sobre el fondo existente, limitados al cielo y sin reemplazar los recursos ni la geometría previos. Los planos siguen la cámara a 15 % y 35 % de su desplazamiento visual, con posiciones enteras. `prueba_parallax.py` verifica reproducción, tamaño y transparencia; `prueba_parallax.gd` comprueba velocidades y límites. `captura_parallax.gd` prepara posiciones para inspección visual. Son propuestas de código sin fuente Pixelorama ni aprobación artística.
