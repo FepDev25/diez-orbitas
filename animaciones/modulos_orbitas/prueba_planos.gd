@@ -18,7 +18,9 @@ func run() -> void:
 		level.player.position.x = 480
 		check(level.desplazamiento_planos() == Vector2i(272, 208), world + ": velocidades")
 		level.player.position.x = 1200
-		check(level.desplazamiento_planos() == Vector2i(816, 624), world + ": límite final")
+		check(level.desplazamiento_planos() == (Vector2i(884, 676) if world == "heliade" else Vector2i(816, 624)), world + ": desplazamiento")
+		level.player.position.x = 2000
+		check(level.desplazamiento_planos() == (Vector2i(1088, 832) if world == "heliade" else Vector2i(816, 624)), world + ": límite final")
 		level.queue_free()
 		await process_frame
 	print("Planos Helíade/Nocturna: ", "OK" if fallos == 0 else "%d fallos" % fallos)

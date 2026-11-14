@@ -43,6 +43,35 @@ func walk_to(x: float, max_frames := 1800) -> void:
 		printerr("RECORRIDO BLOQUEADO en ", scene.player.position, " salud ", scene.player.health, " destino ", x)
 		failed = true
 
+func walk_left(target: float, max_frames := 600) -> bool:
+	key(KEY_LEFT, true)
+	key(KEY_S, true)
+	for i in max_frames:
+		if scene.player.position.x <= target or scene.player.health <= 0: break
+		if i % 35 == 0 and scene.player.is_on_floor(): key(KEY_UP, true)
+		if i % 35 == 4: key(KEY_UP, false)
+		await physics_frame
+	key(KEY_LEFT, false)
+	key(KEY_S, false)
+	key(KEY_UP, false)
+	return scene.player.position.x <= target and scene.player.health > 0
+
+func cross_service_beam(right: bool) -> bool:
+	# Esperar recuperación del rayo antes de cruzar; sin recolocar actores.
+	for i in 300:
+		var t: float = fmod(scene.elapsed, 4.0)
+		if t >= 1.2 and t < 2.6: break
+		await physics_frame
+	key(KEY_S, true)
+	key(KEY_RIGHT if right else KEY_LEFT, true)
+	for i in 100:
+		if (scene.player.position.x >= 1367 if right else scene.player.position.x <= 1313): break
+		if scene.player.health <= 0: break
+		await physics_frame
+	key(KEY_RIGHT if right else KEY_LEFT, false)
+	key(KEY_S, false)
+	return scene.player.health > 0 and (scene.player.position.x >= 1367 if right else scene.player.position.x <= 1313)
+
 func snapshot(name: String) -> void:
 	if DisplayServer.get_name() != "headless":
 		await process_frame
@@ -136,7 +165,22 @@ func run() -> void:
 			await walk_to(scene.boss_x - 30)
 			await frames(50)
 			await tap(KEY_D)
-			await walk_to(1200)
+			if world == "heliade":
+				await walk_to(1305)
+				await frames(50)
+				if not await cross_service_beam(true): failed = true
+				await walk_to(1450)
+				await frames(50)
+				await tap(KEY_D)
+				if not scene.ala_suministro:
+					printerr("Sin suministro de servicio: vida=", scene.player.health)
+					failed = true
+				if not await walk_left(1370): failed = true
+				await frames(30)
+				if not await cross_service_beam(false): failed = true
+				if not await walk_left(1210): failed = true
+			else:
+				await walk_to(1200)
 			await frames(50)
 			await tap(KEY_D)
 			if output != world:

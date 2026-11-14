@@ -78,3 +78,7 @@ En el tramo posterior al segundo interruptor hay un rayo bajo: línea dorada de 
 ## Haz móvil de la fábrica de Nocturna
 
 Un foco se desplaza por un carril entre x580 y x720, completa el vaivén en ocho segundos y proyecta una franja de 30 px. Usa las reglas de luz existentes: protege a Nico, inmoviliza y expone esbirros y disipa proyectiles; al pasar deja sombra. El carril y el haz son visibles, Rhel explica la opción, y no bloquean el recorrido ni modifican el foco de Véspera. `prueba_haz_fabrica.gd` prepara tiempos y posiciones para probar el efecto y `captura_haz_fabrica.gd` prepara dos fases visuales. El recorrido de teclado sigue completando ambos mundos.
+
+## Ala de servicio opcional de Helíade
+
+Tras capturar a Talos puede recorrerse hacia la derecha una extensión de 320 px del templo. Incluye una plataforma, un segundo pórtico con el aviso y la descarga del rayo solar y un suministro que recupera 1 punto de salud una sola vez; si Nico tiene toda la salud, queda disponible. Se regresa al terminal original para recuperar las pruebas, y la resolución directa sigue disponible. R reinicia el ala. La extensión reutiliza el fondo existente como propuesta y no cambia los archivos artísticos; necesita valoración humana. `prueba_ala_servicio.gd` prepara estados para comprobar acceso, uso, peligro, regreso y reinicio. `recorrido_teclado.gd` entra desde la apertura, cruza el rayo, recoge el suministro y vuelve al terminal sin recolocaciones; `captura_ala_servicio.gd` prepara estados para inspección visual.

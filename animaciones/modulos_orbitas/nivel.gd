@@ -23,6 +23,7 @@ var dialog: Label
 var camera: Camera2D
 var switches := [false, false]
 var lanzas_desactivadas := false
+var ala_suministro := false
 var guards := []
 var boss_health := 5
 var boss_phase := 0.0
@@ -44,12 +45,14 @@ func _ready() -> void:
 	var ground := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var box := RectangleShape2D.new()
-	box.size = Vector2(1280, 32)
+	var suelo_largo := 1600 if mundo == 0 else 1280
+	box.size = Vector2(suelo_largo, 32)
 	shape.shape = box
-	shape.position = Vector2(640, 176)
+	shape.position = Vector2(suelo_largo / 2.0, 176)
 	ground.add_child(shape)
 	add_child(ground)
 	platforms = [Rect2(235, 142, 64, 8), Rect2(518, 142, 64, 8)] if mundo == 0 else [Rect2(245, 142, 64, 8), Rect2(530, 140, 64, 8)]
+	if mundo == 0: platforms.append(Rect2(1395, 142, 64, 8))
 	for area in platforms:
 		var ledge := StaticBody2D.new()
 		var collision := CollisionShape2D.new()
@@ -65,7 +68,7 @@ func _ready() -> void:
 	camera = Camera2D.new()
 	camera.position = Vector2(0, -70)
 	camera.limit_left = 0
-	camera.limit_right = 1280
+	camera.limit_right = 1600 if mundo == 0 else 1280
 	camera.limit_top = 0
 	camera.limit_bottom = 180
 	player.add_child(camera)
@@ -105,6 +108,7 @@ func reset_level() -> void:
 	player.reset_at(Vector2(45, 160))
 	switches = [false, false]
 	lanzas_desactivadas = false
+	ala_suministro = false
 	guards = [{"x": 420.0, "home": 420.0, "hp": 2, "phase": 0.0}, {"x": 670.0, "home": 670.0, "hp": 2, "phase": 1.0}]
 	boss_health = 5
 	boss_phase = 0.0
@@ -152,11 +156,22 @@ func interact() -> void:
 	elif boss_health <= 0 and absf(x - boss_x) < 55 and absf(player.position.y - 160) < 24 and not captured:
 		captured = true
 		show_message("Talos detenido. Recupera las pruebas en el terminal." if mundo == 0 else "Véspera detenida. Libera los suministros médicos.", 7)
-	elif captured and x > 1190 and absf(player.position.y - 160) < 24 and not finished:
+	elif mundo == 0 and captured and absf(x - 1450) < 24 and absf(player.position.y - 160) < 24:
+		if ala_suministro:
+			show_message("El suministro ya fue utilizado.")
+		elif player.health >= 3:
+			show_message("Salud completa. El suministro queda disponible.")
+		else:
+			ala_suministro = true
+			player.health = mini(player.health + 1, 3)
+			show_message("Suministro de servicio: +1 de salud.")
+	elif captured and ((mundo == 0 and absf(x - 1220) < 30) or (mundo == 1 and x > 1190)) and absf(player.position.y - 160) < 24 and not finished:
 		finished = true
 		show_message("Fraude expuesto. Talos detenido.\nRusk: Eficiente. Pase al siguiente expediente." if mundo == 0 else "Véspera detenida. Suministros médicos liberados.", 10)
 		var outcome := {"captured": true, "evidence_recovered": true}
-		if mundo == 0: outcome["fraud_exposed"] = true
+		if mundo == 0:
+			outcome["fraud_exposed"] = true
+			outcome["ala_suministro"] = ala_suministro
 		else: outcome["medical_supplies_released"] = true
 		contract_resolved.emit("heliade" if mundo == 0 else "nocturna", outcome)
 	else:
@@ -211,7 +226,8 @@ func _physics_process(delta: float) -> void:
 	hazard_cooldown = maxf(0, hazard_cooldown - delta)
 	if mundo == 0 and not (switches[0] and switches[1]):
 		player.position.x = minf(player.position.x, 780.0)
-	player.position.x = clampf(player.position.x, 8, 1265)
+	var limite_derecho := 1585.0 if mundo == 0 and captured else 1265.0
+	player.position.x = clampf(player.position.x, 8, limite_derecho)
 	for g in guards:
 		g.phase = fmod(g.phase + delta, 2.5)
 		var inmovilizado: bool = mundo == 1 and lit_zone(g.x)
@@ -222,7 +238,7 @@ func _physics_process(delta: float) -> void:
 	if mundo == 0 and ((player.position.x > 315 and player.position.x < 345) or (not lanzas_desactivadas and player.position.x > 735 and player.position.x < 765)) and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
 		if player.receive_hit(): hazard_cooldown = 1.0
 	# Pórtico solar: aviso de 0,8 s, barrido bajo breve y recuperación.
-	if mundo == 0 and player.position.x > 610.0 and player.position.x < 650.0 and player.position.y > 145.0 and 0.8 <= fmod(elapsed, 4.0) and fmod(elapsed, 4.0) < 1.1:
+	if mundo == 0 and ((player.position.x > 610.0 and player.position.x < 650.0) or (captured and player.position.x > 1320.0 and player.position.x < 1360.0)) and player.position.y > 145.0 and 0.8 <= fmod(elapsed, 4.0) and fmod(elapsed, 4.0) < 1.1:
 		player.receive_hit()
 	if player.position.x > 850 and boss_health > 0:
 		boss_phase = fmod(boss_phase + delta, 3.5)
@@ -258,12 +274,12 @@ func _physics_process(delta: float) -> void:
 	queue_redraw()
 
 func desplazamiento_planos() -> Vector2i:
-	var izquierda := clampf(player.position.x - 160.0, 0.0, 960.0)
+	var izquierda := clampf(player.position.x - 160.0, 0.0, 1280.0 if mundo == 0 else 960.0)
 	return Vector2i(roundi(izquierda * 0.85), roundi(izquierda * 0.65))
 
 func _draw() -> void:
 	if mundo == 0:
-		for x in [0, 640]:
+		for x in [0, 640, 1280]:
 			draw_texture(HELIADE_BG, Vector2(x, 0))
 	else:
 		for x in [0, 640]:
@@ -312,6 +328,22 @@ func _draw() -> void:
 		elif rayo_t < 1.1:
 			draw_rect(Rect2(610, 146, 40, 8), Color("ec795b"))
 			draw_line(Vector2(610, 150), Vector2(650, 150), Color("fff1bd"), 2)
+		if captured:
+			for x in [1315, 1360]:
+				draw_rect(Rect2(x, 143, 5, 17), dark)
+				draw_rect(Rect2(x + 1, 145, 3, 4), Color("f1ca72"))
+			if rayo_t < 0.8:
+				draw_line(Vector2(1320, 151), Vector2(1360, 151), Color("eac16e"), 1)
+			elif rayo_t < 1.1:
+				draw_rect(Rect2(1320, 146, 40, 8), Color("ec795b"))
+				draw_line(Vector2(1320, 150), Vector2(1360, 150), Color("fff1bd"), 2)
+			draw_rect(Rect2(1442, 142, 16, 18), dark)
+			draw_rect(Rect2(1444, 144, 12, 9), Color("6e87a4") if ala_suministro else Color("7cc9ae"))
+			var texto_ala := "USADO" if ala_suministro else "D: +1 SALUD"
+			draw_string_outline(ThemeDB.fallback_font, Vector2(1427, 110), texto_ala, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("263037"))
+			draw_string(ThemeDB.fallback_font, Vector2(1427, 110), texto_ala, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
+			draw_string_outline(ThemeDB.fallback_font, Vector2(1200, 100), "ALA DE SERVICIO OPCIONAL →", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("263037"))
+			draw_string(ThemeDB.fallback_font, Vector2(1200, 100), "ALA DE SERVICIO OPCIONAL →", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
 		var phase := fmod(elapsed, 3.0)
 		for x in [315, 735]:
 			draw_rect(Rect2(x, 156, 30, 4), dark)
