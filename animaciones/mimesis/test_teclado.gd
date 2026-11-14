@@ -82,8 +82,11 @@ func ejecutar() -> void:
  if not juego.fragmentos[0]: errores += 1
  await hablar()
  await andar(KEY_RIGHT, func(): return juego.x >= 110, 4.0)
- while juego.haz_reloj < 2.0 or juego.haz_reloj > 2.2:
+ var espera_haz := 0
+ while (juego.haz_reloj < 2.0 or juego.haz_reloj > 2.2) and espera_haz < 180:
   await create_timer(0.03).timeout
+  espera_haz += 1
+ if espera_haz == 180: errores += 1
  await andar(KEY_RIGHT, func(): return juego.x >= 230, 5.0)
  await pulsar(KEY_D)
  if not juego.fragmentos[1]: errores += 1
@@ -95,8 +98,11 @@ func ejecutar() -> void:
  if DisplayServer.get_name() != "headless":
   await captura("santuario")
  await andar(KEY_RIGHT, func(): return juego.x >= 180, 7.0)
- while juego.reloj < 1.15 or juego.reloj > 1.5:
+ var espera_jefe := 0
+ while (juego.reloj < 1.15 or juego.reloj > 1.5) and espera_jefe < 180:
   await create_timer(0.03).timeout
+  espera_jefe += 1
+ if espera_jefe == 180: errores += 1
  await andar(KEY_RIGHT, func(): return juego.x >= 203, 2.0)
  var limite := 300
  var salto_ciclo := false
