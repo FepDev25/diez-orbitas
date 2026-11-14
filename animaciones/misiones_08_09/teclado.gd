@@ -1,0 +1,87 @@
+extends SceneTree
+
+var mantenidas: Dictionary = {}
+func tecla(codigo: Key, presionada: bool) -> void:
+	if mantenidas.get(codigo, false) == presionada: return
+	mantenidas[codigo] = presionada
+	var evento := InputEventKey.new()
+	evento.keycode = codigo
+	evento.pressed = presionada
+	Input.parse_input_event(evento)
+
+func _initialize() -> void:
+	call_deferred("ejecutar")
+
+func ejecutar() -> void:
+	Engine.time_scale = 1.0
+	var fallos := 0
+	for nombre in ["tierra_silente", "ultima_brasa"]:
+		var escena = load("res://misiones_08_09/" + nombre + ".tscn").instantiate()
+		root.add_child(escena)
+		await process_frame
+		var salida := {}
+		escena.mission_completed.connect(func(res): salida.merge(res))
+		var tiempo := 0.0
+		var disparo := 0.0
+		var salto := 0.0
+		var charla := 0.0
+		var ultimo_x := 0.0
+		var quieto := 0.0
+		while tiempo < 120.0 and not escena.terminado and escena.nico.health > 0:
+			await physics_frame
+			var dt := 1.0 / 60.0
+			tiempo += dt
+			disparo -= dt
+			salto -= dt
+			charla -= dt
+			var x: float = escena.nico.position.x
+			if absf(x - ultimo_x) < 0.15: quieto += dt
+			else: quieto = 0.0
+			ultimo_x = x
+			tecla(KEY_UP, false)
+			tecla(KEY_A, false)
+			tecla(KEY_D, false)
+			if escena.dialogo != "":
+				tecla(KEY_RIGHT, false)
+				if charla <= 0:
+					tecla(KEY_D, true)
+					charla = 0.3
+				continue
+			if not escena.piezas.has(true) and x > 776:
+				tecla(KEY_RIGHT, false)
+				if charla <= 0:
+					tecla(KEY_D, true)
+					charla = 0.3
+				continue
+			var esperando_jefe: bool = not escena.enemigos_vivos() and escena.piezas.has(true) and x >= 740
+			var enemigo_cerca := false
+			var direccion := 1
+			for enemigo in escena.enemigos:
+				var distancia: float = enemigo.x - x
+				var tapa: bool = minf(x, enemigo.x) < 648 and maxf(x, enemigo.x) > 600
+				if enemigo.vida > 0 and absf(distancia) < 110 and not tapa:
+					enemigo_cerca = true
+					direccion = 1 if distancia > 0 else -1
+					break
+			if enemigo_cerca and escena.nico.is_on_floor():
+				tecla(KEY_LEFT, direccion < 0 and not escena.nico.sprite.flip_h)
+				tecla(KEY_RIGHT, direccion > 0 and escena.nico.sprite.flip_h)
+			elif esperando_jefe:
+				tecla(KEY_LEFT, x > 752)
+				tecla(KEY_RIGHT, x <= 752 and escena.nico.sprite.flip_h)
+			else:
+				tecla(KEY_LEFT, false)
+				tecla(KEY_RIGHT, not esperando_jefe)
+			tecla(KEY_S, false)
+			if disparo <= 0:
+				tecla(KEY_A, true)
+				disparo = 0.5
+			if not esperando_jefe and escena.nico.is_on_floor() and salto <= 0 and (quieto > 0.25 or (x > 315 and x < 350)):
+				tecla(KEY_UP, true)
+				salto = 1.0
+		for key in mantenidas.keys(): tecla(key, false)
+		print(nombre, ": x=", escena.nico.position.x, " vida=", escena.nico.health, " enemigos=", escena.enemigos, " piezas=", escena.piezas, " final=", escena.terminado, " tiempo=", tiempo)
+		if not escena.terminado or not salida.get("complete", false): fallos += 1
+		escena.queue_free()
+		await process_frame
+	quit(1 if fallos else 0)

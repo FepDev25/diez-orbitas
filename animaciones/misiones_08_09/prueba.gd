@@ -22,20 +22,21 @@ func ejecutar() -> void:
 		emitido = {}
 		comprobar(escena.dialogo != "", nombre + ": introducción")
 		while escena.dialogo != "": escena.siguiente_dialogo()
-		escena.nico.position = Vector2(310, 160)
+		escena.nico.position = Vector2(100, 160)
 		escena.interactuar()
-		comprobar(escena.fase == 1, nombre + ": abrir paso")
+		comprobar(escena.dialogo != "", nombre + ": testigo")
 		while escena.dialogo != "": escena.siguiente_dialogo()
 		escena.nico.shot_length = 150.0
 		for i in 2:
-			escena.nico.position = Vector2(400 + i * 130, 160)
+			escena.nico.position = Vector2(410 + i * 225, 160)
 			escena.fire_shot(1)
-		comprobar(not escena.enemigos.has(true), nombre + ": encuentros")
+			escena.fire_shot(1)
+		comprobar(not escena.enemigos_vivos(), nombre + ": encuentros")
 		escena.nico.position = Vector2(780, 160)
-		escena.reloj = 0
+		escena.jefe_reloj = 0
 		escena.fire_shot(1)
 		comprobar(escena.piezas == [true, true], nombre + ": blindaje protege")
-		escena.reloj = 4.1
+		escena.jefe_reloj = 3
 		escena.fire_shot(1)
 		escena.fire_shot(1)
 		comprobar(not escena.piezas.has(true), nombre + ": dos piezas")

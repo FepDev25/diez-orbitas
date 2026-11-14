@@ -1,43 +1,52 @@
 extends Node2D
 
 signal mission_completed(result: Dictionary)
-
 @export_enum("Tierra Silente", "Última Brasa") var mundo := 0
 const NICO = preload("res://scenes/nico_sala.tscn")
+const ARTE = preload("res://misiones_08_09/atlas.png")
+const FONDOS = preload("res://misiones_08_09/fondos.png")
+const LARGO := 960.0
 var nico: CharacterBody2D
 var dialogo := ""
 var dialogo_restante: Array[String] = []
 var fase := 0
-var enemigos := [true, true]
+var enemigos: Array[Dictionary] = []
 var piezas := [true, true]
 var capturado := false
 var terminado := false
 var reloj := 0.0
-var viento := 0.0
 var last_shot := Vector2.ZERO
 var last_end := Vector2.ZERO
 var flash := 0.0
 var hud: Label
 var texto: Label
-var obstaculo: StaticBody2D
+var puente: StaticBody2D
+var colapso := -1.0
+var jefe_reloj := 0.0
+var patron := 0
+var jefe_golpe := false
+var aviso_zona := -1
+var cartel_tiempo := 0.0
 
-func _ready() -> void:
-	var suelo := StaticBody2D.new()
+func solido(rect: Rect2) -> StaticBody2D:
+	var cuerpo := StaticBody2D.new()
 	var forma := CollisionShape2D.new()
 	var caja := RectangleShape2D.new()
-	caja.size = Vector2(960, 24)
+	caja.size = rect.size
 	forma.shape = caja
-	forma.position = Vector2(480, 172)
-	suelo.add_child(forma)
-	add_child(suelo)
-	obstaculo = StaticBody2D.new()
-	var bloque := CollisionShape2D.new()
-	var bloque_forma := RectangleShape2D.new()
-	bloque_forma.size = Vector2(16, 32)
-	bloque.shape = bloque_forma
-	bloque.position = Vector2(310, 144)
-	obstaculo.add_child(bloque)
-	add_child(obstaculo)
+	forma.position = rect.get_center()
+	cuerpo.add_child(forma)
+	add_child(cuerpo)
+	return cuerpo
+
+func _ready() -> void:
+	# Foso bajo el tramo frágil: una caída devuelve al último apoyo.
+	solido(Rect2(0, 160, 344, 40))
+	solido(Rect2(392, 160, 568, 40))
+	puente = solido(Rect2(344, 160, 48, 8))
+	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
+		solido(r)
+	enemigos = [{"x": 455.0, "base": 455.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false}, {"x": 680.0, "base": 680.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false}]
 	nico = NICO.instantiate()
 	nico.position = Vector2(36, 160)
 	add_child(nico)
@@ -60,7 +69,7 @@ func _ready() -> void:
 	texto.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	texto.add_theme_font_size_override("font_size", 10)
 	capa.add_child(texto)
-	mostrar(["TIERRA SILENTE: Vorrek roba agua a los refugios." if mundo == 0 else "ÚLTIMA BRASA: Krann roba aire y alimentos.", "Flechas mover/saltar; A dispara; S corre; D habla; R reinicia."])
+	mostrar(["TIERRA SILENTE: Vorrek saquea los refugios de esta Tierra ocupada." if mundo == 0 else "ÚLTIMA BRASA: Krann intercepta aire y alimentos de los supervivientes.", "Flechas: mover/saltar/agachar. A: disparar; S: correr; D: hablar; R: reiniciar.", "Las piezas doradas son vulnerables. Salta las coberturas; bloquean disparos."])
 
 func mostrar(lineas: Array[String]) -> void:
 	dialogo_restante = lineas.duplicate()
@@ -82,30 +91,27 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.keycode == KEY_R:
 		get_tree().reload_current_scene()
 	elif event.keycode == KEY_D:
-		if dialogo != "":
-			siguiente_dialogo()
-		else:
-			interactuar()
+		if dialogo != "": siguiente_dialogo()
+		else: interactuar()
 		get_viewport().set_input_as_handled()
 
 func interactuar() -> void:
 	var x: float = nico.position.x
 	if absf(x - 100) < 30:
 		if mundo == 0:
-			mostrar(["Ada: Esta foto es de antes de la conquista. Vorrek robó nuestros filtros.", "Ada: ¿De qué Tierra vienes? Nico: De la que aún cobra impuestos por los cráteres."])
+			mostrar(["Ada: Esta foto muestra la ciudad antes de la conquista. Vorrek robó filtros y generadores.", "Ada: ¿De qué Tierra vienes? Nico: De la que aún cobra impuestos por los cráteres.", "Ada: El suelo marcado del túnel cede. Su vehículo protege dos anclajes: espera a que se expongan."])
 		else:
-			mostrar(["Tera: Krann intercepta el aire y la comida de nuestras caravanas.", "Tera: Un depósito de aire vale más que una corona. Nico: Mi banco discreparía."])
-	elif absf(x - 310) < 35 and fase == 0:
-		fase = 1
-		obstaculo.queue_free()
-		mostrar(["Retiras los escombros marcados; el paso queda abierto." if mundo == 0 else "Retiras la barrera del depósito de emergencia."])
-	elif x > 800 and not piezas.has(true) and not capturado:
+			mostrar(["Tera: Krann roba el aire y la comida de las caravanas. La tormenta empuja hacia atrás.", "Tera: Aquí un depósito de aire vale más que una corona. Nico: Mi banco discreparía.", "Tera: Su recolector barre el suelo. Salta el barrido y dispara a las dos piezas durante la pausa."])
+	elif x > 775 and not piezas.has(true) and not capturado:
 		capturado = true
-		mostrar(["Vorrek queda detenido. Devuelve los filtros al refugio." if mundo == 0 else "Krann se rinde: será entregado a la justicia local.", "Recupera los suministros con D junto al cargamento."])
-	elif x > 800 and capturado and not terminado:
+		mostrar(["Vorrek: ¡Los filtros eran mercancía! Nico: Para el refugio son agua. Quedas detenido." if mundo == 0 else "Krann: Nadie sobrevive aquí sin negociar. Nico: La justicia local decidirá si eso es negociar.", "D junto al cargamento para recuperar los suministros."])
+	elif x > 775 and capturado and not terminado:
 		terminado = true
 		var resultado := {"mission": 8 if mundo == 0 else 9, "complete": true, "criminal_captured": true, "supplies_restored": true, "mimesis_chart": mundo == 1}
-		mostrar(["Filtros restituidos. La Tierra de Nico sigue libre, pese a sus deudas." if mundo == 0 else "Tera entrega una carta estelar hacia Mímesis, hallada en una nave abandonada.", "Contrato resuelto. Salida disponible para integración."])
+		if mundo == 0:
+			mostrar(["Ada: Los filtros y generadores volverán a los refugios. Gracias, Nico.", "Nico: Mi Tierra está endeudada, pero aún es libre. No debería darlo por sentado.", "Contrato resuelto. La Oficina podrá tramitar el cobro."])
+		else:
+			mostrar(["Tera: Aire y alimentos para las estaciones. Krann será entregado a la justicia local.", "Tera: Encontré esta carta estelar en una nave abandonada. Señala Mímesis, casi borrado de los mapas.", "Ena: La ruta coincide con los registros de Lía y la insignia de Caldor. Hablaré por un canal seguro.", "Mara: La Oficina paga el contrato. Nico: ¿Y el banco? Mara: Ya ha encontrado una tarifa.", "Ena: El director vigila nuestras comunicaciones. No transmitas la ruta en abierto."])
 		mission_completed.emit(resultado)
 
 func fire_shot(direction: int) -> void:
@@ -114,65 +120,129 @@ func fire_shot(direction: int) -> void:
 	last_shot = inicio
 	last_end = inicio + Vector2(direction * alcance, 0)
 	flash = 0.1
-	for i in 2:
-		var ex: float = 445.0 + i * 130.0
-		if enemigos[i] and absf(inicio.y - 139.0) < 20 and (ex - inicio.x) * direction > 0 and absf(ex - inicio.x) <= alcance:
-			enemigos[i] = false
-			last_end.x = ex
-			return
-	if reloj_phase() == 2 and not enemigos.has(true):
+	var distancia := alcance + 1.0
+	var objetivo := -1
+	for i in enemigos.size():
+		var e: Dictionary = enemigos[i]
+		var dx: float = (e.x - inicio.x) * direction
+		if e.vida > 0 and dx > 0 and dx <= alcance and dx < distancia and absf(inicio.y - 137.0) < 19:
+			distancia = dx
+			objetivo = i
+	if objetivo >= 0:
+		enemigos[objetivo].vida -= 1
+		last_end.x = enemigos[objetivo].x
+		return
+	if reloj_phase() == 2 and not enemigos_vivos():
 		for i in 2:
 			var px: float = 820.0 + i * 42.0
-			if piezas[i] and absf(inicio.y - 135.0) < 22 and (px - inicio.x) * direction > 0 and absf(px - inicio.x) <= alcance:
+			var dx: float = (px - inicio.x) * direction
+			if piezas[i] and absf(inicio.y - 135.0) < 22 and dx > 0 and dx <= alcance:
 				piezas[i] = false
 				last_end.x = px
 				break
 
+func enemigos_vivos() -> bool:
+	for e in enemigos:
+		if e.vida > 0: return true
+	return false
+
 func reloj_phase() -> int:
-	return int(fmod(reloj, 5.0)) / 2 if fmod(reloj, 5.0) < 4.0 else 2
+	if jefe_reloj < 1.5: return 0
+	if jefe_reloj < 2.5: return 1
+	return 2
 
 func _physics_process(delta: float) -> void:
-	if dialogo == "":
+	if dialogo == "" and nico.active:
 		reloj += delta
-		if mundo == 1 and fmod(reloj, 6.0) < 1.5 and nico.is_on_floor():
-			nico.position.x -= 20.0 * delta
-		for i in 2:
-			if enemigos[i] and absf(nico.position.x - (445.0 + i * 130.0)) < 18:
-				nico.receive_hit()
-		if not piezas.has(false) or piezas.has(true):
-			if nico.position.x > 760 and not enemigos.has(true) and reloj_phase() == 1:
-				nico.receive_hit()
+		if mundo == 1 and fmod(reloj, 7.0) < 2.0 and nico.position.x > 320 and nico.position.x < 750:
+			nico.position.x -= 25.0 * delta
+		if mundo == 0 and colapso < 0 and nico.position.x > 344 and nico.position.x < 392 and nico.is_on_floor():
+			colapso = 0.75
+		if colapso > 0:
+			colapso -= delta
+			if colapso <= 0:
+				puente.queue_free()
+				colapso = 0
+		if nico.position.y > 210:
+			nico.position = Vector2(320, 150)
+			nico.velocity = Vector2.ZERO
+			nico.receive_hit()
+			if colapso == 0:
+				puente = solido(Rect2(344, 160, 48, 8))
+				colapso = -1
+		for e in enemigos:
+			if e.vida <= 0: continue
+			e.reloj += delta
+			var distancia: float = nico.position.x - e.x
+			if e.estado == 0:
+				if absf(distancia) < 100:
+					e.x = clampf(e.x + signf(distancia) * 25.0 * delta, e.base - 40, e.base + 40)
+				if absf(distancia) < 32:
+					e.estado = 1
+					e.reloj = 0.0
+			elif e.estado == 1 and e.reloj > 0.7:
+				e.estado = 2
+				e.reloj = 0.0
+				e.golpe = false
+			elif e.estado == 2:
+				if absf(distancia) < 33 and absf(nico.position.y - 160) < 24 and not e.golpe:
+					e.golpe = nico.receive_hit()
+				if e.reloj > 0.45:
+					e.estado = 3
+					e.reloj = 0.0
+			elif e.estado == 3 and e.reloj > 0.7:
+				e.estado = 0
+		if nico.position.x > 735 and not enemigos_vivos() and piezas.has(true):
+			jefe_reloj += delta
+			if jefe_reloj >= 4.2:
+				jefe_reloj = 0
+				patron = 1 - patron
+				jefe_golpe = false
+			if reloj_phase() == 1 and not jefe_golpe:
+				var en_rango: bool = nico.position.x > (760 if patron == 0 else 800) and nico.position.x < (850 if patron == 0 else 930)
+				if en_rango and nico.position.y > (140 if patron == 0 else 125):
+					jefe_golpe = nico.receive_hit()
 	nico.position.x = clampf(nico.position.x, 8, 948)
 	flash = maxf(0, flash - delta)
-	var jefe := "derrotado" if not piezas.has(true) else ("VULNERABLE" if reloj_phase() == 2 else ("ATAQUE" if reloj_phase() == 1 else "prepara"))
-	hud.text = "%s   VIDA %d\n%s" % ["TIERRA SILENTE" if mundo == 0 else "ÚLTIMA BRASA", nico.health, "R: reintentar" if nico.health <= 0 else "D: interactuar  |  Jefe: " + jefe]
+	cartel_tiempo = maxf(0, cartel_tiempo - delta)
+	var zona := mini(2, int(nico.position.x / 320))
+	if zona != aviso_zona:
+		aviso_zona = zona
+		cartel_tiempo = 3.0
+	var zonas := ["SUBURBIO / REFUGIO", "TÚNEL DE METRO", "TORRE DE ALMACÉN"] if mundo == 0 else ["ESTACIÓN EN RUINAS", "DESIERTO DE VIDRIO", "DEPÓSITO DE EMERGENCIA"]
+	var jefe := "derrotado" if not piezas.has(true) else ("DORADO: DISPARA" if reloj_phase() == 2 else ("ATAQUE: SALTA" if reloj_phase() == 1 else "PREPARA"))
+	hud.text = "%s   VIDA %d\n%s" % [zonas[zona], nico.health, "R: reintentar" if nico.health <= 0 else ("JEFE: " + jefe if nico.position.x > 735 and not enemigos_vivos() else "D: hablar   A: disparar")]
 	queue_redraw()
 
+func dibujar_sprite(origen: Rect2, destino: Rect2) -> void:
+	draw_texture_rect_region(ARTE, destino, origen)
+
 func _draw() -> void:
-	var cielo := Color("414d59") if mundo == 0 else Color("754e45")
-	var fondo := Color("29353e") if mundo == 0 else Color("49383a")
-	draw_rect(Rect2(0, 0, 960, 180), cielo)
-	for i in 24:
-		var altura := 30 + (i * 31 % 78)
-		draw_rect(Rect2(i * 42, 160 - altura, 30, altura), fondo)
-		if mundo == 0:
-			draw_rect(Rect2(i * 42 + 8, 160 - altura + 8, 3, 10), Color("81939a"))
-		else:
-			draw_line(Vector2(i * 42, 160 - altura), Vector2(i * 42 + 30, 160), Color("b57c60"), 2)
-	draw_rect(Rect2(0, 160, 960, 20), Color("403e3e") if mundo == 0 else Color("76564c"))
-	draw_rect(Rect2(90, 126, 20, 34), Color("7ea9ab"))
-	draw_string(ThemeDB.fallback_font, Vector2(85, 122), "ADA" if mundo == 0 else "TERA", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
-	if fase == 0:
-		draw_rect(Rect2(302, 128, 16, 32), Color("d49e57"))
-		draw_string(ThemeDB.fallback_font, Vector2(292, 122), "D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+	# Fondos a resolución nativa: no agrandar el tamaño de sus píxeles.
+	for zona in 3:
+		draw_texture_rect_region(FONDOS, Rect2(zona * 320, 0, 320, 160), Rect2(zona * 320, mundo * 160, 320, 160))
+	for x in range(0, 960, 16):
+		if x >= 344 and x < 392 and colapso == 0: continue
+		dibujar_sprite(Rect2(0 if mundo == 0 else 16, 48, 16, 16), Rect2(x, 160, 16, 16))
+	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
+		dibujar_sprite(Rect2(32 if mundo == 0 else 48, 48, 16, 16), r)
+	if mundo == 0 and colapso != 0:
+		for x in range(344, 392, 8): draw_line(Vector2(x, 160), Vector2(x + 4, 165), Color("f3c77a"), 1)
+	dibujar_sprite(Rect2(0 if mundo == 0 else 24, 0, 24, 40), Rect2(88, 120, 24, 40))
+	draw_string(ThemeDB.fallback_font, Vector2(85, 116), "ADA [D]" if mundo == 0 else "TERA [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+	for e in enemigos:
+		if e.vida > 0:
+			dibujar_sprite(Rect2(48 if mundo == 0 else 72, 0, 24, 32), Rect2(e.x - 12, 128, 24, 32))
+			if e.estado == 1: draw_string(ThemeDB.fallback_font, Vector2(e.x - 3, 124), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("ffce7a"))
+	dibujar_sprite(Rect2(96 if mundo == 0 else 160, 0, 64, 40), Rect2(804, 120, 64, 40))
 	for i in 2:
-		if enemigos[i]:
-			var x := 445.0 + i * 130
-			draw_rect(Rect2(x - 10, 130, 20, 25), Color("a85c54"))
-			draw_rect(Rect2(x - 4, 135, 8, 3), Color("f6d385"))
-	draw_rect(Rect2(805, 120, 72, 40), Color("645962") if mundo == 0 else Color("59483d"))
-	for i in 2:
-		if piezas[i]:
-			draw_rect(Rect2(816 + i * 42, 130, 9, 10), Color("f5ca71") if reloj_phase() == 2 and not enemigos.has(true) else Color("6b9ab7"))
-	if flash > 0:
-		draw_line(last_shot, last_end, Color("fff09c"), 2)
+		if piezas[i]: draw_rect(Rect2(816 + i * 42, 130, 7, 8), Color("f5ca71") if reloj_phase() == 2 and not enemigos_vivos() else Color("6b9ab7"))
+	if nico.position.x > 735 and not enemigos_vivos() and piezas.has(true) and reloj_phase() < 2:
+		var inicio := 760 if patron == 0 else 800
+		var ancho := 90 if patron == 0 else 130
+		draw_rect(Rect2(inicio, 154, ancho, 3), Color("ff654f") if reloj_phase() == 1 else Color("f0ca67"))
+	if mundo == 1 and fmod(reloj, 7.0) < 2.0:
+		for i in 12:
+			var x := fmod(i * 87.0 - reloj * 55.0 + 1400, 960)
+			draw_line(Vector2(x, 55 + i * 7), Vector2(x + 9, 53 + i * 7), Color("d7ad8d"), 1)
+	if flash > 0: draw_line(last_shot, last_end, Color("fff09c"), 2)
