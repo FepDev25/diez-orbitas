@@ -4,15 +4,15 @@ extends RefCounted
 # explícitamente cada destino con el viaje, no solo al crear una escena.
 const CONTRACTS = [
 	{"world": "Ferruna", "target": "Brakk", "available": true},
-	{"world": "Helíade", "target": "Talos el Falso Oráculo", "available": false},
-	{"world": "Nocturna", "target": "Lady Véspera", "available": false},
-	{"world": "Cineria", "target": "Ser Caldor", "available": false},
-	{"world": "Neotera", "target": "Dra. Keira Vox", "available": false},
-	{"world": "Brevía", "target": "Miro", "available": false},
-	{"world": "Dominio Áureo", "target": "Lía Orsen", "available": false},
-	{"world": "Tierra Silente", "target": "Vorrek", "available": false},
-	{"world": "Última Brasa", "target": "Krann", "available": false},
-	{"world": "Mímesis", "target": "El Archivista", "available": false},
+	{"world": "Helíade", "target": "Talos el Falso Oráculo", "available": true},
+	{"world": "Nocturna", "target": "Lady Véspera", "available": true},
+	{"world": "Cineria", "target": "Ser Caldor", "available": true},
+	{"world": "Neotera", "target": "Dra. Keira Vox", "available": true},
+	{"world": "Brevía", "target": "Miro", "available": true},
+	{"world": "Dominio Áureo", "target": "Lía Orsen", "available": true},
+	{"world": "Tierra Silente", "target": "Vorrek", "available": true},
+	{"world": "Última Brasa", "target": "Krann", "available": true},
+	{"world": "Mímesis", "target": "El Archivista", "available": true},
 ]
 
 static func current(state: Dictionary) -> int:

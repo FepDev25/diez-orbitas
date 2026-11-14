@@ -85,8 +85,13 @@ func _physics_process(delta: float) -> void:
 			get_tree().set_meta("oficina_fade_in", true)
 			get_tree().call_deferred("change_scene_to_file", "res://scenes/oficina.tscn")
 		else:
-			get_tree().set_meta("viaje_estado", state)
-			get_tree().call_deferred("change_scene_to_file", "res://scenes/viaje_ferruna.tscn")
+			if int(state.get("campaign_contract", 1)) == 1:
+				get_tree().set_meta("viaje_estado", state)
+				get_tree().call_deferred("change_scene_to_file", "res://scenes/viaje_ferruna.tscn")
+			else:
+				get_tree().set_meta("campana_estado", state)
+				get_tree().set_meta("campana_etapa", "viaje")
+				get_tree().call_deferred("change_scene_to_file", "res://scenes/campana_anfitrion.tscn")
 	queue_redraw()
 
 func _draw() -> void:
@@ -99,5 +104,5 @@ func _draw() -> void:
 			var y = 141 - fposmod(elapsed * (9 + i) + i * 3, 12)
 			draw_rect(Rect2(roundf(RESTING.x + dx), roundf(y), 3, 2), Color("d6c69d"))
 	draw_rect(Rect2(0, 0, 320, 20), Color("171e20e8"))
-	var title = "HANGAR / REGRESO A LA OFICINA" if returning else "HANGAR / RUMBO A FERRUNA"
+	var title = "HANGAR / REGRESO A LA OFICINA" if returning else "HANGAR / DESPEGUE"
 	draw_string(ThemeDB.fallback_font, Vector2(5, 13), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("f2cd6e"))

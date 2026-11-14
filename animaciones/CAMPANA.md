@@ -9,17 +9,39 @@ que ya pasa por `hangar_estado` y `oficina_retorno` transporta:
   `paid`: cierre tramitado por Mara. Para contratos sin pago narrativo, `paid`
   significa únicamente expediente cerrado, no pago económico.
 
-La misión debe conservar el diccionario completo, establecer `contract_complete`
-solo al resolver sus condiciones y devolverlo a Oficina mediante el viaje de
-regreso existente. Mara cierra el expediente una sola vez y una interacción
-posterior acepta el siguiente. El cierre del décimo no crea contrato once.
+El anfitrión `scenes/campana_anfitrion.tscn` conserva el diccionario completo,
+conecta las señales de los prototipos y establece `contract_complete` después
+de su resolución y diálogos finales. Mara cierra el expediente una sola vez y
+una interacción posterior acepta el siguiente. El cierre del décimo no crea
+contrato once.
 Al avanzar se borran claves locales conocidas de Ferruna, no los datos de
 campaña. El estado vive solo durante la sesión; no hay guardado.
 
-Para integrar un destino: viaje lee `campaign_contract` del diccionario de
-`hangar_estado`, enruta ida al nivel correspondiente y regreso a Oficina sin
-perderlo. Solo después de conectar y probar ambos sentidos cambiar `available`
-en `CONTRACTS` a `true`. Mientras sea `false`, el hangar informa que la ruta no
-está disponible y no envía accidentalmente a Ferruna. No presupone nombres de
-escenas de otros equipos. Misiones manipuladas 4, 7 y 10 deben respetar sus
-resoluciones en `History.md`; el mensaje genérico no afirma una captura.
+El despegue de Ferruna conserva su flujo original. Para 2–10 el hangar entrega
+`campana_estado` y `campana_etapa` al anfitrión; este instancia el viaje de ida
+configurado y después el nivel. Guarda su resultado bajo `travel_N` y
+`mission_N` respectivamente, sin mezclar resultados de diferentes mundos.
+`R` recarga el anfitrión en la etapa actual sin perder ese estado. Las señales
+`contract_resolved`, `completed`, `mission_completed` y `finalizado` se adaptan
+sin editar los módulos. Al finalizar vuelve a la maniobra de aterrizaje del
+hangar y luego a la Oficina; **los viajes 2–10 no tienen trayecto de regreso**.
+Para 2/3 se muestran tres segundos del mensaje de resolución; 4–9 esperan que
+se cierre el diálogo, y 10 emite tras el epílogo.
+
+Todas las rutas están conectadas a **prototipos**, no a niveles terminados ni
+aprobados. El menú Comenzar abre la introducción terrestre y después la Oficina.
+Los módulos de 2–10 no importan la salud/orientación del diccionario: conservan
+su propio estado de vida inicial. Las misiones manipuladas deben respetar sus
+resoluciones de `History.md`; `paid` es cierre administrativo, no pago real.
+
+## Pruebas y límites
+
+`tests/validar_integracion_campana.gd` recorre con teclado desde una Oficina
+preparada para Cineria: camina al hangar, completa el despegue y un viaje de
+14 s sin adelantar relojes, llega a Cineria y prueba `R`. Después instancia los
+nueve niveles con estado preparado y emite artificialmente sus señales, para
+verificar conexión, diálogos, resultado y regreso; **no juega sus combates**.
+`tests/validar_campana.gd` prueba la secuencia de cierre de diez expedientes.
+No se ha probado una partida completa desde la apertura hasta el final, ni hay
+guardado de campaña. El test del vertical de Ferruna prepara transiciones.
+Los destinos, arte y balance continúan pendientes de revisión humana.

@@ -24,6 +24,7 @@ func run() -> void:
 	check(office.state.get("campaign_contract") == 2 and office.state.get("accepted") and not office.state.has("contract_complete"), "Mara ofrece Helíade")
 	office.player.position = Vector2(690, 144)
 	office.interact()
-	check(current_scene == office and not has_meta("hangar_estado"), "Ruta no integrada no sale hacia Ferruna")
+	await process_frame
+	check(has_meta("hangar_estado") and get_meta("hangar_estado").get("campaign_contract") == 2, "Hangar recibe el contrato Helíade")
 	print("Oficina campaña: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(0 if failures == 0 else 1)

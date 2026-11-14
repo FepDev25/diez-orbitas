@@ -99,6 +99,6 @@ func run() -> void:
 	await tap(KEY_E)
 	await tap(KEY_E)
 	await tap(KEY_E)
-	check(room.state.get("paid", false), "Pago no se repite")
+	check(room.state.get("campaign_completed", 0) == 1 and room.state.get("campaign_contract", 0) == 2 and room.state.get("accepted", false), "Pago no se repite y Mara ofrece Helíade")
 	print("Vertical Ferruna: %d comprobaciones, %d fallos (transiciones preparadas)" % [checks, failures])
 	quit(0 if failures == 0 else 1)

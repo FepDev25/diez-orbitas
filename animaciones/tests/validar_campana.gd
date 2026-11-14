@@ -25,6 +25,6 @@ func _initialize() -> void:
 			state["contract_complete"] = true
 	check(CAMP.finished(state) and not CAMP.next_contract(state), "Final sin contrato once")
 	check(not CAMP.settle({"accepted": true}), "No cerrar sin resolución")
-	check(CAMP.CONTRACTS.size() == 10 and CAMP.CONTRACTS[0].available and not CAMP.CONTRACTS[1].available, "Rutas no integradas bloqueadas")
+	check(CAMP.CONTRACTS.size() == 10 and CAMP.CONTRACTS.all(func(c): return c.available), "Diez rutas de prototipo habilitadas")
 	print("Campaña: %d comprobaciones, %d fallos" % [checks, failures])
 	quit(0 if failures == 0 else 1)
