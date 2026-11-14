@@ -1,0 +1,78 @@
+extends SceneTree
+
+var escena: Node2D
+var fallos := 0
+var total := 0
+var resultado: Dictionary = {}
+
+func comprobar(condicion: bool, descripcion: String) -> void:
+ total += 1
+ if not condicion:
+  fallos += 1
+  printerr("FALLO: ", descripcion)
+
+func tecla(codigo: Key) -> void:
+ var evento := InputEventKey.new()
+ evento.keycode = codigo
+ evento.pressed = true
+ escena._input(evento)
+
+func cerrar() -> void:
+ var limite := 50
+ while not escena.dialogos.is_empty() and limite > 0:
+  tecla(KEY_D)
+  limite -= 1
+ comprobar(limite > 0, "diálogo termina")
+
+func _initialize() -> void:
+ call_deferred("probar")
+
+func probar() -> void:
+ escena = load("res://mimesis/mimesis.tscn").instantiate()
+ root.add_child(escena)
+ escena.finalizado.connect(func(datos): resultado = datos)
+ await process_frame
+ cerrar()
+ comprobar(escena.fase == "sendero", "entrada al sendero")
+ for zona in ["sendero", "ruinas"]:
+  comprobar(escena.fase == zona, "zona " + zona)
+  escena.x = 160
+  escena.direccion = 1
+  for i in 2:
+   escena.disparo = 0
+   tecla(KEY_A)
+  comprobar(not escena.enemigo.visible, "enemigo derrotado " + zona)
+  escena.x = 301
+  escena._process(0.01)
+ cerrar()
+ comprobar(escena.fase == "jefe", "confrontación")
+ escena.x = 170
+ escena.direccion = 1
+ for i in 3:
+  escena.reloj = 2
+  escena.disparo = 0
+  tecla(KEY_A)
+ comprobar(escena.jefe_vida == 3, "primera fase")
+ cerrar()
+ escena.reloj = 2
+ escena.disparo = 0
+ tecla(KEY_A)
+ comprobar(escena.jefe_vida == 3, "lector impide terminar antes de identificar")
+ tecla(KEY_D)
+ cerrar()
+ comprobar(escena.lector, "lector activado")
+ for i in 3:
+  escena.reloj = 2
+  escena.disparo = 0
+  tecla(KEY_A)
+ comprobar(escena.fase == "ir_il", "Veyr detenido")
+ comprobar(resultado.is_empty(), "todavía sin resolución")
+ cerrar()
+ escena.x = 210
+ tecla(KEY_D)
+ cerrar()
+ comprobar(escena.pruebas, "Iril entrega pruebas")
+ comprobar(escena.fase == "fin", "epílogo terminado")
+ comprobar(resultado.get("rusk_rescued", false) and resultado.get("contract_complete", false), "señal de salida")
+ print("Mímesis: %d comprobaciones, %d fallos" % [total, fallos])
+ quit(1 if fallos else 0)
