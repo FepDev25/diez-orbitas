@@ -73,3 +73,9 @@ Tres capas originales de distrito, naves industriales y cableado/brazos decorati
 La viga central agrietada avisa al permanecer sobre ella: tras 0,6 s cambia de color y el HUD indica saltar; a 1,2 s cede y se recompone 2,5 s después. Saltar o abandonar la viga antes de caer reinicia su esfuerzo. Una caída usa la recuperación de apoyo y daño ya existentes, sin modificar a Caldor ni el resultado. La mecánica y su ritmo necesitan valoración humana.
 
 `godot --headless --fixed-fps 60 --path animaciones --script res://tests/validar_viga_cineria.gd` prepara a Nico sobre la viga y verifica aviso, caída, reposición y recuperación. El recorrido por teclado de `tests/recorrido_cineria_neotera.gd` atraviesa las plataformas sin preparación en tiempo real; el recorrido de campaña también cruzó Cineria sin preparar posiciones. La captura del aviso se tomó con posición preparada.
+
+### Cineria — acceso elevado de muralla
+
+Tras el cruce de vigas, dos plataformas nuevas conducen a una palanca elevada: D a su altura abre el paso al patio de Caldor. El HUD indica el objetivo; la sección está sobre suelo sólido, de modo que fallar el salto devuelve a Nico al mismo tramo y permite reintentar. El estado de la palanca dura hasta reiniciar el nivel. No modifica los recursos existentes, el combate final ni Ferruna; su acabado visual y sensación requieren valoración humana.
+
+`tests/validar_muralla_cineria.gd` prepara posiciones y verifica bloqueo físico, imposibilidad de activar desde el suelo y apertura desde la plataforma. Los recorridos `tests/recorrido_cineria_neotera.gd` y `tests/recorrido_campana_real.gd` suben y usan la palanca mediante teclado sin recolocar a Nico; el primero usa tiempo real. Captura de la zona tomada con posición preparada.

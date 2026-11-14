@@ -126,6 +126,11 @@ func run_world(world: String) -> bool:
 		if not level.gate_open: return fail("Omi-4 no abrió la compuerta")
 	if not await go_to(500): return false
 	if not await shoot_until("enemy_hp"): return false
+	if world == "cineria":
+		if not await jump_to(510) or not await jump_to(585): return fail("No se alcanzó palanca elevada")
+		await tap(KEY_D)
+		await close_dialog()
+		if not level.muralla_open: return fail("No se abrió el patio")
 	if world == "neotera":
 		if not await go_to(600): return false
 		if not await shoot_until("drone_hp"): return false

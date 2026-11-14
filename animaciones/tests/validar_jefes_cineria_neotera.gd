@@ -16,6 +16,9 @@ func run() -> void:
 			level.mercenary_hp = 0
 			level.drone_hp = 0
 			level.gate_open = true
+			if world == "cineria":
+				level.muralla_open = true
+				level.muralla_gate.collision_layer = 0
 			level.phase = 1
 			level.player.position = Vector2(x, 160)
 			for i in range(12): await physics_frame
@@ -42,6 +45,9 @@ func run() -> void:
 		level.mercenary_hp = 0
 		level.drone_hp = 0
 		level.gate_open = true
+		if world == "cineria":
+			level.muralla_open = true
+			level.muralla_gate.collision_layer = 0
 		level.phase = 1
 		level.player.position = Vector2(745, 160)
 		for i in range(900):

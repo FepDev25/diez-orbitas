@@ -50,18 +50,21 @@ var access_gate: StaticBody2D
 var timed_gate: StaticBody2D
 var security_gate: StaticBody2D
 var security_released := false
+var muralla_gate: StaticBody2D
+var muralla_open := false
 
 func _ready() -> void:
 	if world == "cineria":
 		add_ground(0, 300)
 		add_ground(420, LENGTH - 420)
+		muralla_gate = add_gate(Rect2(705, 0, 8, 160))
 	else:
 		add_ground(0, LENGTH)
 		access_gate = add_gate(Rect2(417, 90, 10, 70))
 		timed_gate = add_gate(Rect2(550, 90, 6, 70))
 		security_gate = add_gate(Rect2(735, 90, 8, 70))
 	if world == "cineria":
-		for rectangle in [Rect2(175, 126, 72, 5), Rect2(275, 110, 60, 5), Rect2(365, 126, 70, 5)]:
+		for rectangle in [Rect2(175, 126, 72, 5), Rect2(275, 110, 60, 5), Rect2(365, 126, 70, 5), Rect2(480, 126, 55, 5), Rect2(555, 104, 60, 5)]:
 			var body := add_platform(rectangle)
 			if rectangle.position.x == 275: beam_body = body
 	player = NICO.instantiate()
@@ -167,6 +170,10 @@ func interact() -> void:
 	if world == "cineria" and absf(player.position.x - 130) < 32:
 		messenger_spoken = true
 		show_lines(["MENSAJERA: Lo escondí de los contratistas. No asesinó a la guarnición.", "NICO: Hablaré con Caldor antes de cerrar el expediente."])
+	elif world == "cineria" and absf(player.position.x - 585) < 30 and absf(player.position.y - 104) < 12 and not muralla_open:
+		muralla_open = true
+		muralla_gate.collision_layer = 0
+		show_lines(["NICO: El mecanismo libera el paso al patio."])
 	elif world == "neotera" and absf(player.position.x - 340) < 32 and not gate_open:
 		gate_open = true
 		access_gate.collision_layer = 0
@@ -291,6 +298,8 @@ func _physics_process(delta: float) -> void:
 	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, "DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else boss_vulnerable()) else "AVISO / ATAQUE"]
 	if world == "cineria" and player.position.x > 230 and player.position.x < 370:
 		hud.text += "\n" + ("VIGA ROTA: ESPERA" if beam_fallen else "VIGA CEDE: SALTA" if beam_stress >= 0.6 else "VIGA AGRIETADA: NO TE DETENGAS")
+	if world == "cineria" and player.position.x > 430 and not muralla_open:
+		hud.text += "\nMURALLA: SUBE A LA PALANCA Y PULSA D"
 	if world == "neotera" and player.position.x > 600 and not security_released:
 		hud.text += "\nCONSOLA: %s" % ("DESACTIVA EL DRON" if drone_hp > 0 else "D PARA ABRIR ACCESO")
 	if player.health <= 0: hud.text += "\nDERROTA: pulsa R"
@@ -333,6 +342,11 @@ func _draw() -> void:
 			draw_rect(platform, Color("a98772"))
 		draw_line(platform.position + Vector2(0, 2), platform.end - Vector2(0, 3), Color("4b3639"))
 	if ash:
+		# El mecanismo elevado no amplía los recursos ni la geometría de Ferruna.
+		draw_rect(Rect2(578, 81, 14, 23), Color("352e38"))
+		draw_rect(Rect2(581, 84, 8, 12), Color("83b5a4") if muralla_open else Color("e2aa6c"))
+		draw_string(ThemeDB.fallback_font, Vector2(582, 77), "D", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+		if not muralla_open: draw_rect(Rect2(705, 0, 8, 160), Color("725452"))
 		draw_texture_rect_region(CINERIA_CAST, Rect2(114, 112, 32, 48), Rect2(cast_frame * 32, 0, 32, 48))
 		if mercenary_hp > 0:
 			draw_texture_rect_region(CINERIA_CAST, Rect2(merc_x() - 16, 112, 32, 48), Rect2(cast_frame * 32, 48, 32, 48))

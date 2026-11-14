@@ -574,6 +574,11 @@ func run() -> void:
 			await tap(KEY_D)
 			await close_dialog()
 		if not await go_to(500) or not await shoot_until("enemy_hp"): return fail(world + " enemigo")
+		if number == 4:
+			if not await jump_to(510) or not await jump_to(585): return fail("Cineria palanca elevada")
+			await tap(KEY_D)
+			await close_dialog()
+			if not level.muralla_open: return fail("Cineria patio cerrado")
 		if number == 5:
 			if not await go_to(600) or not await shoot_until("drone_hp"): return fail("Neotera dron")
 			if not await go_to(700): return fail("Neotera consola")

@@ -32,7 +32,7 @@ func run() -> void:
 		key(KEY_UP, false)
 		assert(level.player.jumps > 0)
 		if world == "cineria":
-			assert(level.platforms.size() == 3)
+			assert(level.platforms.size() == 5)
 			level.clock = 0.0
 			var patrol_start: float = level.merc_x()
 			level.clock = 1.0

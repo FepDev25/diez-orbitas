@@ -7,7 +7,7 @@ func run() -> void:
  change_scene_to_file("res://scenes/cineria_mvp.tscn")
  await scene_changed
  var room = current_scene
- assert(room.platforms.size() == 3)
+ assert(room.platforms.size() == 5)
  assert(room.platforms[0].end.x < room.platforms[1].position.x)
  assert(room.platforms[1].end.x < room.platforms[2].position.x)
  change_scene_to_file("res://scenes/neotera_mvp.tscn")
