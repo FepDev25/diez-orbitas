@@ -51,3 +51,7 @@ Al acercarse Nico, Miro huye de forma independiente hacia el archivo. Respeta la
 ## Credencial y acceso al archivo
 
 Durante la huida, Nico puede acercarse a Miro y pulsar D para recuperar su credencial. Con ella el acceso al archivo queda abierto. Si Miro se aleja, la misión sigue siendo resoluble: el panel junto al acceso se activa con D y tarda 2,5 s en abrirlo. El HUD anuncia la opción cercana y la espera; no hay cronómetro de fracaso ni pérdida de progreso. El custodio y la captura final conservan sus reglas. `prueba_credencial_teclado.gd` obtiene la credencial desde el inicio con teclado; `prueba_persecucion.gd` prepara posiciones para comprobar también el panel. `prueba_teclado.gd` completa ambas misiones usando la alternativa del panel. El equilibrio y la claridad necesitan valoración humana.
+
+## Disparos contra guardias de Dominio
+
+Las cámaras siguen activando la alarma y la persecución; Hadrik conserva sus ventanas de escudo y ráfaga. Los disparos contra ambos guardias solo impactan si el trazo cruza su altura y queda dentro de los 130 px visibles: antes podían hacer daño desde plataformas muy por encima o más allá del rayo. `prueba_guardias_dominio.gd` verifica ambos guardias, altura y alcance con posiciones preparadas. La sensación del encuentro sigue pendiente de valoración humana.

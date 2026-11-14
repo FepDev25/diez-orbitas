@@ -4,6 +4,7 @@ signal mission_completed(result: Dictionary)
 @export_enum("Brevía", "Dominio Áureo") var mission := 0
 const FRAMES = preload("res://assets/nico_v2/nico_v2.tres")
 const BREVIAN_ARCHIVE = preload("res://misiones_06_07/archivo_reloj_v1.png")
+const DOMINION_SPEAKER = preload("res://misiones_06_07/altavoz_v1.png")
 const LENGTH := 960.0
 const BOSS_LEFT := 740.0
 const BOSS_RIGHT := 830.0
@@ -157,11 +158,14 @@ func shoot() -> void:
 	if shot_delay > 0.0: return
 	shot_delay = 0.42
 	flash = 0.12
-	if phase == 0 and not enemy_dead and absf(x - guard_x) < 145 and signf(guard_x - x) == facing:
+	# El trazo sale 25 px sobre los pies; en Dominio debe cruzar la silueta.
+	var guard_height_ok := mission != 1 or (y - 25.0 >= 100.0 and y - 25.0 <= 148.0)
+	var guard_range := SHOT_RANGE if mission == 1 else 145.0
+	if phase == 0 and guard_height_ok and not enemy_dead and absf(x - guard_x) < guard_range and signf(guard_x - x) == facing:
 		enemy_health -= 1
 		enemy_flash = 0.18
 		if enemy_health <= 0: enemy_dead = true
-	elif phase == 0 and mission == 1 and guard2_health > 0 and absf(x - guard2_x) < 145 and signf(guard2_x - x) == facing:
+	elif phase == 0 and mission == 1 and guard_height_ok and guard2_health > 0 and absf(x - guard2_x) < guard_range and signf(guard2_x - x) == facing:
 		guard2_health -= 1
 	var boss_in_line := phase == 1 and x >= BOSS_LEFT and x <= BOSS_RIGHT and boss_x - x <= SHOT_RANGE and facing == 1 and absf(y - 148.0) <= 10.0
 	if boss_in_line and boss_clock >= 2.0:
@@ -312,6 +316,9 @@ func _draw() -> void:
 	if mission == 0:
 		for pos in [130, 565]:
 			draw_texture(BREVIAN_ARCHIVE, Vector2(pos, 108))
+	else:
+		for pos in [130, 565]:
+			draw_texture(DOMINION_SPEAKER, Vector2(pos, 108))
 	for platform in PLATFORMS:
 		draw_rect(platform, accent)
 		draw_line(platform.position + Vector2(0, 2), platform.position + Vector2(platform.size.x, 2), bg, 1)
