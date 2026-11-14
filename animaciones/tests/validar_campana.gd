@@ -11,6 +11,19 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _initialize() -> void:
+	var pistas := {"mission_4": {"three_cuts_clue": true}, "mission_5": {"biometric_reader": true}, "mission_7": {"evidence_copied": true}, "mission_9": {"mimesis_chart": true}}
+	check(CAMP.missing_mimesis_clues(pistas).is_empty(), "Las cuatro pruebas habilitan la ruta")
+	for entry in [["mission_4", "three_cuts_clue"], ["mission_5", "biometric_reader"], ["mission_7", "evidence_copied"], ["mission_9", "mimesis_chart"]]:
+		var incomplete := pistas.duplicate(true)
+		incomplete[entry[0]][entry[1]] = false
+		check(CAMP.missing_mimesis_clues(incomplete).size() == 1, "Detecta pista ausente: %s" % entry[1])
+	check(CAMP.missing_mimesis_clues({}).size() == 4, "No inventa pistas sin resultados")
+	var ferruna := {"contract_complete": true, "brakk_captured": true, "cargo_recovered": true, "automata_health": 0, "automata_position": Vector2(4, 5), "player_facing_left": true, "health": 2}
+	check(CAMP.settle(ferruna), "Cierre de Ferruna conserva resultado")
+	check(ferruna.get("mission_1", {}).get("brakk_captured", false) and ferruna.get("mission_1", {}).get("cargo_recovered", false), "Captura y carga quedan en historial")
+	check(CAMP.next_contract(ferruna), "Avanza tras Ferruna")
+	check(not ferruna.has("automata_health") and not ferruna.has("automata_position") and not ferruna.has("player_facing_left"), "Limpia estado local real de Ferruna")
+	check(ferruna.get("mission_1", {}).get("brakk_captured", false) and ferruna.get("mission_1", {}).get("cargo_recovered", false), "Historial sobrevive al avance")
 	var state := {"accepted": true, "contract_complete": true, "brakk_captured": true, "player_health": 2}
 	check(CAMP.current(state) == 1 and not CAMP.finished(state), "Comienza en Ferruna")
 	for number in range(1, 11):

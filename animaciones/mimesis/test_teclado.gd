@@ -116,13 +116,6 @@ func ejecutar() -> void:
  await andar(KEY_LEFT, func(): return juego.x < 100, 5.0)
  await pulsar(KEY_D)
  await hablar()
- if juego.fase != "embarque":
-  errores += 1
- if DisplayServer.get_name() != "headless":
-  await captura("embarque")
- await andar(KEY_RIGHT, func(): return juego.x >= 238, 7.0)
- await pulsar(KEY_D)
- await hablar()
  if juego.fase != "fin" or not juego.pruebas:
   errores += 1
  if juego.final_emitido:

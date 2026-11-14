@@ -59,6 +59,9 @@ func _resolved_world(world: String, result: Dictionary) -> void:
 func _resolved(result: Dictionary) -> void:
 	if pending: return
 	if result.has("mission") and int(result["mission"]) != number: return
+	if number == 10 and not (result.get("veyr_detained", false) and result.get("evidence_published", false) and result.get("rusk_rescued", false)):
+		push_error("Mímesis terminó sin resolver la conspiración")
+		return
 	pending_result = result.duplicate(true)
 	pending = true
 	# En 2/3 el mensaje final no tiene diálogo que cerrar.

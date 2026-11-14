@@ -70,11 +70,23 @@ func probar() -> void:
  tecla(KEY_D)
  cerrar()
  comprobar(escena.lector, "lector activado")
+ comprobar(escena.enemigo.sprite_frames == escena.veyr_frames and escena.enemigo.is_playing(), "lector revela forma animada de Veyr")
+ escena.set_physics_process(false)
+ var frame_veyr: int = escena.enemigo.frame
+ await create_timer(0.2).timeout
+ comprobar(escena.enemigo.frame != frame_veyr, "animación de Veyr avanza")
+ escena.set_physics_process(true)
+ escena._physics_process(0.01)
+ comprobar(escena.enemigo.sprite_frames == escena.veyr_frames, "identidad revelada persiste al avanzar física")
  for i in 3:
   escena.reloj = 2
   escena.disparo = 0
   tecla(KEY_A)
  comprobar(escena.fase == "ir_il", "Veyr detenido")
+ comprobar(escena.iril.visible and escena.iril.is_playing(), "Iril animado visible en santuario")
+ var frame_iril: int = escena.iril.frame
+ await create_timer(0.2).timeout
+ comprobar(escena.iril.frame != frame_iril, "animación de Iril avanza")
  comprobar(resultado.is_empty(), "todavía sin resolución")
  cerrar()
  escena.x = 210
@@ -85,14 +97,9 @@ func probar() -> void:
  tecla(KEY_D)
  cerrar()
  comprobar(escena.pruebas, "Iril entrega pruebas")
- comprobar(escena.fase == "embarque" and resultado.is_empty(), "epílogo no termina sin embarcar")
- escena.x = 245
- tecla(KEY_D)
- cerrar()
- comprobar(escena.fase == "fin", "epílogo terminado")
- comprobar(resultado.is_empty(), "pantalla final espera confirmación")
+ comprobar(escena.fase == "fin" and resultado.is_empty(), "regreso espera confirmación")
  tecla(KEY_D)
  comprobar(resultado.get("rusk_rescued", false) and resultado.get("contract_complete", false), "señal de salida")
- comprobar(resultado.get("epilogue_shown", false), "epílogo identificado para anfitrión")
+ comprobar(resultado.get("evidence_published", false), "pruebas publicadas")
  print("Mímesis: %d comprobaciones, %d fallos" % [total, fallos])
  quit(1 if fallos else 0)

@@ -54,7 +54,7 @@ func run() -> void:
 	check(host.module.scene_file_path.ends_with("cineria_mvp.tscn") and host.state.marker == "conservado" and host.state.has("travel_4"), "R reinicia nivel sin perder estado ni repetir viaje")
 	# Contrato de señales: se simulan resoluciones, no se juega cada misión.
 	for number in range(2, 11):
-		set_meta("campana_estado", {"campaign_contract": number, "campaign_completed": number - 1, "accepted": true, "marker": "conservado"})
+		set_meta("campana_estado", {"campaign_contract": number, "campaign_completed": number - 1, "accepted": true, "marker": "conservado", "mission_5": {"biometric_reader": true}, "mission_9": {"mimesis_chart": true}})
 		set_meta("campana_etapa", "nivel")
 		change_scene_to_file("res://scenes/campana_anfitrion.tscn")
 		await scene_changed
@@ -83,7 +83,7 @@ func run() -> void:
 			check(current_scene == host and not host.state.get("contract_complete", false), "Espera diálogo final %d" % number)
 			level.dialogo = ""
 		else:
-			level.finalizado.emit({"contract_complete": true, "veyr_detained": true})
+			level.finalizado.emit({"contract_complete": true, "veyr_detained": true, "evidence_published": true, "rusk_rescued": true})
 		await frames(4)
 		check(current_scene.scene_file_path.ends_with("hangar_transicion.tscn") and current_scene.returning, "Regreso %d" % number)
 		check(current_scene.state.get("contract_complete", false) and current_scene.state.get("marker") == "conservado" and current_scene.state.has("mission_%d" % number), "Resultado y estado preservados %d" % number)

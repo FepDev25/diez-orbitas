@@ -1,5 +1,5 @@
 extends Node2D
-## Escena autocontenida: emitir finalizado al terminar el epílogo.
+## El epílogo se desarrolla en la Oficina tras el regreso.
 signal finalizado(resultado: Dictionary)
 
 const NICO = preload("res://assets/nico_v2/nico_v2.tres")
@@ -12,7 +12,8 @@ const FONDOS = {
  "ruinas": preload("res://mimesis/ruinas.png"),
  "santuario": preload("res://mimesis/santuario.png"),
 }
-const IRIL = preload("res://mimesis/iril.png")
+const IRIL_IDLE = preload("res://mimesis/iril_idle.png")
+const VEYR_IDLE = preload("res://mimesis/veyr_idle.png")
 const OFICINA = preload("res://assets/oficina/oficina_ogrc.png")
 
 var fase := "sendero"
@@ -32,6 +33,8 @@ var dialogos: Array[String] = []
 var al_cerrar := ""
 var actor: AnimatedSprite2D
 var enemigo: AnimatedSprite2D
+var iril: AnimatedSprite2D
+var veyr_frames: SpriteFrames
 var objetivo_x := 245.0
 var final_emitido := false
 var interfaz: Node2D
@@ -65,10 +68,30 @@ func _ready() -> void:
  enemigo = AnimatedSprite2D.new()
  enemigo.centered = false
  add_child(enemigo)
+ veyr_frames = _frames_idle(VEYR_IDLE)
+ iril = AnimatedSprite2D.new()
+ iril.sprite_frames = _frames_idle(IRIL_IDLE)
+ iril.centered = false
+ iril.offset = Vector2(-16, -48)
+ iril.position = Vector2(230, 144)
+ iril.visible = false
+ add_child(iril)
+ iril.play("idle")
  interfaz = preload("res://mimesis/interfaz.gd").new()
  add_child(interfaz)
  _enemigo(GUARDIA, Vector2(-40, -48))
  _dialogo(["ENA: La señal viene de la Oficina...", "VOZ: ...No confíes en nadie. Ni en mí.", "NICO: Bien. Otro contrato tranquilizador.", "Encuentra al Archivista en el santuario."], "")
+
+func _frames_idle(atlas: Texture2D) -> SpriteFrames:
+ var frames := SpriteFrames.new()
+ frames.add_animation("idle")
+ frames.set_animation_speed("idle", 6.0)
+ for i in 4:
+  var region := AtlasTexture.new()
+  region.atlas = atlas
+  region.region = Rect2(i * 32, 0, 32, 48)
+  frames.add_frame("idle", region)
+ return frames
 
 func _crear_suelo() -> void:
  var suelo := StaticBody2D.new()
@@ -113,7 +136,7 @@ func _input(event: InputEvent) -> void:
  if fase == "fin" and (event.keycode == KEY_D or event.keycode == KEY_ENTER):
   if not final_emitido:
    final_emitido = true
-   finalizado.emit({"contract_complete": true, "veyr_detained": true, "evidence_published": true, "rusk_rescued": true, "epilogue_shown": true})
+   finalizado.emit({"contract_complete": true, "veyr_detained": true, "evidence_published": true, "rusk_rescued": true})
   return
  if not dialogos.is_empty():
   if event.keycode == KEY_D or event.keycode == KEY_ENTER:
@@ -139,14 +162,10 @@ func _cerrar_dialogo() -> void:
   "regreso":
    fase = "regreso"
    enemigo.visible = false
+   iril.visible = false
    _dialogo(["ENA: Registro recibido. Hay una ruta segura para volver.", "NICO: De acuerdo. La Cuota 37 aún tiene gasolina, creo."], "epilogo")
   "epilogo":
-   fase = "epilogo"
-   enemigo.visible = false
-   x = 45
-   y = 144
-   cuerpo.position = Vector2(x, y)
-   _dialogo(["ENA: Las pruebas ya son públicas. Rusk ha sido rescatado.", "RUSK: Recuperaré la Oficina. Gracias, Nico.", "MARA: Tu licencia. Demuestra que eres tú.", "NICO: ¿Cuántas cuotas me quedan?", "BIXO: Según el banco, faltan cuotas por nacer.", "MARA: Respuesta correcta. Recompensa extraordinaria aprobada.", "BANCO: Regularización intergeneracional aplicada.", "BANCO: Su deuda se ha reducido un 0,03 %.", "ENA: Hay otro contrato. Ya tengo las coordenadas.", "BIXO: ¿Qué repararé primero?", "NICO: Vámonos antes de que recalculen."], "embarque")
+   fase = "fin"
   "embarque":
    fase = "embarque"
   "fin":
@@ -167,6 +186,7 @@ func _disparar() -> void:
     elif jefe_vida <= 0:
      enemigo.visible = false
      fase = "ir_il"
+     iril.visible = true
      _dialogo(["VEYR: No puedes detener lo que ya he cambiado.", "NICO: A ti sí. Quedas detenido.", "IRIL: El registro sigue intacto. Hay que divulgarlo."], "")
   elif enemigo_reloj >= 2.5:
    enemigo_vida -= 1
@@ -177,6 +197,9 @@ func _disparar() -> void:
 func _interactuar() -> void:
  if fase == "jefe" and jefe_vida <= 3 and not lector and abs(x - objetivo_x) < 100:
   lector = true
+  enemigo.sprite_frames = veyr_frames
+  enemigo.offset = Vector2(-16, -48)
+  enemigo.play("idle")
   _dialogo(["LECTOR: Identidad incompatible. Veyr, suplantación confirmada.", "NICO: Una cara distinta, el mismo patrón. Ahora te veo."], "")
  elif fase == "ir_il" and x > 175:
   fase = "registro"
@@ -227,7 +250,7 @@ func _physics_process(delta: float) -> void:
     enemigo.offset = Vector2(-16, -48)
     enemigo.play("idle")
     _dialogo(["NICO: Otra vez. El lector sigue funcionando."], "")
-  if jefe_vida <= 3:
+  if jefe_vida <= 3 and not lector:
    var indice := 1 + int(Time.get_ticks_msec() / 1200) % 3
    if enemigo.sprite_frames != ROSTROS[indice]:
     enemigo.sprite_frames = ROSTROS[indice]
@@ -279,7 +302,7 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
  var zona := fase if fase in ["sendero", "ruinas"] else "santuario"
- if fase in ["epilogo", "embarque", "fin"]:
+ if fase in ["epilogo", "embarque"]:
   draw_texture_rect_region(OFICINA, Rect2(0, 0, 320, 180), Rect2(0, 0, 320, 180))
  else:
   draw_texture(FONDOS[zona], Vector2.ZERO)
@@ -288,8 +311,6 @@ func _draw() -> void:
   draw_rect(Rect2(92, 128, 24, 16), Color("a1bfaf"), false)
  if fase == "embarque":
   draw_texture(NAVE.get_frame_texture("cruise", 0), Vector2(230, 112))
- if fase in ["ir_il", "registro"]:
-  draw_texture(IRIL, Vector2(214, 96))
  if fase in ["ir_il", "registro"]:
   draw_rect(Rect2(64, 113, 24, 31), Color("679b9b"))
   draw_rect(Rect2(68, 116, 16, 14), Color("b8dfce") if not registro_abierto else Color("f6d382"))
@@ -309,7 +330,7 @@ func _draw() -> void:
 
 func draw_overlay(canvas: Node2D) -> void:
  var font := ThemeDB.fallback_font
- var titulo := "MÍMESIS / " + ("SENDERO" if fase == "sendero" else "RUINAS" if fase == "ruinas" else "OFICINA" if fase in ["epilogo", "embarque", "fin"] else "SANTUARIO")
+ var titulo := "MÍMESIS / " + ("SENDERO" if fase == "sendero" else "RUINAS" if fase == "ruinas" else "OFICINA" if fase in ["epilogo", "embarque"] else "SANTUARIO")
  canvas.draw_string(font, Vector2(6,12), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
  if fase == "jefe":
   var estado := "PELIGRO: SALTA" if reloj >= 0.8 and reloj < 1.15 else "DISPARA" if reloj >= 1.15 else "PREPARA ATAQUE"
@@ -326,8 +347,7 @@ func draw_overlay(canvas: Node2D) -> void:
    aviso = "RECUPERACIÓN: DISPARA" if enemigo_reloj >= 2.5 else "ATAQUE: SALTA" if enemigo_reloj >= 2.1 else "PREPARA ATAQUE" if enemigo_reloj >= 1.4 else "ENEMIGO PROTEGIDO"
   canvas.draw_string(font, Vector2(6,25), aviso, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
  if fase == "fin":
-  canvas.draw_string(font, Vector2(40,80), "LA CUOTA 37 / CONTINUARÁ", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
-  canvas.draw_texture(NAVE.get_frame_texture("cruise", 0), Vector2(205, 112))
+  canvas.draw_string(font, Vector2(40,80), "PRUEBAS TRANSMITIDAS", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
   canvas.draw_string(font, Vector2(70,160), "D / Enter para continuar", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
  else:
   canvas.draw_string(font, Vector2(6,174), "VIDA %d   ← → mover  ↑ salto  A disparo  D usar" % salud, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)

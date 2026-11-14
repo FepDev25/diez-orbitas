@@ -10,6 +10,19 @@ const RUSK = preload("res://assets/veyr_rusk/veyr_rusk.tres")
 const SHIP_STATIC = preload("res://assets/cuota37/cuota37_static.png")
 const OFFICE_ART = preload("res://assets/oficina/oficina_ogrc.png")
 const WIDTH = 768
+# Comentarios breves ligados al siguiente contrato; Rusk aún es Veyr.
+const REACTIONS = [
+ {"Ena": "La señal de Ferruna tiene ruido.\nSi se corta, te encontraré.", "Rusk": "Aquí damos segundas oportunidades.\nProcura no necesitar la tercera."},
+ {"Ena": "Helíade mezcla máquinas y templos.\nNo confundas una cosa con la otra.", "Rusk": "Talos disfruta de la atención.\nProcura que deje de recibirla."},
+ {"Ena": "Los hospitales de Nocturna esperan\nel cargamento médico.", "Bixo": "Allí necesitan suministros médicos,\nno una lección sobre colmillos."},
+ {"Ena": "Hay un rumor en Nocturna: un\ntraficante cambiaba de cara.", "Rusk": "Si Caldor pronuncia un nombre,\nquiero saberlo inmediatamente."},
+ {"Ena": "La ruta a Cineria se filtró desde\nla Oficina. Guardaré la insignia.", "Rusk": "Caldor no era de fiar. Espero\nque Neotera sea más sencilla."},
+ {"Ena": "El lector de Neotera podría\nservir para verificar identidades.", "Bixo": "La deuda de Nico es más vieja\nque muchas generaciones de Brevía."},
+ {"Ena": "La orden de Lía vino del director,\nfuera del circuito ordinario.", "Rusk": "Ese expediente es prioritario.\nNo pierdas tiempo con preguntas."},
+ {"Ena": "Mara encontró órdenes especiales\nsin su sello de validación.", "Rusk": "Tu licencia depende de que cumplas\nlas órdenes, Nico."},
+ {"Ena": "Los registros de Lía y la insignia\ncomparten los tres cortes.", "Bixo": "Última Brasa necesita aire y comida.\nLa Cuota llegará hasta allí."},
+ {"Ena": "La carta de Tera señala Mímesis.\nLleva el lector y ten cuidado.", "Rusk": "El Archivista es peligroso.\nNo permitas que te confunda."},
+]
 var player: CharacterBody2D
 var state: Dictionary = {}
 var hud: Node2D
@@ -22,6 +35,8 @@ func _ready() -> void:
 	if get_tree().has_meta("oficina_retorno"):
 		state = get_tree().get_meta("oficina_retorno")
 		get_tree().remove_meta("oficina_retorno")
+	if not state.is_empty():
+		state["health"] = 3 # Atención médica al volver de cada misión.
 	var floor_body := StaticBody2D.new()
 	var shape := CollisionShape2D.new()
 	var rect := RectangleShape2D.new()
@@ -101,7 +116,10 @@ func interact() -> void:
 		npc = npcs["Mara"]
 		if state.get("contract_complete", false) and not state.get("paid", false):
 			CAMPAIGN.settle(state)
-			if CAMPAIGN.current(state) == 1:
+			queue_redraw()
+			if CAMPAIGN.current(state) == 10:
+				lines = [["ENA", "Las pruebas son públicas. Rusk\nha sido rescatado."], ["RUSK", "Recuperaré la Oficina.\nGracias, Nico."], ["MARA", "Tu licencia. Antes, demuestra\nque eres tú."], ["NICO", "¿Cuántas cuotas me quedan?"], ["BIXO", "Según el banco, faltan cuotas\npor nacer."], ["MARA", "Respuesta correcta. Recompensa\nextraordinaria aprobada."], ["BANCO TERRESTRE", "Cuota de regularización\nintergeneracional aplicada."], ["BANCO TERRESTRE", "Enhorabuena, su deuda se ha\nreducido un 0,03 %."], ["ENA", "Hay otro contrato. Ya tengo\nlas coordenadas."], ["BIXO", "¿Qué repararé primero?"], ["NICO", "Vámonos antes de que recalculen."]]
+			elif CAMPAIGN.current(state) == 1:
 				lines = [["MARA", "Brakk detenido y la carga intacta.\nAhí tienes: mil créditos."], ["BANCO TERRESTRE", "Cargo: interés retroactivo de la\nhipoteca bisabuela. Total: 970."], ["NICO", "Treinta créditos. Voy a pedirle\nal banco una foto de la casa."], ["MARA", "Pídela por escrito. En dos siglos\nquizá te contesten. Buen trabajo."]]
 			elif CAMPAIGN.current(state) == 4:
 				lines = [["MARA", "Informe recibido. El pago de\nCineria ha quedado retenido."], ["NICO", "Claro. La verdad tampoco cotiza."]]
@@ -109,28 +127,39 @@ func interact() -> void:
 				lines = [["MARA", "Informe recibido. Contrato cerrado."], ["BANCO TERRESTRE", "La recompensa está sujeta a cargos\nde amortización histórica."], ["NICO", "El banco siempre llega primero."]]
 		elif state.get("paid", false):
 			if CAMPAIGN.next_contract(state):
-				var contract: Dictionary = CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1]
 				state["accepted"] = true
-				lines = [["MARA", "Siguiente contrato: %s.\nObjetivo: %s." % [contract.world, contract.target]], ["NICO", "Otro expediente. Espero que el\nbanco no haya llegado ya."]]
+				lines = CAMPAIGN.BRIEFINGS[CAMPAIGN.current(state) - 1]
 			else:
 				lines = [["MARA", "Diez contratos cerrados.\nGuarda todos los recibos."]]
 		elif CAMPAIGN.current(state) == 1:
 			state["accepted"] = true
 			lines = [["MARA", "Ferruna. Brakk se llevó los núcleos.\nLa mina se está quedando sin aire."], ["MARA", "Tráelo vivo y recupera la carga.\nDel papeleo me encargo yo."], ["NICO", "¿Tú haces el papeleo?\nEmpieza a gustarme este trabajo."]]
 		else:
-			var contract: Dictionary = CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1]
 			state["accepted"] = true
-			lines = [["MARA", "Contrato: %s.\nObjetivo: %s." % [contract.world, contract.target]]]
+			lines = CAMPAIGN.BRIEFINGS[CAMPAIGN.current(state) - 1]
 	elif absf(x - 302) <= 30:
 		npc = npcs["Ena"]
-		lines = [["ENA", "La señal de Ferruna tiene ruido.\nSi se corta, espera. Te encontraré."]]
+		lines = [["ENA", "Las coordenadas del nuevo contrato\nya están listas." if CAMPAIGN.finished(state) else _reaction("Ena", "La señal está clara. Te escucho.")]]
 	elif absf(x - 395) <= 30:
 		npc = npcs["Rusk"]
-		lines = [["RUSK", "Aquí damos segundas oportunidades.\nProcura no necesitar la tercera."]]
+		lines = [["RUSK", "Gracias por traerme de vuelta.\nLa Oficina tiene trabajo que hacer." if CAMPAIGN.finished(state) else _reaction("Rusk", "Haz tu trabajo, Nico.")]]
 	elif absf(x - 553) <= 30:
 		npc = npcs["Bixo"]
-		lines = [["BIXO", "Ajusté los motores. Si oyes algo\nsuelto, seguramente es decorativo."], ["NICO", "¿Seguramente?\nBixo, me llenas de confianza."]]
+		lines = [["BIXO", _reaction("Bixo", "Ajusté los motores. Si oyes algo\nsuelto, seguramente es decorativo.")]]
 	elif absf(x - 690) <= 45:
+		if CAMPAIGN.finished(state):
+			get_tree().set_meta("campana_final", state)
+			get_tree().change_scene_to_file("res://scenes/final_campana.tscn")
+			return
+		var missing: Array = []
+		if CAMPAIGN.current(state) == 10:
+			missing = CAMPAIGN.missing_mimesis_clues(state)
+		if not missing.is_empty():
+			lines = [["NICO", "Para ir a Mímesis falta:\n%s." % missing[0]]]
+			var missing_dialogue = DIALOGUE.new()
+			add_child(missing_dialogue)
+			missing_dialogue.start(player, lines)
+			return
 		if state.get("accepted", false) and not state.get("contract_complete", false) and CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available:
 			get_tree().set_meta("hangar_estado", state)
 			get_tree().set_meta("hangar_regreso", false)
@@ -149,6 +178,9 @@ func interact() -> void:
 	add_child(dialogue)
 	dialogue.start(player, lines)
 
+func _reaction(person: String, fallback: String) -> String:
+	return REACTIONS[CAMPAIGN.current(state) - 1].get(person, fallback)
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
 	if event.keycode == KEY_D:
@@ -157,14 +189,32 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif event.keycode == KEY_ESCAPE or event.keycode == KEY_G:
 		get_tree().change_scene_to_file("res://scenes/galeria.tscn")
 
+func _evidence_labels() -> Array[String]:
+	var labels: Array[String] = []
+	if state.get("mission_4", {}).get("three_cuts_clue", false): labels.append("3 CORTES")
+	if state.get("mission_5", {}).get("biometric_reader", false): labels.append("LECTOR")
+	if state.get("mission_7", {}).get("evidence_copied", false): labels.append("REGISTROS")
+	if state.get("mission_9", {}).get("mimesis_chart", false): labels.append("RUTA")
+	if state.get("mission_10", {}).get("evidence_published", false): labels.append("PUBLICADO")
+	return labels
+
 func _draw() -> void:
 	draw_texture(OFFICE_ART, Vector2.ZERO)
+	var evidence := _evidence_labels()
+	if evidence.is_empty(): return
+	# El monitor de Ena acumula las pistas realmente recogidas.
+	draw_rect(Rect2(270, 65, 62, 25), Color("1d3d40"))
+	var font := ThemeDB.fallback_font
+	for i in evidence.size():
+		var column := i % 2
+		var row := i / 2
+		draw_string(font, Vector2(272 + column * 30, 71 + row * 7), evidence[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 5, Color("b8e4cc"))
 
 func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20ef"))
-	var label := "OFICINA | Flechas mover | D interactuar"
+	var label := "OFICINA | Salud restaurada | D interactuar"
 	if state.get("contract_complete", false) and not state.get("paid", false): label = "CONTRATO RESUELTO | Cobra con Mara"
-	elif CAMPAIGN.finished(state): label = "DIEZ CONTRATOS CERRADOS"
+	elif CAMPAIGN.finished(state): label = "DIEZ CONTRATOS | Embarca en La Cuota 37"
 	elif state.get("paid", false): label = "CONTRATO CERRADO | Habla con Mara"
 	elif state.get("accepted", false): label = "%s | %s" % [CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].world.to_upper(), "Nave a la derecha" if CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available else "Ruta no disponible"]
 	hud.draw_string(ThemeDB.fallback_font, Vector2(4, 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
