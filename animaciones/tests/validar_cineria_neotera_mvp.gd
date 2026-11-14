@@ -3,14 +3,46 @@ extends SceneTree
 func _initialize() -> void:
 	call_deferred("run")
 
+func key(code: Key, pressed: bool) -> void:
+	var event := InputEventKey.new()
+	event.keycode = code
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
 func run() -> void:
 	for world in ["cineria", "neotera"]:
 		var level = load("res://scenes/%s_mvp.tscn" % world).instantiate()
 		root.add_child(level)
 		await process_frame
 		assert(level.player != null and level.player.health == 3)
-		level.lines.clear()
-		level._update_dialog()
+		for i in range(2):
+			key(KEY_D, true)
+			await process_frame
+			key(KEY_D, false)
+			await process_frame
+		assert(level.lines.is_empty())
+		var start_x: float = level.player.position.x
+		key(KEY_RIGHT, true)
+		for i in range(30): await physics_frame
+		key(KEY_RIGHT, false)
+		await process_frame
+		assert(level.player.position.x > start_x + 10)
+		key(KEY_UP, true)
+		for i in range(8): await physics_frame
+		key(KEY_UP, false)
+		assert(level.player.jumps > 0)
+		if world == "cineria":
+			assert(level.platforms.size() == 3)
+			level.player.position.x = 130
+			level.interact()
+			assert(level.messenger_spoken)
+			level.lines.clear()
+			level._update_dialog()
+			level.player.position.x = 180
+			level.clock = 2.0
+			level.fire_shot(1)
+			level.fire_shot(1)
+			assert(level.mercenary_hp == 0)
 		if world == "neotera":
 			level.player.position.x = 340
 			level.interact()
