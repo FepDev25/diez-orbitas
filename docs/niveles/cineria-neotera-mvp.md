@@ -63,3 +63,7 @@ Se añadió un refrigerador decorativo de 32×40 detrás de los actores, en dos 
 ### Cineria — fondo V2 por planos
 
 Tres capas originales de cielo/cumbres, fortaleza erosionada y estandartes/escombros añaden profundidad con desplazamientos enteros vinculados a la cámara. Fuentes y pruebas en [`art/cineria_neotera/fondos_v2/`](../../art/cineria_neotera/fondos_v2/README.md); fondos anteriores y geometría conservados. Capturas en Godot inspeccionadas con posiciones preparadas. La propuesta no tiene fuente Pixelorama ni aprobación artística y sigue pendiente de valoración humana.
+
+### Neotera — fondo V2 por planos
+
+Tres capas originales de distrito, naves industriales y cableado/brazos decorativos añaden profundidad con desplazamiento entero vinculado a cámara. Fuentes y comprobaciones en [`art/cineria_neotera/fondos_neotera_v2/`](../../art/cineria_neotera/fondos_neotera_v2/README.md); fondos anteriores y geometría conservados. Capturas Godot de tres posiciones preparadas revisadas. La propuesta no tiene fuentes Pixelorama ni aprobación artística; brazos de fondo no son enemigos ni obstáculos.
