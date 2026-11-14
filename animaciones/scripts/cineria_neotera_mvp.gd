@@ -8,6 +8,7 @@ const LENGTH := 960.0
 const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_fondo.png")
 const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_fondo.png")
 const PEOPLE = preload("res://assets/cineria_neotera/personajes_v0.png")
+const VOX_EXOSKELETON = preload("res://assets/cineria_neotera/vox_exoesqueleto.png")
 var player: CharacterBody2D
 var camera: Camera2D
 var hud: Label
@@ -283,7 +284,11 @@ func _draw() -> void:
 		draw_rect(Rect2(enemy_x() - 12, 108, 24, 3), Color("e8bf60") if fmod(clock, 3.0) > 1.5 else Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 		if fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2: draw_rect(Rect2(enemy_x() - 32, 139, 24, 3), Color("ddd0b8") if ash else Color("f4bb51"))
 	if phase > 0:
-		draw_texture_rect_region(PEOPLE, Rect2(834, 112 if ash else vox_y() - 48, 32, 48), Rect2(64 if ash else 160, 0, 32, 48))
+		if ash:
+			draw_texture_rect_region(PEOPLE, Rect2(834, 112, 32, 48), Rect2(64, 0, 32, 48))
+		else:
+			var frame := int(clock * 6.0) % 4
+			draw_texture_rect_region(VOX_EXOSKELETON, Rect2(834, vox_y() - 48, 32, 48), Rect2(frame * 32, 0, 32, 48))
 		if phase == 1:
 			var t := fmod(boss_clock, 4.0)
 			var start_x := 850.0 if boss_direction > 0 else 700.0
