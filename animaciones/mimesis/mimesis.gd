@@ -4,8 +4,6 @@ signal finalizado(resultado: Dictionary)
 
 const NICO = preload("res://assets/nico_v2/nico_v2.tres")
 const ROSTROS = [preload("res://assets/veyr_rusk/veyr_rusk.tres"), preload("res://assets/mara/mara.tres"), preload("res://assets/bixo/bixo.tres"), preload("res://assets/ena/ena.tres")]
-const GUARDIA = preload("res://assets/guardia/guardia.tres")
-const AUTOMATA = preload("res://assets/automata/automata.tres")
 const NAVE = preload("res://assets/cuota37/cuota37.tres")
 const FONDOS = {
  "sendero": preload("res://mimesis/sendero_v2.png"),
@@ -38,6 +36,8 @@ var actor: AnimatedSprite2D
 var enemigo: AnimatedSprite2D
 var iril: AnimatedSprite2D
 var veyr_frames: SpriteFrames
+var centinela_frames: SpriteFrames
+var guardian_frames: SpriteFrames
 var objetivo_x := 245.0
 var final_emitido := false
 var interfaz: Node2D
@@ -71,6 +71,9 @@ func _ready() -> void:
  enemigo = AnimatedSprite2D.new()
  enemigo.centered = false
  add_child(enemigo)
+ var atlas := ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://mimesis/centinelas_v1.png")))
+ centinela_frames = _frames_centinela(atlas, 0)
+ guardian_frames = _frames_centinela(atlas, 1)
  veyr_frames = _frames_idle(VEYR_IDLE)
  iril = AnimatedSprite2D.new()
  iril.sprite_frames = _frames_idle(IRIL_IDLE)
@@ -82,7 +85,7 @@ func _ready() -> void:
  iril.play("idle")
  interfaz = preload("res://mimesis/interfaz.gd").new()
  add_child(interfaz)
- _enemigo(GUARDIA, Vector2(-40, -48))
+ _enemigo(centinela_frames, Vector2(-24, -48))
  _dialogo(["ENA: La señal viene de la Oficina...", "VOZ: ...No confíes en nadie. Ni en mí.", "NICO: Bien. Otro contrato tranquilizador.", "Encuentra al Archivista en el santuario."], "")
 
 func _frames_idle(atlas: Texture2D) -> SpriteFrames:
@@ -94,6 +97,19 @@ func _frames_idle(atlas: Texture2D) -> SpriteFrames:
   region.atlas = atlas
   region.region = Rect2(i * 32, 0, 32, 48)
   frames.add_frame("idle", region)
+ return frames
+
+func _frames_centinela(atlas: Texture2D, row: int) -> SpriteFrames:
+ var frames := SpriteFrames.new()
+ for nombre in ["idle", "walk", "move", "anticipation", "attack", "recovery"]:
+  frames.add_animation(nombre)
+  frames.set_animation_speed(nombre, 6.0)
+  var indices: Array = [0, 1] if nombre in ["walk", "move"] else [2] if nombre == "anticipation" else [3] if nombre == "attack" else [4] if nombre == "recovery" else [0, 1]
+  for i in indices:
+   var region := AtlasTexture.new()
+   region.atlas = atlas
+   region.region = Rect2(i * 48, row * 48, 48, 48)
+   frames.add_frame(nombre, region)
  return frames
 
 func _crear_suelo() -> void:
@@ -299,7 +315,7 @@ func _physics_process(delta: float) -> void:
    enemigo_vida = 2
    if fase == "sendero":
     fase = "ruinas"
-    _enemigo(AUTOMATA, Vector2(-24, -39))
+    _enemigo(guardian_frames, Vector2(-24, -48))
    else:
     fase = "reflejos"
     haz_reloj = 0.0
