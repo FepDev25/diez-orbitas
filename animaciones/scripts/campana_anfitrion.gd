@@ -1,5 +1,6 @@
 extends Node2D
 
+const CAMPAIGN = preload("res://scripts/campana.gd")
 const TRAVEL = preload("res://scenes/viajes_contratos.tscn")
 const LEVELS := {
 	2: "res://modulos_orbitas/heliade.tscn",
@@ -80,7 +81,7 @@ func _process(delta: float) -> void:
 	if number in [6, 7] and not module.talk.is_empty(): return
 	if number in [8, 9] and module.dialogo != "": return
 	pending = false
-	state["mission_%d" % number] = pending_result
+	CAMPAIGN.register_result(state, number, pending_result)
 	state["contract_complete"] = true
 	get_tree().remove_meta("campana_estado")
 	get_tree().remove_meta("campana_etapa")

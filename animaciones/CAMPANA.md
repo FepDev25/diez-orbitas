@@ -22,6 +22,8 @@ El estado vive solo durante la sesión; no hay guardado.
 Antes de partir a Mímesis, la Oficina comprueba los resultados de la insignia
 de Caldor (`mission_4`), el lector (`mission_5`), las pruebas de Lía
 (`mission_7`) y la carta de Tera (`mission_9`). Si falta alguno, indica cuál.
+`rusk_suspicion` conserva el avance de la sospecha: 1 tras la insignia y 2
+tras obtener las pruebas de Lía; no se borra al pasar de contrato.
 
 El despegue de Ferruna conserva su flujo original. Para 2–10 el hangar entrega
 `campana_estado` y `campana_etapa` al anfitrión; este instancia el viaje de ida

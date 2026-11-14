@@ -11,6 +11,13 @@ func check(condition: bool, message: String) -> void:
 		push_error(message)
 
 func _initialize() -> void:
+	var investigacion := {}
+	CAMP.register_result(investigacion, 4, {"three_cuts_clue": true})
+	check(investigacion.get("rusk_suspicion", 0) == 1, "Caldor despierta sospechas")
+	CAMP.register_result(investigacion, 7, {"evidence_copied": true})
+	check(investigacion.get("rusk_suspicion", 0) == 2, "Las pruebas de Lía refuerzan la sospecha")
+	CAMP.register_result(investigacion, 8, {})
+	check(investigacion.get("rusk_suspicion", 0) == 2, "La sospecha persiste entre contratos")
 	var pistas := {"mission_4": {"three_cuts_clue": true}, "mission_5": {"biometric_reader": true}, "mission_7": {"evidence_copied": true}, "mission_9": {"mimesis_chart": true}}
 	check(CAMP.missing_mimesis_clues(pistas).is_empty(), "Las cuatro pruebas habilitan la ruta")
 	for entry in [["mission_4", "three_cuts_clue"], ["mission_5", "biometric_reader"], ["mission_7", "evidence_copied"], ["mission_9", "mimesis_chart"]]:

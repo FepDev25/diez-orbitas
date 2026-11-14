@@ -34,6 +34,13 @@ static func current(state: Dictionary) -> int:
 static func finished(state: Dictionary) -> bool:
 	return int(state.get("campaign_completed", 0)) >= CONTRACTS.size()
 
+static func register_result(state: Dictionary, number: int, result: Dictionary) -> void:
+	state["mission_%d" % number] = result.duplicate(true)
+	if number == 4 and result.get("three_cuts_clue", false):
+		state["rusk_suspicion"] = maxi(int(state.get("rusk_suspicion", 0)), 1)
+	if number == 7 and result.get("evidence_copied", false):
+		state["rusk_suspicion"] = maxi(int(state.get("rusk_suspicion", 0)), 2)
+
 static func missing_mimesis_clues(state: Dictionary) -> Array[String]:
 	var missing: Array[String] = []
 	for clue in [["mission_4", "three_cuts_clue", "la insignia de Caldor"], ["mission_5", "biometric_reader", "el lector de Neotera"], ["mission_7", "evidence_copied", "las copias de Lía"], ["mission_9", "mimesis_chart", "la carta de Tera"]]:
