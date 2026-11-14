@@ -32,7 +32,7 @@ Desde la raíz: `godot --path animaciones`. Elige **Comenzar** para recorrer la 
 3. En Ferruna habla con Dorna mediante **D**, cruza mina, ascensor y depósito, desactiva la perforadora, captura a Brakk con **D** y recoge el cargamento con **D**. El chasis ahora es sólido: salta para alcanzar el núcleo por detrás.
 4. Regresa por el ascensor, habla con Dorna y completa el viaje de regreso. Habla con Mara para ver el pago y el cargo del banco.
 
-Controles terrestres: flechas para moverse/saltar/agacharse, S para correr, A para disparar, D para interactuar y R para reiniciar; D o Enter avanzan diálogos. Esc/G vuelve a galería desde las salas terrestres y la Oficina. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El nuevo arte de Oficina y espacio permanece pendiente de valoración como definitivo.
+Controles terrestres: flechas para moverse/saltar/agacharse, S para correr, A para disparar, D para interactuar y R para reiniciar; D o Enter avanzan diálogos. Esc/G vuelve a la galería desde una escena abierta para revisión aislada; durante una campaña activa muestra un aviso y conserva el progreso. El progreso solo se conserva durante la sesión; R en S4 reinicia también la captura y el cargamento. El nuevo arte de Oficina y espacio permanece pendiente de valoración como definitivo.
 
 Pruebas adicionales: `res://tests/validar_dorna.gd`, `validar_viaje_ferruna.gd` y `validar_vertical_ferruna.gd` (este último prepara posiciones y tiempos de transición). Detalles y limitaciones en [`ferruna-recorrido.md`](../docs/niveles/ferruna-recorrido.md#13-vertical-inicial-para-revisión-integral).
 

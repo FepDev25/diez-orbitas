@@ -2,6 +2,7 @@ extends Node2D
 
 const NICO = preload("res://scenes/nico_sala.tscn")
 const DIALOGUE = preload("res://scripts/dialogo_breve.gd")
+const EXIT_NOTICE = preload("res://scripts/aviso_salida_campana.gd")
 const CAMPAIGN = preload("res://scripts/campana.gd")
 const MARA = preload("res://assets/mara/mara.tres")
 const BIXO = preload("res://assets/bixo/bixo.tres")
@@ -183,13 +184,21 @@ func interact() -> void:
 func _reaction(person: String, fallback: String) -> String:
 	return REACTIONS[CAMPAIGN.current(state) - 1].get(person, fallback)
 
+func _dialogue_open() -> bool:
+	for child in get_children():
+		if child.get_script() == DIALOGUE and not child.is_queued_for_deletion(): return true
+	return false
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo: return
+	if _dialogue_open(): return
 	if event.keycode == KEY_D:
 		get_viewport().set_input_as_handled()
 		interact()
 	elif event.keycode == KEY_ESCAPE or event.keycode == KEY_G:
-		get_tree().change_scene_to_file("res://scenes/galeria.tscn")
+		get_viewport().set_input_as_handled()
+		if not state.is_empty(): EXIT_NOTICE.show(self, player)
+		else: get_tree().change_scene_to_file("res://scenes/galeria.tscn")
 
 func _evidence_labels() -> Array[String]:
 	var labels: Array[String] = []
@@ -212,11 +221,13 @@ func _draw() -> void:
 		var row := i / 2
 		draw_string(font, Vector2(272 + column * 30, 71 + row * 7), evidence[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 5, Color("b8e4cc"))
 
+func _status_label() -> String:
+	if state.get("contract_complete", false) and not state.get("paid", false): return "CONTRATO RESUELTO | Habla con Mara"
+	if CAMPAIGN.finished(state): return "DIEZ CONTRATOS | Embarca en La Cuota 37"
+	if state.get("paid", false): return "CONTRATO CERRADO | Habla con Mara"
+	if state.get("accepted", false): return "%s | %s" % [CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].world.to_upper(), "Nave a la derecha" if CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available else "Ruta no disponible"]
+	return "OFICINA | Habla con Mara | D interactuar"
+
 func draw_hud() -> void:
 	hud.draw_rect(Rect2(0, 0, 320, 20), Color("171e20ef"))
-	var label := "OFICINA | Salud restaurada | D interactuar"
-	if state.get("contract_complete", false) and not state.get("paid", false): label = "CONTRATO RESUELTO | Cobra con Mara"
-	elif CAMPAIGN.finished(state): label = "DIEZ CONTRATOS | Embarca en La Cuota 37"
-	elif state.get("paid", false): label = "CONTRATO CERRADO | Habla con Mara"
-	elif state.get("accepted", false): label = "%s | %s" % [CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].world.to_upper(), "Nave a la derecha" if CAMPAIGN.CONTRACTS[CAMPAIGN.current(state) - 1].available else "Ruta no disponible"]
-	hud.draw_string(ThemeDB.fallback_font, Vector2(4, 12), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
+	hud.draw_string(ThemeDB.fallback_font, Vector2(4, 12), _status_label(), HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))

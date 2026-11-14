@@ -4,6 +4,7 @@ extends Node2D
 const WIDTH = 640
 const FLOOR_Y = 144
 const NICO = preload("res://scenes/nico_sala.tscn")
+const EXIT_NOTICE = preload("res://scripts/aviso_salida_campana.gd")
 const AUTOMATA = preload("res://scripts/automata_sala.gd")
 const BACKGROUND = preload("res://scripts/fondo_ferruna.gd")
 var player: CharacterBody2D
@@ -144,7 +145,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		KEY_R: restart()
 		KEY_ESCAPE, KEY_G:
 			get_viewport().set_input_as_handled()
-			get_tree().change_scene_to_file("res://scenes/galeria.tscn")
+			if carried_state.get("accepted", false): EXIT_NOTICE.show(self, player)
+			else: get_tree().change_scene_to_file("res://scenes/galeria.tscn")
 			return
 		_: return
 	get_viewport().set_input_as_handled()
