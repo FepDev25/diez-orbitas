@@ -1,0 +1,46 @@
+extends SceneTree
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func run() -> void:
+	for world in ["cineria", "neotera"]:
+		var level = load("res://scenes/%s_mvp.tscn" % world).instantiate()
+		root.add_child(level)
+		await process_frame
+		assert(level.player != null and level.player.health == 3)
+		level.lines.clear()
+		level._update_dialog()
+		if world == "neotera":
+			level.player.position.x = 340
+			level.interact()
+			assert(level.gate_open)
+			level.lines.clear()
+			level._update_dialog()
+		level.player.position.x = 510
+		level.clock = 0.2
+		level.fire_shot(1)
+		assert(level.enemy_hp == 2)
+		level.clock = 2.0
+		level.fire_shot(1)
+		level.fire_shot(1)
+		assert(level.enemy_hp == 0)
+		level.player.position.x = 780
+		level.phase = 1
+		level.clock = 0.5
+		level.fire_shot(1)
+		assert(level.boss_hp == 3)
+		level.clock = 3.0
+		for i in range(3): level.fire_shot(1)
+		assert(level.phase == 2)
+		level.lines.clear()
+		level._update_dialog()
+		level.player.position.x = 850
+		level.interact()
+		assert(level.finished and level.result.world == world)
+		if world == "cineria": assert(level.result.caldor_escaped and level.result.payment_withheld)
+		else: assert(level.result.vox_captured and level.result.biometric_reader)
+		level.queue_free()
+		await process_frame
+	print("Cineria y Neotera: estados, aperturas e interacciones comprobados")
+	quit()
