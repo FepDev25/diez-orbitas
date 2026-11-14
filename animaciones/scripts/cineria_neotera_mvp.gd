@@ -8,6 +8,8 @@ const LENGTH := 960.0
 const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_entorno_v1.png")
 const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_entorno_v1.png")
 const PEOPLE = preload("res://assets/cineria_neotera/personajes_v0.png")
+const OMI_IDLE = preload("res://assets/cineria_neotera/omi_4_idle_v1.png")
+const DRONE_IDLE = preload("res://assets/cineria_neotera/dron_neotera_idle_v1.png")
 const CINERIA_CAST = preload("res://assets/cineria_neotera/elenco_cineria_v1.png")
 const CINERIA_BRAZIER = preload("res://assets/cineria_neotera/brasero_v1.png")
 const NEOTERA_COOLER = preload("res://assets/cineria_neotera/refrigerador_v1.png")
@@ -81,7 +83,7 @@ func _ready() -> void:
 	dialog.add_theme_font_size_override("font_size", 10)
 	ui.add_child(dialog)
 	if world == "cineria":
-		show_lines(["CINERIA — Orden excepcional: localizar a Ser Caldor.", "Una mensajera aguarda junto al camino. Acércate y pulsa D."])
+		show_lines(["CINERIA — Orden excepcional: localizar y ejecutar a Ser Caldor.", "Una mensajera aguarda junto al camino. Acércate y pulsa D."])
 	else:
 		show_lines(["NEOTERA — Detén los sabotajes de Keira Vox.", "OMI-4: Necesito acceso al panel para abrir la compuerta."])
 
@@ -291,7 +293,7 @@ func _draw() -> void:
 			draw_rect(Rect2(merc_x() - 12, 108, 24, 3), Color("e8bf60") if fmod(clock, 3.0) > 1.5 else Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 			if fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2: draw_rect(Rect2(merc_x() - 34, 139, 25, 3), Color("ddd0b8"))
 	if not ash:
-		draw_texture_rect_region(PEOPLE, Rect2(310, 112, 32, 48), Rect2(96, 0, 32, 48))
+		draw_texture_rect_region(OMI_IDLE, Rect2(310, 112, 32, 48), Rect2((int(clock * 4) % 4) * 32, 0, 32, 48))
 		if not gate_open: draw_rect(Rect2(417, 90, 10, 70), Color("cf7259"))
 		draw_rect(Rect2(440, 155, 90, 5), Color("f4bb51"))
 		if gate_open and timed_gate.collision_layer != 0: draw_rect(Rect2(550, 90, 6, 70), Color("cf7259"))
@@ -301,8 +303,8 @@ func _draw() -> void:
 			draw_rect(Rect2(735, 90, 8, 70), Color("cf7259"))
 			draw_string(ThemeDB.fallback_font, Vector2(685, 131), "D", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 		if drone_hp > 0:
-			draw_texture_rect_region(PEOPLE, Rect2(drone_x() - 16, 93, 32, 48), Rect2(128, 0, 32, 48))
-			draw_rect(Rect2(drone_x() - 10, 103, 20, 2), Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
+			draw_texture_rect_region(DRONE_IDLE, Rect2(drone_x() - 16, 93, 32, 48), Rect2((int(clock * 6) % 4) * 32, 0, 32, 48))
+			draw_rect(Rect2(drone_x() - 10, 90, 20, 2), Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 		for shot in shots: draw_rect(Rect2(shot.position - Vector2(3, 2), Vector2(6, 4)), Color("ffd16a"))
 	if enemy_hp > 0:
 		if ash:

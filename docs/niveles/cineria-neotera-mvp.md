@@ -55,3 +55,7 @@ Se añadió un brasero decorativo de 32×40 en dos lugares de Cineria, detrás d
 ### Refrigerador industrial de Neotera en Pixelorama
 
 Se añadió un refrigerador decorativo de 32×40 detrás de los actores, en dos puntos, sin colisión ni interacción. La fuente `art/cineria_neotera/objetos/refrigerador_v1.pxo` conserva tres capas editables (chasis, tuberías y reflejos); se reabrió y exportó a PNG idéntico al integrado. Pixelorama no detectó huecos ni píxeles aislados. [Captura Godot](evidencias/cineria-neotera/neotera_refrigerador_v1.png) con posición preparada; calidad pendiente de aprobación artística.
+
+### Omi-4 y dron: revisión V1
+
+`animaciones/tools/dibujar_omi_dron.py` (Pillow) genera dos spritesheets originales de 4 celdas de 32×48: Omi-4 con visor y luz de estado a 4 FPS; dron aéreo con rotor y óptica a 6 FPS. Las celdas comparten anclaje inferior; el movimiento es sutil. Son propuestas editables mediante el script, sin fuente Pixelorama ni aprobación artística. El atlas V0 y su `.pxo` se conservan; el otro enemigo de suelo sigue usando V0. No se cambiaron alcance, salud ni colisiones. `tests/captura_omi_dron.gd` prepara posiciones para inspección visual; no es un recorrido jugable.

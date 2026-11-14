@@ -123,6 +123,8 @@ func interact() -> void:
 				lines = [["MARA", "Brakk detenido y la carga intacta.\nAhí tienes: mil créditos."], ["BANCO TERRESTRE", "Cargo: interés retroactivo de la\nhipoteca bisabuela. Total: 970."], ["NICO", "Treinta créditos. Voy a pedirle\nal banco una foto de la casa."], ["MARA", "Pídela por escrito. En dos siglos\nquizá te contesten. Buen trabajo."]]
 			elif CAMPAIGN.current(state) == 4:
 				lines = [["MARA", "Informe recibido. El pago de\nCineria ha quedado retenido."], ["NICO", "Claro. La verdad tampoco cotiza."]]
+			elif CAMPAIGN.current(state) == 7:
+				lines = [["MARA", "Registré que rechazaste entregar\na Lía. Conservaré el informe."], ["ENA", "La orden vino de Rusk fuera\ndel circuito ordinario."], ["NICO", "Su amenaza a mi licencia no\nconvierte el expediente en verdad."]]
 			else:
 				lines = [["MARA", "Informe recibido. Contrato cerrado."], ["BANCO TERRESTRE", "La recompensa está sujeta a cargos\nde amortización histórica."], ["NICO", "El banco siempre llega primero."]]
 		elif state.get("paid", false):

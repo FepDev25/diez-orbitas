@@ -66,6 +66,7 @@ func run() -> void:
 		scene.player.position.x = 1220
 		scene.interact()
 		check(result.get("world") == world and result.get("data", {}).get("evidence_recovered", false), world + " señal resolución")
+		check(result.get("data", {}).get("fraud_exposed" if world == "heliade" else "medical_supplies_released", false), world + " consecuencia específica")
 		scene.reset_level()
 		check(scene.player.health == 3 and not scene.finished and scene.boss_health == 5, world + " reinicio local")
 		scene.queue_free()

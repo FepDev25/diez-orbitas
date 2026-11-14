@@ -124,7 +124,7 @@ func interactuar() -> void:
 		if mundo == 0:
 			mostrar(["Ada: Los filtros y generadores volverán a los refugios. Gracias, Nico.", "Nico: Mi Tierra está endeudada, pero aún es libre. No debería darlo por sentado.", "Contrato resuelto. La Oficina podrá tramitar el cobro."])
 		else:
-			mostrar(["Tera: Aire y alimentos para las estaciones. Krann será entregado a la justicia local.", "Tera: Encontré esta carta estelar en una nave abandonada. Señala Mímesis, casi borrado de los mapas.", "Ena: La ruta coincide con los registros de Lía y la insignia de Caldor. Hablaré por un canal seguro.", "Mara: La Oficina paga el contrato. Nico: ¿Y el banco? Mara: Ya ha encontrado una tarifa.", "Ena: El director vigila nuestras comunicaciones. No transmitas la ruta en abierto."])
+			mostrar(["Tera: Aire y alimentos para las estaciones. Krann será entregado a la justicia local.", "Tera: Encontré esta carta estelar en una nave abandonada. Señala Mímesis, casi borrado de los mapas.", "Ena: La ruta coincide con los registros de Lía y la insignia de Caldor. Hablaré por un canal seguro.", "Mara: Tramitaré la recompensa cuando regreses. Nico: El banco ya estará esperando.", "Ena: El director vigila nuestras comunicaciones. No transmitas la ruta en abierto."])
 		mission_completed.emit(resultado)
 
 func fire_shot(direction: int) -> void:

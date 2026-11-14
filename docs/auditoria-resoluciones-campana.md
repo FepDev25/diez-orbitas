@@ -1,0 +1,7 @@
+# Auditoría de resoluciones frente a History.md
+
+La campaña conserva las consecuencias principales: Ferruna recupera núcleos y captura a Brakk; Helíade expone el fraude y detiene a Talos; Nocturna libera suministros y detiene a Véspera; Cineria deja escapar a Caldor, conserva su insignia y retiene el pago; Neotera detiene a Vox, restaura el servicio y entrega el lector; Brevía detiene a Miro y devuelve expedientes; Dominio protege a Lía y copia las pruebas; Tierra Silente devuelve suministros; Última Brasa entrega a Krann a justicia local y obtiene de Tera la carta; Mímesis detiene a Veyr, divulga pruebas, relata el rescate de Rusk y cierra con el reconocimiento y la recompensa extraordinaria en Oficina.
+
+La orden de Cineria explicita la ejecución que Nico rechaza. El cierre administrativo de Dominio reconoce que Lía no fue entregada sin afirmar una recompensa por su entrega. El diálogo de Última Brasa anuncia que el cobro se tramitará al regresar; el pago se presenta en Oficina, no dos veces. El campo histórico `paid` permite avanzar después de tramitar un resultado, incluso cuando Cineria no paga: no representa un saldo ni una economía simulada.
+
+`tests/validar_consecuencias_narrativas.gd` prepara resultados para comprobar la orden, cierres de Cineria/Dominio y el anuncio de pago de Última Brasa. `modulos_orbitas/prueba.gd` comprueba las señales específicas de fraude y suministros. Es una auditoría de las consecuencias representadas; no afirma que cada escena o detalle de la biblia esté implementado ni sustituye una revisión narrativa humana.

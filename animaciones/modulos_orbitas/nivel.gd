@@ -6,6 +6,7 @@ signal contract_resolved(world: String, result: Dictionary)
 const NICO = preload("res://scenes/nico_sala.tscn")
 const HELIADE_BG = preload("res://modulos_orbitas/fondo_heliade.png")
 const HELIADE_STELE = preload("res://modulos_orbitas/estela_solar_v1.png")
+const NOCTURNA_LANTERN = preload("res://modulos_orbitas/farol_apagado_v1.png")
 const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
 const NEREA = preload("res://modulos_orbitas/nerea.png")
 const RHEL = preload("res://modulos_orbitas/rhel.png")
@@ -142,7 +143,10 @@ func interact() -> void:
 	elif captured and x > 1190 and absf(player.position.y - 160) < 24 and not finished:
 		finished = true
 		show_message("Fraude expuesto. Talos detenido.\nRusk: Eficiente. Pase al siguiente expediente." if mundo == 0 else "Véspera detenida. Suministros médicos liberados.", 10)
-		contract_resolved.emit("heliade" if mundo == 0 else "nocturna", {"captured": true, "evidence_recovered": true})
+		var outcome := {"captured": true, "evidence_recovered": true}
+		if mundo == 0: outcome["fraud_exposed"] = true
+		else: outcome["medical_supplies_released"] = true
+		contract_resolved.emit("heliade" if mundo == 0 else "nocturna", outcome)
 	else:
 		show_message("No hay nada que activar aquí.", 2)
 
@@ -234,6 +238,10 @@ func _draw() -> void:
 	if mundo == 0:
 		for x in [155, 870]:
 			draw_texture(HELIADE_STELE, Vector2(x, 120))
+	else:
+		# Apagados y decorativos: no representan las zonas de luz jugables.
+		for x in [145, 865]:
+			draw_texture(NOCTURNA_LANTERN, Vector2(x, 120))
 	var dark := Color("3a394a") if mundo == 1 else Color("80594d")
 	var stone := Color("a9a1a8") if mundo == 1 else Color("e9d4b1")
 	for area in platforms:

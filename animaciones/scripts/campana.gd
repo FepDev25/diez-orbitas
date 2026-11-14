@@ -19,7 +19,7 @@ const BRIEFINGS = [
 	[],
 	[["MARA", "Helíade: Talos desvía tributos\ny hace desaparecer caravanas."], ["MARA", "Desenmascara al falso oráculo\ny detén al responsable."]],
 	[["MARA", "Nocturna necesita suministros\nmédicos retenidos por Véspera."], ["MARA", "Localiza la carga y detén a\nla responsable del tráfico."]],
-	[["MARA", "Cineria: orden excepcional del\ndirector. Busca a Ser Caldor."], ["MARA", "El expediente lo acusa de una\nmatanza. Comprueba los hechos."]],
+	[["MARA", "Cineria: orden excepcional del\ndirector. Busca a Ser Caldor."], ["MARA", "Lo acusan de una matanza.\nLa orden exige su ejecución."]],
 	[["MARA", "Neotera: Keira Vox sabotea\ninfraestructuras automatizadas."], ["MARA", "Detén los sabotajes y devuelve\nel control a mantenimiento."]],
 	[["MARA", "En Brevía, Miro altera registros\ny roba herencias y raciones."], ["MARA", "Detén al falsificador y devuelve\nlos expedientes al archivo."]],
 	[["MARA", "Dominio Áureo reclama a Lía Orsen\npor un supuesto sabotaje."], ["MARA", "La orden viene del director.\nRevisa bien el expediente."]],
