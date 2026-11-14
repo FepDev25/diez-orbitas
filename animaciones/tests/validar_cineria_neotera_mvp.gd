@@ -84,7 +84,7 @@ func run() -> void:
 		level.player.position.x = 850
 		level.interact()
 		assert(level.finished and level.result.world == world)
-		if world == "cineria": assert(level.result.caldor_escaped and level.result.payment_withheld)
+		if world == "cineria": assert(level.result.caldor_escaped and level.result.payment_withheld and level.result.three_cuts_clue)
 		else: assert(level.result.vox_captured and level.result.biometric_reader)
 		level.queue_free()
 		await process_frame

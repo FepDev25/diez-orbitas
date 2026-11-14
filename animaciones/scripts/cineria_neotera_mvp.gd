@@ -32,6 +32,8 @@ var boss_direction := -1
 var boss_shots_fired := 0
 var boss_hit_this_cycle := false
 var platforms: Array[Rect2] = []
+var access_gate: StaticBody2D
+var timed_gate: StaticBody2D
 
 func _ready() -> void:
 	if world == "cineria":
@@ -39,6 +41,8 @@ func _ready() -> void:
 		add_ground(420, LENGTH - 420)
 	else:
 		add_ground(0, LENGTH)
+		access_gate = add_gate(Rect2(417, 90, 10, 70))
+		timed_gate = add_gate(Rect2(550, 90, 6, 70))
 	if world == "cineria":
 		for rectangle in [Rect2(175, 126, 72, 5), Rect2(275, 110, 60, 5), Rect2(365, 126, 70, 5)]:
 			add_platform(rectangle)
@@ -84,6 +88,18 @@ func add_ground(x: float, width: float) -> void:
 	collider.position = Vector2(x + width / 2, 176)
 	ground.add_child(collider)
 	add_child(ground)
+
+func add_gate(rectangle: Rect2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.collision_layer = 1
+	var collider := CollisionShape2D.new()
+	var shape := RectangleShape2D.new()
+	shape.size = rectangle.size
+	collider.shape = shape
+	collider.position = rectangle.get_center()
+	body.add_child(collider)
+	add_child(body)
+	return body
 
 func merc_x() -> float: return 245.0 + 14.0 * sin(clock * 0.8)
 func enemy_x() -> float: return 590.0 + 18.0 * sin(clock)
@@ -134,6 +150,7 @@ func interact() -> void:
 		show_lines(["MENSAJERA: Lo escondí de los contratistas. No asesinó a la guarnición.", "NICO: Hablaré con Caldor antes de cerrar el expediente."])
 	elif world == "neotera" and absf(player.position.x - 340) < 32 and not gate_open:
 		gate_open = true
+		access_gate.collision_layer = 0
 		show_lines(["OMI-4: Compuerta abierta. La fábrica funciona sola.", "NICO: Entonces, ¿quién cobra las horas extra?"])
 	elif phase == 2 and absf(player.position.x - 850) < 65 and absf(player.position.y - 160) < 24:
 		finish_contract()
@@ -187,11 +204,11 @@ func _physics_process(delta: float) -> void:
 		player.receive_hit()
 	player.position.x = clampf(player.position.x, 8.0, LENGTH - 8.0)
 	hit_cooldown = maxf(0.0, hit_cooldown - delta)
-	if not gate_open and world == "neotera" and player.position.x > 410:
-		player.position.x = 410
-	# Después de la ayuda de Omi, la segunda puerta alterna 2 s abierta / 2 s cerrada.
-	if world == "neotera" and gate_open and fmod(clock, 4.0) < 2.0 and player.position.x > 544 and player.position.x < 555:
-		player.position.x = 544
+	if world == "neotera":
+		# Evita cerrar encima de Nico; la puerta se cierra cuando despeja el vano.
+		var in_doorway := absf(player.position.x - 553.0) < 12.0 and player.position.y > 90
+		var closed := gate_open and fmod(clock, 4.0) < 2.0 and not in_doorway
+		timed_gate.collision_layer = 1 if closed else 0
 	if player.position.x > 730 and enemy_hp <= 0 and (world != "cineria" or mercenary_hp <= 0) and phase == 0:
 		phase = 1
 		show_lines(["CALDOR: No pienso volver a esa guarnición." if world == "cineria" else "VOX: Prueba mi exoesqueleto."])
@@ -256,7 +273,7 @@ func _draw() -> void:
 		draw_texture_rect_region(PEOPLE, Rect2(310, 112, 32, 48), Rect2(96, 0, 32, 48))
 		if not gate_open: draw_rect(Rect2(417, 90, 10, 70), Color("cf7259"))
 		draw_rect(Rect2(440, 155, 90, 5), Color("f4bb51"))
-		if gate_open and fmod(clock, 4.0) < 2.0: draw_rect(Rect2(550, 90, 6, 70), Color("cf7259"))
+		if gate_open and timed_gate.collision_layer != 0: draw_rect(Rect2(550, 90, 6, 70), Color("cf7259"))
 		if drone_hp > 0:
 			draw_texture_rect_region(PEOPLE, Rect2(drone_x() - 16, 93, 32, 48), Rect2(128, 0, 32, 48))
 			draw_rect(Rect2(drone_x() - 10, 103, 20, 2), Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
