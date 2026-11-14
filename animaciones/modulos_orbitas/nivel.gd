@@ -68,6 +68,8 @@ func _ready() -> void:
 	hud = Label.new()
 	hud.position = Vector2(5, 3)
 	hud.add_theme_font_size_override("font_size", 8)
+	hud.add_theme_color_override("font_outline_color", Color("27212f"))
+	hud.add_theme_constant_override("outline_size", 2)
 	layer.add_child(hud)
 	dialog = Label.new()
 	dialog.position = Vector2(6, 122)

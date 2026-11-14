@@ -10,41 +10,73 @@ def poly(d, pts, fill, outline=None): d.polygon(pts, fill=fill, outline=outline)
 def rect(d, xy, fill): d.rectangle(xy, fill=fill)
 
 def background(night):
+    # Fondo completo de 1280x180, sin alterar la banda de suelo jugable.
+    # Motivos distribuidos de forma determinista, no módulos idénticos.
     im = Image.new('RGBA', (1280, 180)); d = ImageDraw.Draw(im)
-    sky = '#171b38' if night else '#edba82'
-    d.rectangle((0,0,1280,179), fill=sky)
-    for y in range(0,90,6):
-        c = (29+y//7,32+y//8,64+y//5,255) if night else (234,174+y//3,119+y//2,255)
-        d.rectangle((0,y,1279,y+5),fill=c)
+    rng = random.Random(405 if night else 204)
+    for y in range(160):
+        t = y / 159
+        if night:
+            c = (int(20+19*t), int(26+16*t), int(54+22*t), 255)
+        else:
+            c = (int(232+10*t), int(166+32*t), int(119+32*t), 255)
+        d.line((0,y,1279,y), fill=c)
     if night:
-        for _ in range(110):
-            x,y=random.randrange(1280),random.randrange(65)
-            d.point((x,y),fill='#a9b5d2')
-        d.ellipse((160,8,201,49),fill='#e7dfc5'); d.ellipse((170,4,205,44),fill=sky)
-        for x in range(-50,1320,90):
-            h=30+(x//90%3)*11; col='#292943'
-            poly(d,[(x,120),(x,120-h),(x+30,120-h),(x+38,120-h-13),(x+46,120-h),(x+76,120-h),(x+76,120)],col)
-            for xx in range(x+8,x+70,16):
-                for yy in range(125-h,115,19):
-                    rect(d,(xx,yy,xx+5,yy+8),'#735f70');rect(d,(xx+1,yy+1,xx+4,yy+7),'#d5ab76')
-        for x in range(0,1280,160):
-            poly(d,[(x,145),(x+80,95),(x+160,145)],'#39344c')
-            poly(d,[(x+25,145),(x+80,112),(x+135,145)],'#24273d')
+        for _ in range(135):
+            x,y = rng.randrange(1280), rng.randrange(70)
+            d.point((x,y), fill=rng.choice(['#8d99b5','#bdc4d2','#e0d4bd']))
+        d.ellipse((157,8,198,49), fill='#ede1c5')
+        d.ellipse((168,3,202,42), fill='#191f3a')
+        # Edificios lejanos de altura variada; luces sobrias no compiten con enemigos.
+        x = -12
+        while x < 1280:
+            w = rng.randrange(35,70); h = rng.randrange(24,54); roof = 127-h
+            rect(d,(x,roof,x+w,129),'#34354e')
+            if rng.random() < .55:
+                poly(d,[(x-3,roof),(x+w//2,roof-rng.randrange(8,17)),(x+w+3,roof)],'#34354e')
+            for xx in range(x+8,x+w-4,13):
+                for yy in range(roof+8,124,15):
+                    if rng.random() < .58: rect(d,(xx,yy,xx+3,yy+5),'#8a7884')
+            x += w + rng.randrange(6,20)
+        # Cubiertas, chimeneas y antenas a distintas distancias.
+        for x,w,h in [(0,150,28),(145,185,39),(330,135,23),(470,210,35),(688,150,27),(850,180,42),(1030,140,24),(1170,165,33)]:
+            poly(d,[(x,151),(x+w//2,151-h),(x+w,151)],'#292c45')
+            d.line((x,151,x+w//2,151-h,x+w,151),fill='#565169',width=2)
+            cx=x+w//2+12
+            rect(d,(cx,151-h-14,cx+9,151-h+6),'#292c45')
+            rect(d,(cx-2,151-h-15,cx+11,151-h-13),'#5e566c')
+        for x in (255,735,1090):
+            d.line((x,67,x,100),fill='#716781',width=1)
+            d.line((x-6,75,x+6,75),fill='#716781',width=1)
     else:
-        rect(d,(0,94,1279,159),'#84b9b3')
-        for y in (103,116,134,148):
-            for x in range((y*9)%50,1280,54): rect(d,(x,y,x+25,y+1),'#bce0ce')
-        for x in range(-70,1320,200):
-            poly(d,[(x,115),(x+32,75),(x+150,75),(x+183,115)],'#cf9678')
-            rect(d,(x+30,75,x+150,79),'#f2d5ac')
-            for xx in range(x+38,x+150,25):
-                rect(d,(xx,80,xx+10,120),'#e8d5b4');rect(d,(xx+1,80,xx+2,119),'#fff0ce')
-                rect(d,(xx-2,78,xx+12,81),'#c38f70')
-            poly(d,[(x+20,75),(x+90,44),(x+160,75)],'#b97963')
-            poly(d,[(x+35,73),(x+90,52),(x+145,73)],'#f0d2ac')
-    # Walkable ground and masonry, with chipped highlights.
+        # Lejos, islas escalonadas y velas contra el mar.
+        poly(d,[(0,102),(75,90),(148,96),(215,85),(291,98),(355,89),(433,102),(1280,102),(1280,160),(0,160)],'#9cbab0')
+        rect(d,(0,109,1279,159),'#81b1ab')
+        for x in (84,405,894,1175):
+            poly(d,[(x,124),(x+13,124),(x+4,128)],'#557f81')
+            poly(d,[(x+4,123),(x+4,110),(x+13,122)],'#f5dfb7')
+        for y in (115,127,139,151):
+            for x in range((y*9)%46,1280,61): rect(d,(x,y,x+21,y),'#b6d7c2')
+        # Conjunto arquitectónico variado: pórticos, torre, ruinas y estandartes.
+        for x,w,h,cols in [(0,135,45,4),(175,180,56,5),(425,122,38,3),(585,180,50,5),(825,145,43,4),(1035,190,57,5)]:
+            y=118-h
+            rect(d,(x+8,y+12,x+w-8,119),'#bc8c79')
+            poly(d,[(x,y+13),(x+w//2,y-5),(x+w,y+13)],'#a96e5e')
+            poly(d,[(x+12,y+11),(x+w//2,y),(x+w-12,y+11)],'#e9c69f')
+            rect(d,(x+4,y+12,x+w-4,y+15),'#f6dbb1')
+            for j in range(cols):
+                cx=x+16+j*(w-32)//max(1,cols-1)
+                rect(d,(cx,y+17,cx+7,117),'#ead5b4')
+                rect(d,(cx+1,y+18,cx+2,116),'#fff0d0')
+                rect(d,(cx-2,y+16,cx+9,y+18),'#b97d68')
+            rect(d,(x+5,117,x+w-5,119),'#d5aa8b')
+        # A few foreground pennants identify places without hiding the playfield.
+        for x in (360,806,1240):
+            rect(d,(x,74,x+1,119),'#977562')
+            poly(d,[(x+2,76),(x+15,79),(x+11,89),(x+2,87)],'#c66c5b')
+            rect(d,(x+3,77,x+10,78),'#f3bf85')
     base='#423d51' if night else '#b58f78'; top='#a7a0a7' if night else '#f2e1c4'
-    rect(d,(0,160,1279,179),base);rect(d,(0,160,1279,163),top)
+    rect(d,(0,160,1279,179),base); rect(d,(0,160,1279,163),top)
     for x in range(0,1280,32):
         rect(d,(x,165,x+30,165),'#27283d' if night else '#82695d')
         rect(d,(x+15,166,x+15,179),'#353244' if night else '#947565')
