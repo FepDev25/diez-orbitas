@@ -125,7 +125,7 @@ func interact() -> void:
 		talk.pop_front()
 		update_view()
 		return
-	if phase == 2 and absf(x - 875.0) <= 32.0:
+	if phase == 2 and absf(x - 875.0) <= 32.0 and absf(y - 148.0) < 24.0:
 		finish_mission()
 	elif phase == 0 and x < 95:
 		if mission == 0: say(["Sela: Un año robado no es una cifra; es una familia sin raciones."])
@@ -165,6 +165,24 @@ func finish_mission() -> void:
 		say(["Nico: No voy a entregarte. Sal por el conducto.", "Ena: La orden vino de Rusk, fuera del circuito ordinario.", "Rusk: Si no la entregas, cancelaré tu licencia y embargaré la nave.", "Contrato rechazado; Lía escapa con las copias. R reinicia."])
 	mission_completed.emit(result.duplicate(true))
 
+func gate_is_closed(gate: float) -> bool:
+	return fmod(clock + gate / 100.0, 4.0) < 1.8
+
+func gate_limit(from_x: float, to_x: float, gate: float) -> float:
+	if not gate_is_closed(gate): return to_x
+	# El cuerpo tiene 14 px de ancho; permite retroceder si la puerta se cierra encima.
+	if from_x <= gate - 10.0 and to_x > gate - 10.0: return gate - 10.0
+	if from_x >= gate + 10.0 and to_x < gate + 10.0: return gate + 10.0
+	return to_x
+
+func camera_detects(camera_x: float) -> bool:
+	if fmod(clock, 4.0) >= 2.0: return false
+	# El cono dibujado va de (camera_x, 78) hasta ±63 en y=148.
+	var bottom := minf(y, 148.0)
+	if bottom < 78.0 or y - 38.0 > 148.0: return false
+	var half_width := (bottom - 78.0) * 63.0 / 70.0
+	return absf(x - camera_x) <= half_width + 7.0
+
 func _physics_process(delta: float) -> void:
 	clock += delta
 	immunity = maxf(0.0, immunity - delta)
@@ -182,15 +200,14 @@ func _physics_process(delta: float) -> void:
 		# Puertas temporizadas de Brevía: bloquean solo durante parte del ciclo.
 		if mission == 0 and phase == 0:
 			for gate in [300.0, 410.0]:
-				if fmod(clock + gate / 100.0, 4.0) < 1.8 and (x - gate) * (next_x - gate) <= 0.0:
-					next_x = x
+				next_x = gate_limit(x, next_x, gate)
 		body.position = Vector2(x, y)
 		body.velocity = Vector2((next_x - x) / delta, vy + 500.0 * delta)
 		body.move_and_slide()
 		x = body.position.x
 		y = body.position.y
 		vy = body.velocity.y
-		if mission == 1 and ((x > 285 and x < 410) or (x > 575 and x < 690)) and fmod(clock, 4.0) < 2.0:
+		if mission == 1 and (camera_detects(348.0) or camera_detects(632.0)):
 			alarm = true
 		if mission == 0 and phase == 0 and x > 150:
 			miro_x = move_toward(miro_x, minf(770.0, maxf(miro_x, x + 95.0)), 130.0 * delta)
@@ -262,7 +279,7 @@ func _draw() -> void:
 		draw_line(platform.position + Vector2(0, 2), platform.position + Vector2(platform.size.x, 2), bg, 1)
 	if mission == 0 and phase == 0:
 		for gate in [300.0, 410.0]:
-			var closed := fmod(clock + gate / 100.0, 4.0) < 1.8
+			var closed := gate_is_closed(gate)
 			draw_rect(Rect2(gate - 3, 88 if closed else 132, 6, 60 if closed else 16), accent)
 	if mission == 1:
 		for camera_x in [348.0, 632.0]:

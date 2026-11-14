@@ -41,7 +41,7 @@ func run() -> void:
 		scene.interact()
 		assert(scene.phase == 3 and scene.result.completed)
 		if scene.mission == 0: assert(scene.result.miro_captured and scene.result.records_returned)
-		else: assert(scene.result.lia_escaped and scene.result.delivery_refused)
+		else: assert(scene.result.lia_escaped and scene.result.delivery_refused and scene.result.evidence_copied)
 		scene.queue_free()
 		await process_frame
 		print("OK ", path)

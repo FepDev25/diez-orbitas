@@ -133,10 +133,10 @@ func interact() -> void:
 	elif mundo == 1 and absf(x - 950) < 40 and boss_health > 0:
 		focus_time = 5.0
 		show_message("Foco activo: Véspera vulnerable durante cinco segundos.")
-	elif boss_health <= 0 and absf(x - boss_x) < 55 and not captured:
+	elif boss_health <= 0 and absf(x - boss_x) < 55 and absf(player.position.y - 160) < 24 and not captured:
 		captured = true
 		show_message("Talos detenido. Recupera las pruebas en el terminal." if mundo == 0 else "Véspera detenida. Libera los suministros médicos.", 7)
-	elif captured and x > 1190 and not finished:
+	elif captured and x > 1190 and absf(player.position.y - 160) < 24 and not finished:
 		finished = true
 		show_message("Fraude expuesto. Talos detenido.\nRusk: Eficiente. Pase al siguiente expediente." if mundo == 0 else "Véspera detenida. Suministros médicos liberados.", 10)
 		contract_resolved.emit("heliade" if mundo == 0 else "nocturna", {"captured": true, "evidence_recovered": true})
