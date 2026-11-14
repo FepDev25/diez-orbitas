@@ -19,5 +19,15 @@ func run() -> void:
   push_error('El encuentro no usa el centinela original anclado')
   quit(1)
   return
+ var guardian: SpriteFrames = scene.get('guardian_frames')
+ if guardian == null or not guardian.has_animation('move') or guardian.get_frame_count('attack') == 0:
+  push_error('Faltan poses del guardián original')
+  quit(1)
+  return
+ scene._enemigo(guardian, Vector2(-24, -48))
+ if scene.enemigo.sprite_frames != guardian or scene.enemigo.offset != Vector2(-24, -48):
+  push_error('El segundo encuentro no usa el guardián anclado')
+  quit(1)
+  return
  print('Centinelas Mímesis: poses y anclaje integrados')
  quit()
