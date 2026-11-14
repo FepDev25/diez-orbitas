@@ -5,6 +5,7 @@ signal mission_completed(result: Dictionary)
 const NICO = preload("res://scenes/nico_sala.tscn")
 const ARTE = preload("res://misiones_08_09/atlas.png")
 const FONDOS = preload("res://misiones_08_09/fondos_v2.png")
+const FONDO_TIERRA = preload("res://misiones_08_09/tierra_recorrido_v1.png")
 const PARALLAX_LEJOS = preload("res://misiones_08_09/parallax_lejos_v1.png")
 const PARALLAX_MEDIO = preload("res://misiones_08_09/parallax_medio_v1.png")
 const ENEMIGOS_V2 = preload("res://misiones_08_09/enemigos_v2.png")
@@ -316,7 +317,9 @@ func parallax_desplazamientos() -> Vector2i:
 func _draw() -> void:
 	# Fondos a resolución nativa: no agrandar el tamaño de sus píxeles.
 	for zona in 3:
-		draw_texture_rect_region(FONDOS, Rect2(zona * 320, 0, 320, 160), Rect2(zona * 320, mundo * 160, 320, 160))
+		var fondo := FONDO_TIERRA if mundo == 0 else FONDOS
+		var origen_y := 0 if mundo == 0 else 160
+		draw_texture_rect_region(fondo, Rect2(zona * 320, 0, 320, 160), Rect2(zona * 320, origen_y, 320, 160))
 	var desplazamientos := parallax_desplazamientos()
 	for tile in range(-2, 4):
 		draw_texture_rect_region(PARALLAX_LEJOS, Rect2(tile * 640 + desplazamientos.x, 0, 640, 110), Rect2(0, mundo * 110, 640, 110))
