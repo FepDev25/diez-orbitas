@@ -179,6 +179,12 @@ func return_to_office() -> void:
 
 
 func restart() -> void:
+	# Una vez resuelto el contrato, reiniciar la sala no debe borrar la
+	# captura y el cargamento necesarios para regresar con Dorna.
+	if carried_state.get("contract_complete", false):
+		notice = "Contrato resuelto. Habla con Dorna para regresar."
+		notice_time = 3
+		return
 	gate_open = false
 	completed = false
 	checkpoint_x = 80
