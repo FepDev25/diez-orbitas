@@ -59,3 +59,7 @@ Se añadió un refrigerador decorativo de 32×40 detrás de los actores, en dos 
 ### Omi-4 y dron: revisión V1
 
 `animaciones/tools/dibujar_omi_dron.py` (Pillow) genera dos spritesheets originales de 4 celdas de 32×48: Omi-4 con visor y luz de estado a 4 FPS; dron aéreo con rotor y óptica a 6 FPS. Las celdas comparten anclaje inferior; el movimiento es sutil. Son propuestas editables mediante el script, sin fuente Pixelorama ni aprobación artística. El atlas V0 y su `.pxo` se conservan; el otro enemigo de suelo sigue usando V0. No se cambiaron alcance, salud ni colisiones. `tests/captura_omi_dron.gd` prepara posiciones para inspección visual; no es un recorrido jugable.
+
+### Cineria — fondo V2 por planos
+
+Tres capas originales de cielo/cumbres, fortaleza erosionada y estandartes/escombros añaden profundidad con desplazamientos enteros vinculados a la cámara. Fuentes y pruebas en [`art/cineria_neotera/fondos_v2/`](../../art/cineria_neotera/fondos_v2/README.md); fondos anteriores y geometría conservados. Capturas en Godot inspeccionadas con posiciones preparadas. La propuesta no tiene fuente Pixelorama ni aprobación artística y sigue pendiente de valoración humana.

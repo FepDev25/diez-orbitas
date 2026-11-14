@@ -5,7 +5,9 @@ signal completed(result: Dictionary)
 @export_enum("cineria", "neotera") var world := "cineria"
 const NICO = preload("res://scenes/nico_sala.tscn")
 const LENGTH := 960.0
-const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_entorno_v1.png")
+const CINERIA_SKY = preload("res://assets/cineria_neotera/fondos_v2/cineria_cielo_v2.png")
+const CINERIA_RUINS = preload("res://assets/cineria_neotera/fondos_v2/cineria_ruinas_v2.png")
+const CINERIA_DETAIL = preload("res://assets/cineria_neotera/fondos_v2/cineria_detalle_v2.png")
 const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_entorno_v1.png")
 const PEOPLE = preload("res://assets/cineria_neotera/personajes_v0.png")
 const OMI_IDLE = preload("res://assets/cineria_neotera/omi_4_idle_v1.png")
@@ -272,8 +274,14 @@ func _physics_process(delta: float) -> void:
 func _draw() -> void:
 	var ash := world == "cineria"
 	var cast_frame := int(clock * 6.0) % 4
-	for i in range(3):
-		draw_texture(CINERIA_BG if ash else NEOTERA_BG, Vector2(i * 320, 0))
+	if ash:
+		var scroll := clampf(player.global_position.x - 160.0, 0.0, LENGTH - 320.0)
+		# Desplazamiento entero para conservar píxeles nítidos.
+		draw_texture(CINERIA_SKY, Vector2(roundf(scroll * 0.30), 0))
+		draw_texture(CINERIA_RUINS, Vector2(roundf(scroll * 0.15), 0))
+		draw_texture(CINERIA_DETAIL, Vector2(roundf(scroll * 0.05), 0))
+	else:
+		for i in range(3): draw_texture(NEOTERA_BG, Vector2(i * 320, 0))
 	if ash:
 		draw_rect(Rect2(0, 160, 300, 20), Color("635055"))
 		draw_rect(Rect2(420, 160, LENGTH - 420, 20), Color("635055"))
