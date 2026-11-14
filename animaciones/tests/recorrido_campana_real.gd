@@ -316,7 +316,13 @@ func mimesis_level(juego: Node) -> bool:
 	for i in 900:
 		if juego.fase != "jefe": break
 		if not juego.dialogos.is_empty(): await mimesis_talk(juego)
-		elif juego.jefe_vida <= 3 and not juego.lector: await tap(KEY_D)
+		elif juego.jefe_vida <= 3 and not juego.lector:
+			if juego.reloj < 0.5: jumped = false
+			if juego.reloj >= 0.55 and juego.reloj < 0.7 and not jumped:
+				await tap(KEY_UP)
+				jumped = true
+			if juego.reloj >= 1.15: await tap(KEY_D)
+			await frames(2)
 		else:
 			if juego.reloj < 0.5: jumped = false
 			if juego.reloj >= 0.55 and juego.reloj < 0.7 and not jumped:

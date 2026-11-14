@@ -182,7 +182,7 @@ func _disparar() -> void:
    if reloj >= 1.15 and reloj < 2.8 and (jefe_vida > 3 or lector):
     jefe_vida -= 1
     if jefe_vida == 3:
-     _dialogo(["VEYR: ¿De verdad dispararías a tus amigos?", "BIXO (imitación): Abandona el lector; interfiere con el motor.", "NICO: Bixo jamás dejaría un aparato sin desmontar.", "Usa D cerca de Veyr para activar el lector de Neotera."], "")
+     _dialogo(["VEYR: ¿De verdad dispararías a tus amigos?", "BIXO (imitación): Abandona el lector; interfiere con el motor.", "NICO: Bixo jamás dejaría un aparato sin desmontar.", "Acércate, apunta hacia Veyr y pulsa D durante su recuperación."], "")
     elif jefe_vida <= 0:
      enemigo.visible = false
      fase = "ir_il"
@@ -195,7 +195,7 @@ func _disparar() -> void:
  queue_redraw()
 
 func _interactuar() -> void:
- if fase == "jefe" and jefe_vida <= 3 and not lector and abs(x - objetivo_x) < 100:
+ if fase == "jefe" and jefe_vida <= 3 and not lector and abs(x - objetivo_x) < 70 and abs(y - 144) < 38 and sign(objetivo_x - x) == direccion and reloj >= 1.15 and reloj < 2.8:
   lector = true
   enemigo.sprite_frames = veyr_frames
   enemigo.offset = Vector2(-16, -48)
@@ -334,6 +334,8 @@ func draw_overlay(canvas: Node2D) -> void:
  canvas.draw_string(font, Vector2(6,12), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
  if fase == "jefe":
   var estado := "PELIGRO: SALTA" if reloj >= 0.8 and reloj < 1.15 else "DISPARA" if reloj >= 1.15 else "PREPARA ATAQUE"
+  if jefe_vida <= 3 and not lector:
+   estado = "RECUPERACIÓN: D AL MIRARLO" if reloj >= 1.15 else "ESQUIVA Y USA EL LECTOR"
   canvas.draw_string(font, Vector2(6,25), "VEYR %d | %s" % [jefe_vida, estado], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
  elif fase == "embarque":
   canvas.draw_string(font, Vector2(6,25), "Acércate a la nave y pulsa D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)

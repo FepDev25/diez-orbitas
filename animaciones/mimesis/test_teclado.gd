@@ -93,7 +93,12 @@ func ejecutar() -> void:
   if not juego.dialogos.is_empty():
    await hablar()
   elif juego.jefe_vida <= 3 and not juego.lector:
-   await pulsar(KEY_D)
+   if juego.reloj < 0.5: salto_ciclo = false
+   if juego.reloj >= 0.55 and juego.reloj < 0.7 and not salto_ciclo:
+    await pulsar(KEY_UP)
+    salto_ciclo = true
+   if juego.reloj >= 1.15: await pulsar(KEY_D)
+   await create_timer(0.03).timeout
   else:
    if juego.reloj < 0.5:
     salto_ciclo = false
