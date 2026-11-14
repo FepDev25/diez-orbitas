@@ -4,6 +4,9 @@ signal mission_completed(result: Dictionary)
 @export_enum("Brevía", "Dominio Áureo") var mission := 0
 const FRAMES = preload("res://assets/nico_v2/nico_v2.tres")
 const LENGTH := 960.0
+const BOSS_LEFT := 740.0
+const BOSS_RIGHT := 830.0
+const SHOT_RANGE := 130.0
 var x := 24.0
 var y := 148.0
 var vy := 0.0
@@ -83,7 +86,7 @@ func _ready() -> void:
 	dialog.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(dialog)
 	if mission == 0:
-		say(["BREVÍA · Sela: Tengo nueve años. Fui aprendiz durante mi juventud.", "Sela: Miro robó raciones y alteró herencias. Devuelve los expedientes."])
+		say(["BREVÍA · Sela: Tengo nueve años. Fui aprendiz durante mi juventud.", "Sela: Miro robó raciones y alteró herencias. Síguelo al archivo.", "Sela: Su custodio protege los expedientes; tráelos de vuelta."])
 	else:
 		say(["DOMINIO ÁUREO · Orden: captura a Lía Orsen. No preguntes la fuente.", "Radio clandestina: Las cámaras alertan a la guardia. Los archivos cuentan otra historia."])
 	update_view()
@@ -138,7 +141,8 @@ func shoot() -> void:
 		if enemy_health <= 0: enemy_dead = true
 	elif phase == 0 and mission == 1 and guard2_health > 0 and absf(x - guard2_x) < 145 and signf(guard2_x - x) == facing:
 		guard2_health -= 1
-	if phase == 1 and absf(x - boss_x) < 145 and signf(boss_x - x) == facing and boss_clock >= 2.0:
+	var boss_in_line := phase == 1 and x >= BOSS_LEFT and x <= BOSS_RIGHT and boss_x - x <= SHOT_RANGE and facing == 1 and absf(y - 148.0) <= 10.0
+	if boss_in_line and boss_clock >= 2.0:
 		boss_health -= 1
 		boss_flash = 0.18
 		boss_clock = 0.0
@@ -148,7 +152,7 @@ func shoot() -> void:
 			bolts.clear()
 			if mission == 0: say(["Miro: ¡Los registros son míos!", "Nico: Robaste herencias y raciones. Miro, quedas detenido.", "D junto al archivo para devolver los expedientes."])
 			else: say(["Lía: El expediente es falso. Copié pruebas, no destruí archivos.", "Lía: Tres cortes; un identificador, varias personas. Debo salir de aquí.", "D junto a Lía para proteger su huida."])
-	elif phase == 1 and absf(x - boss_x) < 145 and signf(boss_x - x) == facing:
+	elif boss_in_line:
 		blocked_flash = 0.15
 
 func finish_mission() -> void:
@@ -173,6 +177,8 @@ func _physics_process(delta: float) -> void:
 		var move := int(Input.is_key_pressed(KEY_RIGHT)) - int(Input.is_key_pressed(KEY_LEFT))
 		if move != 0: facing = move
 		var next_x := clampf(x + move * (112.0 if Input.is_key_pressed(KEY_S) else 64.0) * delta, 8.0, LENGTH - 8.0)
+		# La arena frontal impide rodear proyectiles que solo salen hacia la izquierda.
+		if phase == 1: next_x = clampf(next_x, BOSS_LEFT, BOSS_RIGHT)
 		# Puertas temporizadas de Brevía: bloquean solo durante parte del ciclo.
 		if mission == 0 and phase == 0:
 			for gate in [300.0, 410.0]:
@@ -199,8 +205,8 @@ func _physics_process(delta: float) -> void:
 		if phase == 0 and x >= 740:
 			phase = 1
 			boss_clock = 0.0
-			if mission == 0: say(["Miro huye entre los paneles. Su custodio bloquea el archivo.", "Esquiva el pulso; dispara cuando el indicador esté dorado."])
-			else: say(["Hadrik: La voz del Líder es la única permitida.", "Esquiva su ráfaga; dispara cuando baje el escudo dorado."])
+			if mission == 0: say(["Miro huye al archivo. Su custodio bloquea el paso.", "Salta el pulso; al aterrizar, dispara cuando la barra sea dorada."])
+			else: say(["Hadrik: La voz del Líder es la única permitida.", "Salta la ráfaga. Al aterrizar, dispara cuando baje el escudo y la barra sea dorada."])
 		if phase == 1:
 			boss_clock += delta
 			if boss_clock >= 0.9 + next_bolt * 0.23 and next_bolt < (3 if mission == 1 else 1):
@@ -264,13 +270,18 @@ func _draw() -> void:
 			if fmod(clock, 4.0) < 2.0: draw_colored_polygon(PackedVector2Array([Vector2(camera_x,78), Vector2(camera_x - 63,148), Vector2(camera_x + 62,148)]), Color(1, 0.6, 0.2, 0.18))
 	if mission == 0:
 		draw_character(0, 75)
-		if phase == 0: draw_character(1, miro_x)
+		if phase == 0:
+			draw_character(1, miro_x)
+			draw_string(ThemeDB.fallback_font, Vector2(miro_x - 13, 96), "MIRO →", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("fff1ca"))
 	else:
 		draw_character(6, 75)
 	if not enemy_dead and phase == 0:
 		draw_character(2 if mission == 0 else 3, guard_x, enemy_flash > 0)
 	if mission == 1 and guard2_health > 0 and phase == 0: draw_character(3, guard2_x)
 	if phase == 1:
+		# Balizas: límites de la arena, no coberturas ni plataformas.
+		for boundary in [BOSS_LEFT, BOSS_RIGHT + 10.0]:
+			draw_rect(Rect2(boundary - 1, 139, 3, 9), Color("f3d48e"))
 		draw_character(2 if mission == 0 else 4, boss_x, boss_flash > 0)
 		if mission == 1 and boss_clock < 2.0:
 			var shield_x := boss_x - 18 - 4 * sin(clock * 3.0)
@@ -279,7 +290,11 @@ func _draw() -> void:
 	for bolt in bolts: draw_rect(Rect2(bolt.x - 3, bolt.y - 2, 6, 4), Color("f16b52"))
 	if phase >= 2:
 		draw_character(1 if mission == 0 else 5, 875)
-	if flash > 0: draw_line(Vector2(x + facing * 10, y - 25), Vector2(x + facing * 130, y - 25), Color("fff6b2"), 2)
+	if flash > 0:
+		var end_x := x + facing * SHOT_RANGE
+		if phase == 1 and facing == 1 and absf(y - 148.0) <= 10.0:
+			end_x = minf(end_x, boss_x - 18)
+		draw_line(Vector2(x + facing * 10, y - 25), Vector2(end_x, y - 25), Color("fff6b2"), 2)
 
 func draw_character(index: int, at_x: float, hit := false) -> void:
 	if characters:

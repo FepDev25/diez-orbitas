@@ -25,6 +25,8 @@ func run() -> void:
 		var boss_saved := false
 		var jumped := false
 		var landed := false
+		var last_boss_health := 3
+		var boss_hits := 0
 		while scene.phase != 3 and n < 400:
 			if not scene.talk.is_empty(): tap(KEY_D)
 			else:
@@ -37,6 +39,8 @@ func run() -> void:
 				if scene.phase != 2 and n % 4 == 0: tap(KEY_A)
 				if scene.phase == 1 and n % 12 == 0: tap(KEY_UP)
 			await create_timer(0.10).timeout
+			if scene.boss_health < last_boss_health: boss_hits += last_boss_health - scene.boss_health
+			last_boss_health = scene.boss_health
 			if scene.body.is_on_floor() and scene.y < 125: landed = true
 			if not saved and scene.x > 300:
 				var image := root.get_texture().get_image()
@@ -49,8 +53,8 @@ func run() -> void:
 			n += 1
 		key(KEY_RIGHT, false)
 		key(KEY_S, false)
-		print("RECORRIDO ", path, " phase=", scene.phase, " x=", scene.x, " salud=", scene.health, " plataforma=", landed, " pasos=", n)
-		if scene.phase != 3 or not landed or not boss_saved:
+		print("RECORRIDO ", path, " phase=", scene.phase, " x=", scene.x, " salud=", scene.health, " plataforma=", landed, " impactos_jefe=", boss_hits, " pasos=", n)
+		if scene.phase != 3 or not landed or not boss_saved or boss_hits < 3:
 			quit(1)
 			return
 		scene.queue_free()

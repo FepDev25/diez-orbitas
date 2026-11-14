@@ -6,10 +6,19 @@ Ejecutar desde la raíz del repositorio:
 godot --path animaciones --scene res://misiones_06_07/brevia.tscn
 godot --path animaciones --scene res://misiones_06_07/dominio_aureo.tscn
 godot --headless --path animaciones --script res://misiones_06_07/prueba.gd
+godot --headless --path animaciones --script res://misiones_06_07/prueba_amenaza.gd
 godot --path animaciones --script res://misiones_06_07/prueba_teclado.gd
 ```
 
 Flechas izquierda/derecha: caminar; arriba: saltar; S: correr; A: disparar; D: hablar/avanzar diálogo/interactuar; R: reiniciar. Esquivar saltando los disparos bajos del jefe. Indicador azul: protegido; dorado: vulnerable. Brevía: puertas temporizadas y custodio; Dominio: cámaras, alarma, dos guardias y mariscal.
+
+## Auditoría de combate (2026-11-14)
+
+La perforadora de Ferruna limita el daño a posiciones, altura y ventanas concretas. Aquí los jefes antes disparaban solo a la izquierda, pero Nico podía rodearlos y disparar desde detrás o desde cualquier altura. Ahora su arena frontal está delimitada por balizas (x=740…830): no permite rodearlos ni huir del ataque mientras dura el combate. Cada ciclo anuncia, dispara un pulso o una ráfaga y abre la barra dorada a los 2 s; un impacto cierra la ventana. Para acertar hay que apuntar a la derecha desde la arena, estar al alcance (130 px) y con los pies a un máximo de 10 px del suelo. Saltar permite evitar los disparos, pero no dañarlos desde el aire; el trazo terrestre se detiene en el frente del jefe. Al terminar se libera la salida. La persecución de Miro se identifica por su rótulo y Sela explica que hay que seguirlo hasta el custodio; sigue siendo una persecución simplificada, no una IA de escape completa.
+
+`prueba_amenaza.gd` prepara la arena y comprueba con tiempo real que cada jefe daña a un Nico inmóvil tanto en x=740 como en x=830, comprueba los límites mediante teclas y verifica protección, altura, alcance, lado y cierre tras un impacto. `prueba_teclado.gd` recorre desde el inicio hasta las dos resoluciones sin recolocar al jugador y cuenta impactos; usa lectura de estado para orientar las teclas y puede pasar por el punto de control. Última ejecución Godot 4.7.2: ambos extremos restaron salud, invariantes y recorridos pasaron; tres impactos en Brevía y cinco contabilizados en Dominio por un reintento (cada jefe conserva tres de vida). Capturas de ambos jefes revisadas. Balance y sensación aún requieren valoración humana.
+
+Historia contrastada con `History.md`: Miro es un criminal que roba raciones y falsifica registros; Sela tiene nueve años y el archivo se restituye. Lía no es una terrorista demostrada: entrega copias con tres cortes y un identificador compartido, Ena atribuye la orden a Rusk y Nico protege su huida. Las escenas siguen aisladas: no muestran los viajes ni integran la reacción en la campaña.
 
 ## Integración
 
