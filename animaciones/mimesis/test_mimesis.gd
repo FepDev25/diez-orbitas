@@ -36,17 +36,26 @@ func probar() -> void:
  comprobar(escena.fase == "sendero", "entrada al sendero")
  for zona in ["sendero", "ruinas"]:
   comprobar(escena.fase == zona, "zona " + zona)
-  escena.x = 160
+  escena.x = 205
   escena.direccion = 1
+  escena.enemigo_reloj = 0
+  tecla(KEY_A)
+  comprobar(escena.enemigo_vida == 2, "enemigo protegido antes de recuperación")
+  escena.enemigo_reloj = 2.6
   for i in 2:
    escena.disparo = 0
    tecla(KEY_A)
   comprobar(not escena.enemigo.visible, "enemigo derrotado " + zona)
   escena.x = 301
-  escena._process(0.01)
+  escena._physics_process(0.01)
  cerrar()
  comprobar(escena.fase == "jefe", "confrontación")
  escena.x = 170
+ escena.reloj = 2
+ escena.disparo = 0
+ tecla(KEY_A)
+ comprobar(escena.jefe_vida == 6, "disparo lejano no alcanza a Veyr")
+ escena.x = 205
  escena.direccion = 1
  for i in 3:
   escena.reloj = 2
@@ -71,8 +80,19 @@ func probar() -> void:
  escena.x = 210
  tecla(KEY_D)
  cerrar()
+ comprobar(escena.fase == "registro" and not escena.pruebas, "Iril indica el archivo sin publicar automáticamente")
+ escena.x = 76
+ tecla(KEY_D)
+ cerrar()
  comprobar(escena.pruebas, "Iril entrega pruebas")
+ comprobar(escena.fase == "embarque" and resultado.is_empty(), "epílogo no termina sin embarcar")
+ escena.x = 245
+ tecla(KEY_D)
+ cerrar()
  comprobar(escena.fase == "fin", "epílogo terminado")
+ comprobar(resultado.is_empty(), "pantalla final espera confirmación")
+ tecla(KEY_D)
  comprobar(resultado.get("rusk_rescued", false) and resultado.get("contract_complete", false), "señal de salida")
+ comprobar(resultado.get("epilogue_shown", false), "epílogo identificado para anfitrión")
  print("Mímesis: %d comprobaciones, %d fallos" % [total, fallos])
  quit(1 if fallos else 0)

@@ -56,10 +56,14 @@ func ejecutar() -> void:
   await andar(KEY_RIGHT, func(): return juego.x >= juego.objetivo_x - 43, 5.0)
   var limite := 180
   var salto_ciclo := false
+  var capturado := false
   while juego.enemigo.visible and limite > 0:
+   if DisplayServer.get_name() != "headless" and not capturado and juego.enemigo_reloj >= 1.4:
+    await captura(zona + "_anticipacion")
+    capturado = true
    if juego.enemigo_reloj < 1.3:
     salto_ciclo = false
-   if juego.enemigo_reloj > 1.9 and juego.enemigo_reloj < 2.1 and not salto_ciclo:
+   if juego.enemigo_reloj > 1.75 and juego.enemigo_reloj < 1.95 and not salto_ciclo:
     await pulsar(KEY_UP)
     salto_ciclo = true
    if juego.enemigo_reloj >= 2.5:
@@ -67,6 +71,7 @@ func ejecutar() -> void:
    await create_timer(0.05).timeout
    limite -= 1
   if juego.enemigo.visible:
+   print("Enemigo no derrotado: ", zona, " x=", juego.x, " objetivo=", juego.objetivo_x, " vida=", juego.enemigo_vida)
    errores += 1
   await andar(KEY_RIGHT, func(): return juego.fase != zona, 6.0)
  await hablar()
@@ -74,10 +79,17 @@ func ejecutar() -> void:
   errores += 1
  if DisplayServer.get_name() != "headless":
   await captura("santuario")
- await andar(KEY_RIGHT, func(): return juego.x >= 203, 7.0)
+ await andar(KEY_RIGHT, func(): return juego.x >= 180, 7.0)
+ while juego.reloj < 1.15 or juego.reloj > 1.5:
+  await create_timer(0.03).timeout
+ await andar(KEY_RIGHT, func(): return juego.x >= 203, 2.0)
  var limite := 300
  var salto_ciclo := false
+ var anterior := -1
  while juego.fase == "jefe" and limite > 0:
+  if juego.salud != anterior:
+   anterior = juego.salud
+   print("Jefe salud=", juego.salud, " vida=", juego.jefe_vida, " x=", juego.x, " y=", juego.y, " reloj=", juego.reloj)
   if not juego.dialogos.is_empty():
    await hablar()
   elif juego.jefe_vida <= 3 and not juego.lector:
@@ -85,14 +97,15 @@ func ejecutar() -> void:
   else:
    if juego.reloj < 0.5:
     salto_ciclo = false
-   if juego.reloj >= 0.65 and juego.reloj < 0.8 and not salto_ciclo:
+   if juego.reloj >= 0.55 and juego.reloj < 0.7 and not salto_ciclo:
     await pulsar(KEY_UP)
     salto_ciclo = true
-   if juego.reloj >= 1.5:
+   if juego.reloj >= 1.15:
     await pulsar(KEY_A)
    await create_timer(0.05).timeout
   limite -= 1
  if juego.fase != "ir_il":
+  print("Jefe no derrotado: x=", juego.x, " y=", juego.y, " vida=", juego.jefe_vida, " salud=", juego.salud, " lector=", juego.lector)
   errores += 1
  await hablar()
  await andar(KEY_RIGHT, func(): return juego.x > 180, 3.0)
@@ -105,10 +118,19 @@ func ejecutar() -> void:
  await hablar()
  if juego.fase != "embarque":
   errores += 1
+ if DisplayServer.get_name() != "headless":
+  await captura("embarque")
  await andar(KEY_RIGHT, func(): return juego.x >= 238, 7.0)
  await pulsar(KEY_D)
  await hablar()
  if juego.fase != "fin" or not juego.pruebas:
+  errores += 1
+ if juego.final_emitido:
+  errores += 1
+ if DisplayServer.get_name() != "headless":
+  await captura("fin")
+ await pulsar(KEY_D)
+ if not juego.final_emitido:
   errores += 1
  print("Partida con teclado: fase=%s, errores=%d" % [juego.fase, errores])
  quit(1 if errores else 0)

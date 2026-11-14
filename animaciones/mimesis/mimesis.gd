@@ -7,6 +7,13 @@ const ROSTROS = [preload("res://assets/veyr_rusk/veyr_rusk.tres"), preload("res:
 const GUARDIA = preload("res://assets/guardia/guardia.tres")
 const AUTOMATA = preload("res://assets/automata/automata.tres")
 const NAVE = preload("res://assets/cuota37/cuota37.tres")
+const FONDOS = {
+ "sendero": preload("res://mimesis/sendero.png"),
+ "ruinas": preload("res://mimesis/ruinas.png"),
+ "santuario": preload("res://mimesis/santuario.png"),
+}
+const IRIL = preload("res://mimesis/iril.png")
+const OFICINA = preload("res://assets/oficina/oficina_ogrc.png")
 
 var fase := "sendero"
 var x := 35.0
@@ -27,22 +34,64 @@ var actor: AnimatedSprite2D
 var enemigo: AnimatedSprite2D
 var objetivo_x := 245.0
 var final_emitido := false
+var interfaz: Node2D
+var registro_abierto := false
+var enemigo_reloj := 0.0
+var patrulla_direccion := -1
+var cuerpo: CharacterBody2D
+var obstaculo: StaticBody2D
+const ALCANCE_DISPARO := 48.0
 
 func _ready() -> void:
+ cuerpo = CharacterBody2D.new()
+ cuerpo.collision_layer = 2
+ cuerpo.collision_mask = 1
+ cuerpo.position = Vector2(x, y)
+ var forma := CollisionShape2D.new()
+ var caja := RectangleShape2D.new()
+ caja.size = Vector2(14, 40)
+ forma.shape = caja
+ forma.position = Vector2(0, -20)
+ cuerpo.add_child(forma)
+ add_child(cuerpo)
+ _crear_suelo()
  actor = AnimatedSprite2D.new()
  actor.sprite_frames = NICO
  actor.centered = false
  actor.offset = Vector2(-16, -48)
- actor.position = Vector2(x, y)
+ actor.position = Vector2.ZERO
  actor.play("idle")
- add_child(actor)
+ cuerpo.add_child(actor)
  enemigo = AnimatedSprite2D.new()
  enemigo.centered = false
  add_child(enemigo)
+ interfaz = preload("res://mimesis/interfaz.gd").new()
+ add_child(interfaz)
  _enemigo(GUARDIA, Vector2(-40, -48))
  _dialogo(["ENA: La señal viene de la Oficina...", "VOZ: ...No confíes en nadie. Ni en mí.", "NICO: Bien. Otro contrato tranquilizador.", "Encuentra al Archivista en el santuario."], "")
 
+func _crear_suelo() -> void:
+ var suelo := StaticBody2D.new()
+ var colision := CollisionShape2D.new()
+ var forma := RectangleShape2D.new()
+ forma.size = Vector2(640, 16)
+ colision.shape = forma
+ suelo.position = Vector2(160, 152)
+ suelo.add_child(colision)
+ add_child(suelo)
+ obstaculo = StaticBody2D.new()
+ colision = CollisionShape2D.new()
+ forma = RectangleShape2D.new()
+ forma.size = Vector2(24, 16)
+ colision.shape = forma
+ obstaculo.position = Vector2(104, 136)
+ obstaculo.add_child(colision)
+ add_child(obstaculo)
+
 func _enemigo(recurso: SpriteFrames, offset: Vector2) -> void:
+ objetivo_x = 245.0
+ enemigo_reloj = 0.0
+ patrulla_direccion = -1
  enemigo.sprite_frames = recurso
  enemigo.offset = offset
  enemigo.position = Vector2(objetivo_x, 144)
@@ -61,6 +110,11 @@ func _input(event: InputEvent) -> void:
   get_viewport().set_input_as_handled()
   get_tree().reload_current_scene()
   return
+ if fase == "fin" and (event.keycode == KEY_D or event.keycode == KEY_ENTER):
+  if not final_emitido:
+   final_emitido = true
+   finalizado.emit({"contract_complete": true, "veyr_detained": true, "evidence_published": true, "rusk_rescued": true, "epilogue_shown": true})
+  return
  if not dialogos.is_empty():
   if event.keycode == KEY_D or event.keycode == KEY_ENTER:
    dialogos.pop_front()
@@ -68,7 +122,7 @@ func _input(event: InputEvent) -> void:
     _cerrar_dialogo()
    queue_redraw()
   return
- if event.keycode == KEY_UP and y >= 143.9 and fase not in ["epilogo", "fin"]:
+ if event.keycode == KEY_UP and cuerpo.is_on_floor() and fase not in ["epilogo", "fin"]:
   vy = -195.0
  if event.keycode == KEY_A:
   _disparar()
@@ -82,27 +136,31 @@ func _cerrar_dialogo() -> void:
    reloj = 0.0
   "pruebas":
    fase = "pruebas"
+  "regreso":
+   fase = "regreso"
+   enemigo.visible = false
+   _dialogo(["ENA: Registro recibido. Hay una ruta segura para volver.", "NICO: De acuerdo. La Cuota 37 aún tiene gasolina, creo."], "epilogo")
   "epilogo":
    fase = "epilogo"
    enemigo.visible = false
    x = 45
-   actor.position = Vector2(x, 144)
-   _dialogo(["ENA: Las pruebas ya son públicas. Rusk ha sido rescatado.", "RUSK: Recuperaré la Oficina. Gracias, Nico.", "MARA: Tu licencia. Demuestra que eres tú.", "NICO: ¿Cuántas cuotas me quedan?", "BIXO: Según el banco, faltan cuotas por nacer.", "MARA: Respuesta correcta. Recompensa extraordinaria aprobada.", "BANCO: Regularización intergeneracional aplicada.", "BANCO: Su deuda se ha reducido un 0,03 %.", "ENA: Hay otro contrato. Ya tengo las coordenadas.", "BIXO: ¿Qué repararé primero?", "NICO: Vámonos antes de que recalculen."], "fin")
+   y = 144
+   cuerpo.position = Vector2(x, y)
+   _dialogo(["ENA: Las pruebas ya son públicas. Rusk ha sido rescatado.", "RUSK: Recuperaré la Oficina. Gracias, Nico.", "MARA: Tu licencia. Demuestra que eres tú.", "NICO: ¿Cuántas cuotas me quedan?", "BIXO: Según el banco, faltan cuotas por nacer.", "MARA: Respuesta correcta. Recompensa extraordinaria aprobada.", "BANCO: Regularización intergeneracional aplicada.", "BANCO: Su deuda se ha reducido un 0,03 %.", "ENA: Hay otro contrato. Ya tengo las coordenadas.", "BIXO: ¿Qué repararé primero?", "NICO: Vámonos antes de que recalculen."], "embarque")
+  "embarque":
+   fase = "embarque"
   "fin":
    fase = "fin"
-   if not final_emitido:
-    final_emitido = true
-    finalizado.emit({"contract_complete": true, "veyr_detained": true, "evidence_published": true, "rusk_rescued": true})
  al_cerrar = "" if dialogos.is_empty() else al_cerrar
 
 func _disparar() -> void:
  if fase not in ["sendero", "ruinas", "jefe"] or disparo > 0:
   return
  disparo = 0.35
- if enemigo.visible and abs(x - objetivo_x) < 125 and sign(objetivo_x - x) == direccion:
+ if enemigo.visible and abs(x - objetivo_x) < ALCANCE_DISPARO and abs(y - 144) < 38 and sign(objetivo_x - x) == direccion:
   if fase == "jefe":
    # El lector es indispensable antes de poder terminar la segunda fase.
-   if reloj >= 1.5 and reloj < 2.8 and (jefe_vida > 3 or lector):
+   if reloj >= 1.15 and reloj < 2.8 and (jefe_vida > 3 or lector):
     jefe_vida -= 1
     if jefe_vida == 3:
      _dialogo(["VEYR: ¿De verdad dispararías a tus amigos?", "BIXO (imitación): Abandona el lector; interfiere con el motor.", "NICO: Bixo jamás dejaría un aparato sin desmontar.", "Usa D cerca de Veyr para activar el lector de Neotera."], "")
@@ -110,7 +168,7 @@ func _disparar() -> void:
      enemigo.visible = false
      fase = "ir_il"
      _dialogo(["VEYR: No puedes detener lo que ya he cambiado.", "NICO: A ti sí. Quedas detenido.", "IRIL: El registro sigue intacto. Hay que divulgarlo."], "")
-  else:
+  elif enemigo_reloj >= 2.5:
    enemigo_vida -= 1
    if enemigo_vida <= 0:
     enemigo.visible = false
@@ -121,12 +179,20 @@ func _interactuar() -> void:
   lector = true
   _dialogo(["LECTOR: Identidad incompatible. Veyr, suplantación confirmada.", "NICO: Una cara distinta, el mismo patrón. Ahora te veo."], "")
  elif fase == "ir_il" and x > 175:
+  fase = "registro"
+  _dialogo(["IRIL: Soy Iril, no un fugitivo. El expediente era una trampa.", "IRIL: Veyr manipuló los contratos de Caldor, Lía y el mío.", "IRIL: Rusk sigue vivo, retenido en una instalación de la agencia.", "IRIL: Activa el archivo a la izquierda. Ena podrá divulgarlo."], "")
+ elif fase == "registro" and abs(x - 76.0) < 28:
   pruebas = true
-  _dialogo(["IRIL: Soy Iril, no un fugitivo. El expediente era una trampa.", "IRIL: Veyr manipuló los contratos de Caldor, Lía y el mío.", "IRIL: Rusk sigue vivo, retenido en una instalación de la agencia.", "NICO: Difunde el registro. Después sacaremos a Rusk."], "epilogo")
+  registro_abierto = true
+  _dialogo(["REGISTRO: Pruebas transmitidas a Ena.", "ENA: Ya son públicas. Tenemos la ubicación de Rusk.", "NICO: Entonces vamos a sacarlo."], "regreso")
+ elif fase == "embarque" and x >= 235:
+  cuerpo.visible = false
+  _dialogo(["NICO: Otro contrato. Al menos la nave aún es nuestra."], "fin")
 
-func _process(delta: float) -> void:
- if not dialogos.is_empty() or fase in ["epilogo", "fin"]:
+func _physics_process(delta: float) -> void:
+ if not dialogos.is_empty() or fase in ["epilogo", "regreso", "fin"]:
   queue_redraw()
+  interfaz.queue_redraw()
   return
  reloj += delta
  invulnerable = maxf(0, invulnerable - delta)
@@ -134,18 +200,22 @@ func _process(delta: float) -> void:
  var movimiento := Input.get_axis("ui_left", "ui_right")
  if movimiento != 0:
   direccion = int(sign(movimiento))
-  x += movimiento * (112.0 if Input.is_key_pressed(KEY_S) else 64.0) * delta
   actor.flip_h = direccion < 0
  vy += 500 * delta
- y = minf(144, y + vy * delta)
- if y >= 144:
+ cuerpo.position = Vector2(x, y)
+ cuerpo.velocity = Vector2(movimiento * (112.0 if Input.is_key_pressed(KEY_S) else 64.0), vy)
+ cuerpo.move_and_slide()
+ x = cuerpo.position.x
+ y = cuerpo.position.y
+ if cuerpo.is_on_floor() and vy > 0:
   vy = 0
+ obstaculo.set_collision_layer_value(1, fase in ["sendero", "ruinas"])
  if fase == "jefe":
   x = clampf(x, 12, 308)
   if reloj >= 2.8:
    reloj = 0
   # Ataque anunciado, seguido de barrido cercano y recuperación.
-  if reloj >= 0.8 and reloj < 1.5 and abs(x - objetivo_x) < 52 and y > 118 and invulnerable <= 0:
+  if reloj >= 0.8 and reloj < 1.15 and abs(x - objetivo_x) < 60 and y > 118 and invulnerable <= 0:
    salud -= 1
    invulnerable = 1.2
    if salud <= 0:
@@ -153,6 +223,9 @@ func _process(delta: float) -> void:
     jefe_vida = 6
     lector = false
     x = 35
+    enemigo.sprite_frames = ROSTROS[0]
+    enemigo.offset = Vector2(-16, -48)
+    enemigo.play("idle")
     _dialogo(["NICO: Otra vez. El lector sigue funcionando."], "")
   if jefe_vida <= 3:
    var indice := 1 + int(Time.get_ticks_msec() / 1200) % 3
@@ -162,12 +235,31 @@ func _process(delta: float) -> void:
     enemigo.play("idle")
  elif fase in ["sendero", "ruinas"]:
   x = clampf(x, 12, 308)
-  if enemigo.visible and abs(x - objetivo_x) < 24 and y > 118 and invulnerable <= 0:
-   salud -= 1
-   invulnerable = 1.2
-   if salud <= 0:
-    salud = 3
-    x = 35
+  if enemigo.visible:
+   enemigo_reloj = fmod(enemigo_reloj + delta, 3.4)
+   var anim_enemigo := "walk" if fase == "sendero" else "move"
+   if enemigo_reloj < 1.4:
+    objetivo_x += patrulla_direccion * 18.0 * delta
+    if objetivo_x < 205 or objetivo_x > 270:
+     patrulla_direccion *= -1
+    enemigo.flip_h = patrulla_direccion < 0
+   elif enemigo_reloj < 2.1:
+    anim_enemigo = "anticipation"
+    enemigo.flip_h = x < objetivo_x
+   elif enemigo_reloj < 2.5:
+    anim_enemigo = "attack"
+    var al_frente := (x - objetivo_x) * (-1 if enemigo.flip_h else 1)
+    if al_frente > 0 and al_frente < 54 and y > 118 and invulnerable <= 0:
+     salud -= 1
+     invulnerable = 1.2
+     if salud <= 0:
+      salud = 3
+      x = 35
+   else:
+    anim_enemigo = "recovery"
+   enemigo.position.x = objetivo_x
+   if enemigo.animation != anim_enemigo:
+    enemigo.play(anim_enemigo)
   if x >= 300 and not enemigo.visible:
    x = 20
    enemigo_vida = 2
@@ -178,57 +270,78 @@ func _process(delta: float) -> void:
     fase = "antes_jefe"
     _enemigo(ROSTROS[0], Vector2(-16, -48))
     _dialogo(["IRIL: El director viene detrás de ti. Quiere borrar el registro.", "RUSK: Buen trabajo, Nico. Ahora apártate del Archivista.", "NICO: Caldor y Lía también estaban en tus expedientes.", "VEYR: No debieron sobrevivir. Y tú tampoco."], "combate")
- actor.position = Vector2(x, y)
- var anim := "jump" if y < 143 else ("walk" if movimiento != 0 else "idle")
+ var anim := "jump" if not cuerpo.is_on_floor() else ("walk" if movimiento != 0 else "idle")
  if actor.sprite_frames.has_animation(anim) and actor.animation != anim:
   actor.play(anim)
  queue_redraw()
+ if is_instance_valid(interfaz):
+  interfaz.queue_redraw()
 
 func _draw() -> void:
- var fondo := Color("172436") if fase == "sendero" else Color("20213a")
- if fase in ["jefe", "antes_jefe", "ir_il", "pruebas"]:
-  fondo = Color("211c35")
- if fase in ["epilogo", "fin"]:
-  fondo = Color("263344")
- draw_rect(Rect2(0, 0, 320, 180), fondo)
- # Rocas espejadas y ruinas: geometría editable en este script, no arte final.
- for i in range(9):
-  var bx := i * 43 - 10
-  draw_colored_polygon(PackedVector2Array([Vector2(bx,144), Vector2(bx+12, 48+(i%3)*15), Vector2(bx+25,144)]), Color("37465a"))
-  draw_line(Vector2(bx+12, 50+(i%3)*15), Vector2(bx+17, 120), Color("6f9aa5"), 1)
- draw_rect(Rect2(0,144,320,36), Color("303c4b"))
- draw_line(Vector2(0,144), Vector2(320,144), Color("9ac5c4"), 2)
- if fase == "ir_il":
-  draw_rect(Rect2(222, 109, 16, 35), Color("9cd2c9"))
-  draw_rect(Rect2(225, 101, 10, 10), Color("d1e5cd"))
- if disparo > 0:
-  draw_line(Vector2(x+direccion*10,y-25), Vector2(x+direccion*100,y-25), Color("fae9a0"), 2)
- var font := ThemeDB.fallback_font
- var titulo := "MÍMESIS / " + ("SENDERO" if fase == "sendero" else "RUINAS" if fase == "ruinas" else "OFICINA" if fase in ["epilogo", "fin"] else "SANTUARIO")
- draw_string(font, Vector2(6,12), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
- if fase == "jefe":
-  var estado := "PELIGRO: SALTA" if reloj >= 0.8 and reloj < 1.5 else "DISPARA" if reloj >= 1.5 else "PREPARA ATAQUE"
-  draw_string(font, Vector2(6,25), "VEYR %d | %s" % [jefe_vida, estado], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
- elif fase == "ir_il":
-  draw_string(font, Vector2(6,25), "Acércate a Iril y pulsa D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
- elif fase in ["sendero", "ruinas"]:
-  draw_string(font, Vector2(6,25), "Derrota al guardián y avanza →", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
- if fase == "fin":
-  draw_string(font, Vector2(40,80), "LA CUOTA 37 / CONTINUARÁ", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
-  draw_texture(NAVE.get_frame_texture("cruise", 0), Vector2(205, 112))
+ var zona := fase if fase in ["sendero", "ruinas"] else "santuario"
+ if fase in ["epilogo", "embarque", "fin"]:
+  draw_texture_rect_region(OFICINA, Rect2(0, 0, 320, 180), Rect2(0, 0, 320, 180))
  else:
-  draw_string(font, Vector2(6,174), "VIDA %d   ← → mover  ↑ salto  A disparo  D usar" % salud, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
+  draw_texture(FONDOS[zona], Vector2.ZERO)
+ if fase in ["sendero", "ruinas"]:
+  draw_rect(Rect2(92, 128, 24, 16), Color("415e68"))
+  draw_rect(Rect2(92, 128, 24, 16), Color("a1bfaf"), false)
+ if fase == "embarque":
+  draw_texture(NAVE.get_frame_texture("cruise", 0), Vector2(230, 112))
+ if fase in ["ir_il", "registro"]:
+  draw_texture(IRIL, Vector2(214, 96))
+ if fase in ["ir_il", "registro"]:
+  draw_rect(Rect2(64, 113, 24, 31), Color("679b9b"))
+  draw_rect(Rect2(68, 116, 16, 14), Color("b8dfce") if not registro_abierto else Color("f6d382"))
+ if fase == "jefe":
+  if reloj < 0.8:
+   draw_line(Vector2(objetivo_x - 60, 142), Vector2(objetivo_x + 60, 142), Color("f3c476"), 2)
+  elif reloj < 1.15:
+   draw_rect(Rect2(objetivo_x - 60, 118, 120, 26), Color(1.0, 0.3, 0.2, 0.35))
+ if fase in ["sendero", "ruinas"] and enemigo.visible:
+  var extremo := objetivo_x + (-54 if enemigo.flip_h else 54)
+  if enemigo_reloj >= 1.4 and enemigo_reloj < 2.1:
+   draw_line(Vector2(objetivo_x, 142), Vector2(extremo, 142), Color("f3c476"), 2)
+  elif enemigo_reloj >= 2.1 and enemigo_reloj < 2.5:
+   draw_rect(Rect2(minf(objetivo_x, extremo), 118, 54, 26), Color(1.0, 0.3, 0.2, 0.35))
+ if disparo > 0:
+  draw_line(Vector2(x+direccion*10,y-25), Vector2(x+direccion*ALCANCE_DISPARO,y-25), Color("fae9a0"), 2)
+
+func draw_overlay(canvas: Node2D) -> void:
+ var font := ThemeDB.fallback_font
+ var titulo := "MÍMESIS / " + ("SENDERO" if fase == "sendero" else "RUINAS" if fase == "ruinas" else "OFICINA" if fase in ["epilogo", "embarque", "fin"] else "SANTUARIO")
+ canvas.draw_string(font, Vector2(6,12), titulo, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+ if fase == "jefe":
+  var estado := "PELIGRO: SALTA" if reloj >= 0.8 and reloj < 1.15 else "DISPARA" if reloj >= 1.15 else "PREPARA ATAQUE"
+  canvas.draw_string(font, Vector2(6,25), "VEYR %d | %s" % [jefe_vida, estado], HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
+ elif fase == "embarque":
+  canvas.draw_string(font, Vector2(6,25), "Acércate a la nave y pulsa D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+ elif fase == "registro":
+  canvas.draw_string(font, Vector2(6,25), "Activa el registro a la izquierda con D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+ elif fase == "ir_il":
+  canvas.draw_string(font, Vector2(6,25), "Acércate a Iril y pulsa D", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+ elif fase in ["sendero", "ruinas"]:
+  var aviso := "Avanza →"
+  if enemigo.visible:
+   aviso = "RECUPERACIÓN: DISPARA" if enemigo_reloj >= 2.5 else "ATAQUE: SALTA" if enemigo_reloj >= 2.1 else "PREPARA ATAQUE" if enemigo_reloj >= 1.4 else "ENEMIGO PROTEGIDO"
+  canvas.draw_string(font, Vector2(6,25), aviso, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("f3d59d"))
+ if fase == "fin":
+  canvas.draw_string(font, Vector2(40,80), "LA CUOTA 37 / CONTINUARÁ", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color.WHITE)
+  canvas.draw_texture(NAVE.get_frame_texture("cruise", 0), Vector2(205, 112))
+  canvas.draw_string(font, Vector2(70,160), "D / Enter para continuar", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+ else:
+  canvas.draw_string(font, Vector2(6,174), "VIDA %d   ← → mover  ↑ salto  A disparo  D usar" % salud, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
  if not dialogos.is_empty():
-  draw_rect(Rect2(3, 106, 314, 53), Color("101828"))
-  draw_rect(Rect2(3, 106, 314, 53), Color("98b9bb"), false, 1)
+  canvas.draw_rect(Rect2(3, 106, 314, 53), Color("101828"))
+  canvas.draw_rect(Rect2(3, 106, 314, 53), Color("98b9bb"), false, 1)
   var lineas := dialogos[0].split(" ")
   var linea := ""
   var fila := 0
   for palabra in lineas:
    if (linea + palabra).length() > 48:
-    draw_string(font, Vector2(9, 120+fila*12), linea, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+    canvas.draw_string(font, Vector2(9, 120+fila*12), linea, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
     fila += 1
     linea = ""
    linea += palabra + " "
-  draw_string(font, Vector2(9, 120+fila*12), linea, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
-  draw_string(font, Vector2(262,154), "D / Enter", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("a9d9d2"))
+  canvas.draw_string(font, Vector2(9, 120+fila*12), linea, HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color.WHITE)
+  canvas.draw_string(font, Vector2(262,154), "D / Enter", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("a9d9d2"))
