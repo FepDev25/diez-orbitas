@@ -4,7 +4,9 @@ signal mission_completed(result: Dictionary)
 @export_enum("Tierra Silente", "Última Brasa") var mundo := 0
 const NICO = preload("res://scenes/nico_sala.tscn")
 const ARTE = preload("res://misiones_08_09/atlas.png")
-const FONDOS = preload("res://misiones_08_09/fondos.png")
+const FONDOS = preload("res://misiones_08_09/fondos_v2.png")
+const ENEMIGOS_V2 = preload("res://misiones_08_09/enemigos_v2.png")
+const JEFES_V2 = preload("res://misiones_08_09/jefes_v2.png")
 const LARGO := 960.0
 var nico: CharacterBody2D
 var dialogo := ""
@@ -272,9 +274,11 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(85, 116), "ADA [D]" if mundo == 0 else "TERA [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 	for e in enemigos:
 		if e.vida > 0:
-			var vaiven: float = -2.0 if e.estado == 0 and int(reloj * 5) % 2 == 0 else 0.0
 			var sacudida: float = 2.0 if e.estado == 4 and int(e.reloj * 20) % 2 == 0 else 0.0
-			dibujar_sprite(Rect2(48 if mundo == 0 else 72, 0, 24, 32), Rect2(e.x - 12 + sacudida, 128 + vaiven, 24, 32))
+			var frame: int = int(reloj * 7) % 4 if e.estado == 0 else 4 if e.estado == 1 else 5 if e.estado == 2 else 6 if e.estado == 3 else 7
+			draw_set_transform(Vector2(e.x + sacudida, 160), 0.0, Vector2(-1 if e.dir > 0 else 1, 1))
+			draw_texture_rect_region(ENEMIGOS_V2, Rect2(-20, -40, 40, 40), Rect2(frame * 40, mundo * 40, 40, 40))
+			draw_set_transform(Vector2.ZERO)
 			if e.estado == 1: draw_string(ThemeDB.fallback_font, Vector2(e.x - 3, 124), "!", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("ffce7a"))
 	if jefe_activo and piezas.has(true) and reloj_phase() < 2:
 		var color := Color("ff654f") if reloj_phase() == 1 else Color("f0ca67")
@@ -287,10 +291,14 @@ func _draw() -> void:
 	if jefe_activo and piezas.has(true):
 		for y in range(110, 158, 8): draw_line(Vector2(735, y), Vector2(735, y + 4), Color("8cb9be"))
 	var vibracion := -1.0 if jefe_activo and reloj_phase() == 0 and int(jefe_reloj * 12) % 2 == 0 else 0.0
-	dibujar_sprite(Rect2(96 if mundo == 0 else 160, 0, 64, 40), Rect2(jefe_x - 32 + vibracion, 120, 64, 40))
+	var frame_jefe := int(reloj * 6) % 2
+	if not piezas.has(true): frame_jefe = 7
+	elif jefe_brillo > 0: frame_jefe = 6
+	elif jefe_activo and reloj_phase() == 0: frame_jefe = 2
+	elif jefe_activo and reloj_phase() == 1: frame_jefe = 3 + int(reloj * 10) % 2 if patron == 0 else 5
+	elif jefe_activo and reloj_phase() == 2: frame_jefe = 1
+	draw_texture_rect_region(JEFES_V2, Rect2(jefe_x - 40 + vibracion, 112, 80, 48), Rect2(frame_jefe * 80, mundo * 48, 80, 48))
 	if jefe_brillo > 0: draw_rect(Rect2(jefe_x - 27, 124, 54, 24), Color(1, 1, 1, 0.45))
-	if jefe_activo and piezas.has(true) and reloj_phase() == 1 and patron == 1:
-		draw_line(Vector2(jefe_x - 24, 142), Vector2(jefe_x - 55, 150), Color("e9b66f"), 4)
 	if jefe_activo and piezas.has(true) and reloj_phase() == 1 and patron == 0:
 		for i in 3: draw_line(Vector2(jefe_x + 33 + i * 5, 148 - i * 4), Vector2(jefe_x + 38 + i * 5, 148 - i * 4), Color("e9b66f"))
 	for i in 2:
