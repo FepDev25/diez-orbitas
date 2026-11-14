@@ -42,3 +42,7 @@ Los testigos usan además `testigos_idle.png`, cuatro celdas por personaje a 4 F
 ### Contacto y cobertura
 
 Los ataques próximos de dron y saqueador comprueban los sólidos entre el enemigo y Nico: si una cobertura los separa, no causan daño y aparece `CUBIERTO` con una marca en el punto de contacto. El ataque abierto sigue causando daño; la cobertura ya bloqueaba disparos de Nico. Los barridos de jefe conservan sus reglas propias y no se bloquean con esta comprobación. `prueba_cobertura.gd` prepara ambos lados y contacto libre en cada mundo; `captura_cobertura.gd` prepara posiciones solo para inspeccionar el indicador. El recorrido `teclado.gd` completa ambos mundos sin preparar posición. El derrumbe y las ráfagas mantienen sus reglas existentes y siguen sujetos a revisión humana.
+
+### Resistencia a la ráfaga
+
+Durante el viento de Última Brasa, mantener abajo con Nico apoyado reduce el desplazamiento ambiental de 25 a 5 px/s; en el aire sigue siendo de 25 px/s. Tera lo explica y el HUD lo recuerda durante la ráfaga. No hay medidor de supervivencia ni cambios al resultado narrativo. `prueba_viento.gd` prepara posición y reloj y usa entradas reales para contrastar estar de pie, agachado y en el aire; `captura_viento.gd` prepara posición y reloj para inspección visual. El recorrido autónomo de ambos mundos también pasa sin preparar posiciones.

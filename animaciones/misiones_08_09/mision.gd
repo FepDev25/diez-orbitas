@@ -114,7 +114,7 @@ func interactuar() -> void:
 		if mundo == 0:
 			mostrar(["Ada: Esta foto muestra la ciudad antes de la conquista. Vorrek robó filtros y generadores.", "Ada: ¿De qué Tierra vienes? Nico: De la que aún cobra impuestos por los cráteres.", "Ada: El suelo marcado del túnel cede. Su vehículo protege dos anclajes: espera a que se expongan."])
 		else:
-			mostrar(["Tera: Krann roba el aire y la comida de las caravanas. La tormenta empuja hacia atrás.", "Tera: Aquí un depósito de aire vale más que una corona. Nico: Mi banco discreparía.", "Tera: Su recolector barre el suelo. Salta el barrido y dispara a las dos piezas durante la pausa."])
+			mostrar(["Tera: Krann roba suministros. La tormenta empuja; agáchate para resistir.", "Tera: Aquí un depósito de aire vale más que una corona. Nico: Mi banco discreparía.", "Tera: Su recolector barre el suelo. Salta el barrido y dispara a las dos piezas durante la pausa."])
 	elif absf(x - jefe_x) < 30 and absf(nico.position.y - 160) < 24 and not piezas.has(true) and not capturado:
 		capturado = true
 		mostrar(["Vorrek: ¡Los filtros eran mercancía! Nico: Para el refugio son agua. Quedas detenido." if mundo == 0 else "Krann: Nadie sobrevive aquí sin negociar. Nico: La justicia local decidirá si eso es negociar.", "D junto al cargamento para recuperar los suministros."])
@@ -189,7 +189,8 @@ func _physics_process(delta: float) -> void:
 	if dialogo == "" and nico.active:
 		reloj += delta
 		if mundo == 1 and fmod(reloj, 7.0) < 2.0 and nico.position.x > 320 and nico.position.x < 750:
-			nico.position.x -= 25.0 * delta
+			# Agacharse en suelo permite resistir parte de la ráfaga.
+			nico.position.x -= (5.0 if nico.crouching else 25.0) * delta
 		if mundo == 0 and colapso < 0 and nico.position.x > 344 and nico.position.x < 392 and nico.is_on_floor():
 			colapso = 0.75
 		if colapso > 0:
@@ -271,6 +272,8 @@ func _physics_process(delta: float) -> void:
 	var zonas := ["SUBURBIO / REFUGIO", "TÚNEL DE METRO", "TORRE DE ALMACÉN"] if mundo == 0 else ["ESTACIÓN EN RUINAS", "DESIERTO DE VIDRIO", "DEPÓSITO DE EMERGENCIA"]
 	var jefe := "derrotado" if not piezas.has(true) else ("DORADO: DISPARA" if reloj_phase() == 2 and piezas[patron] and not impacto_apertura and not ataque_contacto else ("BLINDADO" if reloj_phase() == 2 else ("ATAQUE: SALTA" if reloj_phase() == 1 else ("AVISO: EMBESTIDA" if patron == 0 else "AVISO: BARRIDO"))))
 	hud.text = "%s   VIDA %d\n%s" % [zonas[zona], nico.health, "R: reintentar" if nico.health <= 0 else ("JEFE: " + jefe if nico.position.x > 735 and not enemigos_vivos() else "D: hablar   A: disparar")]
+	if mundo == 1 and nico.position.x > 320 and nico.position.x < 735 and fmod(reloj, 7.0) < 2.0 and nico.health > 0:
+		hud.text += "\nRÁFAGA: ABAJO PARA RESISTIR"
 	queue_redraw()
 
 func dibujar_sprite(origen: Rect2, destino: Rect2) -> void:
