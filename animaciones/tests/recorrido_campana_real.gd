@@ -703,6 +703,9 @@ func run() -> void:
 	if not await wait_scene("final_campana.tscn", 120): return fail("campaña sin epílogo")
 	var final_state: Dictionary = get_meta("campana_final", {})
 	if final_state.get("campaign_completed", 0) != 10: return fail("final sin diez contratos cerrados")
+	if final_state.get("rusk_suspicion", 0) != 2: return fail("la sospecha sobre Rusk no llegó al final")
+	for clue in [["mission_4", "three_cuts_clue"], ["mission_5", "biometric_reader"], ["mission_7", "evidence_copied"], ["mission_9", "mimesis_chart"]]:
+		if not final_state.get(clue[0], {}).get(clue[1], false): return fail("falta pista al final: %s" % clue[1])
 	var resolution: Dictionary = final_state.get("mission_10", {})
 	if not (resolution.get("veyr_detained", false) and resolution.get("evidence_published", false) and resolution.get("rusk_rescued", false)): return fail("final sin resolución completa de Mímesis")
 	await tap(KEY_D)
