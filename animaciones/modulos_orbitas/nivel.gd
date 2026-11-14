@@ -7,7 +7,7 @@ const NICO = preload("res://scenes/nico_sala.tscn")
 const HELIADE_BG = preload("res://modulos_orbitas/costa_v1.png")
 const HELIADE_STELE = preload("res://modulos_orbitas/estela_solar_v1.png")
 const NOCTURNA_LANTERN = preload("res://modulos_orbitas/farol_apagado_v1.png")
-const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
+const NOCTURNA_BG = preload("res://modulos_orbitas/ciudad_v1.png")
 const PLANO_LEJOS = preload("res://modulos_orbitas/plano_lejos_v1.png")
 const PLANO_MEDIO = preload("res://modulos_orbitas/plano_medio_v1.png")
 const NEREA_IDLE = preload("res://modulos_orbitas/nerea_idle_v1.png")
@@ -266,7 +266,8 @@ func _draw() -> void:
 		for x in [0, 640]:
 			draw_texture(HELIADE_BG, Vector2(x, 0))
 	else:
-		draw_texture(NOCTURNA_BG, Vector2.ZERO)
+		for x in [0, 640]:
+			draw_texture(NOCTURNA_BG, Vector2(x, 0))
 	var planos := desplazamiento_planos()
 	for tile in range(-2, 5):
 		draw_texture_rect_region(PLANO_LEJOS, Rect2(tile * 640 + planos.x, 0, 640, 100), Rect2(0, mundo * 100, 640, 100))
