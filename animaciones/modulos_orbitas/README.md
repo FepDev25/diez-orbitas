@@ -74,3 +74,7 @@ En Nocturna, D junto a la consola opcional prolonga durante cinco segundos la l�
 ## Pórtico solar de Helíade
 
 En el tramo posterior al segundo interruptor hay un rayo bajo: línea dorada de aviso durante 0,8 s, descarga roja durante 0,3 s y recuperación hasta el siguiente ciclo de cuatro segundos. En su área daña a Nico en suelo; se evita esperando o saltando. Nerea avisa del rayo. No sustituye las dos lanzas, interruptores ni el coloso, y no usa nuevos recursos gráficos. `prueba_rayo_solar.gd` prepara estados para revisar aviso, descarga, salto y extremos; `captura_rayo_solar.gd` prepara las fases para revisión. El recorrido con teclado completa ambos mundos sin preparar posición.
+
+## Haz móvil de la fábrica de Nocturna
+
+Un foco se desplaza por un carril entre x580 y x720, completa el vaivén en ocho segundos y proyecta una franja de 30 px. Usa las reglas de luz existentes: protege a Nico, inmoviliza y expone esbirros y disipa proyectiles; al pasar deja sombra. El carril y el haz son visibles, Rhel explica la opción, y no bloquean el recorrido ni modifican el foco de Véspera. `prueba_haz_fabrica.gd` prepara tiempos y posiciones para probar el efecto y `captura_haz_fabrica.gd` prepara dos fases visuales. El recorrido de teclado sigue completando ambos mundos.

@@ -64,7 +64,7 @@ func run() -> void:
 		await frames(15)
 		await snapshot(world + "_inicio")
 		await walk_to(75)
-		for i in range(6 if world == "heliade" else 5): await tap(KEY_D)
+		for i in range(6): await tap(KEY_D)
 		if world == "heliade":
 			await walk_to(255)
 			await tap(KEY_D)

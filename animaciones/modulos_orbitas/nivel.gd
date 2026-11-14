@@ -132,7 +132,7 @@ func interact() -> void:
 			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Dos interruptores abren la puerta. La palanca corta lanzas; salta el rayo."])
 			show_message("Nerea: Talos roba tributos a nuestras caravanas.", 8)
 		else:
-			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: D prolonga la luz y detiene matones. El foco expone a Véspera."])
+			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: D prolonga la luz y detiene matones. El foco expone a Véspera.", "Rhel: En la fábrica, el haz móvil protege mientras te acompaña."])
 			show_message("Dr. Rhel: No juzgues a un planeta por sus colmillos.", 8)
 	elif mundo == 0 and absf(x - 280) < 35 and absf(player.position.y - 142) < 24:
 		switches[0] = true
@@ -189,7 +189,15 @@ func fire_shot(direction: int) -> void:
 		else:
 			show_message("Guardia protegido: espera el destello dorado.", 2)
 
+func haz_fabrica_x() -> float:
+	# Un vaivén completo tarda ocho segundos; dibujo y colisión usan el mismo píxel.
+	var t := fposmod(elapsed, 8.0) / 4.0
+	var progreso := t if t <= 1.0 else 2.0 - t
+	return roundf(580.0 + 140.0 * progreso)
+
 func lit_zone(x: float) -> bool:
+	if mundo == 1 and absf(x - haz_fabrica_x()) <= 15.0:
+		return true
 	for lamp in range(200, 900, 200):
 		if x >= lamp and x <= lamp + 30 and ((lamp == 400 and luz_calle_tiempo > 0) or fmod(elapsed + lamp / 200.0, 4.0) < 2.0):
 			return true
@@ -319,6 +327,11 @@ func _draw() -> void:
 		var texto_luz := "LUZ: %ds" % ceili(luz_calle_tiempo) if luz_calle_tiempo > 0 else "D: LUZ DE CALLE"
 		draw_string_outline(ThemeDB.fallback_font, Vector2(329, 110), texto_luz, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("263037"))
 		draw_string(ThemeDB.fallback_font, Vector2(329, 110), texto_luz, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
+		# Haz de fábrica: vaivén sobre un carril, misma cobertura que las lámparas.
+		var haz_x := haz_fabrica_x()
+		draw_line(Vector2(580, 66), Vector2(720, 66), Color("728895"), 2)
+		draw_rect(Rect2(haz_x - 5, 62, 10, 8), Color("d3bb83"))
+		draw_rect(Rect2(haz_x - 15, 70, 30, 90), Color(0.85, 0.78, 0.48, 0.18))
 		for x in range(200, 900, 200):
 			draw_rect(Rect2(x + 10, 65, 10, 8), Color("c5ab7b"))
 			if lit_zone(x + 1): draw_rect(Rect2(x, 73, 30, 87), Color(0.85, 0.78, 0.48, 0.18))
