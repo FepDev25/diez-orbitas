@@ -8,9 +8,9 @@ const GUARDIA = preload("res://assets/guardia/guardia.tres")
 const AUTOMATA = preload("res://assets/automata/automata.tres")
 const NAVE = preload("res://assets/cuota37/cuota37.tres")
 const FONDOS = {
- "sendero": preload("res://mimesis/sendero.png"),
- "ruinas": preload("res://mimesis/ruinas.png"),
- "santuario": preload("res://mimesis/santuario.png"),
+ "sendero": preload("res://mimesis/sendero_v2.png"),
+ "ruinas": preload("res://mimesis/ruinas_v2.png"),
+ "santuario": preload("res://mimesis/santuario_v2.png"),
 }
 const IRIL_IDLE = preload("res://mimesis/iril_idle.png")
 const VEYR_IDLE = preload("res://mimesis/veyr_idle.png")

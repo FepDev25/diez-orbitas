@@ -18,3 +18,9 @@ Salida: señal `finalizado(resultado: Dictionary)` tras confirmar el regreso, co
 ### Auditoría de extremos de combate
 
 `godot --headless --path animaciones --fixed-fps 60 --script res://mimesis/prueba_extremos_combate.gd` prepara posiciones y relojes para comprobar ambos lados del barrido de Veyr, salto, ventanas de disparo, alcance desde zonas seguras y dirección/recuperación del guardia. Son pruebas aisladas y no miden la sensación humana. `test_teclado.gd` comprueba el recorrido del módulo con entradas de teclado.
+
+## Fondos V2 propuestos
+
+`crear_fondos_v2.py` compone los PNG originales con dos capas RGBA independientes por zona (`*_detalle_v2.png` y `*_brillos_v2.png`): fragmentos reflectantes, placas de memoria y paneles de archivo. Los tres `*_v2.png` resultantes son los fondos usados por la escena. Las fuentes son el script y los PNG originales; no son proyectos Pixelorama, que no se modificaron. `validar_fondos_v2.py` verifica reproducción exacta, tamaño 320×180, transparencia de capas y suelo original intacto. No cambia colisiones, combate ni historia.
+
+Se revisaron capturas de las tres zonas en Godot con fases preparadas y físicas pausadas; son inspecciones de composición, no combates reproducidos. Arte propuesto pendiente de valoración humana; las capas son estáticas y no constituyen parallax ni recursos `.pxo`.
