@@ -17,12 +17,13 @@ func _al_terminar_viaje(contrato: int, resultado: Dictionary) -> void:
     print(contrato, resultado)
 ```
 
-El resultado contiene `casco` (1–3) y `sos` (`"ayudar"`, `"seguir"` para contrato 3; `"ninguna"` en los demás). Se emite una sola vez. El anfitrión conserva su propio estado y decide qué hacer con el resultado; el SOS no modifica el final principal. No hay viaje de regreso en esta escena. `R` reinicia vuelo, casco y elección; quedarse sin casco también reinicia. Flechas mueven como en Ferruna.
+El resultado contiene `casco` (1–3), `sos` (`"ayudar"`, `"seguir"` para contrato 3; `"ninguna"` en los demás) e `incidente_atendido` (respuesta opcional de los viajes 5–7). Se emite una sola vez. El anfitrión conserva su propio estado y decide qué hacer con el resultado; el SOS no modifica el final principal. No hay viaje de regreso en esta escena. `R` reinicia vuelo, casco y elección; quedarse sin casco también reinicia. Flechas mueven como en Ferruna.
 
 ## Variantes
 
 - 2: sirena y deriva vertical oscilante, contrarrestable con flechas, con obstáculos y ondas visuales; 3: SOS, A para ayudar o D para seguir, combate opcional con A y proyectiles enemigos; 4: emboscada y aviso de Ena; 5: anuncio de embargo; 6: diálogo sobre deuda y tiempo; 7: orden de prioridad sospechosa; 8: chatarra y llamadas; 9: asteroides y señal débil; 10: aviso clandestino con voz copiada e interceptores.
 - Duración básica 14 segundos. En 3 la elección detiene el reloj y, al ayudar, el vuelo continúa hasta despejar los tres piratas, incluso si ya han transcurrido los 14 segundos. En 5–7 no hay peligros. No hay audio de sirena ni actuación de voz; los mensajes son texto. Los encuentros de 4 y 10 son evasión, no combate.
+- En 5–7, D permite responder al anuncio bancario, a Bixo o a la señal interceptada. Es opcional y no detiene el vuelo; el resultado registra si se respondió.
 - Balance, legibilidad y gráficos requieren revisión humana; los mensajes son propuestas coherentes con `History.md`, no cambios de canon.
 
 Pruebas: `godot --headless --path animaciones --script res://tests/validar_viajes_contratos.gd` (46 comprobaciones). `godot --path animaciones --script res://tests/revisar_viajes_tiempo_real.gd` recorre los nueve viajes y ambas opciones del SOS con eventos de teclado y reloj real, sin preparar posiciones ni reloj; guarda capturas locales en `/tmp/opencode/viajes_revision/`. La revisión visual local cubrió SOS, sirena, piratas, emboscada, Brevía, Dominio Áureo, Tierra Silente y Mímesis. La ayuda automática escoge una ruta segura y dispara a cada pirata; no sustituye la valoración humana del balance ni demuestra una campaña completa.

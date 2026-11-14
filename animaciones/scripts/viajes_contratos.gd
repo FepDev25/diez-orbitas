@@ -35,6 +35,7 @@ var enemy_shots: Array[Vector2] = []
 var enemy_cooldown := 0.0
 var cooldown := 0.0
 var decision := "" # vacío = elección pendiente; ayudar / seguir
+var incidente_atendido := false
 var done := false
 
 func _ready() -> void:
@@ -56,6 +57,7 @@ func reset_trip() -> void:
 	enemy_cooldown = 1.5
 	done = false
 	decision = "" if contrato == 3 else "ninguna"
+	incidente_atendido = false
 	ship.position = Vector2(72, 90)
 	ship.modulate = Color.WHITE
 	keys.clear()
@@ -73,6 +75,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		keys[event.keycode] = event.pressed
 	elif event.pressed and event.keycode == KEY_R:
 		reset_trip()
+	elif event.pressed and event.keycode == KEY_D and contrato in [5, 6, 7] and not done:
+		incidente_atendido = true
 	elif event.pressed and contrato == 3 and decision == "":
 		if event.keycode == KEY_A:
 			decision = "ayudar"
@@ -142,7 +146,7 @@ func _physics_process(delta: float) -> void:
 	# Auxiliar exige despejar a los piratas, aunque termine el reloj normal.
 	if time >= DURACION and (decision != "ayudar" or pirates.is_empty()):
 		done = true
-		viaje_terminado.emit(contrato, {"sos": decision, "casco": health})
+		viaje_terminado.emit(contrato, {"sos": decision, "casco": health, "incidente_atendido": incidente_atendido})
 	queue_redraw()
 
 func _draw() -> void:
@@ -184,7 +188,13 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 320, 22), Color("171e20ee"))
 	draw_string(ThemeDB.fallback_font, Vector2(5, 9), "RUMBO A %s | CASCO %d/3" % [MUNDOS[contrato], health], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
 	var radio: String = RADIO[contrato][1 if time >= 7 else 0]
-	if contrato == 6 and time >= 4 and time < 7:
+	if incidente_atendido and contrato == 5:
+		radio = "NICO: Rechazar oferta. El banco no pilota mi nave."
+	elif incidente_atendido and contrato == 6:
+		radio = "NICO: Entonces no hagamos esperar a nadie."
+	elif incidente_atendido and contrato == 7:
+		radio = "ENA: Señal interceptada. El origen está oculto."
+	elif contrato == 6 and time >= 4 and time < 7:
 		radio = "NICO: ¿Y cuánto tiempo lleva ahí mi deuda?"
 	elif contrato == 3 and decision == "seguir":
 		radio = "NICO: Seguimos la ruta. Suerte, mercante."
@@ -192,6 +202,8 @@ func _draw() -> void:
 		radio = "NICO: Apartad las naves del mercante."
 	draw_string(ThemeDB.fallback_font, Vector2(5, 18), radio, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
 	var help := "FLECHAS: mover | R: reiniciar"
+	if contrato in [5, 6, 7] and not incidente_atendido:
+		help = "FLECHAS: mover | D: responder | R: reiniciar"
 	if contrato == 3 and decision == "":
 		help = "SOS: A ayudar | D seguir viaje"
 	elif contrato == 3 and decision == "ayudar" and not pirates.is_empty():
