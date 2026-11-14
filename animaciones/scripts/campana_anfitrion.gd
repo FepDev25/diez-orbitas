@@ -43,6 +43,8 @@ func _travel_finished(contract: int, result: Dictionary) -> void:
 
 func start_level() -> void:
 	module = load(LEVELS[number]).instantiate()
+	if number in [6, 7]:
+		module.travel_context = state.get("travel_%d" % number, {}).duplicate(true)
 	if number in [2, 3]:
 		module.contract_resolved.connect(_resolved_world)
 	elif number in [4, 5]:

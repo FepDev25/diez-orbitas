@@ -24,6 +24,8 @@ var alarm := false
 var enemy_health := 2
 var enemy_dead := false
 var talk: Array[String] = []
+# Contexto opcional suministrado antes de _ready por el anfitrión.
+var travel_context: Dictionary = {}
 var result: Dictionary = {}
 var sprite: AnimatedSprite2D
 var camera: Camera2D
@@ -87,10 +89,16 @@ func _ready() -> void:
 	dialog.add_theme_constant_override("shadow_offset_y", 1)
 	dialog.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	layer.add_child(dialog)
+	var intro: Array[String]
 	if mission == 0:
-		say(["BREVÍA · Sela: Tengo nueve años. Fui aprendiz durante mi juventud.", "Sela: Miro robó raciones y alteró herencias. Síguelo al archivo.", "Sela: Su custodio protege los expedientes; tráelos de vuelta."])
+		intro = ["BREVÍA · Sela: Tengo nueve años. Fui aprendiz durante mi juventud.", "Sela: Miro robó raciones y alteró herencias. Síguelo al archivo.", "Sela: Su custodio protege los expedientes; tráelos de vuelta."]
+		if travel_context.get("incidente_resultado", "") == "aviso_enviado":
+			intro.append("Sela: Recibimos el aviso de Bixo. Ya esperábamos tu llegada.")
 	else:
-		say(["DOMINIO ÁUREO · Orden: captura a Lía Orsen. No preguntes la fuente.", "Radio clandestina: Las cámaras alertan a la guardia. Los archivos cuentan otra historia."])
+		intro = ["DOMINIO ÁUREO · Orden: captura a Lía Orsen. No preguntes la fuente.", "Radio clandestina: Las cámaras alertan a la guardia. Los archivos cuentan otra historia."]
+		if travel_context.get("incidente_resultado", "") == "senal_registrada":
+			intro.append("Ena: Guardé la señal del viaje. Su origen sigue oculto.")
+	say(intro)
 	update_view()
 
 func add_platform(rect: Rect2, one_way: bool) -> void:

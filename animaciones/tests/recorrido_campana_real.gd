@@ -603,11 +603,15 @@ func run() -> void:
 		await tap(KEY_D)
 		if not await wait_scene("campana_anfitrion.tscn", 500): return fail("no despega contrato %s" % number)
 		host = current_scene
+		await tap(KEY_D) # Respuesta opcional durante el viaje real.
 		for i in 1100:
 			if is_instance_valid(host.module) and host.module.scene_file_path.ends_with("brevia.tscn" if number == 6 else "dominio_aureo.tscn"): break
 			await physics_frame
 		level = host.module
 		if not level.scene_file_path.ends_with("brevia.tscn" if number == 6 else "dominio_aureo.tscn"): return fail("viaje no llega a contrato %s" % number)
+		var expected := "aviso_enviado" if number == 6 else "senal_registrada"
+		if host.state.get("travel_%d" % number, {}).get("incidente_resultado", "") != expected: return fail("viaje %s no conserva respuesta" % number)
+		if level.talk.is_empty() or not ("aviso" in level.talk.back().to_lower() if number == 6 else "señal" in level.talk.back().to_lower()): return fail("viaje %s no cambia diálogo" % number)
 		key(KEY_S, true)
 		var jumped := false
 		for n in 400:
