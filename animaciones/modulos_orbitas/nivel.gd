@@ -4,7 +4,7 @@ signal contract_resolved(world: String, result: Dictionary)
 
 @export_enum("Helíade", "Nocturna") var mundo := 0
 const NICO = preload("res://scenes/nico_sala.tscn")
-const HELIADE_BG = preload("res://modulos_orbitas/fondo_heliade.png")
+const HELIADE_BG = preload("res://modulos_orbitas/costa_v1.png")
 const HELIADE_STELE = preload("res://modulos_orbitas/estela_solar_v1.png")
 const NOCTURNA_LANTERN = preload("res://modulos_orbitas/farol_apagado_v1.png")
 const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
@@ -254,7 +254,11 @@ func desplazamiento_planos() -> Vector2i:
 	return Vector2i(roundi(izquierda * 0.85), roundi(izquierda * 0.65))
 
 func _draw() -> void:
-	draw_texture(HELIADE_BG if mundo == 0 else NOCTURNA_BG, Vector2.ZERO)
+	if mundo == 0:
+		for x in [0, 640]:
+			draw_texture(HELIADE_BG, Vector2(x, 0))
+	else:
+		draw_texture(NOCTURNA_BG, Vector2.ZERO)
 	var planos := desplazamiento_planos()
 	for tile in range(-2, 5):
 		draw_texture_rect_region(PLANO_LEJOS, Rect2(tile * 640 + planos.x, 0, 640, 100), Rect2(0, mundo * 100, 640, 100))
