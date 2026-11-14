@@ -3,6 +3,7 @@ extends Node2D
 signal mission_completed(result: Dictionary)
 @export_enum("Brevía", "Dominio Áureo") var mission := 0
 const FRAMES = preload("res://assets/nico_v2/nico_v2.tres")
+const BREVIAN_ARCHIVE = preload("res://misiones_06_07/archivo_reloj_v1.png")
 const LENGTH := 960.0
 const BOSS_LEFT := 740.0
 const BOSS_RIGHT := 830.0
@@ -308,6 +309,9 @@ func _draw() -> void:
 	var bg := Color("28354a") if mission == 0 else Color("292c33")
 	var accent := Color("e9ae62") if mission == 0 else Color("d8b85f")
 	if scenery: draw_texture(scenery, Vector2.ZERO)
+	if mission == 0:
+		for pos in [130, 565]:
+			draw_texture(BREVIAN_ARCHIVE, Vector2(pos, 108))
 	for platform in PLATFORMS:
 		draw_rect(platform, accent)
 		draw_line(platform.position + Vector2(0, 2), platform.position + Vector2(platform.size.x, 2), bg, 1)
