@@ -38,6 +38,8 @@ var dialog: Label
 var body: CharacterBody2D
 var characters: ImageTexture
 var scenery: ImageTexture
+var plano_lejano: ImageTexture
+var plano_medio: ImageTexture
 var enemy_flash := 0.0
 var boss_flash := 0.0
 var blocked_flash := 0.0
@@ -55,6 +57,8 @@ var next_bolt := 0
 const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 120, 65, 8)]
 
 func _ready() -> void:
+	plano_lejano = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/plano_lejano_v1.png")))
+	plano_medio = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/plano_medio_v1.png")))
 	characters = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/personajes_idle_v1.png")))
 	var scenery_name := "plaza_brevia_v1.png" if mission == 0 else "distrito_dominio_v1.png"
 	scenery = ImageTexture.create_from_image(Image.load_from_file(ProjectSettings.globalize_path("res://misiones_06_07/" + scenery_name)))
@@ -324,10 +328,18 @@ func update_view() -> void:
 	hud.text = "%s  ♥%d\n←→ mover  ↑ salto  S correr  A disparar  D hablar  R reiniciar\n%s" % ["BREVÍA" if mission == 0 else "DOMINIO ÁUREO", health, objective]
 	dialog.text = (talk[0] + "  [D]") if not talk.is_empty() else ("Alarma activada" if alarm and phase == 0 else "")
 
+func desplazamiento_fondo() -> Vector2i:
+	var izquierda := clampf(x - 160.0, 0.0, 640.0)
+	return Vector2i(roundi(izquierda * 0.15), roundi(izquierda * 0.35))
+
 func _draw() -> void:
 	var bg := Color("28354a") if mission == 0 else Color("292c33")
 	var accent := Color("e9ae62") if mission == 0 else Color("d8b85f")
 	if scenery: draw_texture(scenery, Vector2.ZERO)
+	var desplazamiento := desplazamiento_fondo()
+	for tile in range(-1, 3):
+		draw_texture_rect_region(plano_lejano, Rect2(tile * 640 + desplazamiento.x, 0, 640, 100), Rect2(0, mission * 100, 640, 100))
+		draw_texture_rect_region(plano_medio, Rect2(tile * 640 + desplazamiento.y, 0, 640, 100), Rect2(0, mission * 100, 640, 100))
 	if mission == 0:
 		for pos in [130, 565]:
 			draw_texture(BREVIAN_ARCHIVE, Vector2(pos, 108))

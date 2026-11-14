@@ -48,6 +48,12 @@ Capturas revisadas directamente en Godot: Brevía con Sela, Nico y Miro y Domini
 
 ## Fondos V2 propuestos
 
+Sobre los panoramas editables se dibujan dos planos atmosféricos transparentes
+con desplazamientos enteros ligados a la cámara. `crear_planos_v1.py` genera
+los PNG y `validar_planos_v1.py` comprueba reproducción, tamaño y transparencia;
+`prueba_parallax.gd` verifica el movimiento en Godot. Son propuestas visuales
+programáticas, pendientes de valoración humana.
+
 `crear_paisajes_v2.py` toma los PNG originales y añade detalles de iluminación en el reloj, puestos y archivo de Brevía, y guías, conductos y cajones en Dominio. Los originales y `.pxo` permanecen intactos; los V2 son PNG generados por script, sin nueva fuente Pixelorama. Mantienen 960×180 y la transparencia de origen; el script y los PNG originales son necesarios para reproducirlos. `validar_paisajes_v2.py` comprueba reproducción exacta, dimensiones y alfa. Capturas de ambas escenas inspeccionadas en Godot con posiciones preparadas; los fondos y el acabado siguen pendientes de aprobación humana. Sin cambios de geometría ni mecánicas.
 
 ## Persecución de Miro revisada
