@@ -39,6 +39,8 @@ var guard_x := 540.0
 var guard2_x := 650.0
 var guard2_health := 2
 var miro_x := 270.0
+var miro_huyendo := false
+var miro_esperando := false
 var bolts: Array[Vector2] = []
 var next_bolt := 0
 const PLATFORMS := [Rect2(175, 116, 80, 8), Rect2(450, 114, 68, 8), Rect2(625, 120, 65, 8)]
@@ -209,8 +211,13 @@ func _physics_process(delta: float) -> void:
 		vy = body.velocity.y
 		if mission == 1 and (camera_detects(348.0) or camera_detects(632.0)):
 			alarm = true
-		if mission == 0 and phase == 0 and x > 150:
-			miro_x = move_toward(miro_x, minf(770.0, maxf(miro_x, x + 95.0)), 130.0 * delta)
+		if mission == 0 and phase == 0:
+			if x > 150: miro_huyendo = true
+			if miro_huyendo:
+				var next_miro := minf(770.0, miro_x + 90.0 * delta)
+				for gate in [300.0, 410.0]: next_miro = gate_limit(miro_x, next_miro, gate)
+				miro_esperando = next_miro <= miro_x and miro_x < 770.0
+				miro_x = next_miro
 		if phase == 0 and mission == 1 and alarm and not enemy_dead:
 			guard_x = move_toward(guard_x, clampf(x, 430.0, 650.0), 27.0 * delta)
 		if phase == 0 and mission == 1 and alarm and guard2_health > 0:
@@ -289,7 +296,7 @@ func _draw() -> void:
 		draw_character(0, 75)
 		if phase == 0:
 			draw_character(1, miro_x)
-			draw_string(ThemeDB.fallback_font, Vector2(miro_x - 13, 96), "MIRO →", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("fff1ca"))
+			draw_string(ThemeDB.fallback_font, Vector2(miro_x - 18, 96), "ESPERA" if miro_esperando else "MIRO →", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("fff1ca"))
 	else:
 		draw_character(6, 75)
 	if not enemy_dead and phase == 0:

@@ -17,7 +17,16 @@ func run() -> void:
  game.x = 200
  var before: float = game.miro_x
  game._physics_process(0.1)
- assert(game.miro_x > before)
+ assert(game.miro_x > before and game.miro_huyendo)
+ # La huida continúa sin avanzar a Nico y se detiene ante puerta cerrada.
+ game.x = 100
+ game.miro_x = 290
+ game.clock = 1.0
+ game._physics_process(0.1)
+ assert(game.miro_x == 290 and game.miro_esperando)
+ game.clock = 0.0
+ game._physics_process(0.1)
+ assert(game.miro_x > 290 and not game.miro_esperando)
  change_scene_to_file("res://misiones_06_07/dominio_aureo.tscn")
  await scene_changed
  game = current_scene
