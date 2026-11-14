@@ -26,6 +26,7 @@ var boss_health := 5
 var boss_phase := 0.0
 var boss_x := 1110.0
 var focus_time := 0.0
+var luz_calle_tiempo := 0.0
 var elapsed := 0.0
 var finished := false
 var captured := false
@@ -107,6 +108,7 @@ func reset_level() -> void:
 	boss_phase = 0.0
 	boss_x = 1110.0
 	focus_time = 0.0
+	luz_calle_tiempo = 0.0
 	elapsed = 0.0
 	projectile_clock = 1.2
 	hazard_cooldown = 0.0
@@ -128,7 +130,7 @@ func interact() -> void:
 			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Activa los interruptores. La palanca corta las lanzas de la puerta."])
 			show_message("Nerea: Talos roba tributos a nuestras caravanas.", 8)
 		else:
-			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: La luz detiene y expone a sus matones. El foco expondrá a Véspera."])
+			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: D prolonga la luz y detiene matones. El foco expone a Véspera."])
 			show_message("Dr. Rhel: No juzgues a un planeta por sus colmillos.", 8)
 	elif mundo == 0 and absf(x - 280) < 35 and absf(player.position.y - 142) < 24:
 		switches[0] = true
@@ -139,6 +141,9 @@ func interact() -> void:
 	elif mundo == 0 and absf(x - 500) < 24 and absf(player.position.y - 160) < 24:
 		lanzas_desactivadas = true
 		show_message("Lanzas de la puerta desactivadas.")
+	elif mundo == 1 and absf(x - 360) < 24 and absf(player.position.y - 160) < 24:
+		luz_calle_tiempo = 5.0
+		show_message("Lámpara de calle activa durante cinco segundos.")
 	elif mundo == 1 and absf(x - 950) < 40 and absf(player.position.y - 160) < 24 and boss_health > 0:
 		focus_time = 5.0
 		show_message("Foco activo: Véspera vulnerable durante cinco segundos.")
@@ -184,7 +189,7 @@ func fire_shot(direction: int) -> void:
 
 func lit_zone(x: float) -> bool:
 	for lamp in range(200, 900, 200):
-		if x >= lamp and x <= lamp + 30 and fmod(elapsed + lamp / 200.0, 4.0) < 2.0:
+		if x >= lamp and x <= lamp + 30 and ((lamp == 400 and luz_calle_tiempo > 0) or fmod(elapsed + lamp / 200.0, 4.0) < 2.0):
 			return true
 	return false
 
@@ -192,6 +197,7 @@ func _physics_process(delta: float) -> void:
 	elapsed += delta
 	message_time = maxf(0, message_time - delta)
 	focus_time = maxf(0, focus_time - delta)
+	luz_calle_tiempo = maxf(0, luz_calle_tiempo - delta)
 	hazard_cooldown = maxf(0, hazard_cooldown - delta)
 	if mundo == 0 and not (switches[0] and switches[1]):
 		player.position.x = minf(player.position.x, 780.0)
@@ -280,6 +286,11 @@ func _draw() -> void:
 			elif phase > 1.5:
 				draw_rect(Rect2(x, 155, 30, 2), Color("edbd64"))
 	else:
+		draw_rect(Rect2(353, 143, 14, 17), dark)
+		draw_rect(Rect2(355, 145, 10, 8), Color("e8bf70") if luz_calle_tiempo > 0 else Color("6e87a4"))
+		var texto_luz := "LUZ: %ds" % ceili(luz_calle_tiempo) if luz_calle_tiempo > 0 else "D: LUZ DE CALLE"
+		draw_string_outline(ThemeDB.fallback_font, Vector2(329, 110), texto_luz, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("263037"))
+		draw_string(ThemeDB.fallback_font, Vector2(329, 110), texto_luz, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
 		for x in range(200, 900, 200):
 			draw_rect(Rect2(x + 10, 65, 10, 8), Color("c5ab7b"))
 			if lit_zone(x + 1): draw_rect(Rect2(x, 73, 30, 87), Color(0.85, 0.78, 0.48, 0.18))

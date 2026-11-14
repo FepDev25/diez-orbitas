@@ -64,7 +64,7 @@ func run() -> void:
 		await frames(15)
 		await snapshot(world + "_inicio")
 		await walk_to(75)
-		for i in range(6): await tap(KEY_D)
+		for i in range(6 if world == "heliade" else 5): await tap(KEY_D)
 		if world == "heliade":
 			await walk_to(255)
 			await tap(KEY_D)
@@ -77,6 +77,11 @@ func run() -> void:
 			for i in range(10):
 				await tap(KEY_A)
 				await frames(32)
+			await frames(50)
+			await tap(KEY_D)
+			if scene.luz_calle_tiempo <= 0:
+				printerr("No se activó la consola de luz")
+				failed = true
 			await walk_to(600)
 			for i in range(10):
 				await tap(KEY_A)
@@ -129,11 +134,13 @@ func run() -> void:
 			failed = true
 		if not failed:
 			await walk_to(scene.boss_x - 30)
+			await frames(50)
 			await tap(KEY_D)
 			await walk_to(1200)
+			await frames(50)
 			await tap(KEY_D)
 			if output != world:
-				printerr("SIN RESOLUCIÓN ", world)
+				printerr("SIN RESOLUCIÓN ", world, " capturado=", scene.captured, " terminado=", scene.finished, " y=", scene.player.position.y)
 				failed = true
 		print(world, ": x=", scene.player.position.x, " salud=", scene.player.health, " jefe=", scene.boss_health, " señal=", output)
 		scene.queue_free()

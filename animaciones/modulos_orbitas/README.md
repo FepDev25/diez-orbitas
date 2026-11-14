@@ -62,3 +62,7 @@ Nerea, Rhel, el autómata y el esbirro tienen ciclos sutiles de cuatro celdas 48
 ## Palanca opcional de Helíade
 
 La palanca señalizada entre las dos zonas de guardianes desactiva con D las lanzas junto a la puerta final; la primera trampa, los dos interruptores y la puerta mantienen sus reglas. Es opcional y R rearma las lanzas. Nerea explica su función y el rótulo cambia al activarla. `prueba_palanca_lanzas.gd` comprueba altura, activación, daño y reinicio; `recorrido_teclado.gd` la acciona durante el recorrido completo. `captura_palanca.gd` prepara la posición solo para revisión visual.
+
+## Consola de luz de calle
+
+En Nocturna, D junto a la consola opcional prolonga durante cinco segundos la lámpara de la calle situada junto al primer esbirro. La luz mantiene sus efectos existentes: detiene y expone al enemigo, protege a Nico y disipa proyectiles. El letrero muestra el tiempo; al agotarse, la lámpara vuelve a su ciclo normal y R reinicia la consola. No bloquea el camino ni cambia el foco del jefe. `prueba_consola_luz.gd` comprueba activación, altura, luz vecina, efecto y caducidad con estados preparados; `recorrido_teclado.gd` activa la consola desde la entrada. `captura_consola_luz.gd` prepara posición y reloj para inspección visual.
