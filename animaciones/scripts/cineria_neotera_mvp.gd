@@ -42,6 +42,10 @@ var boss_direction := -1
 var boss_shots_fired := 0
 var boss_hit_this_cycle := false
 var platforms: Array[Rect2] = []
+var beam_body: StaticBody2D
+var beam_stress := 0.0
+var beam_repair := 0.0
+var beam_fallen := false
 var access_gate: StaticBody2D
 var timed_gate: StaticBody2D
 var security_gate: StaticBody2D
@@ -58,7 +62,8 @@ func _ready() -> void:
 		security_gate = add_gate(Rect2(735, 90, 8, 70))
 	if world == "cineria":
 		for rectangle in [Rect2(175, 126, 72, 5), Rect2(275, 110, 60, 5), Rect2(365, 126, 70, 5)]:
-			add_platform(rectangle)
+			var body := add_platform(rectangle)
+			if rectangle.position.x == 275: beam_body = body
 	player = NICO.instantiate()
 	player.position = Vector2(35, 160)
 	add_child(player)
@@ -87,7 +92,7 @@ func _ready() -> void:
 	dialog.add_theme_font_size_override("font_size", 10)
 	ui.add_child(dialog)
 	if world == "cineria":
-		show_lines(["CINERIA — Orden excepcional: localizar y ejecutar a Ser Caldor.", "Una mensajera aguarda junto al camino. Acércate y pulsa D."])
+		show_lines(["CINERIA — Orden excepcional: localizar y ejecutar a Ser Caldor.", "Mensajera: D para hablar. La viga agrietada cede si te detienes; salta al ver el aviso."])
 	else:
 		show_lines(["NEOTERA — Detén los sabotajes de Keira Vox.", "OMI-4: Necesito acceso al panel para abrir la compuerta."])
 
@@ -121,7 +126,7 @@ func vox_y() -> float:
 	var t := fmod(boss_clock, 4.0)
 	return 160.0 - (40.0 * sin(t * PI / 2.0) if phase == 1 and t < 2.0 else 0.0)
 
-func add_platform(rectangle: Rect2) -> void:
+func add_platform(rectangle: Rect2) -> StaticBody2D:
 	platforms.append(rectangle)
 	var body := StaticBody2D.new()
 	body.collision_layer = 1
@@ -133,6 +138,7 @@ func add_platform(rectangle: Rect2) -> void:
 	collision.one_way_collision = true
 	body.add_child(collision)
 	add_child(body)
+	return body
 
 func show_lines(text: Array[String]) -> void:
 	lines = text.duplicate()
@@ -218,6 +224,21 @@ func boss_vulnerable() -> bool:
 
 func _physics_process(delta: float) -> void:
 	clock += delta
+	if world == "cineria" and lines.is_empty() and not finished:
+		if beam_fallen:
+			beam_repair = maxf(0.0, beam_repair - delta)
+			if beam_repair == 0.0:
+				beam_fallen = false
+				beam_body.collision_layer = 1
+		elif player.is_on_floor() and player.position.x >= 275 and player.position.x <= 335 and absf(player.position.y - 110.0) < 3:
+			beam_stress += delta
+			if beam_stress >= 1.2:
+				beam_fallen = true
+				beam_body.collision_layer = 0
+				beam_stress = 0.0
+				beam_repair = 2.5
+		else:
+			beam_stress = 0.0
 	if world == "cineria" and player.position.y > 205:
 		player.position = Vector2(270, 155)
 		player.velocity = Vector2.ZERO
@@ -268,6 +289,8 @@ func _physics_process(delta: float) -> void:
 	if world == "neotera" and player.is_on_floor() and player.position.x > 440 and player.position.x < 530:
 		player.position.x += 20 * delta
 	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, "DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else boss_vulnerable()) else "AVISO / ATAQUE"]
+	if world == "cineria" and player.position.x > 230 and player.position.x < 370:
+		hud.text += "\n" + ("VIGA ROTA: ESPERA" if beam_fallen else "VIGA CEDE: SALTA" if beam_stress >= 0.6 else "VIGA AGRIETADA: NO TE DETENGAS")
 	if world == "neotera" and player.position.x > 600 and not security_released:
 		hud.text += "\nCONSOLA: %s" % ("DESACTIVA EL DRON" if drone_hp > 0 else "D PARA ABRIR ACCESO")
 	if player.health <= 0: hud.text += "\nDERROTA: pulsa R"
@@ -297,7 +320,17 @@ func _draw() -> void:
 		for x in [170, 610]:
 			draw_texture(NEOTERA_COOLER, Vector2(x, 120))
 	for platform in platforms:
-		draw_rect(platform, Color("a98772"))
+		if ash and platform.position.x == 275:
+			if beam_fallen:
+				draw_line(platform.position, platform.position + Vector2(8, 3), Color("725452"))
+				draw_line(platform.end - Vector2(8, 2), platform.end, Color("725452"))
+				continue
+			draw_rect(platform, Color("e2aa6c") if beam_stress >= 0.6 else Color("a98772"))
+			var middle := platform.get_center()
+			draw_line(middle + Vector2(-3, -2), middle + Vector2(0, 0), Color("4b3639"))
+			draw_line(middle + Vector2(0, 0), middle + Vector2(-1, 2), Color("4b3639"))
+		else:
+			draw_rect(platform, Color("a98772"))
 		draw_line(platform.position + Vector2(0, 2), platform.end - Vector2(0, 3), Color("4b3639"))
 	if ash:
 		draw_texture_rect_region(CINERIA_CAST, Rect2(114, 112, 32, 48), Rect2(cast_frame * 32, 0, 32, 48))

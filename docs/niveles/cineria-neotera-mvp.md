@@ -67,3 +67,9 @@ Tres capas originales de cielo/cumbres, fortaleza erosionada y estandartes/escom
 ### Neotera — fondo V2 por planos
 
 Tres capas originales de distrito, naves industriales y cableado/brazos decorativos añaden profundidad con desplazamiento entero vinculado a cámara. Fuentes y comprobaciones en [`art/cineria_neotera/fondos_neotera_v2/`](../../art/cineria_neotera/fondos_neotera_v2/README.md); fondos anteriores y geometría conservados. Capturas Godot de tres posiciones preparadas revisadas. La propuesta no tiene fuentes Pixelorama ni aprobación artística; brazos de fondo no son enemigos ni obstáculos.
+
+### Cineria — viga inestable
+
+La viga central agrietada avisa al permanecer sobre ella: tras 0,6 s cambia de color y el HUD indica saltar; a 1,2 s cede y se recompone 2,5 s después. Saltar o abandonar la viga antes de caer reinicia su esfuerzo. Una caída usa la recuperación de apoyo y daño ya existentes, sin modificar a Caldor ni el resultado. La mecánica y su ritmo necesitan valoración humana.
+
+`godot --headless --fixed-fps 60 --path animaciones --script res://tests/validar_viga_cineria.gd` prepara a Nico sobre la viga y verifica aviso, caída, reposición y recuperación. El recorrido por teclado de `tests/recorrido_cineria_neotera.gd` atraviesa las plataformas sin preparación en tiempo real; el recorrido de campaña también cruzó Cineria sin preparar posiciones. La captura del aviso se tomó con posición preparada.
