@@ -3,14 +3,14 @@
 ## Controles y llegada actuales
 
 - **Flechas izquierda/derecha:** desplazamiento terrestre; **arriba:** saltar; **abajo:** agacharse (protección breve al pulsar). **A:** disparar; **S mantenida:** correr; **D:** interactuar y avanzar diálogos; **R:** reiniciar sala. W, E y los controles antiguos J/K/L y Shift ya no se usan en gameplay.
-- En el viaje, **solo las flechas** mueven la nave; R reinicia. La salida de la Oficina incluye un despegue de cinco segundos; al finalizar la ida se reproduce la llegada a Ferruna. En el regreso la nave mira a la izquierda, los obstáculos avanzan de izquierda a derecha y se reproduce el aterrizaje en el hangar antes de volver a la Oficina. Las maniobras son automáticas.
+- En el viaje, las **flechas** mueven la nave y R reinicia. En Nocturna A/D eligen cómo responder al SOS y A dispara si se presta ayuda; en los viajes 5–7 D responde opcionalmente a la radio. La salida de la Oficina incluye un despegue automático; Ferruna tiene viaje de regreso jugable y los demás contratos regresan mediante la maniobra de hangar.
 - La escena técnica y la galería conservan sus propios controles de revisión. Los apartados históricos inferiores pueden describir versiones anteriores.
 
 Nico conserva la orientación al cambiar de sala. El autómata del depósito se muestra a **1,25×** solo en gameplay; la galería y los archivos artísticos no cambian. La ampliación es visual, por lo que su alcance y reglas de combate siguen iguales. La escala fraccionaria se muestra con filtro nearest y queda pendiente de revisión visual del propietario.
 
 ## Entrada y combates revisados
 
-`godot --path animaciones` abre ahora el menú **Comenzar / Galería de arte / Salir**, con flechas y Enter o ratón. Comenzar lleva a la Oficina; Galería abre el banco de revisión. No hay introducción narrativa todavía.
+`godot --path animaciones` abre el menú **Comenzar / Galería de arte / Salir**, con flechas y Enter o ratón. Comenzar abre la introducción en la Tierra y después la Oficina; Galería abre el banco de revisión.
 
 En la mina y el depósito, el guardia y el autómata persiguen dentro de su zona y se protegen hasta terminar su ataque. **Barra azul: protegidos; dorada: dispara durante la recuperación.** Esquiva o salta, espera la apertura y repite: cada uno resiste tres impactos. La perforadora admite dos impactos por apertura; después debes esquivar otro ataque y volver al núcleo posterior. Los personajes con diálogo giran hacia Nico al hablarles, usando reflejo horizontal de los sprites existentes.
 
@@ -24,7 +24,7 @@ El viaje usa siete restos a **145px/s**; conserva tres impactos y reinicio. En t
 
 ## Vertical inicial de Ferruna — revisión integral
 
-Desde la raíz: `godot --path animaciones`. Elige **Comenzar** para ir a la Oficina; desde la galería también puedes pulsar **H**. Para entrar directamente: `godot --path animaciones --scene res://scenes/oficina.tscn`.
+Desde la raíz: `godot --path animaciones`. Elige **Comenzar** para recorrer la apertura y llegar a la Oficina; desde la galería también puedes pulsar **H**. Para entrar directamente: `godot --path animaciones --scene res://scenes/oficina.tscn`.
 
 1. **D** junto a Mara acepta el contrato. Recorre la Oficina y usa **D** junto a la nave, a la derecha.
 2. En el viaje, **las flechas** mueven la nave; evita los restos. Tres golpes reinician el viaje; **R** también lo reinicia. Tras la ida se reproduce el aterrizaje.

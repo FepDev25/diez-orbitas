@@ -445,7 +445,9 @@ No declarar el nivel listo sin probar movimiento, colisiones, combate, transicio
 - Por petición del propietario: J salta, K dispara y L mantenida agacha; L quieta no desliza y L con dirección desplaza lentamente. A/D o flechas, Shift, E, R y Esc/G se conservan. Detalles, protección temporal y limitaciones en [`ferruna-recorrido.md`](ferruna-recorrido.md), sección 7.
 - Recorrido completo (33 comprobaciones) y combate/controles (22) sin fallos; revisión con entradas simuladas y captura en Godot. Pendiente valoración humana del cambio.
 
-## 21. S2 — ascensor y rellano
+## 21. S2 — ascensor y rellano (registro histórico)
+
+Las secciones 21–25 registran el estado de cada incremento en su momento. La versión vigente tiene chasis sólido, Dorna, retorno a la Oficina y cobro; el propietario aprobó el vertical inicial. Los controles actuales y las evidencias posteriores están en [`ferruna-recorrido.md`](ferruna-recorrido.md).
 
 - Sala `animaciones/scenes/ferruna_sala_02.tscn` construida: ascensor físico entre dos rellanos, E para usar o llamar, cámara vertical y conexión bidireccional con S1. No hay enemigos ni S3.
 - 28 comprobaciones de S2, 34 de S1, 22 de combate y regresión del banco sin fallos; capturas e inputs MCP reales. La salud, compuerta y estado del guardia se mantienen al volver a S1. La salida superior indica depósito pendiente, no completa el contrato.
