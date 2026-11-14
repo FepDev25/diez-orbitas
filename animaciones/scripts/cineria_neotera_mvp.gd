@@ -5,6 +5,7 @@ signal completed(result: Dictionary)
 @export_enum("cineria", "neotera") var world := "cineria"
 const NICO = preload("res://scenes/nico_sala.tscn")
 const LENGTH := 960.0
+const NEOTERA_LENGTH := 1280.0
 const CINERIA_SKY = preload("res://assets/cineria_neotera/fondos_v2/cineria_cielo_v2.png")
 const CINERIA_RUINS = preload("res://assets/cineria_neotera/fondos_v2/cineria_ruinas_v2.png")
 const CINERIA_DETAIL = preload("res://assets/cineria_neotera/fondos_v2/cineria_detalle_v2.png")
@@ -52,6 +53,8 @@ var security_gate: StaticBody2D
 var security_released := false
 var muralla_gate: StaticBody2D
 var muralla_open := false
+var exit_gate: StaticBody2D
+var vox_captured := false
 
 func _ready() -> void:
 	if world == "cineria":
@@ -59,7 +62,8 @@ func _ready() -> void:
 		add_ground(420, LENGTH - 420)
 		muralla_gate = add_gate(Rect2(705, 0, 8, 160))
 	else:
-		add_ground(0, LENGTH)
+		add_ground(0, NEOTERA_LENGTH)
+		exit_gate = add_gate(Rect2(940, 0, 8, 160))
 		access_gate = add_gate(Rect2(417, 90, 10, 70))
 		timed_gate = add_gate(Rect2(550, 90, 6, 70))
 		security_gate = add_gate(Rect2(735, 90, 8, 70))
@@ -73,7 +77,7 @@ func _ready() -> void:
 	camera = Camera2D.new()
 	camera.position = Vector2(0, -70)
 	camera.limit_left = 0
-	camera.limit_right = int(LENGTH)
+	camera.limit_right = int(LENGTH if world == "cineria" else NEOTERA_LENGTH)
 	camera.limit_top = 0
 	camera.limit_bottom = 180
 	player.add_child(camera)
@@ -185,7 +189,13 @@ func interact() -> void:
 			security_released = true
 			security_gate.collision_layer = 0
 			show_lines(["OMI-4: Seguridad liberada. El acceso al control central está abierto."])
-	elif phase == 2 and absf(player.position.x - 850) < 65 and absf(player.position.y - 160) < 24:
+	elif world == "neotera" and phase == 2 and not vox_captured and absf(player.position.x - 850) < 45 and absf(player.position.y - 160) < 24:
+		vox_captured = true
+		exit_gate.collision_layer = 0
+		show_lines(["NICO: Keira Vox, quedas detenida. Omi, abre el control.", "OMI-4: Sigue la cinta hasta el control central; salta el pulso rojo."])
+	elif world == "neotera" and phase == 2 and vox_captured and absf(player.position.x - 1170) < 28 and absf(player.position.y - 160) < 24:
+		finish_contract()
+	elif world == "cineria" and phase == 2 and absf(player.position.x - 850) < 65 and absf(player.position.y - 160) < 24:
 		finish_contract()
 
 func fire_shot(direction: int) -> void:
@@ -213,7 +223,7 @@ func fire_shot(direction: int) -> void:
 			if world == "cineria":
 				show_lines(["NICO: Me ofrecen dinero por tu cabeza.", "CALDOR: Entonces pregunta quién necesita que no hable.", "CALDOR: El director llevaba otro rostro. Mira esta insignia: tres cortes paralelos.", "NICO: Datos contradictorios. No voy a entregarte. [D cerca de Caldor]"])
 			else:
-				show_lines(["VOX: ¡El control central queda expuesto!", "NICO: Se acabó el rescate. [D junto al control]"])
+				show_lines(["VOX: ¡El control central queda expuesto!", "NICO: Se acabó el rescate. [D cerca de Vox para detenerla]"])
 
 func finish_contract() -> void:
 	finished = true
@@ -250,7 +260,7 @@ func _physics_process(delta: float) -> void:
 		player.position = Vector2(270, 155)
 		player.velocity = Vector2.ZERO
 		player.receive_hit()
-	player.position.x = clampf(player.position.x, 8.0, LENGTH - 8.0)
+	player.position.x = clampf(player.position.x, 8.0, (LENGTH if world == "cineria" else NEOTERA_LENGTH) - 8.0)
 	hit_cooldown = maxf(0.0, hit_cooldown - delta)
 	if world == "neotera":
 		# Evita cerrar encima de Nico; la puerta se cierra cuando despeja el vano.
@@ -295,13 +305,22 @@ func _physics_process(delta: float) -> void:
 			shots.remove_at(i)
 	if world == "neotera" and player.is_on_floor() and player.position.x > 440 and player.position.x < 530:
 		player.position.x += 20 * delta
-	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, "DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else boss_vulnerable()) else "AVISO / ATAQUE"]
+	if world == "neotera" and phase == 2 and vox_captured:
+		if player.is_on_floor() and player.position.x > 980 and player.position.x < 1120:
+			player.position.x -= 22 * delta
+		if fmod(clock, 4.0) >= 1.2 and fmod(clock, 4.0) < 1.8 and player.position.x > 1010 and player.position.x < 1070 and player.position.y > 140 and hit_cooldown <= 0:
+			player.receive_hit()
+			hit_cooldown = 1.1
+	var combat_hint := "RESOLUCIÓN" if phase == 2 else ("DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else boss_vulnerable()) else "AVISO / ATAQUE")
+	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, combat_hint]
 	if world == "cineria" and player.position.x > 230 and player.position.x < 370:
 		hud.text += "\n" + ("VIGA ROTA: ESPERA" if beam_fallen else "VIGA CEDE: SALTA" if beam_stress >= 0.6 else "VIGA AGRIETADA: NO TE DETENGAS")
 	if world == "cineria" and player.position.x > 430 and not muralla_open:
 		hud.text += "\nMURALLA: SUBE A LA PALANCA Y PULSA D"
-	if world == "neotera" and player.position.x > 600 and not security_released:
+	if world == "neotera" and phase == 0 and player.position.x > 600 and not security_released:
 		hud.text += "\nCONSOLA: %s" % ("DESACTIVA EL DRON" if drone_hp > 0 else "D PARA ABRIR ACCESO")
+	if world == "neotera" and phase == 2:
+		hud.text += "\n" + ("D JUNTO A VOX: DETENER" if not vox_captured else "CONTROL AL FINAL | PULSO: SALTA" if player.position.x < 1140 else "D: RESTAURAR CONTROL")
 	if player.health <= 0: hud.text += "\nDERROTA: pulsa R"
 	queue_redraw()
 
@@ -315,7 +334,7 @@ func _draw() -> void:
 		draw_texture(CINERIA_RUINS, Vector2(roundf(scroll * 0.15), 0))
 		draw_texture(CINERIA_DETAIL, Vector2(roundf(scroll * 0.05), 0))
 	else:
-		var scroll := clampf(player.global_position.x - 160.0, 0.0, LENGTH - 320.0)
+		var scroll := clampf(player.global_position.x - 160.0, 0.0, NEOTERA_LENGTH - 320.0)
 		draw_texture(NEOTERA_SKY, Vector2(roundf(scroll * 0.30), 0))
 		draw_texture(NEOTERA_INDUSTRY, Vector2(roundf(scroll * 0.15), 0))
 		draw_texture(NEOTERA_DETAIL, Vector2(roundf(scroll * 0.05), 0))
@@ -325,7 +344,7 @@ func _draw() -> void:
 		for x in [480, 780]:
 			draw_texture(CINERIA_BRAZIER, Vector2(x, 120))
 	else:
-		draw_rect(Rect2(0, 160, LENGTH, 20), Color("355b68"))
+		draw_rect(Rect2(0, 160, NEOTERA_LENGTH, 20), Color("355b68"))
 		for x in [170, 610]:
 			draw_texture(NEOTERA_COOLER, Vector2(x, 120))
 	for platform in platforms:
@@ -353,6 +372,15 @@ func _draw() -> void:
 			draw_rect(Rect2(merc_x() - 12, 108, 24, 3), Color("e8bf60") if fmod(clock, 3.0) > 1.5 else Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 			if fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2: draw_rect(Rect2(merc_x() - 34, 139, 25, 3), Color("ddd0b8"))
 	if not ash:
+		draw_rect(Rect2(980, 155, 140, 5), Color("6a9b94"))
+		for x in range(990, 1120, 20): draw_line(Vector2(x + 8, 157), Vector2(x, 157), Color("d9c591"), 1)
+		var pulse_t := fmod(clock, 4.0)
+		var pulse_color := Color("e46d59") if pulse_t >= 1.2 and pulse_t < 1.8 else Color("e8bf60") if pulse_t >= 0.6 and pulse_t < 1.2 else Color("547b7d")
+		draw_rect(Rect2(1010, 151, 60, 4), pulse_color)
+		draw_rect(Rect2(1158, 126, 24, 34), Color("284f5b"))
+		draw_rect(Rect2(1162, 130, 16, 10), Color("83b5a4"))
+		draw_string(ThemeDB.fallback_font, Vector2(1166, 121), "D", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
+		if not vox_captured: draw_rect(Rect2(940, 0, 8, 160), Color("cf7259"))
 		draw_texture_rect_region(OMI_IDLE, Rect2(310, 112, 32, 48), Rect2((int(clock * 4) % 4) * 32, 0, 32, 48))
 		if not gate_open: draw_rect(Rect2(417, 90, 10, 70), Color("cf7259"))
 		draw_rect(Rect2(440, 155, 90, 5), Color("f4bb51"))
@@ -379,6 +407,8 @@ func _draw() -> void:
 		else:
 			var frame := int(clock * 6.0) % 4
 			draw_texture_rect_region(VOX_EXOSKELETON, Rect2(834, vox_y() - 48, 32, 48), Rect2(frame * 32, 0, 32, 48))
+		if not ash and phase == 2:
+			draw_string(ThemeDB.fallback_font, Vector2(823, 100), "DETENIDA" if vox_captured else "D: DETENER", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 		if phase == 1:
 			var t := fmod(boss_clock, 4.0)
 			var start_x := 850.0 if boss_direction > 0 else 700.0

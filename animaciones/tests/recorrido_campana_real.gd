@@ -592,6 +592,16 @@ func run() -> void:
 		if not await go_to(820): return fail(world + " resolución")
 		await tap(KEY_D)
 		await close_dialog()
+		if number == 5:
+			if not level.vox_captured: return fail("Neotera: Vox no detenida")
+			if not await go_to(995, true): return fail("Neotera: entrada a cinta")
+			for i in 300:
+				var t: float = fmod(level.clock, 4.0)
+				if t >= 1.85 and t < 2.1: break
+				await frames(1)
+			if not await go_to(1150, true): return fail("Neotera: tramo del pulso")
+			await tap(KEY_D)
+			await close_dialog()
 		if not await wait_scene("oficina.tscn", 500): return fail(world + " no vuelve a Oficina")
 		print("RECORRIDO REAL: ", world, " resuelto y regreso a Oficina")
 	for number in [6, 7]:

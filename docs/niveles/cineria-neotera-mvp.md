@@ -79,3 +79,9 @@ La viga central agrietada avisa al permanecer sobre ella: tras 0,6 s cambia de c
 Tras el cruce de vigas, dos plataformas nuevas conducen a una palanca elevada: D a su altura abre el paso al patio de Caldor. El HUD indica el objetivo; la sección está sobre suelo sólido, de modo que fallar el salto devuelve a Nico al mismo tramo y permite reintentar. El estado de la palanca dura hasta reiniciar el nivel. No modifica los recursos existentes, el combate final ni Ferruna; su acabado visual y sensación requieren valoración humana.
 
 `tests/validar_muralla_cineria.gd` prepara posiciones y verifica bloqueo físico, imposibilidad de activar desde el suelo y apertura desde la plataforma. Los recorridos `tests/recorrido_cineria_neotera.gd` y `tests/recorrido_campana_real.gd` suben y usan la palanca mediante teclado sin recolocar a Nico; el primero usa tiempo real. Captura de la zona tomada con posición preparada.
+
+### Neotera — captura y tramo de control
+
+Tras derrotar el exoesqueleto, D cerca de Vox confirma su detención y abre el paso. Un tramo adicional de 320 px conduce al control central: una cinta empuja hacia atrás y un pulso de suelo pasa por reposo, aviso dorado y fase roja dañina que puede saltarse o esperarse. D junto al control restaura el servicio y recupera el lector; no se puede completar antes de detener a Vox. Las reglas de Caldor y los recursos anteriores se conservan.
+
+`tests/validar_tramo_neotera.gd` prepara posiciones para verificar barrera, orden y proximidad, pulso en suelo y salto. `tests/validar_reinicio_neotera.gd` comprueba con R desde el anfitrión que se reinicia Neotera sin borrar el resultado previo de Cineria. Los recorridos con teclado de `tests/recorrido_cineria_neotera.gd` (tiempo real) y `tests/recorrido_campana_real.gd` completan el tramo sin preparar posiciones. La apariencia y el equilibrio del tramo siguen pendientes de valoración humana; no hay animación propia de captura.

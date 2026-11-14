@@ -83,6 +83,12 @@ func run() -> void:
 		level._update_dialog()
 		level.player.position.x = 850
 		level.interact()
+		if world == "neotera":
+			assert(level.vox_captured and not level.finished)
+			level.lines.clear()
+			level._update_dialog()
+			level.player.position.x = 1170
+			level.interact()
 		assert(level.finished and level.result.world == world)
 		if world == "cineria": assert(level.result.caldor_escaped and level.result.payment_withheld and level.result.three_cuts_clue)
 		else: assert(level.result.vox_captured and level.result.biometric_reader)

@@ -150,8 +150,18 @@ func run_world(world: String) -> bool:
 	await close_dialog()
 	if not await go_to(820): return false
 	await tap(KEY_D)
-	if not level.finished: return fail("No se resolvió %s" % world)
 	await close_dialog()
+	if world == "neotera":
+		if not level.vox_captured: return fail("Vox no fue detenida")
+		if not await go_to(995, true): return false
+		for i in 300:
+			var t: float = fmod(level.clock, 4.0)
+			if t >= 1.85 and t < 2.1: break
+			await wait_frames(1)
+		if not await go_to(1150, true): return false
+		await tap(KEY_D)
+		await close_dialog()
+	if not level.finished: return fail("No se resolvió %s" % world)
 	var elapsed := (Time.get_ticks_msec() - started) / 1000.0
 	if elapsed < 10.0: return fail("El recorrido no transcurrió en tiempo real")
 	print("RECORRIDO OK: %s resultado=%s vida=%s tiempo=%.1fs" % [world, level.result, level.player.health, elapsed])
