@@ -51,3 +51,7 @@ Tras el dron hay una consola y una compuerta física que bloquea el acceso al co
 ### Brasero de Cineria en Pixelorama
 
 Se añadió un brasero decorativo de 32×40 en dos lugares de Cineria, detrás de los actores y sin colisión. La fuente `art/cineria_neotera/objetos/brasero_v1.pxo` contiene tres capas editables (pedestal, llama y herrajes); se reabrió en Pixelorama y su PNG reexportado coincidió píxel a píxel con el integrado. Alfa limpio, sin píxeles aislados ni huecos según Pixelorama. [Captura Godot](evidencias/cineria-neotera/cineria_brasero_v1.png) con posición preparada; la calidad artística queda pendiente de aprobación del propietario.
+
+### Refrigerador industrial de Neotera en Pixelorama
+
+Se añadió un refrigerador decorativo de 32×40 detrás de los actores, en dos puntos, sin colisión ni interacción. La fuente `art/cineria_neotera/objetos/refrigerador_v1.pxo` conserva tres capas editables (chasis, tuberías y reflejos); se reabrió y exportó a PNG idéntico al integrado. Pixelorama no detectó huecos ni píxeles aislados. [Captura Godot](evidencias/cineria-neotera/neotera_refrigerador_v1.png) con posición preparada; calidad pendiente de aprobación artística.
