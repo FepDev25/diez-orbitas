@@ -82,6 +82,12 @@ func run() -> void:
 				await tap(KEY_A)
 				await frames(32)
 		if world == "heliade":
+			await walk_to(495)
+			await frames(50) # llegar al panel y aterrizar
+			await tap(KEY_D)
+			if not scene.lanzas_desactivadas:
+				printerr("No se accionó la palanca opcional")
+				failed = true
 			await walk_to(550)
 			await tap(KEY_D)
 			await walk_to(600)

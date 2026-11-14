@@ -20,6 +20,7 @@ var hud: Label
 var dialog: Label
 var camera: Camera2D
 var switches := [false, false]
+var lanzas_desactivadas := false
 var guards := []
 var boss_health := 5
 var boss_phase := 0.0
@@ -100,6 +101,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func reset_level() -> void:
 	player.reset_at(Vector2(45, 160))
 	switches = [false, false]
+	lanzas_desactivadas = false
 	guards = [{"x": 420.0, "home": 420.0, "hp": 2, "phase": 0.0}, {"x": 670.0, "home": 670.0, "hp": 2, "phase": 1.0}]
 	boss_health = 5
 	boss_phase = 0.0
@@ -123,7 +125,7 @@ func interact() -> void:
 		return
 	if absf(x - 100) < 40:
 		if mundo == 0:
-			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Activa los dos interruptores y salta cuando asomen las lanzas."])
+			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Activa los interruptores. La palanca corta las lanzas de la puerta."])
 			show_message("Nerea: Talos roba tributos a nuestras caravanas.", 8)
 		else:
 			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: La luz detiene y expone a sus matones. El foco expondrá a Véspera."])
@@ -134,6 +136,9 @@ func interact() -> void:
 	elif mundo == 0 and absf(x - 570) < 35 and absf(player.position.y - 142) < 24:
 		switches[1] = true
 		show_message("Segundo mecanismo activado. Puerta abierta.")
+	elif mundo == 0 and absf(x - 500) < 24 and absf(player.position.y - 160) < 24:
+		lanzas_desactivadas = true
+		show_message("Lanzas de la puerta desactivadas.")
 	elif mundo == 1 and absf(x - 950) < 40 and absf(player.position.y - 160) < 24 and boss_health > 0:
 		focus_time = 5.0
 		show_message("Foco activo: Véspera vulnerable durante cinco segundos.")
@@ -198,7 +203,7 @@ func _physics_process(delta: float) -> void:
 			g.x = clampf(g.x + signf(player.position.x - g.x) * (25 if mundo == 0 else 42) * delta, g.home - 35, g.home + 35)
 		if g.hp > 0 and not inmovilizado and absf(player.position.x - g.x) < 24 and player.position.y > 137 and g.phase > 0.8 and g.phase < 1.4 and not (mundo == 1 and lit_zone(player.position.x)):
 			player.receive_hit()
-	if mundo == 0 and ((player.position.x > 315 and player.position.x < 345) or (player.position.x > 735 and player.position.x < 765)) and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
+	if mundo == 0 and ((player.position.x > 315 and player.position.x < 345) or (not lanzas_desactivadas and player.position.x > 735 and player.position.x < 765)) and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
 		if player.receive_hit(): hazard_cooldown = 1.0
 	if player.position.x > 850 and boss_health > 0:
 		boss_phase = fmod(boss_phase + delta, 3.5)
@@ -256,13 +261,20 @@ func _draw() -> void:
 			draw_rect(Rect2(x - 7, 127, 14, 15), dark)
 			draw_rect(Rect2(x - 5, 129, 10, 9), Color("e5c574") if switches[i] else Color("559c9d"))
 			draw_line(Vector2(x - 3, 136), Vector2(x + (3 if switches[i] else -3), 130), Color.WHITE, 1)
+		draw_rect(Rect2(492, 142, 16, 18), dark)
+		draw_rect(Rect2(494, 144, 12, 9), Color("7cc9ae") if lanzas_desactivadas else Color("e5c574"))
+		var texto_palanca := "LANZAS DESACTIVADAS" if lanzas_desactivadas else "D: DESARMAR LANZAS"
+		draw_string_outline(ThemeDB.fallback_font, Vector2(460, 110), texto_palanca, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("263037"))
+		draw_string(ThemeDB.fallback_font, Vector2(460, 110), texto_palanca, HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
 		if not (switches[0] and switches[1]):
 			draw_rect(Rect2(782, 75, 10, 85), dark)
 			for y in range(80, 160, 12): draw_rect(Rect2(784, y, 6, 3), stone)
 		var phase := fmod(elapsed, 3.0)
 		for x in [315, 735]:
 			draw_rect(Rect2(x, 156, 30, 4), dark)
-			if phase > 2.0:
+			if x == 735 and lanzas_desactivadas:
+				draw_rect(Rect2(x, 155, 30, 2), Color("7cc9ae"))
+			elif phase > 2.0:
 				for spike in range(x, x + 30, 6):
 					draw_colored_polygon(PackedVector2Array([Vector2(spike, 156), Vector2(spike + 3, 144), Vector2(spike + 6, 156)]), Color("e9d5b6"))
 			elif phase > 1.5:
