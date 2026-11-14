@@ -36,6 +36,7 @@ var enemy_cooldown := 0.0
 var cooldown := 0.0
 var decision := "" # vacío = elección pendiente; ayudar / seguir
 var incidente_atendido := false
+var incidente_resultado := "sin_respuesta"
 var done := false
 
 func _ready() -> void:
@@ -58,6 +59,7 @@ func reset_trip() -> void:
 	done = false
 	decision = "" if contrato == 3 else "ninguna"
 	incidente_atendido = false
+	incidente_resultado = "sin_respuesta"
 	ship.position = Vector2(72, 90)
 	ship.modulate = Color.WHITE
 	keys.clear()
@@ -76,7 +78,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif event.pressed and event.keycode == KEY_R:
 		reset_trip()
 	elif event.pressed and event.keycode == KEY_D and contrato in [5, 6, 7] and not done:
-		incidente_atendido = true
+		if not incidente_atendido:
+			incidente_atendido = true
+			incidente_resultado = {5: "control_manual", 6: "aviso_enviado", 7: "senal_registrada"}[contrato]
 	elif event.pressed and contrato == 3 and decision == "":
 		if event.keycode == KEY_A:
 			decision = "ayudar"
@@ -103,7 +107,8 @@ func _physics_process(delta: float) -> void:
 	invulnerable = maxf(0, invulnerable - delta)
 	cooldown = maxf(0, cooldown - delta)
 	var direction := Vector2(int(keys.get(KEY_RIGHT, false)) - int(keys.get(KEY_LEFT, false)), int(keys.get(KEY_DOWN, false)) - int(keys.get(KEY_UP, false)))
-	ship.position += direction.normalized() * 90.0 * delta
+	var speed := 110.0 if contrato == 5 and incidente_atendido else 90.0
+	ship.position += direction.normalized() * speed * delta
 	if contrato == 2:
 		# Pulsos legibles de deriva; no invierte ni bloquea los controles.
 		ship.position.y += sin(time * 1.6) * 30.0 * delta
@@ -146,7 +151,7 @@ func _physics_process(delta: float) -> void:
 	# Auxiliar exige despejar a los piratas, aunque termine el reloj normal.
 	if time >= DURACION and (decision != "ayudar" or pirates.is_empty()):
 		done = true
-		viaje_terminado.emit(contrato, {"sos": decision, "casco": health, "incidente_atendido": incidente_atendido})
+		viaje_terminado.emit(contrato, {"sos": decision, "casco": health, "incidente_atendido": incidente_atendido, "incidente_resultado": incidente_resultado})
 	queue_redraw()
 
 func _draw() -> void:
@@ -189,11 +194,11 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(5, 9), "RUMBO A %s | CASCO %d/3" % [MUNDOS[contrato], health], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
 	var radio: String = RADIO[contrato][1 if time >= 7 else 0]
 	if incidente_atendido and contrato == 5:
-		radio = "NICO: Rechazar oferta. El banco no pilota mi nave."
+		radio = "NICO: Control manual. La nave responde más rápido."
 	elif incidente_atendido and contrato == 6:
-		radio = "NICO: Entonces no hagamos esperar a nadie."
+		radio = "BIXO: Aviso de llegada enviado a Brevía."
 	elif incidente_atendido and contrato == 7:
-		radio = "ENA: Señal interceptada. El origen está oculto."
+		radio = "ENA: Señal registrada. El origen sigue oculto."
 	elif contrato == 6 and time >= 4 and time < 7:
 		radio = "NICO: ¿Y cuánto tiempo lleva ahí mi deuda?"
 	elif contrato == 3 and decision == "seguir":
@@ -203,7 +208,8 @@ func _draw() -> void:
 	draw_string(ThemeDB.fallback_font, Vector2(5, 18), radio, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("d5dfd5"))
 	var help := "FLECHAS: mover | R: reiniciar"
 	if contrato in [5, 6, 7] and not incidente_atendido:
-		help = "FLECHAS: mover | D: responder | R: reiniciar"
+		var option: String = {5: "D: control manual (+velocidad)", 6: "D: enviar aviso de llegada", 7: "D: registrar señal"}[contrato]
+		help = option + " | R: reiniciar"
 	if contrato == 3 and decision == "":
 		help = "SOS: A ayudar | D seguir viaje"
 	elif contrato == 3 and decision == "ayudar" and not pirates.is_empty():
