@@ -68,6 +68,7 @@ func reset_at(pos: Vector2) -> void:
 func shoot() -> void:
 	if shot_cooldown > 0 or dodge_time > 0 or pressed_keys.get(KEY_DOWN, false): return
 	shot_cooldown = 0.42
+	_sound("disparo")
 	attack_time = 0.30
 	shot_flash = 0.10
 	var direction := -1 if sprite.flip_h else 1
@@ -91,6 +92,7 @@ func dodge() -> void:
 func receive_hit() -> bool:
 	if not active or invulnerable > 0 or dodge_time > 0: return false
 	health -= 1
+	_sound("impacto")
 	invulnerable = 1.0
 	attack_time = 0.0
 	if health <= 0:
@@ -142,3 +144,7 @@ func _physics_process(delta: float) -> void:
 	# Física continua; solo el dibujo se compensa a píxel entero.
 	sprite.position = position.round() - position
 	sprite.modulate = Color(1, 1, 1, 0.45) if invulnerable > 0 and int(invulnerable * 10) % 2 == 0 else Color.WHITE
+
+func _sound(kind: String) -> void:
+	var audio = get_node_or_null("/root/AudioJuego")
+	if audio: audio.play_effect(kind)

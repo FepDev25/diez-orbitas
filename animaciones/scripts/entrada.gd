@@ -41,9 +41,11 @@ func _button(label: String, y: int) -> Button:
 	return button
 
 func _start() -> void:
+	_sound("interfaz")
 	get_tree().change_scene_to_file("res://scenes/apertura_tierra.tscn")
 
 func _gallery() -> void:
+	_sound("interfaz")
 	get_tree().change_scene_to_file("res://scenes/galeria.tscn")
 
 func _draw() -> void:
@@ -57,4 +59,8 @@ func _draw() -> void:
 	var font := ThemeDB.fallback_font
 	draw_string(font, Vector2(0, 46), "DIEZ ORBITAS", HORIZONTAL_ALIGNMENT_CENTER, 320, 22, Color("f1d28d"))
 	draw_string(font, Vector2(0, 64), "CONTRATO 01: FERRUNA", HORIZONTAL_ALIGNMENT_CENTER, 320, 10, Color("c6d4b7"))
-	draw_string(font, Vector2(0, 78), "UN TRABAJO. UNA DEUDA. UNA NAVE.", HORIZONTAL_ALIGNMENT_CENTER, 320, 8, Color("94aaa0"))
+	draw_string(font, Vector2(0, 78), "M: SILENCIO / ACTIVAR SONIDO", HORIZONTAL_ALIGNMENT_CENTER, 320, 8, Color("94aaa0"))
+
+func _sound(kind: String) -> void:
+	var audio = get_node_or_null("/root/AudioJuego")
+	if audio: audio.play_effect(kind)

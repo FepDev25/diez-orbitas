@@ -5,6 +5,7 @@
 - **Flechas izquierda/derecha:** desplazamiento terrestre; **arriba:** saltar; **abajo:** agacharse (protección breve al pulsar). **A:** disparar; **S mantenida:** correr; **D:** interactuar y avanzar diálogos; **R:** reiniciar sala. W, E y los controles antiguos J/K/L y Shift ya no se usan en gameplay.
 - En el viaje, las **flechas** mueven la nave y R reinicia. En Nocturna A/D eligen cómo responder al SOS y A dispara si se presta ayuda; en los viajes 5–7 D responde opcionalmente a la radio. La salida de la Oficina incluye un despegue automático; Ferruna tiene viaje de regreso jugable y los demás contratos regresan mediante la maniobra de hangar.
 - La escena técnica y la galería conservan sus propios controles de revisión. Los apartados históricos inferiores pueden describir versiones anteriores.
+- **M** silencia o reactiva el audio durante la sesión. La música y los efectos son provisionales; detalles en [`audio/README.md`](audio/README.md).
 
 Nico conserva la orientación al cambiar de sala. El autómata del depósito se muestra a **1,25×** solo en gameplay; la galería y los archivos artísticos no cambian. La ampliación es visual, por lo que su alcance y reglas de combate siguen iguales. La escala fraccionaria se muestra con filtro nearest y queda pendiente de revisión visual del propietario.
 

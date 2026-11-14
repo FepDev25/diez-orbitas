@@ -6,6 +6,9 @@ config/name="animaciones"
 run/main_scene="res://scenes/entrada.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+AudioJuego="*res://scripts/audio_juego.gd"
+
 [display]
 window/size/viewport_width=320
 window/size/viewport_height=180
