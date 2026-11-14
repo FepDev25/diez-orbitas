@@ -36,7 +36,7 @@ func run() -> void:
 	await tap()
 	check(not office.npcs["Mara"].flip_h and office.player.sprite.flip_h, "Mara mira a la derecha")
 	for i in range(3): await tap()
-	for data in [["Ena", 302, 1], ["Rusk", 395, 1], ["Bixo", 553, 2]]:
+	for data in [["Ena", 302, 1], ["Rusk", 395, 1], ["Bixo", 553, 1]]:
 		for side in [-1, 1]:
 			office.player.position = Vector2(data[1] + side * 20, 144)
 			await tap()
