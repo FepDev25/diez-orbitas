@@ -70,3 +70,7 @@ En Nocturna, D junto a la consola opcional prolonga durante cinco segundos la l�
 ## Planos atmosféricos de Helíade y Nocturna
 
 `dibujar_planos.py` genera dos atlas transparentes 640×100 por mundo: bandas de cielo e islas distantes para Helíade, y nubes y torres para Nocturna. Los planos se superponen al fondo conservado sin añadir colisiones, y se desplazan al 15 % y 35 % del movimiento visual de cámara, con posiciones enteras. No alteran reglas ni geometría. `prueba_planos.py` y `prueba_planos.gd` verifican reproducción, alfa y desplazamientos; `captura_planos.gd` prepara posiciones para inspección. Son propuestas de código sin fuente Pixelorama ni aprobación artística.
+
+## Pórtico solar de Helíade
+
+En el tramo posterior al segundo interruptor hay un rayo bajo: línea dorada de aviso durante 0,8 s, descarga roja durante 0,3 s y recuperación hasta el siguiente ciclo de cuatro segundos. En su área daña a Nico en suelo; se evita esperando o saltando. Nerea avisa del rayo. No sustituye las dos lanzas, interruptores ni el coloso, y no usa nuevos recursos gráficos. `prueba_rayo_solar.gd` prepara estados para revisar aviso, descarga, salto y extremos; `captura_rayo_solar.gd` prepara las fases para revisión. El recorrido con teclado completa ambos mundos sin preparar posición.

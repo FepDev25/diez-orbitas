@@ -129,7 +129,7 @@ func interact() -> void:
 		return
 	if absf(x - 100) < 40:
 		if mundo == 0:
-			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Activa los interruptores. La palanca corta las lanzas de la puerta."])
+			lines.assign(["Nerea: Su oráculo es una máquina. Ha secuestrado a quienes lo descubrieron.", "Nico: ¿Y el destino?", "Nerea: Exige una donación.", "Nico: Pues que el destino me haga factura.", "Nerea: Dos interruptores abren la puerta. La palanca corta lanzas; salta el rayo."])
 			show_message("Nerea: Talos roba tributos a nuestras caravanas.", 8)
 		else:
 			lines.assign(["Rhel: Véspera retiene plasma médico y chantajea a los distritos.", "Nico: Yo juzgo por el expediente fiscal.", "Rhel: Un traficante tenía una cara distinta cada vez. Es solo un rumor.", "Rhel: D prolonga la luz y detiene matones. El foco expone a Véspera."])
@@ -213,6 +213,9 @@ func _physics_process(delta: float) -> void:
 			player.receive_hit()
 	if mundo == 0 and ((player.position.x > 315 and player.position.x < 345) or (not lanzas_desactivadas and player.position.x > 735 and player.position.x < 765)) and fmod(elapsed, 3.0) > 2.0 and player.position.y > 136 and hazard_cooldown <= 0:
 		if player.receive_hit(): hazard_cooldown = 1.0
+	# Pórtico solar: aviso de 0,8 s, barrido bajo breve y recuperación.
+	if mundo == 0 and player.position.x > 610.0 and player.position.x < 650.0 and player.position.y > 145.0 and 0.8 <= fmod(elapsed, 4.0) and fmod(elapsed, 4.0) < 1.1:
+		player.receive_hit()
 	if player.position.x > 850 and boss_health > 0:
 		boss_phase = fmod(boss_phase + delta, 3.5)
 		if mundo == 0:
@@ -285,6 +288,17 @@ func _draw() -> void:
 		if not (switches[0] and switches[1]):
 			draw_rect(Rect2(782, 75, 10, 85), dark)
 			for y in range(80, 160, 12): draw_rect(Rect2(784, y, 6, 3), stone)
+		# Emisores y dos estados claramente distinguibles: aviso y descarga.
+		draw_rect(Rect2(605, 143, 5, 17), dark)
+		draw_rect(Rect2(650, 143, 5, 17), dark)
+		draw_rect(Rect2(606, 145, 3, 4), Color("f1ca72"))
+		draw_rect(Rect2(651, 145, 3, 4), Color("f1ca72"))
+		var rayo_t := fmod(elapsed, 4.0)
+		if rayo_t < 0.8:
+			draw_line(Vector2(610, 151), Vector2(650, 151), Color("eac16e"), 1)
+		elif rayo_t < 1.1:
+			draw_rect(Rect2(610, 146, 40, 8), Color("ec795b"))
+			draw_line(Vector2(610, 150), Vector2(650, 150), Color("fff1bd"), 2)
 		var phase := fmod(elapsed, 3.0)
 		for x in [315, 735]:
 			draw_rect(Rect2(x, 156, 30, 4), dark)
