@@ -14,7 +14,18 @@ func tap(code: Key) -> void:
 func _initialize() -> void:
 	call_deferred("run")
 
+func finish_test(code: int) -> void:
+	var audio = root.get_node_or_null("AudioJuego")
+	if audio:
+		audio.set_muted(true)
+		audio.music.stop()
+		# Deja que el servidor de audio libere los buffers antes de salir.
+		await create_timer(0.3).timeout
+	quit(code)
+
 func run() -> void:
+	var can_capture := DisplayServer.get_name() != "headless"
+	if can_capture: DirAccess.make_dir_recursive_absolute("/tmp/opencode")
 	for path in ["res://misiones_06_07/brevia.tscn", "res://misiones_06_07/dominio_aureo.tscn"]:
 		var scene = load(path).instantiate()
 		root.add_child(scene)
@@ -43,20 +54,22 @@ func run() -> void:
 			last_boss_health = scene.boss_health
 			if scene.body.is_on_floor() and scene.y < 125: landed = true
 			if not saved and scene.x > 300:
-				var image := root.get_texture().get_image()
-				if image and not image.is_empty(): image.save_png("/tmp/opencode/mision_%d.png" % scene.mission)
+				if can_capture:
+					var image := root.get_texture().get_image()
+					if image and not image.is_empty(): image.save_png("/tmp/opencode/mision_%d.png" % scene.mission)
 				saved = true
 			if not boss_saved and scene.phase == 1 and scene.x > 770 and scene.talk.is_empty():
-				var image := root.get_texture().get_image()
-				if image and not image.is_empty(): image.save_png("/tmp/opencode/jefe_%d.png" % scene.mission)
+				if can_capture:
+					var image := root.get_texture().get_image()
+					if image and not image.is_empty(): image.save_png("/tmp/opencode/jefe_%d.png" % scene.mission)
 				boss_saved = true
 			n += 1
 		key(KEY_RIGHT, false)
 		key(KEY_S, false)
 		print("RECORRIDO ", path, " phase=", scene.phase, " x=", scene.x, " salud=", scene.health, " plataforma=", landed, " impactos_jefe=", boss_hits, " pasos=", n)
 		if scene.phase != 3 or not landed or not boss_saved or boss_hits < 3:
-			quit(1)
+			await finish_test(1)
 			return
 		scene.queue_free()
 		await process_frame
-	quit(0)
+	await finish_test(0)
