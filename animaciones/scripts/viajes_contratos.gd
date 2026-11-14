@@ -5,6 +5,8 @@ signal viaje_terminado(contrato: int, resultado: Dictionary)
 
 const SHIP = preload("res://assets/cuota37/cuota37.tres")
 const ASTEROIDS = preload("res://assets/espacio/restos_orbitales.png")
+const PLANETS = preload("res://assets/viajes_contratos/planetas.png")
+const ENCOUNTERS = preload("res://assets/viajes_contratos/encuentros.png")
 const DURACION := 14.0
 const MUNDOS := {2: "HELÍADE", 3: "NOCTURNA", 4: "CINERIA", 5: "NEOTERA", 6: "BREVÍA", 7: "DOMINIO ÁUREO", 8: "TIERRA SILENTE", 9: "ÚLTIMA BRASA", 10: "MÍMESIS"}
 const COLORES := {2: "d5ac72", 3: "8d779f", 4: "a96a58", 5: "70c8ce", 6: "b6cf9c", 7: "beaa6c", 8: "7e9a9d", 9: "ba795f", 10: "a4b1ca"}
@@ -12,12 +14,12 @@ const RADIO := {
 	2: ["ENA: Una señal musical altera la navegación.", "NICO: La sirena no acepta peticiones."],
 	3: ["MERCANTE: ¡SOS! Nos persiguen piratas.", "MERCANTE: Gracias. Podemos continuar."],
 	4: ["ENA: Nave sin identificación. ¡Emboscada!", "ENA: La ruta se filtró desde la Oficina."],
-	5: ["BANCO: Su nave reúne requisitos de embargo.", "NICO: Qué detalle. La nave no opina igual."],
+	5: ["BANCO: Iniciando embargo de La Cuota 37.", "NICO: Qué detalle. La nave no opina igual."],
 	6: ["BIXO: En Brevía una vida dura hasta diez años.", "BIXO: Tu deuda es más vieja que sus civilizaciones."],
 	7: ["OFICINA: Prioridad máxima. No pregunte la fuente.", "NICO: Eso no inspira ninguna confianza."],
-	8: ["RADIO: ¡Auxilio! Necesitamos un corredor.", "NICO: Abriré paso entre la chatarra."],
+	8: ["RADIOS: ¡Auxilio! ... ¡Aquí también, auxilio!", "NICO: Abriré paso entre la chatarra."],
 	9: ["ENA: Campo de asteroides. Hay una señal débil.", "RADIO: ...auxilio... ¿alguien recibe...?"],
-	10: ["ENA: Nico, escucha. No confíes en...", "VOZ ALTERADA: ...continúa. Te estamos esperando."]
+	10: ["ENA (CANAL OCULTO): Nico, no confíes en...", "VOZ COPIADA: ...continúa. Te estamos esperando."]
 }
 
 @export_range(2, 10) var contrato := 2
@@ -99,8 +101,8 @@ func _physics_process(delta: float) -> void:
 	var direction := Vector2(int(keys.get(KEY_RIGHT, false)) - int(keys.get(KEY_LEFT, false)), int(keys.get(KEY_DOWN, false)) - int(keys.get(KEY_UP, false)))
 	ship.position += direction.normalized() * 90.0 * delta
 	if contrato == 2:
-		# Perturbación suave y predecible: la sirena no invierte controles.
-		ship.position.y += sin(time * 3.0) * 10.0 * delta
+		# Pulsos legibles de deriva; no invierte ni bloquea los controles.
+		ship.position.y += sin(time * 1.6) * 30.0 * delta
 	ship.position = ship.position.clamp(Vector2(32, 40), Vector2(288, 150))
 	for i in range(obstacles.size()):
 		obstacles[i].x -= 145.0 * delta
@@ -146,9 +148,15 @@ func _physics_process(delta: float) -> void:
 func _draw() -> void:
 	var tint := Color(COLORES[contrato])
 	draw_rect(Rect2(0, 0, 320, 180), Color("101927"))
-	# Fondo geométrico original provisional, sin depender de otro mundo.
-	draw_circle(Vector2(270, 94), 42, tint.darkened(0.65))
-	draw_arc(Vector2(270, 94), 42, 3.5, 5.4, 30, tint.darkened(0.25), 2)
+	# Nebulosa por bandas pixeladas, con planeta específico de cada destino.
+	for i in range(7):
+		var band_y := 26 + i * 20
+		var band_x := roundf(fposmod(260.0 - time * (2.0 + i * 0.3) + i * 47, 430.0)) - 110
+		var haze := Color(tint.r * 0.25, tint.g * 0.25, tint.b * 0.25, 0.22)
+		for j in range(5):
+			draw_rect(Rect2(band_x + j * 19, band_y + absi(j - 2) * 2, 23, 2 + (2 - absi(j - 2)) * 2), haze)
+	var index := contrato - 2
+	draw_texture_rect_region(PLANETS, Rect2(220, 46, 96, 96), Rect2((index % 3) * 96, (index / 3) * 96, 96, 96))
 	for i in range(45):
 		var x := fposmod(float(i * 79) - time * float(5 + i % 3 * 5), 320.0)
 		var y := float(27 + (i * 47) % 137)
@@ -156,14 +164,19 @@ func _draw() -> void:
 	for i in range(obstacles.size()):
 		var pos := obstacles[i].round()
 		if contrato in [4, 10]:
-			draw_colored_polygon(PackedVector2Array([pos + Vector2(-12, 0), pos + Vector2(10, -8), pos + Vector2(6, 0), pos + Vector2(10, 8)]), tint)
+			var cell := 2 if contrato == 4 else 1
+			draw_texture_rect_region(ENCOUNTERS, Rect2(pos - Vector2(16, 12), Vector2(32, 24)), Rect2(cell * 32, 0, 32, 24))
 		elif contrato == 8:
-			draw_rect(Rect2(pos - Vector2(10, 5), Vector2(20, 10)), tint.darkened(0.25))
-			draw_rect(Rect2(pos - Vector2(5, 9), Vector2(3, 18)), tint)
+			draw_texture_rect_region(ENCOUNTERS, Rect2(pos - Vector2(16, 12), Vector2(32, 24)), Rect2(96, 0, 32, 24))
 		else:
 			draw_texture_rect_region(ASTEROIDS, Rect2(pos - Vector2(12, 12), Vector2(24, 24)), Rect2((i % 4) * 24, 0, 24, 24))
 	for pirate in pirates:
-		draw_colored_polygon(PackedVector2Array([pirate + Vector2(-10, 0), pirate + Vector2(8, -7), pirate + Vector2(5, 0), pirate + Vector2(8, 7)]), Color("d66c61"))
+		draw_texture_rect_region(ENCOUNTERS, Rect2(pirate.round() - Vector2(16, 12), Vector2(32, 24)), Rect2(0, 0, 32, 24))
+	if contrato == 2:
+		# Dos anillos discretos representan la señal; no tapan obstáculos.
+		var wave := fposmod(time * 18.0, 30.0)
+		draw_arc(Vector2(315, 85), 12 + wave, 2.45, 3.8, 12, Color("c18ec8"), 1)
+		draw_arc(Vector2(315, 85), 27 + wave, 2.45, 3.8, 12, Color("916caa"), 1)
 	for shot in shots:
 		draw_rect(Rect2(shot, Vector2(5, 2)), Color("f2cd6e"))
 	for shot in enemy_shots:
@@ -171,7 +184,9 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 0, 320, 22), Color("171e20ee"))
 	draw_string(ThemeDB.fallback_font, Vector2(5, 9), "RUMBO A %s | CASCO %d/3" % [MUNDOS[contrato], health], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("f2cd6e"))
 	var radio: String = RADIO[contrato][1 if time >= 7 else 0]
-	if contrato == 3 and decision == "seguir":
+	if contrato == 6 and time >= 4 and time < 7:
+		radio = "NICO: ¿Y cuánto tiempo lleva ahí mi deuda?"
+	elif contrato == 3 and decision == "seguir":
 		radio = "NICO: Seguimos la ruta. Suerte, mercante."
 	elif contrato == 3 and decision == "ayudar" and not pirates.is_empty():
 		radio = "NICO: Apartad las naves del mercante."

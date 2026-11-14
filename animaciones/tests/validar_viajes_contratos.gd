@@ -32,6 +32,19 @@ func run() -> void:
 		trip.set_physics_process(false)
 		check(trip.ship.sprite_frames != null and trip.health == 3, "Nave y casco contrato %d" % contract)
 		check(trip.obstacles.is_empty() == (contract in [3, 5, 6, 7]), "Peligros contrato %d" % contract)
+		if contract == 2:
+			var original_y: float = trip.ship.position.y
+			for i in range(60):
+				trip._physics_process(1.0 / 60.0)
+			check(trip.ship.position.y - original_y > 15, "Sirena produce deriva apreciable")
+			trip.reset_trip()
+			var up := InputEventKey.new()
+			up.keycode = KEY_UP
+			up.pressed = true
+			trip._unhandled_key_input(up)
+			trip._physics_process(0.2)
+			check(trip.ship.position.y < 90, "Jugador puede contrarrestar sirena")
+			trip.reset_trip()
 		if contract == 3:
 			trip._physics_process(2.0)
 			check(trip.time == 0, "SOS espera decisión")
