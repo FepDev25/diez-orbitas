@@ -8,6 +8,7 @@ const LENGTH := 960.0
 const CINERIA_BG = preload("res://assets/cineria_neotera/cineria_entorno_v1.png")
 const NEOTERA_BG = preload("res://assets/cineria_neotera/neotera_entorno_v1.png")
 const PEOPLE = preload("res://assets/cineria_neotera/personajes_v0.png")
+const CINERIA_CAST = preload("res://assets/cineria_neotera/elenco_cineria_v1.png")
 const VOX_EXOSKELETON = preload("res://assets/cineria_neotera/vox_exoesqueleto.png")
 var player: CharacterBody2D
 var camera: Camera2D
@@ -254,6 +255,7 @@ func _physics_process(delta: float) -> void:
 
 func _draw() -> void:
 	var ash := world == "cineria"
+	var cast_frame := int(clock * 6.0) % 4
 	for i in range(3):
 		draw_texture(CINERIA_BG if ash else NEOTERA_BG, Vector2(i * 320, 0))
 	if ash:
@@ -265,9 +267,9 @@ func _draw() -> void:
 		draw_rect(platform, Color("a98772"))
 		draw_line(platform.position + Vector2(0, 2), platform.end - Vector2(0, 3), Color("4b3639"))
 	if ash:
-		draw_texture_rect_region(PEOPLE, Rect2(114, 112, 32, 48), Rect2(0, 0, 32, 48))
+		draw_texture_rect_region(CINERIA_CAST, Rect2(114, 112, 32, 48), Rect2(cast_frame * 32, 0, 32, 48))
 		if mercenary_hp > 0:
-			draw_texture_rect_region(PEOPLE, Rect2(merc_x() - 16, 112, 32, 48), Rect2(32, 0, 32, 48))
+			draw_texture_rect_region(CINERIA_CAST, Rect2(merc_x() - 16, 112, 32, 48), Rect2(cast_frame * 32, 48, 32, 48))
 			draw_rect(Rect2(merc_x() - 12, 108, 24, 3), Color("e8bf60") if fmod(clock, 3.0) > 1.5 else Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 			if fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2: draw_rect(Rect2(merc_x() - 34, 139, 25, 3), Color("ddd0b8"))
 	if not ash:
@@ -280,12 +282,15 @@ func _draw() -> void:
 			draw_rect(Rect2(drone_x() - 10, 103, 20, 2), Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 		for shot in shots: draw_rect(Rect2(shot.position - Vector2(3, 2), Vector2(6, 4)), Color("ffd16a"))
 	if enemy_hp > 0:
-		draw_texture_rect_region(PEOPLE, Rect2(enemy_x() - 16, 112, 32, 48), Rect2(32 if ash else 128, 0, 32, 48))
+		if ash:
+			draw_texture_rect_region(CINERIA_CAST, Rect2(enemy_x() - 16, 112, 32, 48), Rect2(cast_frame * 32, 48, 32, 48))
+		else:
+			draw_texture_rect_region(PEOPLE, Rect2(enemy_x() - 16, 112, 32, 48), Rect2(128, 0, 32, 48))
 		draw_rect(Rect2(enemy_x() - 12, 108, 24, 3), Color("e8bf60") if fmod(clock, 3.0) > 1.5 else Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 		if fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2: draw_rect(Rect2(enemy_x() - 32, 139, 24, 3), Color("ddd0b8") if ash else Color("f4bb51"))
 	if phase > 0:
 		if ash:
-			draw_texture_rect_region(PEOPLE, Rect2(834, 112, 32, 48), Rect2(64, 0, 32, 48))
+			draw_texture_rect_region(CINERIA_CAST, Rect2(834, 112, 32, 48), Rect2(cast_frame * 32, 96, 32, 48))
 		else:
 			var frame := int(clock * 6.0) % 4
 			draw_texture_rect_region(VOX_EXOSKELETON, Rect2(834, vox_y() - 48, 32, 48), Rect2(frame * 32, 0, 32, 48))

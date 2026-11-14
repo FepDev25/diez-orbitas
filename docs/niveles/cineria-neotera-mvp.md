@@ -37,3 +37,7 @@ El exoesqueleto propuesto conserva la cara, el anclaje y el tamaño de 32×48 de
 ### Propuesta de entornos
 
 Los fondos integrados son propuestas originales reproducibles con `art/cineria_neotera/propuestas/crear_entornos.py`: ceniza, ruinas y montañas para Cineria; ciudad industrial, tuberías y pasarela lejana para Neotera. Cada PNG opaco mide 320×180 y se repite como los anteriores; no altera plataformas ni colisiones. Los PNG y proyectos Pixelorama anteriores se conservan. [Cineria](evidencias/cineria-neotera/cineria_entorno_v1.png) y [Neotera](evidencias/cineria-neotera/neotera_entorno_v1.png) son capturas Godot con posición preparada, pendientes de valoración artística del propietario.
+
+### Propuesta de elenco de Cineria
+
+La mensajera, los mercenarios y Caldor cuentan con siluetas originales de 32×48 y un gesto de reposo de cuatro cuadros a 6 FPS. El atlas `elenco_cineria_v1.png` se reproduce con `art/cineria_neotera/propuestas/crear_elenco_cineria.py`; conserva pies y anclaje entre cuadros. Es arte generado por código, no fuente Pixelorama; el atlas y proyectos anteriores permanecen intactos. Las [capturas de mensajera y mercenario](evidencias/cineria-neotera/cineria_elenco_v1.png) y [Caldor](evidencias/cineria-neotera/cineria_caldor_v1.png) usan posiciones preparadas. Diseño y movimiento pendientes de aprobación artística; no hay animaciones específicas de ataque ni cambios de combate.
