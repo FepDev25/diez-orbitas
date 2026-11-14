@@ -70,6 +70,33 @@ func jump_to(target: float) -> bool:
 	await wait_frames(38)
 	return true
 
+func fight_boss(world: String) -> bool:
+	var start := Time.get_ticks_msec()
+	var initial_health: int = level.player.health
+	var jumped_cycle := -1
+	var fired_cycle := -1
+	var jumps := 0
+	while level.boss_hp > 0:
+		if Time.get_ticks_msec() - start > 25000 or level.player.health <= 0:
+			return fail("Combate final bloqueado: %s vida=%s" % [world, level.player.health])
+		var cycle: int = int(level.boss_clock / 4.0)
+		var t: float = fmod(level.boss_clock, 4.0)
+		var jump_at := 0.65 if world == "cineria" else 1.1
+		if jumped_cycle != cycle and t >= jump_at and t < jump_at + 0.15:
+			if not level.player.is_on_floor(): return fail("Nico no pudo reaccionar al aviso")
+			await tap(KEY_UP)
+			jumped_cycle = cycle
+			jumps += 1
+		elif fired_cycle != cycle and t >= 2.15 and t < 2.9:
+			await tap(KEY_A)
+			fired_cycle = cycle
+		else:
+			await wait_frames(2)
+	if jumps < 3 or level.player.health != initial_health:
+		return fail("La reacción no evitó el daño: %s saltos, %s vida" % [jumps, level.player.health])
+	print("REACCIONES OK: %s saltos=%s" % [world, jumps])
+	return true
+
 func run_world(world: String) -> bool:
 	var started := Time.get_ticks_msec()
 	level = load("res://scenes/%s_mvp.tscn" % world).instantiate()
@@ -110,7 +137,7 @@ func run_world(world: String) -> bool:
 		var image := root.get_texture().get_image()
 		var error := image.save_png("/tmp/opencode/%s_jefe_recorrido.png" % world)
 		if error != OK: return fail("No se pudo capturar el jefe de %s" % world)
-	if not await shoot_until("boss_hp"): return false
+	if not await fight_boss(world): return false
 	await close_dialog()
 	if not await go_to(820): return false
 	await tap(KEY_D)

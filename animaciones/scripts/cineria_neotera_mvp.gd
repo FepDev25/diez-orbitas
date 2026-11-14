@@ -25,8 +25,12 @@ var result: Dictionary = {}
 var messenger_spoken := false
 var mercenary_hp := 2
 var drone_hp := 2
-var shots: Array[Vector2] = []
-var burst_tick := -1
+var shots: Array[Dictionary] = []
+var boss_clock := 0.0
+var boss_cycle := -1
+var boss_direction := -1
+var boss_shots_fired := 0
+var boss_hit_this_cycle := false
 var platforms: Array[Rect2] = []
 
 func _ready() -> void:
@@ -85,7 +89,7 @@ func merc_x() -> float: return 245.0 + 14.0 * sin(clock * 0.8)
 func enemy_x() -> float: return 590.0 + 18.0 * sin(clock)
 func drone_x() -> float: return 665.0 + 22.0 * sin(clock * 1.2)
 func vox_y() -> float:
-	var t := fmod(clock, 4.0)
+	var t := fmod(boss_clock, 4.0)
 	return 160.0 - (40.0 * sin(t * PI / 2.0) if phase == 1 and t < 2.0 else 0.0)
 
 func add_platform(rectangle: Rect2) -> void:
@@ -131,7 +135,7 @@ func interact() -> void:
 	elif world == "neotera" and absf(player.position.x - 340) < 32 and not gate_open:
 		gate_open = true
 		show_lines(["OMI-4: Compuerta abierta. La fábrica funciona sola.", "NICO: Entonces, ¿quién cobra las horas extra?"])
-	elif phase == 2 and absf(player.position.x - 850) < 65:
+	elif phase == 2 and absf(player.position.x - 850) < 65 and absf(player.position.y - 160) < 24:
 		finish_contract()
 
 func fire_shot(direction: int) -> void:
@@ -151,7 +155,8 @@ func fire_shot(direction: int) -> void:
 	if distance < 0 or distance > player.shot_length: return
 	if enemy_hp > 0:
 		if fmod(clock, 3.0) > 1.5: enemy_hp -= 1
-	elif phase == 1 and fmod(clock, 4.0) > 2.0:
+	elif phase == 1 and boss_vulnerable() and not boss_hit_this_cycle:
+		boss_hit_this_cycle = true
 		boss_hp -= 1
 		if boss_hp <= 0:
 			phase = 2
@@ -169,6 +174,10 @@ func finish_contract() -> void:
 		result = {"world": world, "vox_captured": true, "service_restored": true, "biometric_reader": true}
 		show_lines(["Keira Vox detenida. Omi-4 restaura el servicio.", "Nico recupera un lector biométrico de identidades."])
 	completed.emit(result.duplicate(true))
+
+func boss_vulnerable() -> bool:
+	var t := fmod(boss_clock, 4.0)
+	return phase == 1 and t >= 2.1 and t < 3.2 and not boss_hit_this_cycle
 
 func _physics_process(delta: float) -> void:
 	clock += delta
@@ -188,29 +197,40 @@ func _physics_process(delta: float) -> void:
 		show_lines(["CALDOR: No pienso volver a esa guarnición." if world == "cineria" else "VOX: Prueba mi exoesqueleto."])
 	if lines.is_empty() and not finished and hit_cooldown <= 0:
 		var enemy_active := enemy_hp > 0 and absf(player.position.x - enemy_x()) < 40 and player.position.y > 140 and fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2
-		var boss_active := phase == 1 and absf(player.position.x - 850) < (75 if world == "cineria" else 100) and fmod(clock, 4.0) < 1.0
+		var boss_t := fmod(boss_clock, 4.0)
+		var boss_distance := (player.position.x - 850) * boss_direction
+		var boss_active := world == "cineria" and phase == 1 and boss_t >= 0.85 and boss_t < 1.2 and boss_distance >= 0 and boss_distance <= 150 and player.position.y > 140
 		var merc_active := world == "cineria" and mercenary_hp > 0 and absf(player.position.x - merc_x()) < 45 and absf(player.position.y - 160) < 25 and fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2
 		var drone_active := world == "neotera" and drone_hp > 0 and absf(player.position.x - drone_x()) < 25 and absf(player.position.y - 140) < 30 and fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2
-		var vox_contact := world == "neotera" and phase == 1 and fmod(clock, 4.0) < 2.0 and absf(player.position.x - 850) < 28 and absf(player.position.y - vox_y()) < 38
-		if enemy_active or merc_active or drone_active or vox_contact or (boss_active and world == "cineria" and player.position.y > 140):
+		var vox_contact := world == "neotera" and phase == 1 and boss_t >= 0.8 and boss_t < 2.0 and absf(player.position.x - 850) < 28 and absf(player.position.y - vox_y()) < 38
+		if enemy_active or merc_active or drone_active or vox_contact or boss_active:
 			player.receive_hit()
 			hit_cooldown = 1.1
-	# Vox salta en cada ciclo y dispara tres proyectiles durante la fase anunciada.
-	if world == "neotera" and phase == 1 and lines.is_empty():
-		var tick := int(clock * 4.0)
-		if fmod(clock, 4.0) < 0.75 and tick != burst_tick:
-			burst_tick = tick
-			shots.append(Vector2(825, vox_y() - 25))
+	# El aviso fija el lado del ataque durante todo el ciclo; no sigue a Nico.
+	if phase == 1 and lines.is_empty() and not finished:
+		boss_clock += delta
+		var cycle := int(boss_clock / 4.0)
+		if cycle != boss_cycle:
+			boss_cycle = cycle
+			boss_direction = -1 if player.position.x < 850 else 1
+			boss_shots_fired = 0
+			boss_hit_this_cycle = false
+		var t := fmod(boss_clock, 4.0)
+		if world == "neotera" and boss_shots_fired < 3 and t >= 0.8 + boss_shots_fired * 0.25:
+			shots.append({"position": Vector2(850 + boss_direction * 15, 135), "direction": boss_direction})
+			boss_shots_fired += 1
 	for i in range(shots.size() - 1, -1, -1):
-		shots[i].x -= 105.0 * delta
-		if shots[i].x < 0:
+		var shot_pos: Vector2 = shots[i].position
+		shot_pos.x += shots[i].direction * 180.0 * delta
+		shots[i].position = shot_pos
+		if absf(shot_pos.x - 850) > 185 or phase != 1:
 			shots.remove_at(i)
-		elif absf(shots[i].x - player.position.x) < 9 and absf(shots[i].y - (player.position.y - 25)) < 15:
+		elif absf(shot_pos.x - player.position.x) < 9 and absf(shot_pos.y - (player.position.y - 25)) < 15:
 			player.receive_hit()
 			shots.remove_at(i)
 	if world == "neotera" and player.is_on_floor() and player.position.x > 440 and player.position.x < 530:
 		player.position.x += 20 * delta
-	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, "DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else fmod(clock, 4.0) > 2.0) else "AVISO / ATAQUE"]
+	hud.text = "%s  VIDA %d  %s\n←→ mover  ↑ saltar  A disparar  S correr  D hablar  R reiniciar" % [world.to_upper(), player.health, "DORADO: VULNERABLE" if (fmod(clock, 3.0) > 1.5 if enemy_hp > 0 else boss_vulnerable()) else "AVISO / ATAQUE"]
 	if player.health <= 0: hud.text += "\nDERROTA: pulsa R"
 	queue_redraw()
 
@@ -240,12 +260,16 @@ func _draw() -> void:
 		if drone_hp > 0:
 			draw_texture_rect_region(PEOPLE, Rect2(drone_x() - 16, 93, 32, 48), Rect2(128, 0, 32, 48))
 			draw_rect(Rect2(drone_x() - 10, 103, 20, 2), Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
-		for shot in shots: draw_rect(Rect2(shot - Vector2(3, 2), Vector2(6, 4)), Color("ffd16a"))
+		for shot in shots: draw_rect(Rect2(shot.position - Vector2(3, 2), Vector2(6, 4)), Color("ffd16a"))
 	if enemy_hp > 0:
 		draw_texture_rect_region(PEOPLE, Rect2(enemy_x() - 16, 112, 32, 48), Rect2(32 if ash else 128, 0, 32, 48))
 		draw_rect(Rect2(enemy_x() - 12, 108, 24, 3), Color("e8bf60") if fmod(clock, 3.0) > 1.5 else Color("ef8a5a") if fmod(clock, 3.0) < 0.7 else Color("478bda"))
 		if fmod(clock, 3.0) > 0.7 and fmod(clock, 3.0) < 1.2: draw_rect(Rect2(enemy_x() - 32, 139, 24, 3), Color("ddd0b8") if ash else Color("f4bb51"))
 	if phase > 0:
 		draw_texture_rect_region(PEOPLE, Rect2(834, 112 if ash else vox_y() - 48, 32, 48), Rect2(64 if ash else 160, 0, 32, 48))
-		if ash and phase == 1 and fmod(clock, 4.0) < 1.0: draw_rect(Rect2(775, 138, 56, 5), Color("e2d4bb"))
-		draw_rect(Rect2(825, 106, 50, 4), Color("e8bf60") if phase == 1 and fmod(clock, 4.0) > 2.0 else Color("478bda"))
+		if phase == 1:
+			var t := fmod(boss_clock, 4.0)
+			var start_x := 850.0 if boss_direction > 0 else 700.0
+			if t < 0.8: draw_rect(Rect2(start_x, 153, 150, 3), Color("ef8a5a"))
+			elif ash and t < 1.2: draw_rect(Rect2(start_x, 138, 150, 5), Color("e2d4bb"))
+		draw_rect(Rect2(825, 106, 50, 4), Color("e8bf60") if boss_vulnerable() else Color("ef8a5a") if phase == 1 and fmod(boss_clock, 4.0) < 0.8 else Color("478bda"))

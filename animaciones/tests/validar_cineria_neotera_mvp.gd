@@ -64,15 +64,20 @@ func run() -> void:
 		level.player.position.x = 780
 		level.phase = 1
 		if world == "neotera":
-			level.clock = 0.0
+			level.boss_clock = 0.0
 			var ground_y: float = level.vox_y()
-			level.clock = 1.0
+			level.boss_clock = 1.0
 			assert(level.vox_y() < ground_y - 30)
-		level.clock = 0.5
+		level.boss_clock = 0.5
 		level.fire_shot(1)
 		assert(level.boss_hp == 3)
-		level.clock = 3.0
-		for i in range(3): level.fire_shot(1)
+		level.boss_clock = 3.0
+		level.fire_shot(1)
+		level.fire_shot(1)
+		assert(level.boss_hp == 2)
+		for i in range(2):
+			level.boss_hit_this_cycle = false
+			level.fire_shot(1)
 		assert(level.phase == 2)
 		level.lines.clear()
 		level._update_dialog()
