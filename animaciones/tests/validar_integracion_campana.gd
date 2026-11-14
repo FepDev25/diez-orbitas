@@ -78,7 +78,7 @@ func run() -> void:
 			check(current_scene == host and not host.state.get("contract_complete", false), "Espera diálogo final %d" % number)
 			level.talk.clear()
 		elif number in [8, 9]:
-			level.mission_completed.emit({"mission": number, "complete": true, "puente_rearmado": number == 8})
+			level.mission_completed.emit({"mission": number, "complete": true, "puente_rearmado": number == 8, "reserva_refugio": number == 9})
 			await frames(2)
 			check(current_scene == host and not host.state.get("contract_complete", false), "Espera diálogo final %d" % number)
 			level.dialogo = ""
@@ -89,5 +89,7 @@ func run() -> void:
 		check(current_scene.state.get("contract_complete", false) and current_scene.state.get("marker") == "conservado" and current_scene.state.has("mission_%d" % number), "Resultado y estado preservados %d" % number)
 		if number == 8:
 			check(current_scene.state.get("mission_8", {}).get("puente_rearmado", false), "Rearme de puente preservado en campaña")
+		if number == 9:
+			check(current_scene.state.get("mission_9", {}).get("reserva_refugio", false), "Reserva del refugio preservada en campaña")
 	print("Integración campaña: %d comprobaciones, %d fallos; señales de niveles simuladas" % [checks, failures])
 	quit(0 if failures == 0 else 1)

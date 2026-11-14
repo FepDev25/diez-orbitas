@@ -33,6 +33,7 @@ var colapso := -1.0
 var puente_sec: StaticBody2D
 var colapso_sec := -1.0
 var puente_rearmado := false
+var reserva_recuperada := false
 var jefe_reloj := 0.0
 var patron := 0
 var jefe_golpe := false
@@ -49,12 +50,13 @@ const CARGAMENTO_X := 920.0
 var aviso_zona := -1
 var cartel_tiempo := 0.0
 
-func solido(rect: Rect2) -> StaticBody2D:
+func solido(rect: Rect2, un_lado := false) -> StaticBody2D:
 	var cuerpo := StaticBody2D.new()
 	var forma := CollisionShape2D.new()
 	var caja := RectangleShape2D.new()
 	caja.size = rect.size
 	forma.shape = caja
+	forma.one_way_collision = un_lado
 	forma.position = rect.get_center()
 	cuerpo.add_child(forma)
 	add_child(cuerpo)
@@ -70,6 +72,9 @@ func _ready() -> void:
 	else:
 		solido(Rect2(392, 160, 568, 40))
 	puente = solido(Rect2(344, 160, 48, 8))
+	if mundo == 1:
+		# Refugio elevado opcional: se atraviesa desde abajo al saltar.
+		solido(Rect2(344, 132, 72, 6), true)
 	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
 		solido(r)
 	enemigos = [{"x": 455.0, "base": 455.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false, "dir": 1.0}, {"x": 680.0, "base": 680.0, "vida": 2, "reloj": 0.0, "estado": 0, "golpe": false, "dir": -1.0}]
@@ -128,6 +133,13 @@ func interactuar() -> void:
 			mostrar(["Ada: Esta foto muestra la ciudad antes de la conquista. Vorrek robó filtros y generadores.", "Ada: ¿De qué Tierra vienes? Nico: De la que aún cobra impuestos por los cráteres.", "Ada: El suelo marcado del túnel cede. Su vehículo protege dos anclajes: espera a que se expongan."])
 		else:
 			mostrar(["Tera: Krann roba suministros. La tormenta empuja; agáchate para resistir.", "Tera: Aquí un depósito de aire vale más que una corona. Nico: Mi banco discreparía.", "Tera: Su recolector barre el suelo. Salta el barrido y dispara a las dos piezas durante la pausa."])
+	elif mundo == 1 and nico.health > 0 and absf(x - 380) < 20 and absf(nico.position.y - 132) < 12:
+		if not reserva_recuperada:
+			reserva_recuperada = true
+			nico.health = mini(nico.health + 1, 3)
+			mostrar(["Nico: Reserva de aire recuperada para el refugio."])
+		else:
+			mostrar(["Nico: La reserva ya está a salvo."])
 	elif mundo == 0 and colapso_sec == 0 and (absf(x - 540) < 20 or absf(x - 610) < 20) and absf(nico.position.y - 160) < 24:
 		puente_sec = solido(Rect2(560, 160, 32, 8))
 		colapso_sec = -1
@@ -143,6 +155,7 @@ func interactuar() -> void:
 			resultado["puente_rearmado"] = puente_rearmado
 			mostrar(["Ada: Los filtros y generadores volverán a los refugios. Gracias, Nico.", "Nico: Mi Tierra está endeudada, pero aún es libre. No debería darlo por sentado.", "Contrato resuelto. La Oficina podrá tramitar el cobro."])
 		else:
+			resultado["reserva_refugio"] = reserva_recuperada
 			mostrar(["Tera: Aire y alimentos para las estaciones. Krann será entregado a la justicia local.", "Tera: Encontré esta carta estelar en una nave abandonada. Señala Mímesis, casi borrado de los mapas.", "Ena: La ruta coincide con los registros de Lía y la insignia de Caldor. Hablaré por un canal seguro.", "Mara: Tramitaré la recompensa cuando regreses. Nico: El banco ya estará esperando.", "Ena: El director vigila nuestras comunicaciones. No transmitas la ruta en abierto."])
 		mission_completed.emit(resultado)
 
@@ -332,6 +345,16 @@ func _draw() -> void:
 		if x >= 344 and x < 392 and colapso == 0: continue
 		if mundo == 0 and x >= 560 and x < 592 and colapso_sec == 0: continue
 		dibujar_sprite(Rect2(0 if mundo == 0 else 16, 48, 16, 16), Rect2(x, 160, 16, 16))
+	if mundo == 1:
+		# Plataforma y reserva opcional; no sustituyen el cargamento principal.
+		draw_rect(Rect2(344, 132, 72, 6), Color("73594e"))
+		draw_rect(Rect2(344, 132, 72, 2), Color("d6ad88"))
+		for x in range(348, 416, 12):
+			draw_rect(Rect2(x, 135, 3, 1), Color("e8c4a1"))
+		if not reserva_recuperada:
+			draw_texture(OXIGENO_REFUGIO, Vector2(364, 92))
+			draw_string_outline(ThemeDB.fallback_font, Vector2(350, 76), "D: RESERVA", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, 2, Color("1d2930"))
+			draw_string(ThemeDB.fallback_font, Vector2(350, 76), "D: RESERVA", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color.WHITE)
 	for r in [Rect2(210, 144, 32, 16), Rect2(485, 142, 24, 18), Rect2(600, 128, 48, 8), Rect2(706, 144, 24, 16)]:
 		dibujar_sprite(Rect2(32 if mundo == 0 else 48, 48, 16, 16), r)
 	if mundo == 0 and colapso != 0:
