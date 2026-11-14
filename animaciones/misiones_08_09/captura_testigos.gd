@@ -19,11 +19,13 @@ func capturar() -> void:
 			event.pressed = false
 			Input.parse_input_event(event)
 			await process_frame
-		await RenderingServer.frame_post_draw
-		if root.get_texture().get_image().save_png("/tmp/opencode/" + nombre + "_testigo_v2.png") != OK:
-			printerr("No se pudo guardar captura: ", nombre)
-			quit(1)
-			return
+		for frame in range(4):
+			while int(escena.reloj * 4) % 4 != frame: await process_frame
+			await RenderingServer.frame_post_draw
+			if root.get_texture().get_image().save_png("/tmp/opencode/" + nombre + "_testigo_idle_" + str(frame) + ".png") != OK:
+				printerr("No se pudo guardar captura: ", nombre)
+				quit(1)
+				return
 		escena.queue_free()
 		await process_frame
 	quit(0)

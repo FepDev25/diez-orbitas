@@ -6,7 +6,7 @@ const NICO = preload("res://scenes/nico_sala.tscn")
 const ARTE = preload("res://misiones_08_09/atlas.png")
 const FONDOS = preload("res://misiones_08_09/fondos_v2.png")
 const ENEMIGOS_V2 = preload("res://misiones_08_09/enemigos_v2.png")
-const TESTIGOS_V2 = preload("res://misiones_08_09/testigos_v2.png")
+const TESTIGOS_IDLE = preload("res://misiones_08_09/testigos_idle.png")
 const JEFES_V2 = preload("res://misiones_08_09/jefes_v2.png")
 const LARGO := 960.0
 var nico: CharacterBody2D
@@ -271,7 +271,7 @@ func _draw() -> void:
 		dibujar_sprite(Rect2(32 if mundo == 0 else 48, 48, 16, 16), r)
 	if mundo == 0 and colapso != 0:
 		for x in range(344, 392, 8): draw_line(Vector2(x, 160), Vector2(x + 4, 165), Color("f3c77a"), 1)
-	draw_texture_rect_region(TESTIGOS_V2, Rect2(88, 120, 24, 40), Rect2(mundo * 24, 0, 24, 40))
+	draw_texture_rect_region(TESTIGOS_IDLE, Rect2(88, 120, 24, 40), Rect2((int(reloj * 4) % 4) * 24, mundo * 40, 24, 40))
 	draw_string(ThemeDB.fallback_font, Vector2(85, 116), "ADA [D]" if mundo == 0 else "TERA [D]", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color.WHITE)
 	for e in enemigos:
 		if e.vida > 0:
