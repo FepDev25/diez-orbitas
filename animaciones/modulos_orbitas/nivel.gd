@@ -8,11 +8,11 @@ const HELIADE_BG = preload("res://modulos_orbitas/fondo_heliade.png")
 const HELIADE_STELE = preload("res://modulos_orbitas/estela_solar_v1.png")
 const NOCTURNA_LANTERN = preload("res://modulos_orbitas/farol_apagado_v1.png")
 const NOCTURNA_BG = preload("res://modulos_orbitas/fondo_nocturna.png")
-const NEREA = preload("res://modulos_orbitas/nerea.png")
-const RHEL = preload("res://modulos_orbitas/rhel.png")
-const AUTOMATA = preload("res://modulos_orbitas/automata.png")
+const NEREA_IDLE = preload("res://modulos_orbitas/nerea_idle_v1.png")
+const RHEL_IDLE = preload("res://modulos_orbitas/rhel_idle_v1.png")
+const AUTOMATA_IDLE = preload("res://modulos_orbitas/automata_idle_v1.png")
 const VESPERA = preload("res://modulos_orbitas/vespera.png")
-const ESBIRRO = preload("res://modulos_orbitas/esbirro.png")
+const ESBIRRO_IDLE = preload("res://modulos_orbitas/esbirro_idle_v1.png")
 const TALOS = preload("res://modulos_orbitas/talos.png")
 const COLOSO = preload("res://modulos_orbitas/coloso.png")
 var player: CharacterBody2D
@@ -249,7 +249,7 @@ func _draw() -> void:
 		draw_rect(Rect2(area.position, Vector2(area.size.x, 3)), stone)
 		for x in range(int(area.position.x) + 8, int(area.end.x), 16):
 			draw_line(Vector2(x, area.position.y + 3), Vector2(x, area.end.y - 1), stone)
-	draw_texture(NEREA if mundo == 0 else RHEL, Vector2(76, 104))
+	draw_texture_rect_region(NEREA_IDLE if mundo == 0 else RHEL_IDLE, Rect2(76, 104, 48, 56), Rect2((int(elapsed * 4) % 4) * 48, 0, 48, 56))
 	if mundo == 0:
 		for i in range(2):
 			var x: int = [280, 570][i]
@@ -275,7 +275,8 @@ func _draw() -> void:
 		draw_rect(Rect2(945, 139, 10, 8), Color("e8d580") if focus_time > 0 else Color("6e87a4"))
 	for g in guards:
 		if g.hp > 0:
-			draw_texture(AUTOMATA if mundo == 0 else ESBIRRO, Vector2(g.x - 24, 104))
+			var frame := 0 if mundo == 1 and lit_zone(g.x) else int(elapsed * 6) % 4
+			draw_texture_rect_region(AUTOMATA_IDLE if mundo == 0 else ESBIRRO_IDLE, Rect2(g.x - 24, 104, 48, 56), Rect2(frame * 48, 0, 48, 56))
 			draw_rect(Rect2(g.x - 10, 100, 20, 3), Color("e6c56d") if g.phase > 1.4 or (mundo == 1 and lit_zone(g.x)) else Color("6f9fc1"))
 			if mundo == 1 and lit_zone(g.x):
 				draw_string(ThemeDB.fallback_font, Vector2(g.x - 8, 96), "LUZ", HORIZONTAL_ALIGNMENT_LEFT, -1, 7, Color("ffecab"))

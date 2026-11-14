@@ -54,3 +54,7 @@ Los interruptores requieren proximidad también en altura (incluida la plataform
 ## Luz y sombra de Nocturna
 
 Los esbirros bajo una lámpara activa se detienen, no atacan y quedan expuestos; vuelven a perseguir y atacar cuando se apaga. `LUZ` y el indicador dorado muestran el estado, y Rhel lo explica. La inmunidad de Nico bajo luz y la disipación de proyectiles mantienen sus reglas anteriores; el foco de Véspera no cambia. `prueba_luz.gd` prepara posiciones y tiempos para comprobar inmovilización, exposición y retorno a sombra; `captura_luz.gd` prepara ambos estados para revisión visual. Sensación y balance requieren valoración humana.
+
+## Ciclos de personajes V1
+
+Nerea, Rhel, el autómata y el esbirro tienen ciclos sutiles de cuatro celdas 48×56: el torso sube un píxel mientras los pies permanecen anclados. Los NPC usan 4 FPS y los enemigos 6 FPS; un esbirro inmovilizado por luz mantiene la pose inicial. `dibujar_idle.py` genera los cuatro atlas a partir de los PNG estáticos conservados; `prueba_idle.py` verifica reproducción idéntica, variedad y pies fijos. Son propuestas de código sin fuentes animadas Pixelorama ni aprobación; no son ciclos de caminar o ataque. `captura_idle.gd` prepara posiciones y tiempos para comparar las poses junto a Nico.
