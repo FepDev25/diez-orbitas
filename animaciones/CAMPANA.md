@@ -14,8 +14,14 @@ conecta las señales de los prototipos y establece `contract_complete` después
 de su resolución y diálogos finales. Mara cierra el expediente una sola vez y
 una interacción posterior acepta el siguiente. El cierre del décimo no crea
 contrato once.
-Al avanzar se borran claves locales conocidas de Ferruna, no los datos de
-campaña. El estado vive solo durante la sesión; no hay guardado.
+Al cerrar Ferruna se preservan captura y carga en `mission_1`; al avanzar se
+borran claves locales de sus encuentros, no los datos de campaña. La Oficina
+restaura la salud de Nico al regresar; cada módulo comienza con salud completa.
+El estado vive solo durante la sesión; no hay guardado.
+
+Antes de partir a Mímesis, la Oficina comprueba los resultados de la insignia
+de Caldor (`mission_4`), el lector (`mission_5`), las pruebas de Lía
+(`mission_7`) y la carta de Tera (`mission_9`). Si falta alguno, indica cuál.
 
 El despegue de Ferruna conserva su flujo original. Para 2–10 el hangar entrega
 `campana_estado` y `campana_etapa` al anfitrión; este instancia el viaje de ida
@@ -26,12 +32,13 @@ configurado y después el nivel. Guarda su resultado bajo `travel_N` y
 sin editar los módulos. Al finalizar vuelve a la maniobra de aterrizaje del
 hangar y luego a la Oficina; **los viajes 2–10 no tienen trayecto de regreso**.
 Para 2/3 se muestran tres segundos del mensaje de resolución; 4–9 esperan que
-se cierre el diálogo, y 10 emite tras el epílogo.
+se cierre el diálogo. Mímesis emite tras publicar las pruebas y confirmar el
+regreso; el epílogo ocurre en la Oficina antes de la pantalla final.
 
 Todas las rutas están conectadas a **prototipos**, no a niveles terminados ni
 aprobados. El menú Comenzar abre la introducción terrestre y después la Oficina.
-Los módulos de 2–10 no importan la salud/orientación del diccionario: conservan
-su propio estado de vida inicial. Las misiones manipuladas deben respetar sus
+Los módulos de 2–10 comienzan con salud completa y orientación propia; no
+transportan salud ni orientación entre contratos. Las misiones manipuladas deben respetar sus
 resoluciones de `History.md`; `paid` es cierre administrativo, no pago real.
 
 ## Pruebas y límites
